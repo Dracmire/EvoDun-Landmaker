@@ -1,0 +1,202 @@
+# Parche del renderer del paso E (solo parametros de visibilidad y de recorte).
+# El renderer base es el del paso D: pB2_engine.py (motor) y pD.py hasta antes de midas_raw (= pD_defs.py, 'head -n 114 pD.py'), ambos fuera del repo.
+# Sin los parametros nuevos (visible, near, far, hide, tnear) el codigo calcula exactamente lo mismo: el control P0 reproduce vessel_prueba_D/tomas/X3/R1.npz bit a bit.
+--- a/pB2_engine.py
++++ b/pE_engine.py
+@@ -1,4 +1,5 @@
+-# PP2 paso B2 (scratch, outside the repo): the "vessel de prueba B" scene (continuous floor surface + wall prisms + rails) and its ray caster / lit renderer.
++# PP2 paso E (scratch; patch of the B2 engine: visibility + clipping parameters only)
++# (was) PP2 paso B2 (scratch, outside the repo): the "vessel de prueba B" scene (continuous floor surface + wall prisms + rails) and its ray caster / lit renderer.
+ # Same camera / hero / light model as the 8l (run17.py + lit.py + vscene.py), new scene.
+ import numpy as np, math
+ from scipy import ndimage as ndi
+@@ -31,7 +32,8 @@
+     return o.reshape(-1,3),d.reshape(-1,3),dict(C=C,f=f,u=u,r=r,ty=ty,W=Wpx,H=Hpx,pitch=pitch,fov=fov,D=D)
+ # ---------------------------------------------------------------- ray cast: 2-D DDA over the cells, exact tests inside each cell
+ # kinds: 0 = surface triangle NW-NE-SE (u>=v), 1 = surface triangle NW-SE-SW (u<v), 2 = wall top, 3/4/5/6 = wall face on the N / S / E / W edge
+-def cast(o,d,CLx,maxsteps=900):
++def cast(o,d,CLx,maxsteps=900,hide=None,tnear=None):
++    # hide: bool array indexed by class (0..4), True = that class is neither drawn nor an occluder; tnear: per-ray minimum ray parameter (clipping plane), None = no clipping
+     N=len(o); t_hit=np.full(N,np.inf); cy_o=np.full(N,-1,np.int32); cx_o=np.full(N,-1,np.int32); kd_o=np.full(N,-1,np.int8)
+     ox,oy,oz=o[:,0],o[:,1],o[:,2]; dx,dy,dz=d[:,0],d[:,1],d[:,2]
+     with np.errstate(divide='ignore',invalid='ignore'):
+@@ -41,6 +43,7 @@
+     ok=(tin<tout)&(xx>0)&(yy>0); idx=np.where(ok)[0]
+     if len(idx)==0: return t_hit,cy_o,cx_o,kd_o
+     ox,oy,oz,dx,dy,dz=ox[idx],oy[idx],oz[idx],dx[idx],dy[idx],dz[idx]; t=tin[idx]+1e-9
++    tn=None if tnear is None else tnear[idx]
+     px=ox+dx*t; py=oy+dy*t
+     ix=np.clip(np.floor(px).astype(np.int64),0,W-1); iy=np.clip(np.floor(py).astype(np.int64),0,H-1)
+     sx=np.where(dx>0,1,-1); sy=np.where(dy>0,1,-1)
+@@ -55,7 +58,7 @@
+     for step in range(maxsteps):
+         if len(act)==0: break
+         a=act; iya=iy[a]; ixa=ix[a]; cls=CLx[iya,ixa]; te=t[a]; tex=np.minimum(tmx[a],tmy[a]); oza=oz[a]; dza=dz[a]; oxa=ox[a]; oya=oy[a]; dxa=dx[a]; dya=dy[a]
+-        hit_t=np.full(len(a),np.inf); hit_k=np.full(len(a),-1,np.int8)
++        hit_t=np.full(len(a),np.inf); hit_k=np.full(len(a),-1,np.int8); hcy=iya.copy(); hcx=ixa.copy(); tna=None if tn is None else tn[a]
+         # ---- walls
+         w=np.where(cls==3)[0]
+         if len(w):
+@@ -79,8 +82,12 @@
+             fh=(entw>0)&(ze<=top+1e-9)&(ze>=zb-1e-9)&(zb<top-1e-9)
+             fk=np.where(entw==1,6,np.where(entw==2,5,np.where(entw==3,3,4))).astype(np.int8)
+             with np.errstate(divide='ignore',invalid='ignore'): tt=(top-oza[w])/dza[w]
+-            th=(~fh)&np.isfinite(tt)&(tt>=tew-1e-12)&(tt<=tex[w]+1e-12)
+-            hit_t[w]=np.where(fh,tew,np.where(th,tt,np.inf)); hit_k[w]=np.where(fh,fk,np.where(th,2,-1))
++            if tn is None:
++                th=(~fh)&np.isfinite(tt)&(tt>=tew-1e-12)&(tt<=tex[w]+1e-12)
++                hit_t[w]=np.where(fh,tew,np.where(th,tt,np.inf)); hit_k[w]=np.where(fh,fk,np.where(th,2,-1))
++            else:
++                tnw=tna[w]; cf=np.where(fh&(tew>=tnw-1e-12),tew,np.inf); tok=np.isfinite(tt)&(tt>=tew-1e-12)&(tt<=tex[w]+1e-12)&(tt>=tnw-1e-12); ct=np.where(tok,tt,np.inf)
++                hit_t[w]=np.minimum(cf,ct); hit_k[w]=np.where(np.isfinite(np.minimum(cf,ct)),np.where(cf<=ct,fk,2),-1)
+         # ---- surface sheet
+         s_=np.where((cls==1)|(cls==2)|(cls==4))[0]
+         if len(s_):
+@@ -95,11 +102,34 @@
+                 cr=(ga*gb<=0)&(den!=0)&np.isfinite(sf); ts=tes+np.where(cr,sf,0)*(txs-tes)
+                 us=oxa[s_]+dxa[s_]*ts-xi; vs_=oya[s_]+dya[s_]*ts-yi
+                 inside=(us>=vs_-1e-9) if kk==0 else (us<=vs_+1e-9)
+-                good=cr&inside&(ts<best); best=np.where(good,ts,best); bk=np.where(good,kk,bk)
++                good=cr&inside&(ts<best)
++                if tn is not None: good=good&(ts>=tna[s_]-1e-12)
++                best=np.where(good,ts,best); bk=np.where(good,kk,bk)
+             hit_t[s_]=best; hit_k[s_]=bk
++        if tn is not None:
++            # clipping only: the face of a wall seen from INSIDE its prism (the ray entered the next cell from a wall cell W)
++            ea=ent[a]; pya=prev_y[a]; pxa=prev_x[a]; pc=np.where(ea>0,CLx[np.clip(pya,0,H-1),np.clip(pxa,0,W-1)],0); b=np.where((ea>0)&(pc==3))[0]
++            if len(b):
++                yi=iya[b]; xi=ixa[b]; e_=ea[b]; teb=te[b]; zeb=oza[b]+dza[b]*teb; xeb=oxa[b]+dxa[b]*teb; yeb=oya[b]+dya[b]*teb; topW=ALT0[pya[b],pxa[b]]; cc=cls[b]
++                zbW=np.full(len(b),np.inf); zbW=np.where(cc==3,ALT0[yi,xi],zbW); zbW=np.where(cc==0,SOP0[pya[b],pxa[b]],zbW); surf=(cc!=3)&(cc!=0)
++                for e in (1,2,3,4):
++                    m=surf&(e_==e)
++                    if not m.any(): continue
++                    yj=yi[m]; xj=xi[m]
++                    if e==1: s_=yeb[m]-yj; ca=CH[yj,xj]; cb=CH[yj+1,xj]
++                    elif e==2: s_=yeb[m]-yj; ca=CH[yj,xj+1]; cb=CH[yj+1,xj+1]
++                    elif e==3: s_=xeb[m]-xj; ca=CH[yj,xj]; cb=CH[yj,xj+1]
++                    else: s_=xeb[m]-xj; ca=CH[yj+1,xj]; cb=CH[yj+1,xj+1]
++                    zbW[m]=ca+(cb-ca)*np.clip(s_,0,1)
++                zbW=np.minimum(zbW,topW)
++                bh=(zeb<=topW+1e-9)&(zeb>=zbW-1e-9)&(zbW<topW-1e-9)&(teb>=tna[b]-1e-12)
++                kindW=np.where(e_==1,5,np.where(e_==2,6,np.where(e_==3,4,3))).astype(np.int8)
++                sel=b[bh]; hit_t[sel]=teb[bh]; hit_k[sel]=kindW[bh]; hcy[sel]=pya[sel]; hcx[sel]=pxa[sel]
++        if hide is not None:
++            hcl=CLx[np.clip(hcy,0,H-1),np.clip(hcx,0,W-1)]; hd=hide[hcl]&np.isfinite(hit_t); hit_t=np.where(hd,np.inf,hit_t); hit_k=np.where(hd,-1,hit_k)
+         hit=np.isfinite(hit_t)
+         if hit.any():
+-            h=a[hit]; res_t[h]=hit_t[hit]; res_k[h]=hit_k[hit]; res_y[h]=iya[hit]; res_x[h]=ixa[hit]
++            h=a[hit]; res_t[h]=hit_t[hit]; res_k[h]=hit_k[hit]; res_y[h]=hcy[hit]; res_x[h]=hcx[hit]
+         keep=a[~hit]
+         if len(keep)==0: act=keep; break
+         movex=tmx[keep]<tmy[keep]; kx=keep[movex]; ky=keep[~movex]
+@@ -119,7 +149,7 @@
+     with np.errstate(divide='ignore',invalid='ignore'): t=(x0-o[:,0])/d[:,0]
+     y=o[:,1]+d[:,1]*t; z=o[:,2]+d[:,2]*t; s=np.clip((y-ya)/(yb-ya),0,1); zb=zb_a+(zb_b-zb_a)*s
+     return np.where((t>0)&(y>=ya)&(y<=yb)&(z>=zb)&(z<=zb+hgt),t,np.inf)
+-def rail_hits(o,d):
++def rail_hits(o,d,tnear=None):
+     """nearest rail hit per ray: t and index of the rail"""
+     best=np.full(len(o),np.inf); bi=np.full(len(o),-1,np.int32)
+     for i,(r,c,l) in enumerate(RAILS):
+@@ -127,11 +157,13 @@
+         elif l==1: tp=plane_y(o,d,float(r+1),float(c),float(c+1),0,CH[r+1,c],CH[r+1,c+1],RAIL_H)
+         elif l==2: tp=plane_x(o,d,float(c+1),float(r),float(r+1),CH[r,c+1],CH[r+1,c+1],RAIL_H)
+         else: tp=plane_x(o,d,float(c),float(r),float(r+1),CH[r,c],CH[r+1,c],RAIL_H)
++        if tnear is not None: tp=np.where(tp>=tnear,tp,np.inf)
+         m=tp<best; best=np.where(m,tp,best); bi=np.where(m,i,bi)
+     return best,bi
+-def hero_hits(o,d,hero):
++def hero_hits(o,d,hero,tnear=None):
+     hx,hy,hz=hero
+-    return plane_y(o,d,hy,hx-HERO_W/2,hx+HERO_W/2,0,hz,hz,HERO_H)
++    t=plane_y(o,d,hy,hx-HERO_W/2,hx+HERO_W/2,0,hz,hz,HERO_H)
++    return t if tnear is None else np.where(t>=tnear,t,np.inf)
+ # ---------------------------------------------------------------- hero / blockers
+ def surf_z(x,y):
+     """height of the continuous surface at (x, y) (cells of class 1, 2, 4)"""
+--- a/pD_defs.py
++++ b/pE_render.py
+@@ -5,7 +5,7 @@
+ CLONE=os.path.expanduser('~/pp3/xchengcode'); sys.path.insert(0,CLONE); sys.path.insert(0,os.path.expanduser('~/pp7'))
+ import numpy as np, cv2, torch, timm
+ from PIL import Image, ImageDraw, ImageFont
+-import pB2_engine as E
++import pE_engine as E
+ from midas.model_loader import load_model
+ import depth_img_generator
+ os.makedirs(OUT,exist_ok=True)
+@@ -27,7 +27,7 @@
+      dict(id=10,sala=10,tipo='doble',fila=110.5,col=7.5,z_base=0.0,alto=13.771,t0=6.0,lado_base=3.086)]
+ def lado(P,t): return P['lado_base'] if t<P['t0'] else P['lado_base']+0.375*(t-P['t0'])**2/(P['alto']-P['t0'])
+ for P in PIL: assert abs(lado(P,P['alto'])-6.0)<5e-3,(P['id'],lado(P,P['alto']))
+-def pillar_hits(o,d,plist):
++def pillar_hits(o,d,plist,tnear=None):
+     N=len(o); tb=np.full(N,np.inf); pid=np.zeros(N,np.int16); nrm=np.zeros((N,3))
+     for P in plist:
+         cx,cy=P['col'],P['fila']; zb=P['z_base']*ZF; zt=(P['z_base']+P['alto'])*ZF
+@@ -36,6 +36,7 @@
+         tmin=np.max(np.minimum(t0,t1),axis=1); tmax=np.min(np.maximum(t0,t1),axis=1); cand=np.where((tmin<=tmax)&(tmax>0))[0]
+         if len(cand)==0: continue
+         oo=o[cand]; dd=d[cand]; best=np.full(len(cand),np.inf); bn=np.zeros((len(cand),3))
++        tn=None if tnear is None else tnear[cand]; pos=(lambda t: t>0) if tn is None else (lambda t: t>=tn)
+         K=16
+         for k in range(K):
+             ta,tb_=P['alto']*k/K,P['alto']*(k+1)/K; s0,s1=lado(P,ta),lado(P,tb_); z0=(P['z_base']+ta)*ZF; z1=(P['z_base']+tb_)*ZF; m=(s1-s0)/(2*(z1-z0))
+@@ -45,12 +46,12 @@
+                     a=dd[:,ax]-sg*m*dd[:,2]; num=sg*(s0/2+m*(oo[:,2]-z0))-(oo[:,ax]-(cx if ax==0 else cy))
+                     with np.errstate(divide='ignore',invalid='ignore'): t=num/a
+                     z=oo[:,2]+dd[:,2]*t; oth=oo[:,oa]+dd[:,oa]*t-(cy if ax==0 else cx); half=s0/2+m*(z-z0)
+-                    ok=np.isfinite(t)&(t>0)&(z>=z0-1e-9)&(z<=z1+1e-9)&(np.abs(oth)<=half+1e-9)&(t<best)
++                    ok=np.isfinite(t)&pos(t)&(z>=z0-1e-9)&(z<=z1+1e-9)&(np.abs(oth)<=half+1e-9)&(t<best)
+                     if ok.any():
+                         n=np.zeros(3); n[ax]=sg; n[2]=-m; n=n/np.linalg.norm(n); best=np.where(ok,t,best); bn[ok]=n
+         with np.errstate(divide='ignore',invalid='ignore'): t=(zt-oo[:,2])/dd[:,2]
+         x=oo[:,0]+dd[:,0]*t; y=oo[:,1]+dd[:,1]*t; half=lado(P,P['alto'])/2
+-        ok=np.isfinite(t)&(t>0)&(np.abs(x-cx)<=half)&(np.abs(y-cy)<=half)&(t<best)
++        ok=np.isfinite(t)&pos(t)&(np.abs(x-cx)<=half)&(np.abs(y-cy)<=half)&(t<best)
+         best=np.where(ok,t,best); bn[ok]=(0,0,1.0)
+         upd=best<tb[cand]; ci=cand[upd]; tb[ci]=best[upd]; pid[ci]=P['id']; nrm[ci]=bn[upd]
+     return tb,pid,nrm
+@@ -82,23 +83,28 @@
+             A=(h10-h00) if k==0 else (h11-h01); B=(h11-h10) if k==0 else (h01-h00); v=np.stack([-A,-B,np.ones_like(A)],axis=1); n[m]=v/np.linalg.norm(v,axis=1,keepdims=True)
+     return n
+ def hashu(f,c): return (((f.astype(np.int64)*73856093)^(c.astype(np.int64)*19349663))%2001)/1000.0-1.0
+-def render(r,plist):
++def render(r,plist,visible=None,near=None,far=None):
++    # visible: set of ids shown (None = all); near / far: clipping planes perpendicular to the optical axis (depth along the axis), None = none
+     c=CAMS[r]; Wp,Hp=c['W'],c['H']; o,d,C,fpx=make_rays(c); N=len(o); cell=hero_cell(r); z=float(ALT[cell]); hero=(cell[1]+0.5,cell[0]+0.5,z)
+-    t,cy,cx,kd=E.cast(o,d,CL0); hit=np.isfinite(t)
++    hide=None if visible is None else np.array([False,1 not in visible,2 not in visible,5 not in visible,3 not in visible]); tn=None if near is None else near/(d@FD)
++    t,cy,cx,kd=E.cast(o,d,CL0,hide=hide,tnear=tn); hit=np.isfinite(t)
+     ids=np.zeros(N,np.uint8); celda=np.full((N,2),-1,np.int16); nw=np.zeros((N,3)); fcell=np.zeros(N,np.int64); ccell=np.zeros(N,np.int64); pil=np.zeros(N,np.int16)
+     cyc=np.clip(cy,0,H-1); cxc=np.clip(cx,0,W-1); cls=np.where(hit,CL0[cyc,cxc],0)
+     ids[hit]=IDMAP[cls[hit]]; celda[hit,0]=cy[hit]; celda[hit,1]=cx[hit]; fcell[hit]=cy[hit]; ccell[hit]=cx[hit]
+     hi=np.where(hit)[0]; nw[hi]=normals(kd[hi],cy[hi],cx[hi]); tt=t.copy()
+-    tr,ri=E.rail_hits(o,d); m=tr<tt
++    if visible is None or 6 in visible: tr,ri=E.rail_hits(o,d,tn); m=tr<tt
++    else: m=np.zeros(N,bool)
+     if m.any():
+         rr=E.RAILS[ri[m]]; ids[m]=6; celda[m,0]=rr[:,0]; celda[m,1]=rr[:,1]; fcell[m]=rr[:,0]; ccell[m]=rr[:,1]; tt=np.where(m,tr,tt)
+         n=np.zeros((int(m.sum()),3)); lado_=rr[:,2]; ax_y=(lado_==0)|(lado_==1); n[ax_y,1]=-np.sign(d[m][ax_y,1]); n[~ax_y,0]=-np.sign(d[m][~ax_y,0]); nw[m]=n
+-    tp,pid,pn=pillar_hits(o,d,plist); m=tp<tt
++    if visible is None or 8 in visible: tp,pid,pn=pillar_hits(o,d,plist,tn); m=tp<tt
++    else: m=np.zeros(N,bool)
+     if m.any():
+         ids[m]=8; pil[m]=pid[m]; tt=np.where(m,tp,tt); nw[m]=pn[m]; fcell[m]=pid[m]; ccell[m]=pid[m]
+         for P in plist:
+             mm=m&(pid==P['id']); celda[mm,0]=int(math.floor(P['fila'])); celda[mm,1]=int(math.floor(P['col']))
+-    th=E.hero_hits(o,d,hero); exp=int(np.isfinite(th).sum()); mh=th<tt
++    th=E.hero_hits(o,d,hero,tn); exp=int(np.isfinite(th).sum()); mh=th<tt
++    if visible is not None and 7 not in visible: mh=np.zeros(N,bool)
+     # shading
+     inten=0.25+0.75*np.maximum(0,nw@LV); alb=np.zeros(N)
+     for k,a in ALB.items(): alb[ids==k]=a
+@@ -108,6 +114,8 @@
+     # hero: white, unlit
+     ids[mh]=7; celda[mh,0]=cell[0]; celda[mh,1]=cell[1]; img[mh]=255; tt=np.where(mh,th,tt); nw[mh]=(0,1.0,0); pil[mh]=0
+     vis=int(mh.sum()); fdir=FD; depth=np.full(N,np.nan,np.float32); fin=np.isfinite(tt); depth[fin]=(tt[fin]*(d[fin]@fdir)).astype(np.float32)
++    if far is not None:
++        gone=fin&(depth>=far); ids[gone]=0; img[gone]=0; depth[gone]=np.nan; nw[gone]=0; fin[gone]=False; celda[gone]=-1; pil[gone]=0
+     nenu=np.zeros((N,3),np.float16); nenu[fin,0]=nw[fin,0]; nenu[fin,1]=-nw[fin,1]; nenu[fin,2]=nw[fin,2]
+     K=np.array([[fpx,0,Wp/2],[0,fpx,Hp/2],[0,0,1.0]]); right=np.array([0,1.0,0]); fwd=np.array([-math.cos(PITCH),0,-math.sin(PITCH)]); down=np.array([math.sin(PITCH),0,-math.cos(PITCH)])   # (fila, col, z)
+     Rm=np.stack([right,down,fwd]); Cf=np.array([c['pos'][0],c['pos'][1],c['pos'][2]]); Mm=np.concatenate([Rm,(-Rm@Cf)[:,None]],axis=1)

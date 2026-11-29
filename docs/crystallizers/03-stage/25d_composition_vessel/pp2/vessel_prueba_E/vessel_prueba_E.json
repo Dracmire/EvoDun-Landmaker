@@ -1,0 +1,777 @@
+{
+ "entrada": {
+  "archivo": "../vessel_prueba_B/entrada/vessel_prueba_B_5F.npz (no se copia)",
+  "sha256": "f977a8b800bbaf94c6ff0ecd033d00bb865b6a138eba5aa3ef75a6c6ed1f5f86"
+ },
+ "archivos_de_pilares_de_la_v43": {
+  "capa3_pilares_v43.json_sha256_segun_el_prompt": "c2048b55b09b7257718639ab4c5b09681b592bfbd4a2dafa800bd8dcf6ad6505",
+  "capa3_pilares_v43.npz_sha256_segun_el_prompt": "b28d5aeb594e7f81b18f17173db727d61d239628e275829cfae05e6f752a251",
+  "nota": "los archivos no estan en el repo; la tabla del prompt es la entrada"
+ },
+ "pilares_usados_(sala X3, con la z de superficie bajo cada uno, de vessel_prueba_D.json)": [
+  {
+   "id": 1,
+   "sala": 3,
+   "tipo": "medio",
+   "fila": 37.0,
+   "col": 71.0,
+   "z_base": 0.0,
+   "alto": 3.885,
+   "t0": 0.0,
+   "lado_base": 4.543,
+   "tipo_de_celda_bajo_el_centro": "piso",
+   "celda_bajo_el_centro": [
+    37,
+    71
+   ],
+   "z_superficie_del_npz_bajo_el_centro_x_Z": 0.0,
+   "z_base_x_Z": 0.0,
+   "diferencia_z_base_menos_superficie": 0.0,
+   "lado_en_t_alto": 5.9999,
+   "z_tope_mundo": 10.36
+  },
+  {
+   "id": 2,
+   "sala": 3,
+   "tipo": "medio",
+   "fila": 37.0,
+   "col": 111.0,
+   "z_base": 0.0,
+   "alto": 3.885,
+   "t0": 0.0,
+   "lado_base": 4.543,
+   "tipo_de_celda_bajo_el_centro": "muro",
+   "celda_bajo_el_centro": [
+    37,
+    111
+   ],
+   "z_superficie_del_npz_bajo_el_centro_x_Z": 15.493333180745442,
+   "z_base_x_Z": 0.0,
+   "diferencia_z_base_menos_superficie": -15.4933,
+   "lado_en_t_alto": 5.9999,
+   "z_tope_mundo": 10.36
+  },
+  {
+   "id": 3,
+   "sala": 3,
+   "tipo": "medio",
+   "fila": 76.0,
+   "col": 71.0,
+   "z_base": 0.0,
+   "alto": 3.885,
+   "t0": 0.0,
+   "lado_base": 4.543,
+   "tipo_de_celda_bajo_el_centro": "piso",
+   "celda_bajo_el_centro": [
+    76,
+    71
+   ],
+   "z_superficie_del_npz_bajo_el_centro_x_Z": 0.0,
+   "z_base_x_Z": 0.0,
+   "diferencia_z_base_menos_superficie": 0.0,
+   "lado_en_t_alto": 5.9999,
+   "z_tope_mundo": 10.36
+  },
+  {
+   "id": 4,
+   "sala": 3,
+   "tipo": "medio",
+   "fila": 76.0,
+   "col": 111.0,
+   "z_base": 0.0,
+   "alto": 3.885,
+   "t0": 0.0,
+   "lado_base": 4.543,
+   "tipo_de_celda_bajo_el_centro": "muro",
+   "celda_bajo_el_centro": [
+    76,
+    111
+   ],
+   "z_superficie_del_npz_bajo_el_centro_x_Z": 15.493333180745442,
+   "z_base_x_Z": 0.0,
+   "diferencia_z_base_menos_superficie": -15.4933,
+   "lado_en_t_alto": 5.9999,
+   "z_tope_mundo": 10.36
+  }
+ ],
+ "rama": "docs/25d-vessel-pp3",
+ "commit_base": "4b317954f2087d1be2587cc8282fb893f92f5603",
+ "parametros_de_X3_leidos_de_D": {
+  "camara": {
+   "mira": [
+    52.23,
+    91.92,
+    1.3
+   ],
+   "pos": [
+    92.93,
+    91.92,
+    119.51
+   ],
+   "D": 125.02,
+   "W": 600,
+   "H": 536,
+   "tipo": "perspectiva, FOV vertical 30 grados (f = 8 D px), pitch 71, yaw 0, desde el sur",
+   "distancia_posicion_a_mira_(calculada)": 125.0204,
+   "px_por_celda_en_el_punto_de_mira": 8.0,
+   "margenes_medidos_px": {
+    "izquierda": 126,
+    "arriba": 148,
+    "derecha": 141,
+    "abajo": 114
+   }
+  },
+  "heroe": {
+   "fila": 55,
+   "columna": 90,
+   "z": 0.0
+  },
+  "heroe_modelo": "plano vertical blanco, sin luz, id 7; el del 8l x 4/3",
+  "heroe_dimensiones_mundo": [
+   4.2667,
+   10.6667
+  ],
+  "Z": {
+   "valor": 2.6666666666666665,
+   "expresion": "8 / 3"
+  },
+  "luz": {
+   "tipo": "direccional unica",
+   "hacia_la_luz_(este,norte,arriba)": [
+    -0.45,
+    -0.55,
+    0.7
+   ],
+   "normalizado": [
+    -0.45113,
+    -0.55138,
+    0.70176
+   ],
+   "intensidad": "0,25 + 0,75 max(0, n.L)",
+   "sin": "focos, sombras proyectadas, niebla, oclusion ambiental",
+   "albedo_por_id": {
+    "1": 0.8,
+    "2": 0.72,
+    "3": 0.62,
+    "5": 0.62,
+    "6": 0.45,
+    "8": 0.7
+   },
+   "variacion": "albedo x (1 + 0,05 u), u = (((f 73856093) XOR (c 19349663)) mod 2001) / 1000 - 1; pilar: f = c = id; baranda: celda de la baranda"
+  },
+  "ids_tabla": {
+   "0": "nada",
+   "1": "piso",
+   "2": "escalera",
+   "3": "cara",
+   "5": "muro",
+   "6": "baranda",
+   "7": "heroe",
+   "8": "pilar"
+  },
+  "coinciden_con_el_renderer": {
+   "mira": true,
+   "pos": true,
+   "D": true,
+   "imagen": true,
+   "heroe": true,
+   "Z": true,
+   "pilares": true,
+   "luz": true,
+   "albedo": true
+  }
+ },
+ "control_P0_contra_D_X3_R1": {
+  "rgb": {
+   "identico": true,
+   "valores_distintos": 0,
+   "maximo_de_la_diferencia_absoluta": 0.0
+  },
+  "ids": {
+   "identico": true,
+   "valores_distintos": 0,
+   "maximo_de_la_diferencia_absoluta": 0.0
+  },
+  "prof_real": {
+   "identico": true,
+   "valores_distintos": 0,
+   "maximo_de_la_diferencia_absoluta": 0.0
+  },
+  "normal": {
+   "identico": true,
+   "valores_distintos": 0,
+   "maximo_de_la_diferencia_absoluta": 0.0
+  },
+  "celda": {
+   "identico": true,
+   "valores_distintos": 0,
+   "maximo_de_la_diferencia_absoluta": 0.0
+  },
+  "pilar": {
+   "identico": true,
+   "valores_distintos": 0,
+   "maximo_de_la_diferencia_absoluta": 0.0
+  }
+ },
+ "rango_de_prof_real_de_P0": [
+  85.23839569091797,
+  134.55755615234375
+ ],
+ "pixeles_de_P0_fuera_de_84_138": 0,
+ "pasadas": {
+  "P0": {
+   "clases_visibles_ids": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8
+   ],
+   "near": null,
+   "far": null,
+   "porcentaje_de_pixeles_con_superficie": 100.0,
+   "porcentaje_de_pixeles_por_id": {
+    "nada": 0.0,
+    "piso": 62.192,
+    "escalera": 0.0,
+    "cara": 0.0,
+    "muro": 36.025,
+    "baranda": 0.363,
+    "heroe": 0.311,
+    "pilar": 1.108
+   },
+   "convencion_sin_superficie": "rgb (0,0,0), ids 0, mascara False, prof_real NaN, normal 0 (la misma que D)"
+  },
+  "P1": {
+   "clases_visibles_ids": [
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "near": null,
+   "far": null,
+   "porcentaje_de_pixeles_con_superficie": 100.0,
+   "porcentaje_de_pixeles_por_id": {
+    "nada": 0.0,
+    "piso": 62.829,
+    "escalera": 0.0,
+    "cara": 0.0,
+    "muro": 36.808,
+    "baranda": 0.363,
+    "heroe": 0.0,
+    "pilar": 0.0
+   },
+   "convencion_sin_superficie": "rgb (0,0,0), ids 0, mascara False, prof_real NaN, normal 0 (la misma que D)"
+  },
+  "P2": {
+   "clases_visibles_ids": [
+    1,
+    2,
+    3,
+    6
+   ],
+   "near": null,
+   "far": null,
+   "porcentaje_de_pixeles_con_superficie": 87.811,
+   "porcentaje_de_pixeles_por_id": {
+    "nada": 12.189,
+    "piso": 87.008,
+    "escalera": 0.0,
+    "cara": 0.0,
+    "muro": 0.0,
+    "baranda": 0.803,
+    "heroe": 0.0,
+    "pilar": 0.0
+   },
+   "convencion_sin_superficie": "rgb (0,0,0), ids 0, mascara False, prof_real NaN, normal 0 (la misma que D)"
+  },
+  "P3": {
+   "clases_visibles_ids": [
+    5
+   ],
+   "near": null,
+   "far": null,
+   "porcentaje_de_pixeles_con_superficie": 36.966,
+   "porcentaje_de_pixeles_por_id": {
+    "nada": 63.034,
+    "piso": 0.0,
+    "escalera": 0.0,
+    "cara": 0.0,
+    "muro": 36.966,
+    "baranda": 0.0,
+    "heroe": 0.0,
+    "pilar": 0.0
+   },
+   "convencion_sin_superficie": "rgb (0,0,0), ids 0, mascara False, prof_real NaN, normal 0 (la misma que D)"
+  },
+  "P4": {
+   "clases_visibles_ids": [
+    8
+   ],
+   "near": null,
+   "far": null,
+   "porcentaje_de_pixeles_con_superficie": 4.494,
+   "porcentaje_de_pixeles_por_id": {
+    "nada": 95.506,
+    "piso": 0.0,
+    "escalera": 0.0,
+    "cara": 0.0,
+    "muro": 0.0,
+    "baranda": 0.0,
+    "heroe": 0.0,
+    "pilar": 4.494
+   },
+   "convencion_sin_superficie": "rgb (0,0,0), ids 0, mascara False, prof_real NaN, normal 0 (la misma que D)"
+  },
+  "P5": {
+   "clases_visibles_ids": [
+    7
+   ],
+   "near": null,
+   "far": null,
+   "porcentaje_de_pixeles_con_superficie": 0.311,
+   "porcentaje_de_pixeles_por_id": {
+    "nada": 99.689,
+    "piso": 0.0,
+    "escalera": 0.0,
+    "cara": 0.0,
+    "muro": 0.0,
+    "baranda": 0.0,
+    "heroe": 0.311,
+    "pilar": 0.0
+   },
+   "convencion_sin_superficie": "rgb (0,0,0), ids 0, mascara False, prof_real NaN, normal 0 (la misma que D)"
+  },
+  "S1": {
+   "clases_visibles_ids": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8
+   ],
+   "near": 84.0,
+   "far": 90.0,
+   "porcentaje_de_pixeles_con_superficie": 7.71,
+   "porcentaje_de_pixeles_por_id": {
+    "nada": 92.29,
+    "piso": 0.0,
+    "escalera": 0.0,
+    "cara": 0.0,
+    "muro": 7.71,
+    "baranda": 0.0,
+    "heroe": 0.0,
+    "pilar": 0.0
+   },
+   "convencion_sin_superficie": "rgb (0,0,0), ids 0, mascara False, prof_real NaN, normal 0 (la misma que D)"
+  },
+  "S2": {
+   "clases_visibles_ids": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8
+   ],
+   "near": 90.0,
+   "far": 96.0,
+   "porcentaje_de_pixeles_con_superficie": 5.411,
+   "porcentaje_de_pixeles_por_id": {
+    "nada": 94.589,
+    "piso": 0.0,
+    "escalera": 0.0,
+    "cara": 0.0,
+    "muro": 5.411,
+    "baranda": 0.0,
+    "heroe": 0.0,
+    "pilar": 0.0
+   },
+   "convencion_sin_superficie": "rgb (0,0,0), ids 0, mascara False, prof_real NaN, normal 0 (la misma que D)"
+  },
+  "S3": {
+   "clases_visibles_ids": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8
+   ],
+   "near": 96.0,
+   "far": 102.0,
+   "porcentaje_de_pixeles_con_superficie": 11.079,
+   "porcentaje_de_pixeles_por_id": {
+    "nada": 88.921,
+    "piso": 6.767,
+    "escalera": 0.0,
+    "cara": 0.0,
+    "muro": 4.312,
+    "baranda": 0.0,
+    "heroe": 0.0,
+    "pilar": 0.0
+   },
+   "convencion_sin_superficie": "rgb (0,0,0), ids 0, mascara False, prof_real NaN, normal 0 (la misma que D)"
+  },
+  "S4": {
+   "clases_visibles_ids": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8
+   ],
+   "near": 102.0,
+   "far": 108.0,
+   "porcentaje_de_pixeles_con_superficie": 6.401,
+   "porcentaje_de_pixeles_por_id": {
+    "nada": 93.599,
+    "piso": 1.583,
+    "escalera": 0.0,
+    "cara": 0.0,
+    "muro": 4.742,
+    "baranda": 0.0,
+    "heroe": 0.0,
+    "pilar": 0.076
+   },
+   "convencion_sin_superficie": "rgb (0,0,0), ids 0, mascara False, prof_real NaN, normal 0 (la misma que D)"
+  },
+  "S5": {
+   "clases_visibles_ids": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8
+   ],
+   "near": 108.0,
+   "far": 114.0,
+   "porcentaje_de_pixeles_con_superficie": 10.348,
+   "porcentaje_de_pixeles_por_id": {
+    "nada": 89.652,
+    "piso": 0.0,
+    "escalera": 0.0,
+    "cara": 0.0,
+    "muro": 8.639,
+    "baranda": 0.0,
+    "heroe": 0.0,
+    "pilar": 1.709
+   },
+   "convencion_sin_superficie": "rgb (0,0,0), ids 0, mascara False, prof_real NaN, normal 0 (la misma que D)"
+  },
+  "S6": {
+   "clases_visibles_ids": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8
+   ],
+   "near": 114.0,
+   "far": 120.0,
+   "porcentaje_de_pixeles_con_superficie": 22.627,
+   "porcentaje_de_pixeles_por_id": {
+    "nada": 77.373,
+    "piso": 8.976,
+    "escalera": 0.0,
+    "cara": 0.0,
+    "muro": 13.114,
+    "baranda": 0.0,
+    "heroe": 0.0,
+    "pilar": 0.538
+   },
+   "convencion_sin_superficie": "rgb (0,0,0), ids 0, mascara False, prof_real NaN, normal 0 (la misma que D)"
+  },
+  "S7": {
+   "clases_visibles_ids": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8
+   ],
+   "near": 120.0,
+   "far": 126.0,
+   "porcentaje_de_pixeles_con_superficie": 33.865,
+   "porcentaje_de_pixeles_por_id": {
+    "nada": 66.135,
+    "piso": 23.874,
+    "escalera": 0.0,
+    "cara": 0.0,
+    "muro": 8.25,
+    "baranda": 0.164,
+    "heroe": 0.0,
+    "pilar": 1.576
+   },
+   "convencion_sin_superficie": "rgb (0,0,0), ids 0, mascara False, prof_real NaN, normal 0 (la misma que D)"
+  },
+  "S8": {
+   "clases_visibles_ids": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8
+   ],
+   "near": 126.0,
+   "far": 132.0,
+   "porcentaje_de_pixeles_con_superficie": 39.009,
+   "porcentaje_de_pixeles_por_id": {
+    "nada": 60.991,
+    "piso": 32.456,
+    "escalera": 0.0,
+    "cara": 0.0,
+    "muro": 5.448,
+    "baranda": 0.295,
+    "heroe": 0.0,
+    "pilar": 0.81
+   },
+   "convencion_sin_superficie": "rgb (0,0,0), ids 0, mascara False, prof_real NaN, normal 0 (la misma que D)"
+  },
+  "S9": {
+   "clases_visibles_ids": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8
+   ],
+   "near": 132.0,
+   "far": 138.0,
+   "porcentaje_de_pixeles_con_superficie": 9.85,
+   "porcentaje_de_pixeles_por_id": {
+    "nada": 90.15,
+    "piso": 9.815,
+    "escalera": 0.0,
+    "cara": 0.0,
+    "muro": 0.035,
+    "baranda": 0.0,
+    "heroe": 0.0,
+    "pilar": 0.0
+   },
+   "convencion_sin_superficie": "rgb (0,0,0), ids 0, mascara False, prof_real NaN, normal 0 (la misma que D)"
+  }
+ },
+ "rebanadas": {
+  "S1": {
+   "near": 84.0,
+   "far": 90.0
+  },
+  "S2": {
+   "near": 90.0,
+   "far": 96.0
+  },
+  "S3": {
+   "near": 96.0,
+   "far": 102.0
+  },
+  "S4": {
+   "near": 102.0,
+   "far": 108.0
+  },
+  "S5": {
+   "near": 108.0,
+   "far": 114.0
+  },
+  "S6": {
+   "near": 114.0,
+   "far": 120.0
+  },
+  "S7": {
+   "near": 120.0,
+   "far": 126.0
+  },
+  "S8": {
+   "near": 126.0,
+   "far": 132.0
+  },
+  "S9": {
+   "near": 132.0,
+   "far": 138.0
+  }
+ },
+ "semantica_del_recorte": "primera superficie con profundidad (z a lo largo del eje de la camara) >= near; si su profundidad es >= far, sin superficie; las superficies son de dos caras y las caras de un muro se ven tambien desde dentro del prisma (con la normal exterior en el sombreado)",
+ "verificaciones": {
+  "V1_clase_c_de_P0_identica_en_la_pasada_que_la_muestra": {
+   "ids_1": {
+    "P1": {
+     "pixeles": 200011,
+     "ids_distintos": 0,
+     "rgb_distintos": 0,
+     "prof_real_distintos": 0
+    },
+    "P2": {
+     "pixeles": 200011,
+     "ids_distintos": 0,
+     "rgb_distintos": 0,
+     "prof_real_distintos": 0
+    }
+   },
+   "ids_2": {
+    "P1": {
+     "pixeles": 0,
+     "ids_distintos": 0,
+     "rgb_distintos": 0,
+     "prof_real_distintos": 0
+    },
+    "P2": {
+     "pixeles": 0,
+     "ids_distintos": 0,
+     "rgb_distintos": 0,
+     "prof_real_distintos": 0
+    }
+   },
+   "ids_3": {
+    "P1": {
+     "pixeles": 0,
+     "ids_distintos": 0,
+     "rgb_distintos": 0,
+     "prof_real_distintos": 0
+    },
+    "P2": {
+     "pixeles": 0,
+     "ids_distintos": 0,
+     "rgb_distintos": 0,
+     "prof_real_distintos": 0
+    }
+   },
+   "ids_5": {
+    "P1": {
+     "pixeles": 115858,
+     "ids_distintos": 0,
+     "rgb_distintos": 0,
+     "prof_real_distintos": 0
+    },
+    "P3": {
+     "pixeles": 115858,
+     "ids_distintos": 0,
+     "rgb_distintos": 0,
+     "prof_real_distintos": 0
+    }
+   },
+   "ids_6": {
+    "P1": {
+     "pixeles": 1168,
+     "ids_distintos": 0,
+     "rgb_distintos": 0,
+     "prof_real_distintos": 0
+    },
+    "P2": {
+     "pixeles": 1168,
+     "ids_distintos": 0,
+     "rgb_distintos": 0,
+     "prof_real_distintos": 0
+    }
+   },
+   "ids_7": {
+    "P5": {
+     "pixeles": 1000,
+     "ids_distintos": 0,
+     "rgb_distintos": 0,
+     "prof_real_distintos": 0
+    }
+   },
+   "ids_8": {
+    "P4": {
+     "pixeles": 3563,
+     "ids_distintos": 0,
+     "rgb_distintos": 0,
+     "prof_real_distintos": 0
+    }
+   }
+  },
+  "V2_pixeles_de_P0_en_[near,far)_sin_heroe_identicos_en_la_rebanada": {
+   "S1": {
+    "near": 84.0,
+    "far": 90.0,
+    "pixeles": 24795,
+    "ids_distintos": 0,
+    "rgb_distintos": 0,
+    "prof_real_distintos": 0
+   },
+   "S2": {
+    "near": 90.0,
+    "far": 96.0,
+    "pixeles": 7765,
+    "ids_distintos": 0,
+    "rgb_distintos": 0,
+    "prof_real_distintos": 0
+   },
+   "S3": {
+    "near": 96.0,
+    "far": 102.0,
+    "pixeles": 27031,
+    "ids_distintos": 0,
+    "rgb_distintos": 0,
+    "prof_real_distintos": 0
+   },
+   "S4": {
+    "near": 102.0,
+    "far": 108.0,
+    "pixeles": 12424,
+    "ids_distintos": 0,
+    "rgb_distintos": 0,
+    "prof_real_distintos": 0
+   },
+   "S5": {
+    "near": 108.0,
+    "far": 114.0,
+    "pixeles": 20477,
+    "ids_distintos": 0,
+    "rgb_distintos": 0,
+    "prof_real_distintos": 0
+   },
+   "S6": {
+    "near": 114.0,
+    "far": 120.0,
+    "pixeles": 32267,
+    "ids_distintos": 0,
+    "rgb_distintos": 0,
+    "prof_real_distintos": 0
+   },
+   "S7": {
+    "near": 120.0,
+    "far": 126.0,
+    "pixeles": 85413,
+    "ids_distintos": 0,
+    "rgb_distintos": 0,
+    "prof_real_distintos": 0
+   },
+   "S8": {
+    "near": 126.0,
+    "far": 132.0,
+    "pixeles": 81573,
+    "ids_distintos": 0,
+    "rgb_distintos": 0,
+    "prof_real_distintos": 0
+   },
+   "S9": {
+    "near": 132.0,
+    "far": 138.0,
+    "pixeles": 28855,
+    "ids_distintos": 0,
+    "rgb_distintos": 0,
+    "prof_real_distintos": 0
+   }
+  },
+  "V3_todo_pixel_de_P0_sin_heroe_en_su_rebanada": {
+   "pixeles_de_P0_con_ids_distinto_de_7_y_superficie": 320600,
+   "en_el_rango_84_138": 320600,
+   "fuera_del_rango_84_138": 0,
+   "contados_en_su_rebanada": 320600,
+   "no_identicos_en_su_rebanada": 0
+  },
+  "V4": "porcentajes por pasada en pasadas.<pasada>"
+ }
+}
