@@ -1,0 +1,17 @@
+{
+ "nota": "tiempos de pared de la inferencia de MiDaS en CPU (s); cambian de una corrida a otra, por eso no entran en el json ni en los hashes",
+ "tiempos_s": {
+  "X5": {
+   "R1": 7.64,
+   "R2": 8.51
+  },
+  "X3": {
+   "R1": 4.02,
+   "R2": 4.51
+  },
+  "Y10": {
+   "R1": 23.95,
+   "R2": 22.91
+  }
+ }
+}

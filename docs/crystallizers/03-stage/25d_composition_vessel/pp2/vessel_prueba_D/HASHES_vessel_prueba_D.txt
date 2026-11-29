@@ -1,0 +1,16 @@
+# Corrida 1 y corrida 2: idénticas (sha256). Excluido: tiempos_midas_NO_HASHEADO.json (tiempos de pared, cambian entre corridas)
+8f87fbc7501db98c15b1b41bc9eb38ec2ee9537dc853be91f17b655cc563f6b8  ./RESULTADO_PP2_vessel_prueba_D.md
+15a9d4d7b731c850b663b0704891729615cd07bd6ae711e5b6981ff03a5f7924  ./contacto_D.png
+ea0c812aa6d1bf4ae1bbd71dc7962033c8037b1b1d91d013dfdd8868df0e3239  ./tomas/X3/R1.npz
+3c23bc7f8ad662b5f0dd211500528c369b47f63322352b34eebd817c9085f06a  ./tomas/X3/R1.png
+fc69a85839af65fcbc2323baecb0128032b256d4714ec3ec20d86717f702dd76  ./tomas/X3/R2.npz
+632bd0e4744886e5cfd84fd2ea93a86e711cd9faf0578eb25dd2162609235d65  ./tomas/X3/R2.png
+847b60fc708fed674f47ab430002ca075532f838dc7a6867c43ef7a4721ffe3b  ./tomas/X5/R1.npz
+0ced6e2f76659f6aab59226faece29c2fd6a3d58d001425b0217dda650e0b4d5  ./tomas/X5/R1.png
+4cd536dfcdc805e4620b58fa14085dc168e70c483775bdfe348b24fa2752e9b1  ./tomas/X5/R2.npz
+39eaa2e8577d68e52723ad06f27a0d464130ffd2a074cb2d1c5362587498fe2b  ./tomas/X5/R2.png
+2d038b90f1aca38fbebd8ca59e944fcb9413c12ced86420c244d9df3667b7633  ./tomas/Y10/R1.npz
+afbb2ed6612572439c2c61c8c2e890bc7d097e6bdbcd7251cd49d6deceada2a6  ./tomas/Y10/R1.png
+30076b8bd1bf22459a639187cce40dae1b40793551be80ebcdae749ceafca164  ./tomas/Y10/R2.npz
+e00b858898c7e6fb6407a7e18f5a4ab187e9f26312bdc1a09fb876ed1f90ed64  ./tomas/Y10/R2.png
+a7e61c9827c0acd7e201a6e3917ee1f54d67f83cb35d78cf76102f802ea3ca1a  ./vessel_prueba_D.json
