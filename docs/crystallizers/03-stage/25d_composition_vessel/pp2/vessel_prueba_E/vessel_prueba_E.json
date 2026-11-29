@@ -773,5 +773,179 @@
    "no_identicos_en_su_rebanada": 0
   },
   "V4": "porcentajes por pasada en pasadas.<pasada>"
+ },
+ "midas": {
+  "modelo": "dpt_beit_large_512 (XChengCode 4c37fbb), pesos ~/pp3/weights/dpt_beit_large_512.pt",
+  "versiones": {
+   "python": "3.10.22",
+   "torch": "2.14.1+cu130",
+   "timm": "0.6.12",
+   "dispositivo": "cpu",
+   "hilos": 4
+  },
+  "entrada": "el RGB de la pasada tal como sale (vacio en negro), al tamano del renderer, sin redimensionar antes; el transform del repo hace el resto; salida bicubica al tamano de la imagen, float32, sin normalizar",
+  "pasadas": {
+   "P0": {
+    "entrada_de_la_red_(canales,alto,ancho)": [
+     3,
+     512,
+     576
+    ],
+    "crudo_rango": [
+     392.8260498046875,
+     6458.2529296875
+    ],
+    "porcentaje_de_pixeles_con_superficie": 100.0
+   },
+   "P1": {
+    "entrada_de_la_red_(canales,alto,ancho)": [
+     3,
+     512,
+     576
+    ],
+    "crudo_rango": [
+     488.2864990234375,
+     7196.79150390625
+    ],
+    "porcentaje_de_pixeles_con_superficie": 100.0
+   },
+   "P2": {
+    "entrada_de_la_red_(canales,alto,ancho)": [
+     3,
+     512,
+     576
+    ],
+    "crudo_rango": [
+     566.880859375,
+     7249.984375
+    ],
+    "porcentaje_de_pixeles_con_superficie": 87.811
+   },
+   "P3": {
+    "entrada_de_la_red_(canales,alto,ancho)": [
+     3,
+     512,
+     576
+    ],
+    "crudo_rango": [
+     220.6503143310547,
+     6973.60400390625
+    ],
+    "porcentaje_de_pixeles_con_superficie": 36.966
+   },
+   "S1": {
+    "entrada_de_la_red_(canales,alto,ancho)": [
+     3,
+     512,
+     576
+    ],
+    "crudo_rango": [
+     93.97998809814453,
+     6822.91162109375
+    ],
+    "porcentaje_de_pixeles_con_superficie": 7.71
+   },
+   "S2": {
+    "entrada_de_la_red_(canales,alto,ancho)": [
+     3,
+     512,
+     576
+    ],
+    "crudo_rango": [
+     759.1157836914062,
+     6866.37939453125
+    ],
+    "porcentaje_de_pixeles_con_superficie": 5.411
+   },
+   "S3": {
+    "entrada_de_la_red_(canales,alto,ancho)": [
+     3,
+     512,
+     576
+    ],
+    "crudo_rango": [
+     428.51153564453125,
+     5117.7900390625
+    ],
+    "porcentaje_de_pixeles_con_superficie": 11.079
+   },
+   "S4": {
+    "entrada_de_la_red_(canales,alto,ancho)": [
+     3,
+     512,
+     576
+    ],
+    "crudo_rango": [
+     710.2412719726562,
+     6667.9521484375
+    ],
+    "porcentaje_de_pixeles_con_superficie": 6.401
+   },
+   "S5": {
+    "entrada_de_la_red_(canales,alto,ancho)": [
+     3,
+     512,
+     576
+    ],
+    "crudo_rango": [
+     779.6813354492188,
+     4835.64892578125
+    ],
+    "porcentaje_de_pixeles_con_superficie": 10.348
+   },
+   "S6": {
+    "entrada_de_la_red_(canales,alto,ancho)": [
+     3,
+     512,
+     576
+    ],
+    "crudo_rango": [
+     755.6915283203125,
+     4158.205078125
+    ],
+    "porcentaje_de_pixeles_con_superficie": 22.627
+   },
+   "S7": {
+    "entrada_de_la_red_(canales,alto,ancho)": [
+     3,
+     512,
+     576
+    ],
+    "crudo_rango": [
+     1575.798583984375,
+     5089.19384765625
+    ],
+    "porcentaje_de_pixeles_con_superficie": 33.865
+   },
+   "S8": {
+    "entrada_de_la_red_(canales,alto,ancho)": [
+     3,
+     512,
+     576
+    ],
+    "crudo_rango": [
+     2261.627685546875,
+     4117.44482421875
+    ],
+    "porcentaje_de_pixeles_con_superficie": 39.009
+   },
+   "S9": {
+    "entrada_de_la_red_(canales,alto,ancho)": [
+     3,
+     512,
+     576
+    ],
+    "crudo_rango": [
+     394.9767761230469,
+     9629.28125
+    ],
+    "porcentaje_de_pixeles_con_superficie": 9.85
+   }
+  },
+  "comparacion_de_P0_con_el_crudo_de_D_X3_R1": {
+   "identico_a_D_X3_R1_crudo": true,
+   "maximo_de_la_diferencia_absoluta": 0.0,
+   "valores_distintos": 0
+  }
  }
 }

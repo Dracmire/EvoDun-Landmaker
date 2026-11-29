@@ -1,0 +1,18 @@
+{
+ "nota": "tiempos de pared de MiDaS en CPU (s); cambian entre corridas, por eso no entran en el json ni en los hashes",
+ "tiempos_s": {
+  "P0": 6.05,
+  "P1": 3.95,
+  "P2": 3.9,
+  "P3": 3.98,
+  "S1": 4.25,
+  "S2": 3.57,
+  "S3": 3.73,
+  "S4": 3.97,
+  "S5": 4.18,
+  "S6": 4.15,
+  "S7": 3.86,
+  "S8": 3.85,
+  "S9": 3.69
+ }
+}

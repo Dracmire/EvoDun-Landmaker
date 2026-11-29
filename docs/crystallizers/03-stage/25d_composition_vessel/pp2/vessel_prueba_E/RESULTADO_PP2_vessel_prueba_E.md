@@ -78,6 +78,30 @@ La suma de los porcentajes pasa de 100: en un mismo píxel el rayo cruza varias 
 
 **4.** Porcentaje de píxeles con superficie y por `ids` de cada pasada: tablas de las secciones 3 y 4 y json.
 
+## 6 · Parte B: MiDaS sobre las pasadas
+
+`dpt_beit_large_512` (XChengCode 4c37fbb), pesos `~/pp3/weights/dpt_beit_large_512.pt`, Python 3.10.22, torch 2.14.1+cu130, timm 0.6.12, CPU. 13 corridas: P0, P1, P2, P3 y S1 a S9 (P4 y P5 no). La imagen de cada pasada entra tal como sale (vacío en negro, sin rellenar ni pegar nada), al tamaño del renderer (600 × 536) y sin redimensionar antes; el transform del repo hace el resto; la salida vuelve al tamaño de la imagen con interpolación bicúbica y se guarda cruda en float32, sin normalizar.
+
+**P0 contra el `crudo` de `vessel_prueba_D/tomas/X3/R1.npz`: idéntico = True**; máximo de la diferencia absoluta 0.0; valores distintos 0.
+
+| Pasada | Entrada de la red (alto × ancho) | Rango del crudo | Píxeles con superficie de la entrada | Tiempo (s, no hasheado) |
+|---|---|---|---|---|
+| P0 | 512 × 576 | 392.83 – 6458.25 | 100.0 % | 6.05 |
+| P1 | 512 × 576 | 488.29 – 7196.79 | 100.0 % | 3.95 |
+| P2 | 512 × 576 | 566.88 – 7249.98 | 87.811 % | 3.9 |
+| P3 | 512 × 576 | 220.65 – 6973.60 | 36.966 % | 3.98 |
+| S1 | 512 × 576 | 93.98 – 6822.91 | 7.71 % | 4.25 |
+| S2 | 512 × 576 | 759.12 – 6866.38 | 5.411 % | 3.57 |
+| S3 | 512 × 576 | 428.51 – 5117.79 | 11.079 % | 3.73 |
+| S4 | 512 × 576 | 710.24 – 6667.95 | 6.401 % | 3.97 |
+| S5 | 512 × 576 | 779.68 – 4835.65 | 10.348 % | 4.18 |
+| S6 | 512 × 576 | 755.69 – 4158.21 | 22.627 % | 4.15 |
+| S7 | 512 × 576 | 1575.80 – 5089.19 | 33.865 % | 3.86 |
+| S8 | 512 × 576 | 2261.63 – 4117.44 | 39.009 % | 3.85 |
+| S9 | 512 × 576 | 394.98 – 9629.28 | 9.85 % | 3.69 |
+
+`midas/<pasada>.npz` (`crudo`), `midas/<pasada>.png` (normalizado solo para verlo) y `contacto_E_midas.png`.
+
 ## Archivos
 
-`pasadas/<P0…P5|S1…S9>.npz` (`rgb`, `ids`, `prof_real`, `normal`, `mascara` y, en las rebanadas, `near` y `far`) y `.png` (rgb | `prof_real` normalizada solo para verla); `contacto_E.png`; `renderer_diff_E.patch`; `vessel_prueba_E.json`; `HASHES_vessel_prueba_E.txt` (dos corridas completas, mismos hashes).
+`pasadas/<P0…P5|S1…S9>.npz` (`rgb`, `ids`, `prof_real`, `normal`, `mascara` y, en las rebanadas, `near` y `far`) y `.png` (rgb | `prof_real` normalizada solo para verla); `contacto_E.png`; `renderer_diff_E.patch`; `vessel_prueba_E.json`; `HASHES_vessel_prueba_E.txt` (dos corridas completas, mismos hashes); `midas/`, `contacto_E_midas.png` y `tiempos_midas_NO_HASHEADO.json` (tiempos de pared, excluidos de los hashes porque cambian entre corridas).
