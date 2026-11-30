@@ -1,0 +1,10 @@
+# Lote C. Corrida 1 y corrida 2: idénticas (sha256). Excluido: tiempos_midas_NO_HASHEADO.json (tiempos de pared, cambian entre corridas)
+420de90d647b34e7796f1483f60e86a0ef029136e3fe688808d4c5c3a5798c62  ./RESULTADO_PP2_vessel_prueba_G.md
+be89171ae38bfeb16d17ef20a142734c0bcade4e3d06913bc5d7ad12fcc31efe  ./contacto_G.png
+ad54a96a34fb9862651b07f4de6b01f7a24c9aa8fc7e7ae5cb09744dbd197835  ./tomas/X3/R1.npz
+adb65379a86d1ffae17be5ab091e8b269f303d6bf6cc8c2759d0a087fef4a71f  ./tomas/X3/R1.png
+41179fe4668455f1183d655577caae1a99f6c6f2a8d082d2b49282e13e0d6088  ./tomas/X5/R1.npz
+803d20899cda0964973aa1c2634a6e2ea07b474eaac1cc0ee79660e0558ff3c4  ./tomas/X5/R1.png
+2dd656f3112348116a99456007818d404ee6982fb465c7032b6372dfb635224d  ./tomas/Y10/R1.npz
+91eedf983b0b6ad64076b02e95369ad994f5eeb89b2393d6f91a8af78a6c0ea6  ./tomas/Y10/R1.png
+5806b4a28df3f99bbbc1814bce57d0fcd9c36eddded7a7e8d84f7b1a324718c1  ./vessel_prueba_G.json
