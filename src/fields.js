@@ -233,7 +233,7 @@
   /* ---- manifest (evodun-pack/0.3 json: roles by image name, slice, stake and objectives in tiles of the whole map; 0.2 is read too) ---- */
   E.VIEWER_KEYS = ['preset', 'rooms', 'cake', 'terraces', 'roomsMinCore', 'rRadius', 'minPlateau', 'camera', 'curves', 'wallPass', 'wallExtrude', 'wallStrata', 'wallColumn', 't2Spacing', 't2Rows', 't2Group', 't2Jitter', 'mode', 'dacAuto', 'dacShow', 'dacView', 'anchors', 'anchorH', 'chainExtra', 'ascCut', 'ascGate', 'roomRule', 'cakeCut', 'dioChain', 'dioProto', 'panCache', 'sliced', 'stage']; // the optional `viewer` block of the manifest
   E.VIEWER_PROTOS = ['cima-leaf', 'cima-corridor', 'arena-leaf', 'arena-corridor', 'isla-leaf', 'isla-corridor', 'quebrada', 'mirador']; // the ids of the prototypes of src/modes.js (tools/test_diocorr.js checks that they agree)
-  E.VIEWER_MODES = ['terrain', 'rooms', 'stage', 'curves', 'floors', 'macroform']; // the ids of src/modes.js (tools/test_modes.js checks that they agree)
+  E.VIEWER_MODES = ['terrain', 'rooms', 'stage', 'curves', 'floors', 'macroform', 'stage5']; // the ids of src/modes.js (tools/test_modes.js checks that they agree)
   /* S4c: the parameters of a `landmark` billboard entry travel in the entry itself: hFar, hNear, dFar, dNear in H, numbers > 0, hFar <= hNear and dNear < dFar (an absent one takes the default of src/objects.js). Returns an error text or null; other kinds are not checked here. */
   E.checkLandmark = (q) => {
     if (q.kind !== 'landmark') return null;

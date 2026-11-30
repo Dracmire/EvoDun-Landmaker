@@ -109,8 +109,21 @@
       camera: 'isoE', cameras: ['isoE', 'isoW', 'oblique', 'low', 'top'], tech: 'box', techs: ['box'], compare: false, compareDefault: false,
       main: ['macroView'], advanced: [], slice: [], fixed: [], terrain: null,
       common: { shared: ['outlines'], overlays: true, incursion: false, diagnostics: true }
+    },
+    {
+      /* STAGE 5 (internal number 7, user-facing name "Stage 5"; docs/crystallizers/07-stage5/README.md, plan V0-V5). PR 1 = THE SHELL: the Stage (mode 3) viewer copied as a mode of its own so the tool can be published and used from the page, with only the controls that make sense for it
+         (terrain, walls and the vertical exaggeration kept; the experiments of mode 3 that belong to Cam 6 or to its hypotheses are not offered). The geometry, the window machinery and the renderer are the Stage's (DAC3, `src/s3/`, shared renderer): this mode adds NOTHING of its own yet.
+         The 2.5D camera (Cam 9, V2), the depth pass (V3) and the chain panel / manifest (V4, V5) come in the next PRs. `isStage(id)` below says which ids run the Stage machinery of `src/ui.js`. */
+      id: 'stage5', number: 7, name: 'Stage 5', group: 'main',
+      purpose: 'Stage 5 (the 2.5D pass): a chain of rooms of the DAC data as a Stage window with a hero, to be drawn as sprites with the measures of a fixed 71 degree camera. PR 1 is the shell: the Stage viewer as a mode of its own (nothing of the 2.5D pass is built yet).', banner: '2.5D crystallizer (Stage 5): in construction (PR 1: the shell, the Stage viewer copied; the 2.5D camera and the depth pass are next)',
+      examples: [], // the example of the chain is built below from the one of mode 3 (it needs its fields)
+      camera: 'stage', cameras: CAMS, tech: 'box', techs: ['box', 'B'], compare: false, compareDefault: false,
+      main: ['stageTerraces', 'tilesPerH', 'heroFrac', 'vScale', 'exag', 'stageUnits', 'stageBorder', 'stageOrient', 'stagePlanes', 'stageProps', 'stageFrame', 'stageHeight', 'stageEdge', 'stageReset', 'stageFollow', 'stageWindow', 'stagePrev', 'stageNext'], advanced: [], slice: [], fixed: [], terrain: 'folded', // (stageVolumes is not offered: the example declares no volumes, so the switch would do nothing; the walls are stagePlanes + the shared dress)
+      common: { shared: SHARED, overlays: true, incursion: true, diagnostics: true }
     }
   ];
+  /* the modes that run the Stage machinery of src/ui.js (the window session, the constructor DAC3, the orientation, the planes, the props...): mode 3 and its copy, mode 7 */
+  const STAGE_IDS = ['stage', 'stage5'], isStage = (id) => STAGE_IDS.includes(id);
   /* THE EIGHT PROTOTYPES of the corridor Dioramas (DAC v2 PR D, D32; selector "Diorama prototype" of mode 2, `viewer.dioProto`): one click loads the host scene of the example, places the stake and the objectives (K = 1 keeps the sub-objective, K = 0 only the final goal), sets Cam 1 at terH 1, switches the Diorama option to Corridor,
      frames the host room and, where the type is not the natural one of the host, forces it (`P.dioForce`). `structure` = the bridges BUILT by the plan at the host (1 leaf, 2 corridor). Hosts (user's decision, Gate 2): Cima leaf = Balanced room 7 (natural); Cima corridor = Chain 5 K = 1 room 10 (natural); Isla / Arena leaf + Quebrada = Balanced K = 1 room 66 (Quebrada natural);
      Isla / Arena corridor + Mirador = Balanced K = 0 room 20 (Mirador natural). Isla has no natural host in the four fixed scenes: it is always forced. The flat room-66 Cima exists only as a forced test hook (`P.dioForce`), never natural. */
@@ -141,7 +154,7 @@
     if (c.incursion === true || (c.incursion === 'single' && (ctx.floorsView || 'single') === 'single')) s.incursion = 'show';
     if (c.diagnostics) for (const id of DIAGNOSTICS) s[id] = 'show';
     for (const id of COMMON.view) s[id] = 'show';
-    if (mode.id === 'stage' && ctx.stageWin) { if (ctx.stageUnits) { delete s.terH; delete s.subH; } else s.subH = 'fold'; } // S2a: with "Measures in H" on the shape units (terH, subH) follow the hero scale and are hidden; off, they come back (subH too, it is folded with the terrain controls)
+    if (isStage(mode.id) && ctx.stageWin) { if (ctx.stageUnits) { delete s.terH; delete s.subH; } else s.subH = 'fold'; } // S2a: with "Measures in H" on the shape units (terH, subH) follow the hero scale and are hidden; off, they come back (subH too, it is folded with the terrain controls)
     if (mode.examples.some((e) => e.images) && ctx.exampleId === 'images') for (const id of COMMON.images) s[id] = 'show';
     return s;
   }
@@ -221,6 +234,8 @@
   }
   { // C1: two examples of mode 3 with ONE room each (no declared volumes / objects): the rooms of the "mock T" comparison
     const stg = MODES.find((m) => m.id === 'stage'), base = stg.examples.find((e) => e.id === 'dac_stage');
+    /* STAGE 5, PR 1: the chain of the 2.5D mock (rooms 27 -> 20 -> 17 -> 6 -> 5 of the real map, Balanced types, 5 terraces; docs/crystallizers/07-stage5/README.md) as a window of the Stage: the example of mode 3 with that room set, no declared objects or volumes (the placeholders of the S4 experiments), the yaw 180 of the Stage. */
+    MODES.find((m) => m.id === 'stage5').examples.push(Object.assign({}, base, { id: 'chain_27_20_17_6_5', label: 'Chain 27 > 20 > 17 > 6 > 5 (2.5D mock)', roomSet: [27, 20, 17, 6, 5], objects: [], volumes: [] }));
     stg.examples.push({ id: 'images', label: 'Your images (PNG + roles)', images: true, stageHero: true, stageZones: true, tech: 'box', orient: true, planes: true, props: true, stairs: { style: 0, tread: 1, preferFill: true }, display: { roomBorders: false, nowalk: false, gateMarks: false, rampLines: false, veil: false, border: false, markers: false, edgeWarn: false } }); // M2b: the window of the Stage on the ZONES of a PNG (role `zone`), the levels from the role `elevation`; the loader of the images appears with this example
     const forest = (v, label, terraces, subs) => ({ id: 'forest_' + v.toLowerCase(), label, src: 'forest_' + v.toLowerCase(), stageHero: true, stageZones: true, tech: 'box', orient: true, planes: true, props: true, terraces, subs, stairs: { style: 0, tread: 1, preferFill: true }, display: { roomBorders: false, nowalk: false, gateMarks: false, rampLines: false, veil: false, border: false, markers: false, edgeWarn: false } }); // M3a: Forest, the old map of the game with the zones of v53 (a built-in source: PNGs of docs/crystallizers/03-stage/refs/dq3/forest_plains/annotated/), terraces and sub-terraces per variant
     stg.examples.push(forest('A', 'Forest A (v53)', 2, 6), forest('B', 'Forest B (amplified relief)', 4, 3));
@@ -337,5 +352,5 @@
     /* PR lego3 (stage_lego3_go.md section 3, A539): the sub-level lego on a ONE-terrace room. perfil_m1 (DAC 14) already declares Up; the second is DAC 57, an Ascension Hub of 477 tiles on one terrace (m = 2): in "Balanced types" EVERY one-terrace window has the same two sub-levels (subs 2), so the choice is by relief: its two sub-levels split the room 48 / 52 (M1's: 91 / 9), the most balanced of the Ascensions (`tools/lego3_pick.js`). */
     prof('perfil_s1', 'S1 · Ascension (Hub, one terrace) · DAC 57, sub-level lego Up (lego 3)', 57, { heightTreatment: 'up', ascWalls: true });
   }
-  E.modes = { PROTOS, MODES, IDS, COMMON, SOURCES, CAMS, OVERLAYS, DIAGNOSTICS, TERRAIN_MAIN, byId, plan, refresh, resetFolds, docs };
+  E.modes = { PROTOS, MODES, IDS, STAGE_IDS, isStage, COMMON, SOURCES, CAMS, OVERLAYS, DIAGNOSTICS, TERRAIN_MAIN, byId, plan, refresh, resetFolds, docs };
 })(typeof window !== 'undefined' ? (window.EVO = window.EVO || {}) : (globalThis.EVO = globalThis.EVO || {}));
