@@ -1,0 +1,86 @@
+{
+ "plan_scale_cells_per_tile": 1.0,
+ "room": 5,
+ "cell_px": 8.0,
+ "ground_px_per_cell": 7.564,
+ "wall_px": 46,
+ "pillar_px": 62,
+ "terrace_jump_cells": 5.81,
+ "climb_cells": 2.56,
+ "room_tiles_walkable": 160,
+ "gates": [
+  {
+   "rooms": [
+    6
+   ],
+   "tiles": 2
+  },
+  {
+   "rooms": [
+    6
+   ],
+   "tiles": 5
+  },
+  {
+   "rooms": [
+    6
+   ],
+   "tiles": 6
+  }
+ ],
+ "connectors": [],
+ "pillars": {
+  "count": 0,
+  "hand_declarations": 0,
+  "rule": "PROV: ends of straight wall runs + every <=12 cells + gate jambs"
+ },
+ "wall_tiles": 125,
+ "floor_visibility": {
+  "tiles": 160,
+  "mean": 0.66,
+  "tiles_below_50pct": 51,
+  "tiles_below_90pct": 64,
+  "fully_hidden": 51
+ },
+ "hidden_floor_tiles_covered_by": {
+  "wall/rail top": 26,
+  "wall/rail front face": 19,
+  "floor high top": 6
+ },
+ "unreached_tiles_xy_fine_dh": [],
+ "chain_index": 4,
+ "prev_room": 6,
+ "next_room": null,
+ "entry_kind": "route enters from room 6",
+ "exit_kind": "goal PROXY (end of the chain probe route)",
+ "yaw_used": 180,
+ "yaw_orient": 270,
+ "dir_orient": "X",
+ "dac_route_stretch": {
+  "tiles": 22,
+  "valid_on_converted_heights": true,
+  "valid_on_native_heights": true,
+  "terraces": [
+   2
+  ]
+ },
+ "pauta_check": {
+  "from_entry_tile": [
+   "11",
+   "19"
+  ],
+  "to_exit_tile": [
+   "27",
+   "14"
+  ],
+  "reachable_in_2_5D": true,
+  "route_tiles": 22,
+  "reach_2_5D_tiles": 160,
+  "reach_native_dac_heights_tiles": 160,
+  "dac_region_tiles_of_room": 160,
+  "same_set_as_DAC_region": true,
+  "same_set_as_native_DAC_heights_inside_room": true,
+  "only_in_2_5D": 0,
+  "only_in_DAC": 0
+ }
+}
