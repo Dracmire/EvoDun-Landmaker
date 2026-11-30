@@ -149,6 +149,32 @@ Banner: **INCOMPLETE: one baked example that cannot be produced or tuned from th
 | incursion | hidden |
 | diagnostics (folded) | `regions`, `passes`, `edgeWarn` |
 
+## 7 Stage 5
+
+Stage 5 (the 2.5D pass): a chain of rooms of the DAC data as a Stage window with a hero, to be drawn as sprites with the measures of a fixed 71 degree camera. PR 1 is the shell: the Stage viewer as a mode of its own (nothing of the 2.5D pass is built yet).
+
+Banner: **2.5D crystallizer (Stage 5): in construction (PR 1: the shell, the Stage viewer copied; the 2.5D camera and the depth pass are next)**
+
+| field | value |
+|---|---|
+| id | `stage5` |
+| examples (first = default) | Chain 27 > 20 > 17 > 6 > 5 (2.5D mock) (`real_map`) |
+| camera (default) | `stage` |
+| cameras offered | `isoE`, `isoW`, `oblique`, `low`, `top`, `stage`, `classic`, `stagez` |
+| technique (default) | `box` |
+| techniques offered | `box`, `B` |
+| compare | no |
+| main controls | `stageTerraces`, `tilesPerH`, `heroFrac`, `vScale`, `stageUnits`, `stageReset`, `stageFollow`, `stageWindow`, `stagePrev`, `stageNext` |
+| advanced controls (folded) | `roomBorders`, `roomTint`, `nowalk` |
+| slice controls | - |
+| terrain controls | folded: `terraces`, `subs`, `terH`, `spread`, `stairW`, `stairStyle`, `rampDepth`, `smooth`, `radius`, `curvesPreset`, `wallPass`, `wallExtrude` |
+| fixed by the mode (hidden) | - |
+| not offered (dropped from the shared blocks) | `smooth`, `curvesPreset`, `wallPass`, `wallExtrude`, `features`, `markers`, `zones`, `edges`, `masks` |
+| shared passes | `outlines`, `gradient`, `rampLines`, `dress`, `sliced` |
+| overlays | `features`, `markers`, `zones`, `edges`, `masks`, `veil`, `border` |
+| incursion | yes |
+| diagnostics (folded) | `regions`, `passes`, `edgeWarn` |
+
 ## Common to every mode
 
 - View bar: `cams`, `tech`, `mode`, `reset` (cameras and techniques filtered by the mode; Compare only where the mode has it).

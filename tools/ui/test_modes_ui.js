@@ -13,9 +13,10 @@ const PNG = path.join(__dirname, '../../data/samples/skeleton_heightmap_256.png'
   const sigOf = (p) => p.evaluate(() => [...document.querySelectorAll('#stage canvas')].filter((c) => !c.closest('figure').hidden).map((c) => c.toDataURL('image/png')).join('|') + '#' + document.querySelector('#info').textContent).then((t) => { const i = t.lastIndexOf('#'); return md5(t.slice(0, i) + '#' + NORM(t.slice(i + 1))); });
   const sig = () => sigOf(page);
   const MODES = await ev(() => window.EVO.modes.MODES.map((m) => ({ id: m.id, number: m.number, group: m.group, banner: m.banner, camera: m.camera, cameras: m.cameras, tech: m.tech, techs: m.techs, compare: m.compare, compareDefault: m.compareDefault, main: m.main, advanced: m.advanced, fixed: m.fixed, terrain: m.terrain, examples: m.examples.map((e) => ({ id: e.id, label: e.label, src: e.src || null, images: !!e.images })) })));
+  const STAGE_IDS = await ev(() => window.EVO.modes.STAGE_IDS); // the modes that run the Stage machinery (mode 3 and, since Stage 5 PR 1, mode 7): the stage-specific checks below apply to all of them
   await a.idle();
   /* S2a: the expectations come from E.modes.plan with the SAME ctx the UI uses (src/ui.js modeRefresh: modeId, exampleId, floorsView, stageWin = mode 3 with a window, stageUnits), never from a hand-written number or list */
-  await ev(() => { window.__tctx = () => { const s = window.__evo.st; return { modeId: s.modeId, exampleId: s.exampleId, floorsView: s.floors, stageWin: s.modeId === 'stage' && s.stageRooms.length > 0, stageUnits: s.stageUnits }; };
+  await ev(() => { window.__tctx = () => { const s = window.__evo.st; return { modeId: s.modeId, exampleId: s.exampleId, floorsView: s.floors, stageWin: window.EVO.modes.isStage(s.modeId) && s.stageRooms.length > 0, stageUnits: s.stageUnits }; };
     window.__terrainIds = () => { const E = window.EVO, e = window.__evo, plan = E.modes.plan(E.modes.byId(e.st.modeId), window.__tctx()); return E.controls.TABLE.filter((en) => plan[en.id] === 'fold' && [...document.querySelectorAll(en.dom)].some((el) => el.closest('.grp[data-group="1 Terrain"]'))).map((en) => en.id); }; });
 
   // ---- the state at load: mode 1, Snake Mountain surface, Compare, Cam 3, pixel-identical to the panel without modes
@@ -29,7 +30,7 @@ const PNG = path.join(__dirname, '../../data/samples/skeleton_heightmap_256.png'
 
   // ---- the selector: Archived holds mode 5, the rest are in the main list
   const sel = await ev(() => ({ main: [...document.querySelectorAll('#modeSel > option')].map((o) => o.value), arch: [...document.querySelectorAll('#modeSel > optgroup[label="Archived"] option')].map((o) => o.value), box: document.querySelector('#modeBox').getBoundingClientRect().top < 400, scen: !!document.querySelector('#scenarios.mh'), inBar: !!document.querySelector('#bar #modeSel') }));
-  ok('the mode selector is at the top of the side panel (not in the bar); the Archived group holds mode 5 only', sel.arch.join() === 'floors' && sel.main.join() === 'terrain,rooms,stage,curves,macroform' && sel.box && !sel.inBar, JSON.stringify(sel));
+  ok('the mode selector is at the top of the side panel (not in the bar); the Archived group holds mode 5 only', sel.arch.join() === 'floors' && sel.main.join() === 'terrain,rooms,stage,curves,macroform,stage5' && sel.box && !sel.inBar, JSON.stringify(sel));
   ok('the scenario block is hidden (the scenarios became examples)', sel.scen);
 
   // ---- helpers evaluated in the page: what the tables say vs what the DOM shows
@@ -96,16 +97,17 @@ const PNG = path.join(__dirname, '../../data/samples/skeleton_heightmap_256.png'
         ok(`${tag}: a second click folds the terrain controls again (toggle still visible)`, !(await sv()) && (await tv()) && /^Show terrain controls/.test(await page.textContent(TT)));
       }
     }
-    if (m.id === 'stage') { // S2a: the terrain controls in BOTH states of the units switch, counted from E.modes.plan (the checks above run in the default state, units ON)
+    if (STAGE_IDS.includes(m.id)) { // S2a: the terrain controls in BOTH states of the units switch, counted from E.modes.plan (the checks above run in the default state, units ON)
       const TT2 = '.grp[data-group="1 Terrain"] > .advtoggle', T = () => ev(() => ({ ids: window.__terrainIds(), units: window.__evo.st.stageUnits }));
       const terHShown = async () => { await ev(() => { document.querySelector('aside').scrollTop = 0; }); const closed = !(await ev(() => { const b = document.querySelector('#s-terH'); return !!b && b.getClientRects().length > 0; })); if (closed) await page.click(TT2); await page.waitForTimeout(150); const r = await ev(() => ['terH', 'subH'].map((id) => { const b = document.querySelector('#s-' + id); return !!b && b.getClientRects().length > 0; })); if (closed) await page.click(TT2); await page.waitForTimeout(150); return r; };
-      const nt = 9, on = await T(), onSh = await terHShown(); // 9 = the hand-written count of the terrain controls without the units switch
+      const nt = m.id === 'stage5' ? 8 : 9, on = await T(), onSh = await terHShown(); // 9 = the hand-written count of the terrain controls without the units switch; mode 7 (PR 1b) does not offer `smooth` (the tuning of technique A, which it does not offer), so 8
       ok(`mode 3 units ON (the default example): ${nt - 1} terrain controls (${nt} minus terH), neither terH nor subH in the plan and none visible when the terrain is unfolded`, on.units && on.ids.length === nt - 1 && !on.ids.includes('terH') && !on.ids.includes('subH') && !onSh[0] && !onSh[1], JSON.stringify({ on, onSh }));
       await page.click('#t-stageUnits'); await a.idle();
       const off = await T(), offSh = await terHShown();
       ok(`mode 3 units OFF (the checkbox off, window example): terH AND subH come back (S2a plan: ${on.ids.length} + 2 = ${on.ids.length + 2} terrain controls, subH folded with the terrain), both visible when the terrain is unfolded`, !off.units && off.ids.length === on.ids.length + 2 && off.ids.includes('terH') && off.ids.includes('subH') && offSh[0] && offSh[1], JSON.stringify({ off, offSh }));
       await page.click('#t-stageUnits'); await a.idle();
       const back = await T(); ok('mode 3 units back ON: the same list as the first time', back.units && JSON.stringify(back.ids) === JSON.stringify(on.ids), JSON.stringify(back));
+      if (m.id === 'stage') { // the legacy example (x4_stage) exists only in mode 3; mode 7 has just the chain example
       await page.click('#examples button[data-id="x4_stage"]'); await a.idle();
       /* the legacy example (no window) is independent of plan: the hand-written label (9) and the hand-written ids, read from the DOM */
       const LIT9 = ['terraces', 'subs', 'terH', 'spread', 'stairW', 'stairStyle', 'rampDepth', 'smooth', 'radius'];
@@ -115,6 +117,7 @@ const PNG = path.join(__dirname, '../../data/samples/skeleton_heightmap_256.png'
       await page.click(TT2); await page.waitForTimeout(150);
       ok('mode 3 legacy example (x4_stage, no window): the toggle says (9) and the 9 hand-written terrain controls (terH among them) are visible when unfolded; subH is not among them', legTxt === 'Show terrain controls (9)' && legVis.length === 9 && legVis.includes('terH') && !legSub, JSON.stringify({ legTxt, legVis, legSub }));
       await page.click('#examples button[data-id="dac_stage"]'); await a.idle();
+      }
     }
     await expandAll();
     const vis = await domVisible();
@@ -158,11 +161,11 @@ const PNG = path.join(__dirname, '../../data/samples/skeleton_heightmap_256.png'
     const EXEMPT_WHY = { stageUnits: "switching it changes the plan's terrain controls (terH enters / leaves)", exag: 'with Planes by room on, moving it 1.00 -> 1.50 changes the canvas (nothing above the ground to exaggerate at the default example)' };
     const exempt = [];
     for (const id of m.main) {
-      if (m.id === 'stage' && EXEMPT[id] && !startDisabled[id]) { ok(`${tag}: ${id} is exempt from the picture rule: ${EXEMPT_WHY[id]}`, await EXEMPT[id]()); exempt.push(id); continue; }
-      if (m.id === 'stage' && id === 'stageWindow' && !startDisabled[id] && !(await ev(() => document.querySelectorAll('#stageWindow .wrow').length > 1))) { ok(`${tag}: stageWindow (M2c) has no list at the default example: exempt from the picture rule`, true); exempt.push(id); continue; } // M2c commit 1: the list is of zones (PNG, Forest); the rooms of DAC come with commit 2
+      if (STAGE_IDS.includes(m.id) && EXEMPT[id] && !startDisabled[id]) { ok(`${tag}: ${id} is exempt from the picture rule: ${EXEMPT_WHY[id]}`, await EXEMPT[id]()); exempt.push(id); continue; }
+      if (STAGE_IDS.includes(m.id) && id === 'stageWindow' && !startDisabled[id] && !(await ev(() => document.querySelectorAll('#stageWindow .wrow').length > 1))) { ok(`${tag}: stageWindow (M2c) has no list at the default example: exempt from the picture rule`, true); exempt.push(id); continue; } // M2c commit 1: the list is of zones (PNG, Forest); the rooms of DAC come with commit 2
       if (startDisabled[id]) { skipped.push(id); continue; }
       if (m.id === 'rooms' && (id === 'pocketFraming' || id === 'pocketHeight')) await PREP.rooms(); // the Pocket sliders change nothing until a Diorama room is chosen (with Framing by room type on, Whole map has no pocket drawn): choose room 31 first, as for the Pocket switch
-      if (m.id === 'stage' && id === 'stageReset') { await ev(() => { const el = document.querySelector('#s-heroFrac'); el.value = '0.2'; for (const t of ['input', 'change']) el.dispatchEvent(new Event(t, { bubbles: true })); }); await a.idle(); } // Reset changes nothing from the defaults: start from a changed hero share (S2a)
+      if (STAGE_IDS.includes(m.id) && id === 'stageReset') { await ev(() => { const el = document.querySelector('#s-heroFrac'); el.value = '0.2'; for (const t of ['input', 'change']) el.dispatchEvent(new Event(t, { bubbles: true })); }); await a.idle(); } // Reset changes nothing from the defaults: start from a changed hero share (S2a)
       const base0 = await sig();
       const act = await ev((id) => {
         const en = window.EVO.controls.TABLE.find((x) => x.id === id), els = [...document.querySelectorAll(en.dom)], el = els[0], undo = {};
@@ -212,7 +215,7 @@ const PNG = path.join(__dirname, '../../data/samples/skeleton_heightmap_256.png'
   await page.click('#examples button[data-id="images"]'); await a.idle();
   ok('mode 1: the example "Your images" shows the file loader (the source selector stays hidden)', (await imgsVis()).file === true && (await imgsVis()).src === false);
   for (const id of ['floors', 'macroform']) { await ev((id) => window.__evo.setMode(id), id); await a.idle(); ok(`mode ${MODES.find((m) => m.id === id).number} ${id}: no "Your images" example and no file loader`, !MODES.find((m) => m.id === id).examples.some((e) => e.images) && (await imgsVis()).file === false); }
-  { await ev(() => window.__evo.setMode('stage')); await a.idle(); const before = (await imgsVis()).file; await page.click('#examples button[data-id="images"]'); await a.idle(); const after = (await imgsVis()).file; ok('mode 3 stage (M2b): "Your images" is a window example of the mode; the file loader is hidden with the default example and appears with it', MODES.find((m) => m.id === 'stage').examples.some((e) => e.images) && await ev(() => window.EVO.modes.byId('stage').examples.some((e) => e.images && e.stageHero && e.stageZones)) && before === false && after === true, { before, after }); await page.click('#examples button[data-id="dac_stage"]'); await a.idle(); }
+  { await ev(() => window.__evo.setMode('stage')); await a.idle(); const before = (await imgsVis()).file; await page.click('#examples button[data-id="images"]'); await a.idle(); const after = (await imgsVis()).file; ok('mode 3 stage (M2b): "Your images" is a window example of the mode; the file loader is hidden with the default example and appears with it', MODES.find((m) => STAGE_IDS.includes(m.id)).examples.some((e) => e.images) && await ev(() => window.EVO.modes.byId('stage').examples.some((e) => e.images && e.stageHero && e.stageZones)) && before === false && after === true, { before, after }); await page.click('#examples button[data-id="dac_stage"]'); await a.idle(); }
 
   // ---- viewer.mode: written on save, applied on load
   await ev(() => window.__evo.setMode('terrain')); await a.idle(); await page.click('#examples button[data-id="images"]');

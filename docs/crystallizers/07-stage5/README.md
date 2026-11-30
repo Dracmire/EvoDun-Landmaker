@@ -1,0 +1,222 @@
+# 07 · Stage 5 (the 2.5D pass as a crystallizer)
+
+**Internal number 7, user-facing name "Stage 5"** (user's decision, 2026-11-30 04:12). Floors keeps its internal number 5.
+
+## 1. Status
+
+**Design draft V0 (2026-11-30). PR 1 = THE SHELL (this branch, `stage5-pr1-shell`): the viewer has a mode 7 "Stage 5", a copy of the Stage (mode 3) as a mode of its own, so the tool can be merged and published and used from the page; the 2.5D pass itself is NOT built. PR 1b (same branch, section 1.1): the panel is cleaned to what applies and works.** What exists of the pass is
+a throwaway mock-up in Python (folder `mock/`), made from the real DAC3 data, that shows the conversion DAC room ->
+2.5D sprite scene -> depth pass on the chain of rooms 27 -> 20 -> 17 -> 6 -> 5. The viewer plan is in section 5;
+steps V1-V5 are not approved to start (decision O1 below is open, and the user judges the mock-up first).
+
+**What the shell is (PR 1, user's request 2026-11-30: "copy that viewer", keep what the previous viewers keep).** `src/modes.js` has a row `stage5` (number 7, group main) with the example `chain_27_20_17_6_5` (the Stage's `dac_stage` with the room set 27, 20, 17, 6, 5, no declared objects or volumes); `E.modes.isStage(id)` says which modes run the Stage machinery of `src/ui.js`
+(the 29 `st.modeId === 'stage'` checks became `isStageMode()`; modes 1-4 and 6 are byte-identical: the 21-state canvas hash table `tools/ui/m2_hashes.js` is identical against `origin/main`). Cameras, techniques and the default camera (Cam 6) are the Stage's; manifest `viewer.mode: "stage5"` is accepted. **Which controls the panel offers is decided in PR 1b (section 1.1); PR 1 offered too many (it kept the HD2D walls and composition switches of mode 3).**
+Shots in `shots/pr1/` (`tools/ui/stage5_shots.js`). Not done on purpose: the 2.5D camera, the depth pass, the chain panel (V1-V4 below).
+
+### 1.1 Controls of PR 1b (user, 2026-11-30 15:42: "there is no HD2D yet")
+
+Rule of the user: the page keeps what **applies and works** (the terrain, and with DAC the controls of the rooms), indicates what **does not apply** and takes it out of the UI, and says **why what does not work** does not work and takes it out too. Stage 5 is the 2.5D pass (internal 7); the HD2D look is the Stage (mode 3), unfinished, so no HD2D control belongs here. Measured by driving each control in headless Chromium on the example `chain_27_20_17_6_5` (fresh page per control; errors, canvas change, room ids before / after; scripts are throwaway, outside the repo):
+
+| Control(s) | Verdict | Why |
+|---|---|---|
+| `stageTerraces`, `terraces`, `subs`, `spread`, `stairW`, `stairStyle`, `rampDepth`, `rampLines`, `radius` (B), `terH` / `subH` (when "Measures in H" is off) | APPLY and WORK (terrain, folded) | they change the terrain the rooms are cut from; the canvas changes, no error, the room ids stay. `rampDepth` and `rampLines` are greyed while the stair style is "steps" (their own requirement). `terraces` and `stageTerraces` both exist and both work (duplicate, left alone) |
+| `tilesPerH`, `heroFrac`, `vScale`, `stageUnits`, `stageReset`, `stageFollow`, `stageWindow`, `stagePrev`, `stageNext` | APPLY and WORK | the hero scale, the vertical scale of the camera and the window of the chain (the order of the rooms) are what the 2.5D pass measures against |
+| `dress` (shared pass), `outlines`, `gradient`, `sliced`, `veil`, `border`, `incursion`, `regions`, `passes`, `edgeWarn` | APPLY and WORK | the shared passes and overlays; `dress` = the extrusions that decorate the walls |
+| `roomBorders`, `roomTint`, `nowalk` (folded under "advanced") | APPLY and WORK | the display aids of the DAC rooms; new in PR 1b |
+| `stageOrient`, `stagePlanes`, `stageProps`, `stageFrame`, `stageHeight`, `stageBorder`, `stageEdge` | DO NOT APPLY: removed | they are the composition rules of the HD2D Stage (orientation, planes, props, framing, height treatment, border profile, edge style). The example's `orient`, `planes` and `props` switches also start OFF (a hidden switch must not stay on: in PR 1 the example inherited them from `dac_stage`) |
+| `smooth`, `curvesPreset`, `wallPass`, `wallExtrude` | DO NOT APPLY: removed | they tune the techniques A and C; mode 7 offers only Box and B |
+| `features`, `markers`, `zones`, `edges`, `masks` | DO NOT APPLY: removed | overlays of data this example does not have (landmarks, markers, zone ids of a PNG, edge map, graded masks) |
+| `roomsPreset`, `roomsMinCore`, `rRadius`, `minPlateau` | DO NOT WORK: removed | they change the rooms PARTITION, so the room ids change and the chain 27 > 20 > 17 > 6 > 5 stops being that chain (measured: radius 14 loses rooms 27, 20 and 17; the hero reads 280 % of the panel). The chain is fixed data of the example |
+| `exag` ("Height exaggeration of walls, volumes and objects") | DO NOT WORK: removed | it only acts on the planes walls, the volume roofs and the objects / props, and this example has none of them (planes, props, objects and volumes are off or empty): measured in headless Chromium after the switches went off, the canvas of mode 7 is byte-identical at `exag` 1 and 2, while in mode 3 (planes on) it changes. `vScale` (camera) does work and stays: the user's 12:40 "exaggeration" is kept as `vScale` |
+| `gateMarks` | greyed, not offered | its requirement is the chain view of mode 2 (`chainOn`), which this mode does not have |
+
+Mechanism: the registry row has a new optional list `drop: [ids]` that `plan()` deletes from the shared blocks and from the terrain fold (only `stage5` has one; `tools/test_modes.js` checks that the HD2D ids, the technique A / C controls and the no-data overlays are absent, that the applicable ones are present, and that the example's three switches are `false`). The readout of the info line says "Stage 5 (2.5D)" (mode 3 keeps "Stage (2D-HD S1)"). Nothing in `src/render.js`, `src/s3/` or the shape code changed (the diff is `src/modes.js`, the readout line of `src/ui.js`, `tools/test_modes.js` and the generated files).
+
+Branch of the research: `docs/25d-vessel-pp3`. This folder is documentation only; per CLAUDE.md, a concept that changes
+changes in `docs/concepts/` first (see section 9, "Concept changes pending").
+
+## 2. Goal
+
+Materialize the same map data (the DAC3 rooms of mode 3) as a **2.5D scene drawn with sprites**, using the measures of
+the SNES camera of about 71 degrees (the user: "we imitate the SNES"), and answer one question: **from point X can the hero
+reach point Y using the map called the 2.5D guide ("pauta 2.5d")?** It is the 2.5D pass of the research line
+2D -> 2.5D -> "??" -> HD2D (the "??" is the composition pass, not designed here). The pass is self-contained: it makes
+the 2.5D model, it does not say how to use it afterwards.
+
+What it is NOT: not terrain generation, not the HD2D look (that is the polish after it), not an export to Unity
+(03-stage D15: nothing is exported until every crystallizer is done).
+
+## 3. References
+
+- SNES / DQ3 remake numbers measured in the research line (hero 32 px = 4 cells, wall 5.81 cells = 47 px, pillar
+  7.77 cells = 62 px, rail 3 cells = 24 px; camera about 71 degrees orthographic). Source documents live in the Claude
+  Project of the research (`PASE_2_5D_pasos_6_a_G.md` and the steps files); the vessel of the 5F (SNES 16 bit floor built on the
+  8 bit assembly) is the best example of a vessel.
+- `docs/crystallizers/03-stage/25d_composition_vessel/` (the PP3 results and the five-floor vessel).
+- Depth pass A1 (per-pixel parallax splat from a real Z, with edges and backlight): code in the Project,
+  `claude/codigo_A1_bordes_contraluz_29nov_p1..p3.md` and `claude/proceso_completo_A1_bordes_contraluz_29nov.md`.
+- No third-party code is used in the mock (numpy, scipy, OpenCV, scikit-learn, Pillow only; all permissive licences).
+  MiDaS was used in the earlier depth tests (steps 7-8 of the research line) and is NOT used here (see O2).
+
+## 4. Decisions (the user's, dated, never rewritten)
+
+| # | Date | Decision |
+|---|---|---|
+| D1 | 2026-11-30 02:32 (A1228) | The new crystallizer (the 2.5D pass) takes the number 5 "for safety"; the previous 5 (Floors) was disqualified by the user himself. **Replaced in its numbering part by D5.** |
+| D2 | 2026-11-30 02:32 (A1229) | Framing: DAC is a 3D pass and the base is ready; the viewer draws the rooms in 2.5D "just by drawing sprites"; the shapes of the rooms are kept, so the order of the steps may change; every stage has an associated camera; the only question is X -> Y over the 2.5D guide; the measures are tailor made for the 71 degree camera (the SNES ones). First analyze which steps can be skipped and which values reused (DAC needs no scale adjustment, other maps do). |
+| D3 | 2026-11-30 02:32 (A1230) | To start, only the selection chain 27 -> 20 -> 17 -> 6 -> 5 (other maps are added later); it must have entry and exit on opposite sides; if the crystallizer is opened, "simply clone the original viewer and add what is needed". |
+| D4 | 2026-11-30 02:56 / 03:12 | The mock-up may skip a couple of steps but must produce the finished process (MVP); once the one-room mock gives results, the chain of five rooms with the same script. |
+| D5 | 2026-11-30 04:12 (A1239) | **Numbering: internal number 7, user-facing name "Stage 5".** Floors keeps its 5 (so the tangent T100, "Floors loses the number 5", no longer applies). Replaces the numbering part of D1. |
+| D6 | 2026-11-30 04:12 (A1239) | Scale: **16 px per tile (PS = 2 cells of 8 px per DAC tile) is the starting default**; later it is revisited or exposed as a slider. |
+| D7 | 2026-11-30 04:12 (A1239) | The backlight halo over the void exterior is a **slider**. |
+| D8 | 2026-11-30 14:57 | Only what can be implemented is added; this is not 3D (the shared `dress` is usable, what cannot be applied is not offered). A1 runs as live JS in the viewer with the measured gate at V3 and the precomputed fallback (answers O1 as the researcher proposed it). The Z comes from the DAC, not from MiDaS. The slider ranges are accepted until they are seen. |
+| D9 | 2026-11-30 14:57 | Internal mode 7 is the 2.5D pass, nothing else; Stage (mode 3) is HD2D and is not finished. |
+| D10 | 2026-11-30 15:42 | There are no HD2D controls yet: the panel of mode 7 keeps what applies and works (the terrain, and with DAC the controls of the rooms), and removes what does not apply or does not work, saying why (section 1.1). Stage 5 has an anchor of its own (written in the Estado of the research, separate from the HD2D one). |
+
+O1 (where A1 runs) is answered by D8; the V3 gate stays as the measurable condition (a full frame of the biggest room over about 1 s, or a mismatch with the Python frames, means bake it).
+
+## 5. Design (draft)
+
+### 5.1 The ten steps mapped to the DAC (A1231)
+
+| Step of the pauta | For DAC | How |
+|---|---|---|
+| Vessel | REUSE | the window of DAC3 and its route (`E.s3.shape`, `E.s3.route`) |
+| Framing | REUSE | the camera row (below) and the yaw of the room |
+| Scale | SKIP | DAC data comes at the right scale (D6 sets the default); the occupation is only a control. Other maps would need it |
+| Minimal topology | REUSE | the regions and the walking graph of DAC3 (hash identical to the shape) |
+| Walls | DO | from the blocked edges, 1.67 H high (5.81 cells), thickness 0.4 or 0.8 of the pillar base (parameter of the converter) |
+| Planimetric change | DO | tiles to sprites of 16 x 15.1 px (16 sin 71 degrees deep) |
+| Vessel expansion | DO, connectors only | width w(D) = 2 + round(D/2) and run(D) = D + 1 cells for a height jump D, with local growth of the vessel when it does not fit |
+| Wall and pillar readjust | SKIP | disappears if the order is connectors -> walls -> pillars |
+| Pillars | DECLARE | rule "largest gap" (provisional) + the declared pillars counted; the count of hand declarations is reported per room |
+| Depth | DO | real Z + A1 + edges + backlight; cuts and diorama assembly as layers, later |
+
+### 5.2 Camera
+
+One orthographic camera of about 71 degrees, yaw 180 (kept for all the rooms of the chain), 16 px per tile. In the
+viewer it will be a new row of the camera bank (the bank is closed at Cam 1-8; the new one would be Cam 9, name provisional) with the
+manifest key `viewer.camera`. Nothing of Cam 1-8 changes (golden hash).
+
+### 5.3 Provisional constants (PROV)
+
+Everything below is a hypothesis of the mock, one named constant each when it is ported, and none of it is verified against the remake.
+
+| Constant | Value | Where it comes from |
+|---|---|---|
+| cell | 8 px; tile 16 px wide | SNES (measured in the research line) |
+| PS (cells per DAC tile) | 2 (1 = read worse) | D6 |
+| wall / pillar / rail | 5.81 / 7.77 / 3 cells | measured on the remake and the SNES |
+| height jump between terraces | 5.81 cells; climb 2.56 cells (2 x 0.22 x jump) | the DAC rule of 2 sub-terraces |
+| `Z_NEAR` | 84 (camera-axis cells, nearest visible set) | mine |
+| supersampling | SS = 3 | mine |
+| parallax gain Kc | 24 px / max(abs(u - uh)), u = 1/Z | mine |
+| coverage threshold | holes where < 0.5 | mine |
+| layer opacity keys | K-means, K = 3, on u -> (1.0, 0.6, 0.1) | mine (the user's 10/60/100 is the effect opacity per layer) |
+| AO at Z jumps | > 4 % ln Z, 3 % bands, x0.8, sigma 10 | mine |
+| edges | J: abs(delta ln Z) > 0.04; C: normal dot < 0.7 | mine |
+| backlight | light 0.4, core 0.55, blur (8, 24), colour (255, 236, 190) | mine; **halo = slider (D7)** |
+| crop | 26 px | mine |
+| pillar rule | ends of straight wall runs + every <= 12 cells + gate jambs | mine, provisional |
+| `tilesPerH` | 4 (1 tile = 1 cell hypothesis of the first sizing, A1231) | unverified |
+| Z of the camera axis | 8/3 against 1/cos(71 degrees) = 3.07 (13 % less) | unverified |
+
+### 5.4 Depth pass (A1), as run in the mock
+
+Per-pixel parallax splat from a real Z (not MiDaS): Z in camera-axis cells (`zc = -y PS cos71 - h sin71 + shift`); bilinear Z on continuous
+surfaces and nearest on discontinuities; z-buffer by u = 1/Z, far to near; displacement `-Kc (1/Z - 1/Zh)(tx, ty)`; fine cracks
+filled (Telea), wide holes with the backlight; fog; darkening by layer opacity; AO at Z jumps; edges J and C; poses left (-1, 0),
+right (1, 0), up (0, -1) and an orbit of 48 frames at 50 ms. The hero is forced to the nearest u so that it stays rigid
+(deviation, section 8).
+
+## 6. Viewer vs Unity, and the open decision O1
+
+The viewer is only the judge of the look; the target is Unity (a parallax shader or a composite of layers). Nothing is exported (03-stage D15).
+
+**O1, where does A1 run (explained to the user 2026-11-30; ANSWERED by D8, 14:57: live JS with the V3 gate and the precomputed fallback):**
+
+| | Live JS in the viewer | Baked (Python in `tools/`) |
+|---|---|---|
+| Interaction | mouse parallax, sliders (scale, halo) re-render at once | none; a slider needs a new bake |
+| Fidelity to the mock | needs a port; fog, AO and Telea inpaint unmeasured in JS | exact (it is the mock) |
+| Cost | splat measured: 536 x 440 px 38 ms + 16 ms downsample; 719 x 559 px 70 + 18 ms; 909 x 1007 px 183 + 40 ms (Node 22, 2 cores, plain typed-array z-buffer, no sort). Python full effect: 0.4-2 s per frame | zero in the page; frames are files |
+| Fit with the target | one pipeline for viewer and judge | the page only shows images |
+
+Recommendation of the researcher (not a decision): live JS with a **measured gate at V3** (if a full frame of the biggest room takes more than about 1 s, or the effect does not match the Python frames, bake it and keep the page as a viewer of baked frames).
+
+## 7. Verification
+
+### 7.1 What the mock showed (all numbers measured in the mock, native pixels, PS = 2, camera yaw 180)
+
+Chain of five rooms from the real DAC3 route (stake and goal proxies, route of 70 tiles, tortuosity 1.17, enters by the east and leaves by the west;
+only room 17 is strictly east to west, rooms 20 and 5 turn a corner, room 6 is only touched by 4 tiles, so the "opposite sides" condition of D3 holds for the chain and not room by room).
+
+| Room | walkable tiles | pillars (rule) | wall tiles | mean floor visibility | frame (px) | holes left / right / up (%) | A1 time (s) |
+|---|---|---|---|---|---|---|---|
+| 27 | 326 | 43 | 62 | 0.83 | 590 x 491 | 5.7 / 7.3 / 2.7 | 38.6 |
+| 20 | 387 | 61 | 65 | 0.73 | 667 x 507 | 4.7 / 5.2 / 2.7 | 43.8 |
+| 17 | 319 | 28 | 47 | 0.74 | 484 x 388 | 5.8 / 6.6 / 3.7 | 25.6 |
+| 6 | 913 | 95 | 159 | 0.74 | 857 x 955 | 4.2 / 4.5 / 2.6 | 106.2 |
+| 5 | 160 | 30 | 34 | 0.72 | 343 x 427 | 9.4 / 11.6 / 7.9 | 20.2 |
+
+Base pose holes 0 % in all rooms. Hand declarations of pillars: 0 in every room (the rule only). The hero keeps its
+bounding box in every pose (only occlusion changes its visible pixels: 228 of 384 in room 27 left, 225 in room 6 left, 243 in room 5 left). Source files: `mock/golden/`.
+
+### 7.2 Not verified / known weaknesses of the evidence
+
+- Input of A1 comes from my own painter, not from a captured image: the depth is the real Z of the geometry, so the test is of the pass, not of MiDaS.
+- Pure black pixels inside the geometry at the base pose: 76-330 per room (suspected edge lines on the near layer), origin not investigated.
+- Tiles reachable in 2.5D from the entry tile equal the set reachable with the native DAC heights inside the room (room 6: 23 of 913 tiles; room 20: 309 against 308), so the 2.5D guide does not reduce reachability, but the DAC region of a room is wider than what is reachable from one entry inside the room alone; not investigated further.
+- The expansion of connectors did not fit in PS = 1 for one stair of room 20 (counted, not forced); PS = 2 fits all.
+- The route and the goal marks are not drawn on the A1 frames.
+
+## 8. Mocks (folder `mock/`)
+
+| File | What it is |
+|---|---|
+| `gen25d_chain.py` | the chain generator, stages A-E: plan, connectors, walls, pillars (rule), planimetric change, simplified depth pass. `OUTD=<dir> PS=<1 or 2> python3 gen25d_chain.py <room>` |
+| `gen25d_a1.py` | the same with the real Z (continuous on tops) and the export of the A1 input (`A1in_room<id>.npz`: rgb, Z profile, normals, ids, hero) |
+| `a1real.py`, `a1_run.py` | the A1 pass (`Room`, `warp`, `far_fill`, `fx`) and the runner (poses, metrics, sheets, orbit) |
+| `dump2.js`, `dump3.js` | read-only dump of the window and of the route from `E.s3.shape` / `E.s3.route` (they load `src/` and never write to it) |
+| `run_chain.sh`, `run_a1_in.sh` | the loops over the five rooms |
+| `dac.json`, `route.json` | the inputs the scripts read (dumped from DAC3, window `[27, 20, 17, 6, 5]`, Balanced types, terraces 5, tilesPerH 2) |
+| `golden/` | `report_room<id>.json` (PS = 2 and PS = 1) and `metrics_all.json` of the run above, the golden numbers a port must reproduce |
+
+The paths inside the scripts are those of the research workspace (`/tmp/mock25d`); they are a record, not a tool of the repo.
+
+Deviations from the real A1 (disclosed): input from my painter, not MiDaS, `crudo` or M0; opacity keys by K-means on u of the
+geometry; native-resolution rectangular frame (no 512 x 512 squash); the hero is forced to the nearest u; the hero is placed on the
+route tile with the most visible pixels. Call used: `fx(rm, tx, ty, light=0.4, core=0.55, bl=(8, 24), ao=0.8, ao_s=10, fog=0.5, edges=True)`.
+
+## 9. Known limits and open questions
+
+- **O1** (section 6): live JS or baked.
+- **O2**: depth by real Z (A1190) for DAC and MiDaS only for a capture without geometry; the user's list names MiDaS inside "depth", to confirm.
+- **O3**: the pillar rule ("largest gap" + counted declarations) and `tilesPerH` 4 are unverified; Z = 8/3 against 3.07; the JSON of pillars has no sha256 in the repo.
+- **O4**: does the Cam 9 painter reuse the Box technique of `render.js`? Not checked (render.js unread for this); the plan assumes a sprite painter of its own and says so at V2.
+- **O5**: the organic outline of the DAC is noisy in the mock (T101): the sprites follow tiles, the outline does not; no rule yet.
+- **O6**: cuts and the diorama assembly, and the global expansion of the vessel, are not done.
+- **O7**: the halo slider range (D7) and the scale slider range (D6) are not set.
+
+**Concept changes pending (docs/concepts/, not edited):** `03-crystallizers.md` should list the crystallizer "Stage 5" (internal 7) with its question
+(from X can the hero reach Y over the 2.5D guide) and its visual scope (one camera, 71 degrees); `README.md` of concepts and `05-decisions-to-revisit.md` need the numbering D5. They change
+first when the user approves this draft.
+
+## 10. Camera contract
+
+Made for ONE camera: orthographic, about 71 degrees, yaw 180 for the chain, 16 px per tile (D6). Tried: none other (the mock has no camera selector).
+Cam 1-8 are not offered (a different projection would break the sprite measures). Proposed: a new row of the bank (Cam 9, provisional name), `viewer.camera` in the manifest, hero tracking as the Stage hero.
+
+## Viewer plan (PR 1 done, V0-V5 not approved to start)
+
+| Step | Content | Gate |
+|---|---|---|
+| V0 | this document: contract, PROV table, concepts updated (after approval) | the user approves D5-D7 and O1 |
+| V1 | `src/s5/` clone of the `src/s3/` pattern: crop, yaw 180, terrace from `levelH`, heights `KSC = TER_JUMP / 4`, connectors w(D) / run(D) with local growth, walls and pillars rule | the golden numbers of `mock/golden/` (room 17: 28 pillars, 47 walls, hidden 20.1 %, valid route) |
+| V2 | camera row (Cam 9, orthographic 71 degrees) and a 16 px tile painter | Cam 1-8 golden hash unchanged |
+| V3 | depth pass A1 in JS, time-sliced | a full frame of room 6 under about 1 s, or fall back to baked (O1) |
+| PR 1 | DONE in this branch: the shell. `src/modes.js` row (internal 7, name "Stage 5") as a copy of the Stage, example `chain_27_20_17_6_5`, `isStage` | `tools/test_modes.js`, `tools/ui/test_modes_ui.js`, the hash table of modes 1-4 identical, `regress --sample 1/4` |
+| V4 | (the row itself is in PR 1) per-stage panel of the chain, hero and route of the 2.5D scene | `regress --sample 1/4` and the hash table of the examples of modes 1-4 and 6 |
+| V5 | optional manifest block; closing-pass regress | the closing pass of CLAUDE.md |
+
+Unchanged by all of it: DAC3 (read only), the original chain, modes 1-4 and 6, `render.js`, `tech.js`, cameras 1-8.

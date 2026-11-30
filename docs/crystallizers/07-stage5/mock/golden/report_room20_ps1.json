@@ -1,0 +1,285 @@
+{
+ "plan_scale_cells_per_tile": 1.0,
+ "room": 20,
+ "cell_px": 8.0,
+ "ground_px_per_cell": 7.564,
+ "wall_px": 46,
+ "pillar_px": 62,
+ "terrace_jump_cells": 5.81,
+ "climb_cells": 2.56,
+ "room_tiles_walkable": 387,
+ "gates": [
+  {
+   "rooms": [
+    27
+   ],
+   "tiles": 7
+  },
+  {
+   "rooms": [
+    27
+   ],
+   "tiles": 8
+  },
+  {
+   "rooms": [
+    27
+   ],
+   "tiles": 1
+  },
+  {
+   "rooms": [
+    17
+   ],
+   "tiles": 6
+  },
+  {
+   "rooms": [
+    27
+   ],
+   "tiles": 1
+  },
+  {
+   "rooms": [
+    27
+   ],
+   "tiles": 2
+  }
+ ],
+ "connectors": [
+  {
+   "k": "1",
+   "dac_native_w_x_run": [
+    3,
+    4
+   ],
+   "rule_w_x_run": [
+    5,
+    7
+   ],
+   "fits": true,
+   "vessel_grown_tiles": 1,
+   "nofit_tiles_before_growth(map x,y,why)": [
+    [
+     75,
+     41,
+     "nowalk"
+    ]
+   ],
+   "from_terrace_base": 4,
+   "to_terrace_base": 8
+  },
+  {
+   "k": "3",
+   "dac_native_w_x_run": [
+    3,
+    4
+   ],
+   "rule_w_x_run": [
+    5,
+    7
+   ],
+   "fits": false,
+   "vessel_grown_tiles": 0,
+   "nofit_tiles_before_growth(map x,y,why)": [
+    [
+     78,
+     58,
+     "nowalk"
+    ],
+    [
+     77,
+     58,
+     "nowalk"
+    ],
+    [
+     78,
+     57,
+     "nowalk"
+    ],
+    [
+     78,
+     56,
+     "nowalk"
+    ]
+   ],
+   "from_terrace_base": 8,
+   "to_terrace_base": 12
+  }
+ ],
+ "pillars": {
+  "count": 3,
+  "hand_declarations": 0,
+  "rule": "PROV: ends of straight wall runs + every <=12 cells + gate jambs"
+ },
+ "wall_tiles": 204,
+ "floor_visibility": {
+  "tiles": 387,
+  "mean": 0.696,
+  "tiles_below_50pct": 117,
+  "tiles_below_90pct": 126,
+  "fully_hidden": 109
+ },
+ "hidden_floor_tiles_covered_by": {
+  "wall/rail front face": 34,
+  "pillar front face": 1,
+  "wall/rail top": 74
+ },
+ "unreached_tiles_xy_fine_dh": [
+  [
+   5,
+   31,
+   10,
+   0.0
+  ],
+  [
+   6,
+   26,
+   10,
+   0.0
+  ],
+  [
+   6,
+   27,
+   10,
+   0.0
+  ],
+  [
+   6,
+   28,
+   10,
+   0.0
+  ],
+  [
+   6,
+   29,
+   10,
+   0.0
+  ],
+  [
+   6,
+   30,
+   10,
+   0.0
+  ],
+  [
+   6,
+   31,
+   10,
+   0.0
+  ],
+  [
+   6,
+   32,
+   10,
+   0.0
+  ],
+  [
+   7,
+   25,
+   10,
+   0.0
+  ],
+  [
+   7,
+   26,
+   10,
+   0.0
+  ],
+  [
+   7,
+   27,
+   10,
+   1.28
+  ],
+  [
+   7,
+   28,
+   10,
+   1.28
+  ],
+  [
+   7,
+   29,
+   10,
+   1.28
+  ],
+  [
+   7,
+   30,
+   10,
+   1.28
+  ],
+  [
+   7,
+   31,
+   10,
+   0.0
+  ],
+  [
+   7,
+   32,
+   10,
+   0.0
+  ],
+  [
+   8,
+   24,
+   10,
+   0.0
+  ],
+  [
+   8,
+   25,
+   10,
+   0.0
+  ],
+  [
+   8,
+   26,
+   10,
+   1.28
+  ],
+  [
+   8,
+   27,
+   9,
+   1.28
+  ]
+ ],
+ "chain_index": 1,
+ "prev_room": 27,
+ "next_room": 17,
+ "entry_kind": "route enters from room 27",
+ "exit_kind": "route leaves to room 17",
+ "yaw_used": 180,
+ "yaw_orient": 180,
+ "dir_orient": "X",
+ "dac_route_stretch": {
+  "tiles": 13,
+  "valid_on_converted_heights": true,
+  "valid_on_native_heights": true,
+  "terraces": [
+   2
+  ]
+ },
+ "pauta_check": {
+  "from_entry_tile": [
+   "19",
+   "18"
+  ],
+  "to_exit_tile": [
+   "31",
+   "18"
+  ],
+  "reachable_in_2_5D": true,
+  "route_tiles": 13,
+  "reach_2_5D_tiles": 309,
+  "reach_native_dac_heights_tiles": 308,
+  "dac_region_tiles_of_room": 386,
+  "same_set_as_DAC_region": false,
+  "same_set_as_native_DAC_heights_inside_room": false,
+  "only_in_2_5D": 1,
+  "only_in_DAC": 78
+ }
+}

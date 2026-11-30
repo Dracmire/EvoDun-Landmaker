@@ -30,11 +30,13 @@ const STATE = () => { const e = window.__evo, O = e.O, P = e.P, o = {}, c = {}; 
     return { badD, badU, badT, session: S.win === false && S.units === false };
   };
   // the targets: every example of modes 1, 2, 4, 5, 6 and the two legacy examples of mode 3
-  const targets = []; for (const m of MODES) { if (m.id === 'stage') continue; for (const ex of m.ex) targets.push({ mode: m.id, ex }); }
+  const STAGE_IDS = await ev(() => window.EVO.modes.STAGE_IDS); // mode 3 and, since Stage 5 PR 1, mode 7: both run the window session; the example of mode 7 is a window example (it opens the clean view, units in H), so it is not a destination "outside" the window: its own exits are checked in (a7)
+  const targets = []; for (const m of MODES) { if (STAGE_IDS.includes(m.id)) continue; for (const ex of m.ex) targets.push({ mode: m.id, ex }); }
   for (const m of MODES.filter((q) => q.id === 'stage')) for (const ex of m.ex.filter((x) => !x.win) /* C1: the one-room examples are window examples like dac_stage, not legacy */) targets.push({ mode: 'stage', ex });
-  const trial = async (t, twice) => {
-    const B0 = await prep(); await setMode('stage'); if (twice) await clickEx('dac_stage'); const inside = await ev(STATE);
-    if (t.mode === 'stage') await clickEx(t.ex.id); else { await setMode(t.mode); if (t.ex.id !== MODES.find((q) => q.id === t.mode).ex[0].id) await clickEx(t.ex.id); }
+  const ENTRY_EX = { stage: 'dac_stage', stage5: 'chain_27_20_17_6_5' }; // the window example each Stage mode opens with
+  const trial = async (t, twice, entry = 'stage') => {
+    const B0 = await prep(); await setMode(entry); if (twice) await clickEx(ENTRY_EX[entry]); const inside = await ev(STATE);
+    if (t.mode === 'stage') { if (entry !== 'stage') await setMode('stage'); await clickEx(t.ex.id); } else { await setMode(t.mode); if (t.ex.id !== MODES.find((q) => q.id === t.mode).ex[0].id) await clickEx(t.ex.id); }
     const S = await ev(STATE); return { B0, inside, S, v: verdict(B0, S, dest(t.mode, t.ex)) };
   };
   // (a) + (c)
@@ -50,6 +52,14 @@ const STATE = () => { const e = window.__evo, O = e.O, P = e.P, o = {}, c = {}; 
   ok(`dac_stage opens with the steps of S3 (stairStyle 0, tread 1, fill preferred) from a state with its own tread (${n} entries)`, stairsIn);
   ok(`WINDOW SESSION: transitions restore: after ${n} exits P.stairStyle (1), P.tread (3), P.rampPreferFill and their sliders are those of before entering`, badT.length === 0, badT);
   ok('WINDOW SESSION: every exit ends the session (no snapshot left, units flag off)', badS.length === 0, badS);
+  // (a7) Stage 5 (mode 7, PR 1) opens the same window session as mode 3: from inside it, the first example of every other mode and the two legacy examples of mode 3 restore the state of before entering
+  { const T7 = targets.filter((t) => t.mode === 'stage' || MODES.find((q) => q.id === t.mode).ex[0].id === t.ex.id), r7 = { D: [], U: [], T: [], S: [] }; let n7 = 0, clean7 = true, units7 = true, stairs7 = true;
+    for (const t of T7) { const r = await trial(t, false, 'stage5'); n7++; const id = 'stage5 -> ' + t.mode + '/' + t.ex.id;
+      if (r.v.badD.length) r7.D.push([id, r.v.badD]); if (r.v.badU.length) r7.U.push([id, r.v.badU]); if (r.v.badT.length) r7.T.push([id, r.v.badT]); if (!r.v.session) r7.S.push(id);
+      clean7 = clean7 && ['roomBorders', 'nowalk', 'gateMarks', 'rampLines', 'veil', 'border', 'markers', 'edgeWarn', 'typeTint', 'dioOutline'].every((k) => r.inside.o[k] === false && r.inside.c[k] === false);
+      units7 = units7 && r.inside.units && r.inside.terH === 4 && r.inside.win; stairs7 = stairs7 && r.inside.stairStyle === 0 && r.inside.tread === 1 && r.inside.fill === true; }
+    ok(`STAGE 5 (mode 7) opens the clean view with units in H (terH 4) and the steps of S3 inside a window session, from a state with manual toggles (${n7} entries)`, clean7 && units7 && stairs7 && n7 >= 6);
+    ok(`STAGE 5 WINDOW SESSION: after ${n7} exits from mode 7 (the first example of each other mode and the 2 legacy examples of mode 3) the Display keys, P.terH / P.subH, the transitions of the stairs and their sliders are those of before entering, and every exit ends the session`, r7.D.length === 0 && r7.U.length === 0 && r7.T.length === 0 && r7.S.length === 0, r7); }
   // (b) dac_stage pressed twice
   { const t = { mode: 'rooms', ex: MODES.find((q) => q.id === 'rooms').ex[0] }; const r = await trial(t, true);
     ok('WINDOW SESSION: no second snapshot: dac_stage pressed again from inside, then leaving, restores the state of before the FIRST entry', r.v.badD.length === 0 && r.v.badU.length === 0, r.v); }
