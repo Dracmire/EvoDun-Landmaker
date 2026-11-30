@@ -164,11 +164,12 @@ Banner: **2.5D crystallizer (Stage 5): in construction (PR 1: the shell, the Sta
 | technique (default) | `box` |
 | techniques offered | `box`, `B` |
 | compare | no |
-| main controls | `stageTerraces`, `tilesPerH`, `heroFrac`, `vScale`, `exag`, `stageUnits`, `stageBorder`, `stageOrient`, `stagePlanes`, `stageProps`, `stageFrame`, `stageHeight`, `stageEdge`, `stageReset`, `stageFollow`, `stageWindow`, `stagePrev`, `stageNext` |
-| advanced controls (folded) | - |
+| main controls | `stageTerraces`, `tilesPerH`, `heroFrac`, `vScale`, `stageUnits`, `stageReset`, `stageFollow`, `stageWindow`, `stagePrev`, `stageNext` |
+| advanced controls (folded) | `roomBorders`, `roomTint`, `nowalk` |
 | slice controls | - |
 | terrain controls | folded: `terraces`, `subs`, `terH`, `spread`, `stairW`, `stairStyle`, `rampDepth`, `smooth`, `radius`, `curvesPreset`, `wallPass`, `wallExtrude` |
 | fixed by the mode (hidden) | - |
+| not offered (dropped from the shared blocks) | `smooth`, `curvesPreset`, `wallPass`, `wallExtrude`, `features`, `markers`, `zones`, `edges`, `masks` |
 | shared passes | `outlines`, `gradient`, `rampLines`, `dress`, `sliced` |
 | overlays | `features`, `markers`, `zones`, `edges`, `masks`, `veil`, `border` |
 | incursion | yes |

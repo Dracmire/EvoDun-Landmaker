@@ -4,15 +4,33 @@
 
 ## 1. Status
 
-**Design draft V0 (2026-11-30). PR 1 = THE SHELL (this branch, `stage5-pr1-shell`): the viewer has a mode 7 "Stage 5", a copy of the Stage (mode 3) as a mode of its own, so the tool can be merged and published and used from the page; the 2.5D pass itself is NOT built.** What exists of the pass is
+**Design draft V0 (2026-11-30). PR 1 = THE SHELL (this branch, `stage5-pr1-shell`): the viewer has a mode 7 "Stage 5", a copy of the Stage (mode 3) as a mode of its own, so the tool can be merged and published and used from the page; the 2.5D pass itself is NOT built. PR 1b (same branch, section 1.1): the panel is cleaned to what applies and works.** What exists of the pass is
 a throwaway mock-up in Python (folder `mock/`), made from the real DAC3 data, that shows the conversion DAC room ->
 2.5D sprite scene -> depth pass on the chain of rooms 27 -> 20 -> 17 -> 6 -> 5. The viewer plan is in section 5;
 steps V1-V5 are not approved to start (decision O1 below is open, and the user judges the mock-up first).
 
 **What the shell is (PR 1, user's request 2026-11-30: "copy that viewer", keep what the previous viewers keep).** `src/modes.js` has a row `stage5` (number 7, group main) with the example `chain_27_20_17_6_5` (the Stage's `dac_stage` with the room set 27, 20, 17, 6, 5, no declared objects or volumes); `E.modes.isStage(id)` says which modes run the Stage machinery of `src/ui.js`
-(the 29 `st.modeId === 'stage'` checks became `isStageMode()`; modes 1-4 and 6 are byte-identical: the 21-state canvas hash table `tools/ui/m2_hashes.js` is identical against `origin/main`). Controls kept: the terrain (folded), the walls (`stagePlanes`, `stageBorder`, the shared `dress`), the vertical exaggeration (`vScale`, `exag`), and the window, hero and framing controls;
-left out: `contract`, `stageObjects`, `stageVolumes` (the example declares no objects or volumes, so those switches would do nothing) and the experiments of mode 3 that belong to Cam 6 or to its hypotheses (`stageCamSpace`, `stageCamProfile`, `stageVert`, `stageCam7Depth`, `stageOnlyFront`, `stagePlatDebug`, `stageDolly`, `stageDollyGain`, `stageFrameNb`, `stageCakeLego`). The list is ONE line of `src/modes.js` (`main` of the row). Cameras, techniques and the default camera (Cam 6) are the Stage's; manifest `viewer.mode: "stage5"` is accepted.
+(the 29 `st.modeId === 'stage'` checks became `isStageMode()`; modes 1-4 and 6 are byte-identical: the 21-state canvas hash table `tools/ui/m2_hashes.js` is identical against `origin/main`). Cameras, techniques and the default camera (Cam 6) are the Stage's; manifest `viewer.mode: "stage5"` is accepted. **Which controls the panel offers is decided in PR 1b (section 1.1); PR 1 offered too many (it kept the HD2D walls and composition switches of mode 3).**
 Shots in `shots/pr1/` (`tools/ui/stage5_shots.js`). Not done on purpose: the 2.5D camera, the depth pass, the chain panel (V1-V4 below).
+
+### 1.1 Controls of PR 1b (user, 2026-11-30 15:42: "there is no HD2D yet")
+
+Rule of the user: the page keeps what **applies and works** (the terrain, and with DAC the controls of the rooms), indicates what **does not apply** and takes it out of the UI, and says **why what does not work** does not work and takes it out too. Stage 5 is the 2.5D pass (internal 7); the HD2D look is the Stage (mode 3), unfinished, so no HD2D control belongs here. Measured by driving each control in headless Chromium on the example `chain_27_20_17_6_5` (fresh page per control; errors, canvas change, room ids before / after; scripts are throwaway, outside the repo):
+
+| Control(s) | Verdict | Why |
+|---|---|---|
+| `stageTerraces`, `terraces`, `subs`, `spread`, `stairW`, `stairStyle`, `rampDepth`, `rampLines`, `radius` (B), `terH` / `subH` (when "Measures in H" is off) | APPLY and WORK (terrain, folded) | they change the terrain the rooms are cut from; the canvas changes, no error, the room ids stay. `rampDepth` and `rampLines` are greyed while the stair style is "steps" (their own requirement). `terraces` and `stageTerraces` both exist and both work (duplicate, left alone) |
+| `tilesPerH`, `heroFrac`, `vScale`, `stageUnits`, `stageReset`, `stageFollow`, `stageWindow`, `stagePrev`, `stageNext` | APPLY and WORK | the hero scale, the vertical scale of the camera and the window of the chain (the order of the rooms) are what the 2.5D pass measures against |
+| `dress` (shared pass), `outlines`, `gradient`, `sliced`, `veil`, `border`, `incursion`, `regions`, `passes`, `edgeWarn` | APPLY and WORK | the shared passes and overlays; `dress` = the extrusions that decorate the walls |
+| `roomBorders`, `roomTint`, `nowalk` (folded under "advanced") | APPLY and WORK | the display aids of the DAC rooms; new in PR 1b |
+| `stageOrient`, `stagePlanes`, `stageProps`, `stageFrame`, `stageHeight`, `stageBorder`, `stageEdge` | DO NOT APPLY: removed | they are the composition rules of the HD2D Stage (orientation, planes, props, framing, height treatment, border profile, edge style). The example's `orient`, `planes` and `props` switches also start OFF (a hidden switch must not stay on: in PR 1 the example inherited them from `dac_stage`) |
+| `smooth`, `curvesPreset`, `wallPass`, `wallExtrude` | DO NOT APPLY: removed | they tune the techniques A and C; mode 7 offers only Box and B |
+| `features`, `markers`, `zones`, `edges`, `masks` | DO NOT APPLY: removed | overlays of data this example does not have (landmarks, markers, zone ids of a PNG, edge map, graded masks) |
+| `roomsPreset`, `roomsMinCore`, `rRadius`, `minPlateau` | DO NOT WORK: removed | they change the rooms PARTITION, so the room ids change and the chain 27 > 20 > 17 > 6 > 5 stops being that chain (measured: radius 14 loses rooms 27, 20 and 17; the hero reads 280 % of the panel). The chain is fixed data of the example |
+| `exag` ("Height exaggeration of walls, volumes and objects") | DO NOT WORK: removed | it only acts on the planes walls, the volume roofs and the objects / props, and this example has none of them (planes, props, objects and volumes are off or empty): measured in headless Chromium after the switches went off, the canvas of mode 7 is byte-identical at `exag` 1 and 2, while in mode 3 (planes on) it changes. `vScale` (camera) does work and stays: the user's 12:40 "exaggeration" is kept as `vScale` |
+| `gateMarks` | greyed, not offered | its requirement is the chain view of mode 2 (`chainOn`), which this mode does not have |
+
+Mechanism: the registry row has a new optional list `drop: [ids]` that `plan()` deletes from the shared blocks and from the terrain fold (only `stage5` has one; `tools/test_modes.js` checks that the HD2D ids, the technique A / C controls and the no-data overlays are absent, that the applicable ones are present, and that the example's three switches are `false`). The readout of the info line says "Stage 5 (2.5D)" (mode 3 keeps "Stage (2D-HD S1)"). Nothing in `src/render.js`, `src/s3/` or the shape code changed (the diff is `src/modes.js`, the readout line of `src/ui.js`, `tools/test_modes.js` and the generated files).
 
 Branch of the research: `docs/25d-vessel-pp3`. This folder is documentation only; per CLAUDE.md, a concept that changes
 changes in `docs/concepts/` first (see section 9, "Concept changes pending").
@@ -51,8 +69,11 @@ What it is NOT: not terrain generation, not the HD2D look (that is the polish af
 | D5 | 2026-11-30 04:12 (A1239) | **Numbering: internal number 7, user-facing name "Stage 5".** Floors keeps its 5 (so the tangent T100, "Floors loses the number 5", no longer applies). Replaces the numbering part of D1. |
 | D6 | 2026-11-30 04:12 (A1239) | Scale: **16 px per tile (PS = 2 cells of 8 px per DAC tile) is the starting default**; later it is revisited or exposed as a slider. |
 | D7 | 2026-11-30 04:12 (A1239) | The backlight halo over the void exterior is a **slider**. |
+| D8 | 2026-11-30 14:57 | Only what can be implemented is added; this is not 3D (the shared `dress` is usable, what cannot be applied is not offered). A1 runs as live JS in the viewer with the measured gate at V3 and the precomputed fallback (answers O1 as the researcher proposed it). The Z comes from the DAC, not from MiDaS. The slider ranges are accepted until they are seen. |
+| D9 | 2026-11-30 14:57 | Internal mode 7 is the 2.5D pass, nothing else; Stage (mode 3) is HD2D and is not finished. |
+| D10 | 2026-11-30 15:42 | There are no HD2D controls yet: the panel of mode 7 keeps what applies and works (the terrain, and with DAC the controls of the rooms), and removes what does not apply or does not work, saying why (section 1.1). Stage 5 has an anchor of its own (written in the Estado of the research, separate from the HD2D one). |
 
-Open, not decided: **O1**, where the depth pass (A1) runs, section 6.
+O1 (where A1 runs) is answered by D8; the V3 gate stays as the measurable condition (a full frame of the biggest room over about 1 s, or a mismatch with the Python frames, means bake it).
 
 ## 5. Design (draft)
 
@@ -112,7 +133,7 @@ right (1, 0), up (0, -1) and an orbit of 48 frames at 50 ms. The hero is forced 
 
 The viewer is only the judge of the look; the target is Unity (a parallax shader or a composite of layers). Nothing is exported (03-stage D15).
 
-**O1, where does A1 run (explained to the user 2026-11-30; he asked for the explanation, no decision yet):**
+**O1, where does A1 run (explained to the user 2026-11-30; ANSWERED by D8, 14:57: live JS with the V3 gate and the precomputed fallback):**
 
 | | Live JS in the viewer | Baked (Python in `tools/`) |
 |---|---|---|
