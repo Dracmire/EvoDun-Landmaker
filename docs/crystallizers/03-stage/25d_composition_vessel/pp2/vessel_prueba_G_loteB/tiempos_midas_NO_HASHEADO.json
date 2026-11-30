@@ -1,0 +1,9 @@
+{
+ "nota": "tiempos de pared de MiDaS en CPU (s); cambian entre corridas, por eso no entran en el json ni en los hashes",
+ "tiempos_s": {
+  "X6": 6.41,
+  "h18X2": 3.98,
+  "h20": 2.98,
+  "h24": 3.47
+ }
+}
