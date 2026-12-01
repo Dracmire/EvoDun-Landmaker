@@ -1,0 +1,175 @@
+/* STAGE 5 (mode 7), V1 "SCENE": the geometry of the 2.5D pass for ONE room of a DAC3 window (docs/crystallizers/07-stage5/README.md, D1-D10 and section 5; port of mock/gen25d_chain.py stages A-D, the golden numbers are in mock/golden/).
+   PURE and READ-ONLY: `E.s5.scene.build(S, roomId, opts)` reads the output of `E.s3.shape` (S.fine, block, void, nowalk, roomMap, region, levelH, stairs, W, H) and returns NEW arrays; it never writes into S and calls nothing of the DAC chain (no `E.shape`, no `E.s3.*` function): it is data in, data out.
+   Pipeline (the letters of the mock): crop of the room + 4 tiles around it, turned 180 deg (yaw 180: the high terrace at the back; outside the map = blocked ground) -> terraces from levelH -> the gates (walkable tiles of the room that touch walkable tiles of another room)
+   -> the expanded connector of every DAC stair (w(D) x run(D) tiles; if it does not fit, the vessel grows over blocked / non-walkable tiles of the SAME room, never over another room or void) -> heights (ramp inside the connector) -> walls (rail 3 cells when the floor is behind it, wall 5.81 cells elsewhere), doorways (2 backlit tiles outside every gate),
+   pillars by rule -> the TILE PAINTER id buffer (no colour: which tile owns each pixel) -> floor visibility (the share of each walkable tile's area that stays visible) -> the route check (BFS with the climb limit over the converted heights against the DAC region).
+   CONSTANTS (`SC.HYP`): every number is a PROVISIONAL hypothesis of the mock (the SNES numbers of A1052 / A1060 and the calibrations of [R]); one named constant each, change here and nowhere else. `ps` = cells of 8 px per DAC tile (2 = one DAC tile is one 16 px SNES tile, the default).
+   TIE RULE: the wall base height and the pillar base come from the nearest walkable tile; on a tie of distance the tile with the smallest x, then the smallest y (this reproduces scipy's feature transform on the 10 masks of the golden: 0 exceptions in 235 ties; any nearest tile is equally valid for the look). */
+(function (E0) {
+  const E = E0.s5; if (!E) throw new Error('src/s5/scene.js must be loaded after src/s5/ns.js');
+  const SC = E.scene = {};
+  const HYP = SC.HYP = {
+    PS: 2,                                            // plan scale: cells of 8 px per DAC tile
+    CELL: 8,                                          // px per cell (SNES)
+    PITCH: 71,                                        // deg: the planimetric view of the mock (Cam 9 will use it)
+    HERO_CELLS: 4,                                    // 32 px
+    WALL_H: 5.81,                                     // cells, A1052 (47 px)
+    PILLAR_H: 7.77,                                   // cells, A1052 (62 px)
+    RAIL_H: 3,                                        // cells: the camera-facing wall is a 3-cell rail (24 px), A1060 / A1061
+    TER_JUMP: 5.81,                                   // PROV: a terrace jump reads as one wall height
+    SUB_FRAC: 0.22,                                   // DAC subH rule (0.22 terH)
+    CLIMB_SUBS: 2,                                    // up to 2 sub-terraces without a stair (CLAUDE.md, provisional)
+    BRIDGE_FRAC: 0.45,                                // a level whose offset inside its terrace is above 0.45 terH is a bridge / stair level
+    MARGIN: 4,                                        // tiles of crop around the room
+    WALL_T_CELLS: 2,                                  // thin wall thickness in cells
+    PILLAR_CELLS: 2,                                  // pillar base in cells (2x2)
+    PILLAR_MIN_RUN_CELLS: 6, PILLAR_EVERY_CELLS: 12,  // pillar rule: ends of straight wall runs of >= 6 cells + every <= 12 cells + gate jambs
+    DOOR_TILES: 2,                                    // doorway: tiles of backlit opening outside every gate
+    RAIL_LOOK_ROWS: 4                                 // a wall tile has "floor behind it" when walkable ground lies in the 4 rows above in its column
+  };
+  const NB = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  const pyRound = (x) => { const f = Math.floor(x), d = x - f; return d < 0.5 ? f : d > 0.5 ? f + 1 : (f % 2 === 0 ? f : f + 1); }; // half to even, like Python / numpy (the mock)
+  const connW = (D) => 2 + pyRound(D / 2);             // w(D): calibration of [R] (hypothesis)
+  const connRun = (D) => pyRound(D + 1);               // run(D)
+  SC.connW = connW; SC.connRun = connRun;
+
+  SC.build = function (S, rid, opts) {
+    opts = opts || {};
+    const ps = opts.ps == null ? HYP.PS : opts.ps, terH = opts.terH;
+    if (!(terH > 0)) throw new Error('E.s5.scene.build: opts.terH (P.terH of the shape) is required');
+    const doExpand = opts.expand !== false, doWalls = opts.walls !== false, doPillars = doWalls && opts.pillars !== false;
+    const W = S.W, H = S.H, levelH = S.levelH, NL = levelH.length;
+    const CELL = HYP.CELL, SIN = Math.sin(HYP.PITCH * Math.PI / 180);
+    const DYT = CELL * SIN * ps, CT = CELL * ps;
+    const PT = Math.max(1, pyRound(HYP.PILLAR_CELLS / ps)), WALL_T = Math.max(1, Math.ceil(HYP.WALL_T_CELLS / ps));
+    const TJ = HYP.TER_JUMP, KSC = TJ / terH, CLIMB = HYP.CLIMB_SUBS * HYP.SUB_FRAC * TJ;
+    // ---------------------------------------------------------------- the crop of the room, turned 180 deg
+    let xmin = 1e9, xmax = -1, ymin = 1e9, ymax = -1;
+    for (let i = 0; i < W * H; i++) if (S.roomMap[i] === rid) { const x = i % W, y = (i / W) | 0; if (x < xmin) xmin = x; if (x > xmax) xmax = x; if (y < ymin) ymin = y; if (y > ymax) ymax = y; }
+    if (xmax < 0) throw new Error(`E.s5.scene.build: room ${rid} has no tile in this shape`);
+    const M = HYP.MARGIN, x0 = xmin - M, x1 = xmax + M, y0 = ymin - M, y1 = ymax + M, Wc = x1 - x0 + 1, Hc = y1 - y0 + 1, N = Wc * Hc;
+    const crop = (a, fill, T) => { const o = new T(N); for (let cy = 0; cy < Hc; cy++) for (let cx = 0; cx < Wc; cx++) { const x = x1 - cx, y = y1 - cy; o[cy * Wc + cx] = (x >= 0 && x < W && y >= 0 && y < H) ? +a[y * W + x] : fill; } return o; };
+    const none = new Uint8Array(W * H); // a shape without the rooms layer has no nowalk / region: nothing is non-walkable, one region
+    const fineC = crop(S.fine, 0, Int32Array), blockC = crop(S.block, 1, Uint8Array), voidC = crop(S.void || none, 0, Uint8Array), nowC = crop(S.nowalk || none, 1, Uint8Array), rmC = crop(S.roomMap, 0, Int32Array), regC = crop(S.region || none, -1, Int32Array);
+    const toMap = (cx, cy) => [x1 - cx, y1 - cy], toC = (x, y) => [x1 - x, y1 - y];
+    const stairOf = new Map();
+    S.stairs.forEach((s, k) => { for (const t of s.bottom) stairOf.set(t, k); for (const t of s.top) stairOf.set(t, k); for (const st of (s.steps || [])) for (const t of st.tiles) stairOf.set(t, k); });
+    const stairC = new Int32Array(N).fill(-1);
+    for (const [t, k] of stairOf) { const yy = (t / W) | 0, xx = t % W; if (yy >= y0 && yy <= y1 && xx >= x0 && xx <= x1) stairC[(y1 - yy) * Wc + (x1 - xx)] = k; }
+    const mine = new Uint8Array(N), walkN = new Uint8Array(N), otherWalk = new Uint8Array(N);
+    for (let i = 0; i < N; i++) { const free = !blockC[i] && !nowC[i] && !voidC[i]; mine[i] = rmC[i] === rid ? 1 : 0; walkN[i] = mine[i] && free ? 1 : 0; otherWalk[i] = rmC[i] !== rid && rmC[i] !== 0 && free ? 1 : 0; }
+    // terraces from levelH: the global terrace of a level, and the bridge / stair levels
+    const clipL = (v) => v < 0 ? 0 : v > NL - 1 ? NL - 1 : v;
+    const ter = new Int32Array(N), isBridge = new Uint8Array(N), hfl = new Float64Array(N);
+    for (let i = 0; i < N; i++) { const l = clipL(fineC[i]), lv = levelH[l]; ter[i] = Math.floor(lv / terH + 1e-6); isBridge[i] = (lv % terH) > HYP.BRIDGE_FRAC * terH ? 1 : 0; hfl[i] = lv * KSC; }
+    // ---------------------------------------------------------------- gates
+    const gatePairs = [], gmask = new Uint8Array(N);
+    for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { if (!walkN[y * Wc + x]) continue;
+      for (const [dx, dy] of NB) { const xx = x + dx, yy = y + dy; if (xx >= 0 && xx < Wc && yy >= 0 && yy < Hc && otherWalk[yy * Wc + xx]) { gatePairs.push({ a: [x, y], b: [xx, yy], r: rmC[yy * Wc + xx] }); gmask[y * Wc + x] = 1; } } }
+    const glab = new Int32Array(N); let ng = 0; const gates = [];
+    for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x; if (!gmask[i] || glab[i]) continue; ng++; glab[i] = ng; const st = [i];
+      while (st.length) { const c = st.pop(), cx = c % Wc, cy = (c / Wc) | 0; for (const [dx, dy] of NB) { const xx = cx + dx, yy = cy + dy; if (xx >= 0 && xx < Wc && yy >= 0 && yy < Hc) { const j = yy * Wc + xx; if (gmask[j] && !glab[j]) { glab[j] = ng; st.push(j); } } } } }
+    for (let g = 1; g <= ng; g++) gates.push({ tiles: [], rooms: [], outs: [], cx: 0, cy: 0 });
+    for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const l = glab[y * Wc + x]; if (l) gates[l - 1].tiles.push([x, y]); }
+    const pairsAt = new Map(); // tile key -> the pairs whose own tile it is, in pair order
+    for (const p of gatePairs) { const k = p.a[1] * Wc + p.a[0]; if (!pairsAt.has(k)) pairsAt.set(k, []); pairsAt.get(k).push(p); }
+    for (const g of gates) { const rs = new Set(), os = new Map(); for (const [x, y] of g.tiles) for (const p of pairsAt.get(y * Wc + x)) { rs.add(p.r); os.set(p.b[1] * Wc + p.b[0], p.b); }
+      g.rooms = [...rs].sort((a, b) => a - b); g.outs = [...os.entries()].sort((a, b) => a[0] - b[0]).map((e) => e[1]); g.cx = g.tiles.reduce((s, t) => s + t[0], 0) / g.tiles.length; g.cy = g.tiles.reduce((s, t) => s + t[1], 0) / g.tiles.length; }
+    // ---------------------------------------------------------------- expanded connectors (a local carve of the DAC stair)
+    const inb = (x, y) => x >= 0 && x < Wc && y >= 0 && y < Hc;
+    const stairHere = []; { const seen = new Set(); for (let i = 0; i < N; i++) if (stairC[i] >= 0 && walkN[i]) seen.add(stairC[i]); stairHere.push(...[...seen].sort((a, b) => a - b)); }
+    const exp = [];
+    for (const k of stairHere) {
+      const s = S.stairs[k], bt = s.bottom.concat(s.top), all = bt.concat(...(s.steps || []).map((st) => st.tiles));
+      const cols = [...new Set(bt.map((i) => toC(i % W, (i / W) | 0)[0]))].sort((a, b) => a - b), rows = [...new Set(all.map((i) => toC(i % W, (i / W) | 0)[1]))].sort((a, b) => a - b);
+      const D = TJ, w = Math.ceil(connW(D) / ps), run = Math.ceil(connRun(D) / ps);
+      const cx = pyRound(cols.reduce((a, b) => a + b, 0) / cols.length), c0 = cx - Math.floor(w / 2), c1 = c0 + w - 1, rHigh = rows[0];
+      const footprint = []; for (let y = rHigh; y < rHigh + run; y++) for (let x = c0; x <= c1; x++) footprint.push([x, y]);
+      const okFp = footprint.every(([x, y]) => inb(x, y) && walkN[y * Wc + x]);
+      const bad = footprint.filter(([x, y]) => !(inb(x, y) && walkN[y * Wc + x])).map(([x, y]) => [x1 - x, y1 - y, !inb(x, y) ? 'out' : blockC[y * Wc + x] ? 'block' : nowC[y * Wc + x] ? 'nowalk' : voidC[y * Wc + x] ? 'void' : rmC[y * Wc + x] !== rid ? 'other room' : '?']);
+      const lowb = Math.trunc(Math.floor(Math.min(...s.bottom.map((i) => levelH[S.fine[i]])) / terH + 1e-6) * terH), highb = Math.trunc(Math.floor(Math.max(...s.top.map((i) => levelH[S.fine[i]])) / terH + 1e-6) * terH);
+      exp.push({ k, native: [cols.length, rows.length], rule: [w, run], cols: [c0, c1], rows: [rHigh, rHigh + run - 1], fits: okFp, footprint, bad, lowb, highb, D, grown: [] });
+    }
+    const walkX = Uint8Array.from(walkN);
+    for (const e of exp) { if (e.fits) continue; const grown = []; let fail = false;
+      for (const [x, y] of e.footprint) { if (!inb(x, y)) { fail = true; break; } const i = y * Wc + x; if (walkN[i]) continue; if (rmC[i] === rid && !voidC[i]) grown.push([x, y]); else { fail = true; break; } }
+      if (!fail) { e.fits = true; e.grown = grown; for (const [x, y] of grown) walkX[y * Wc + x] = 1; } }
+    const walk = doExpand ? walkX : walkN;
+    // ---------------------------------------------------------------- heights: the native ones, and the connector as a ramp from the landing to the first tile beyond the low end
+    const hNative = Float64Array.from(hfl), hExp = Float64Array.from(hfl);
+    for (const e of exp) { if (!e.fits) continue; const [r0, r1] = e.rows, n = r1 - r0 + 1, fp = new Set(e.footprint.map(([x, y]) => y * Wc + x));
+      for (let x = e.cols[0]; x <= e.cols[1]; x++) { const A = hfl[r0 * Wc + x], yb = r1 + 1, B = (yb < Hc && walkX[yb * Wc + x] && !fp.has(yb * Wc + x)) ? hfl[yb * Wc + x] : e.lowb * KSC; for (let y = r0; y <= r1; y++) hExp[y * Wc + x] = A + (B - A) * (y - r0) / n; } }
+    const h = doExpand ? hExp : hNative;
+    // ---------------------------------------------------------------- the surface: floors, connector, walls + rails, doorways, pillars
+    const HT = new Float64Array(N).fill(NaN), BASE = new Float64Array(N).fill(NaN), CL = new Uint8Array(N);
+    for (let i = 0; i < N; i++) if (walk[i]) { HT[i] = h[i]; BASE[i] = h[i]; CL[i] = (stairC[i] >= 0 || isBridge[i]) ? 3 : (ter[i] <= 1 ? 1 : 2); }
+    if (doExpand) for (const e of exp) if (e.fits) for (const [x, y] of e.footprint) CL[y * Wc + x] = 3;
+    const nearest = (x, y) => { let bd = 1e9, bx = -1, by = -1; for (let yy = Math.max(0, y - WALL_T); yy <= Math.min(Hc - 1, y + WALL_T); yy++) for (let xx = Math.max(0, x - WALL_T); xx <= Math.min(Wc - 1, x + WALL_T); xx++) { if (!walk[yy * Wc + xx]) continue; const d = (xx - x) * (xx - x) + (yy - y) * (yy - y); if (d < bd || (d === bd && (xx < bx || (xx === bx && yy < by)))) { bd = d; bx = xx; by = yy; } } return bx < 0 ? null : [bx, by]; };
+    const ring = new Uint8Array(N), pillars = [];
+    if (doWalls) {
+      for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x; if (walk[i] || otherWalk[i] || voidC[i]) continue;
+        let near = false; for (let yy = Math.max(0, y - WALL_T); yy <= Math.min(Hc - 1, y + WALL_T) && !near; yy++) for (let xx = Math.max(0, x - WALL_T); xx <= Math.min(Wc - 1, x + WALL_T); xx++) if (walk[yy * Wc + xx]) { near = true; break; }
+        if (near) ring[i] = 1; }
+      for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x; if (!ring[i]) continue; const [ix, iy] = nearest(x, y), b = h[iy * Wc + ix];
+        let south = iy < y; if (!south) for (let yy = Math.max(0, y - HYP.RAIL_LOOK_ROWS); yy < y; yy++) if (walk[yy * Wc + x]) { south = true; break; }
+        HT[i] = b + (south ? HYP.RAIL_H : HYP.WALL_H); CL[i] = 4; BASE[i] = b; }
+      for (const g of gates) for (const [gx, gy] of g.tiles) for (const p of pairsAt.get(gy * Wc + gx)) { const [ox, oy] = p.b;
+        for (let t = 0; t < HYP.DOOR_TILES; t++) { const px = ox + (ox - p.a[0]) * t, py = oy + (oy - p.a[1]) * t; if (inb(px, py) && !walk[py * Wc + px]) { const j = py * Wc + px; HT[j] = h[gy * Wc + gx]; CL[j] = 6; BASE[j] = h[gy * Wc + gx]; } } }
+    }
+    if (doPillars) {
+      // the rule: a pillar (PT x PT) at each end of every straight run of the first ring row, every <= 12 cells inside a longer run, and at the jambs of every gate; never on a tile that is not wall, never overlapping another pillar
+      const first = new Uint8Array(N); for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x; if (!ring[i]) continue; let t = false; for (let dy = -1; dy <= 1 && !t; dy++) for (let dx = -1; dx <= 1; dx++) if (inb(x + dx, y + dy) && walk[(y + dy) * Wc + x + dx]) { t = true; break; } if (t) first[i] = 1; }
+      const seen = new Set();
+      const add = (fx, fy) => { const px = Math.trunc(fx), py = Math.trunc(fy); if (seen.has(py * Wc + px) || !(px >= 0 && px < Wc - PT + 1 && py >= 0 && py < Hc - PT + 1)) return;
+        for (let dy = 0; dy < PT; dy++) for (let dx = 0; dx < PT; dx++) if (CL[(py + dy) * Wc + px + dx] !== 4) return;
+        for (const q of pillars) if (Math.abs(q.x - px) < PT && Math.abs(q.y - py) < PT) return;
+        seen.add(py * Wc + px); let b = Infinity; for (let dy = 0; dy < PT; dy++) for (let dx = 0; dx < PT; dx++) { const [ix, iy] = nearest(px + dx, py + dy); b = Math.min(b, h[iy * Wc + ix]); } pillars.push({ x: px, y: py, base: b }); };
+      for (const axis of ['x', 'y']) { const runs = [];
+        if (axis === 'x') { for (let y = 0; y < Hc; y++) { let x = 0; while (x < Wc) { if (first[y * Wc + x]) { const s = x; while (x + 1 < Wc && first[y * Wc + x + 1]) x++; runs.push([[s, y], [x, y]]); } x++; } } }
+        else { for (let x = 0; x < Wc; x++) { let y = 0; while (y < Hc) { if (first[y * Wc + x]) { const s = y; while (y + 1 < Hc && first[(y + 1) * Wc + x]) y++; runs.push([[x, s], [x, y]]); } y++; } } }
+        for (const [a, b] of runs) { const n = Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]) + 1; if (n * ps < HYP.PILLAR_MIN_RUN_CELLS) continue;
+          add(a[0], a[1]); add(b[0] - (axis === 'x' ? 1 : 0), b[1] - (axis === 'y' ? 1 : 0)); const m = Math.max(1, Math.ceil(n * ps / HYP.PILLAR_EVERY_CELLS));
+          for (let q = 1; q < m; q++) add(a[0] + (b[0] - a[0]) * q / m, a[1] + (b[1] - a[1]) * q / m); } }
+      for (const g of gates) for (const [gx, gy] of g.tiles) for (const [dx, dy] of [[0, -PT], [0, 1], [-PT, 0], [1, 0]]) add(gx + dx, gy + dy);
+      for (const q of pillars) for (let dx = 0; dx < PT; dx++) for (let dy = 0; dy < PT; dy++) { const x = q.x + dx, y = q.y + dy; if (inb(x, y) && CL[y * Wc + x] === 4) { HT[y * Wc + x] = q.base + HYP.PILLAR_H; CL[y * Wc + x] = 5; } }
+    }
+    let wallTiles = 0, hmax = -Infinity; for (let i = 0; i < N; i++) { if (CL[i] === 4) wallTiles++; if (!Number.isNaN(HT[i]) && HT[i] > hmax) hmax = HT[i]; }
+    // ---------------------------------------------------------------- the tile painter, id buffer only (back to front: rows from the far side, columns left to right; top face, then the front face under it)
+    const OFF = Math.trunc(HYP.HERO_CELLS * CELL + 8 * hmax + 16), Hp = Math.trunc(Math.ceil(DYT * Hc) + OFF + 40), Wp = Math.trunc(Wc * CT);
+    const tid = new Int32Array(Hp * Wp).fill(-1), face = new Uint8Array(Hp * Wp), area = new Int32Array(N);
+    const rowOf = (y, hh) => DYT * y - CELL * hh + OFF;
+    const fillRect = (r0, r1, a, b, id, f) => { for (let r = Math.max(0, r0); r < Math.min(Hp, r1); r++) for (let c = Math.max(0, a); c < Math.min(Wp, b); c++) { tid[r * Wp + c] = id; face[r * Wp + c] = f; } };
+    for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x, hh = HT[i]; if (Number.isNaN(hh)) continue; const c = CL[i];
+      const sx0 = pyRound(x * CT), sx1 = pyRound((x + 1) * CT), r0 = pyRound(rowOf(y, hh)), r1 = pyRound(rowOf(y + 1, hh));
+      fillRect(r0, r1, sx0, sx1, i, 1); area[i] = (r1 - r0) * (sx1 - sx0);
+      let hs = y + 1 < Hc ? HT[i + Wc] : NaN;
+      if (Number.isNaN(hs)) { const drop = c === 4 ? HYP.WALL_H : (c === 5 ? HYP.PILLAR_H : 2.0); hs = c !== 5 ? hh - drop : (!Number.isNaN(BASE[i]) ? BASE[i] : hh - HYP.PILLAR_H); if (c === 4) hs = BASE[i]; }
+      if (hs < hh - 1e-6) fillRect(r1, pyRound(rowOf(y + 1, hs)), sx0, sx1, i, 2); }
+    // ---------------------------------------------------------------- floor visibility: the share of each walkable tile's area that keeps its top face in the final buffer
+    const cnt = new Int32Array(N); for (let p = 0; p < tid.length; p++) if (face[p] === 1 && tid[p] >= 0) cnt[tid[p]]++;
+    const vs = []; for (let i = 0; i < N; i++) if (walk[i] && area[i] > 0) vs.push(cnt[i] / area[i]);
+    const visibility = { tiles: vs.length, mean: vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : 0, below50: vs.filter((v) => v < 0.5).length, below90: vs.filter((v) => v < 0.9).length, fullyHidden: vs.filter((v) => v < 0.01).length };
+    // ---------------------------------------------------------------- the route check (BFS with the climb limit over the heights; needs opts.route = tile indices of the DAC3 route)
+    const bfs = (hh, wk, st) => { const seen = new Uint8Array(N), par = new Int32Array(N).fill(-1), q = [st[1] * Wc + st[0]]; seen[q[0]] = 1;
+      for (let qi = 0; qi < q.length; qi++) { const c = q[qi], x = c % Wc, y = (c / Wc) | 0;
+        for (const [dx, dy] of NB) { const xx = x + dx, yy = y + dy; if (!inb(xx, yy)) continue; const j = yy * Wc + xx; if (wk[j] && !seen[j] && Math.abs(hh[j] - hh[c]) <= CLIMB + 1e-6) { seen[j] = 1; par[j] = c; q.push(j); } } }
+      return { seen, par, count: q.length }; };
+    let routeStretch = null, pauta = null;
+    if (opts.route && opts.route.length) {
+      const idx = []; opts.route.forEach((t, k) => { if (S.roomMap[t] === rid) idx.push(k); });
+      if (idx.length) { let end = 0; while (end + 1 < idx.length && idx[end + 1] === idx[end] + 1) end++;   // the first contiguous stretch of the route inside this room
+        const seg = idx.slice(0, end + 1).map((k) => toC(opts.route[k] % W, (opts.route[k] / W) | 0)), st = seg[0], gl = seg[seg.length - 1];
+        const stretches = idx.reduce((n, k, j) => n + (j === 0 || k !== idx[j - 1] + 1 ? 1 : 0), 0);
+        const climbOk = (hh) => seg.every((p, j) => j === 0 || Math.abs(hh[p[1] * Wc + p[0]] - hh[seg[j - 1][1] * Wc + seg[j - 1][0]]) <= CLIMB + 1e-6);
+        routeStretch = { tiles: seg.length, stretches, validConverted: seg.every(([x, y]) => walkX[y * Wc + x]) && climbOk(hExp), validNative: climbOk(hNative), terraces: [...new Set(seg.map(([x, y]) => ter[y * Wc + x]))].sort((a, b) => a - b) };
+        const r25 = bfs(hExp, walkX, st), rN = bfs(hNative, walkN, st), reg = regC[st[1] * Wc + st[0]], dac = new Uint8Array(N); let dacN = 0;
+        for (let i = 0; i < N; i++) if (walkN[i] && regC[i] === reg) { dac[i] = 1; dacN++; }
+        let only25 = 0, onlyDac = 0, sameN = true; const unreached = [];
+        for (let i = 0; i < N; i++) { if (r25.seen[i] && !dac[i]) only25++; if (dac[i] && !r25.seen[i]) { onlyDac++; if (unreached.length < 20) unreached.push(toMap(i % Wc, (i / Wc) | 0)); } if (!!r25.seen[i] !== !!rN.seen[i]) sameN = false; }
+        const gi = gl[1] * Wc + gl[0]; let route = null; if (r25.seen[gi]) { route = []; for (let c = gi; c >= 0; c = r25.par[c]) route.push([c % Wc, (c / Wc) | 0]); route.reverse(); }
+        pauta = { entry: st, exit: gl, entryMap: toMap(st[0], st[1]), exitMap: toMap(gl[0], gl[1]), reachable: !!r25.seen[gi], routeTiles: route ? route.length : null, route, reach25: r25.count, reachNative: rN.count, dacRegion: dacN,
+          sameSetRegion: only25 === 0 && onlyDac === 0, sameSetNative: sameN, only25, onlyDac, unreached }; } }
+    return { room: rid, ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, wallTiles,
+      paint: { tid, face, area, OFF, Hp, Wp }, visibility, routeStretch, pauta, hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT } };
+  };
+})(window.EVO);

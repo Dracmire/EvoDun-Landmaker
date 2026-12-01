@@ -7,7 +7,7 @@
 **Design draft V0 (2026-11-30). PR 1 = THE SHELL (this branch, `stage5-pr1-shell`): the viewer has a mode 7 "Stage 5", a copy of the Stage (mode 3) as a mode of its own, so the tool can be merged and published and used from the page; the 2.5D pass itself is NOT built. PR 1b (same branch, section 1.1): the panel is cleaned to what applies and works.** What exists of the pass is
 a throwaway mock-up in Python (folder `mock/`), made from the real DAC3 data, that shows the conversion DAC room ->
 2.5D sprite scene -> depth pass on the chain of rooms 27 -> 20 -> 17 -> 6 -> 5. The viewer plan is in section 5;
-steps V1-V5 are not approved to start (decision O1 below is open, and the user judges the mock-up first).
+V1 was approved by the user on 2026-11-30 21:02 ("procede con el plan, esto no puede afectar los otros viewer, solo el viewer Stage 5") and is built (section 1.2); V2-V5 are not approved to start.
 
 **What the shell is (PR 1, user's request 2026-11-30: "copy that viewer", keep what the previous viewers keep).** `src/modes.js` has a row `stage5` (number 7, group main) with the example `chain_27_20_17_6_5` (the Stage's `dac_stage` with the room set 27, 20, 17, 6, 5, no declared objects or volumes); `E.modes.isStage(id)` says which modes run the Stage machinery of `src/ui.js`
 (the 29 `st.modeId === 'stage'` checks became `isStageMode()`; modes 1-4 and 6 are byte-identical: the 21-state canvas hash table `tools/ui/m2_hashes.js` is identical against `origin/main`). Cameras, techniques and the default camera (Cam 6) are the Stage's; manifest `viewer.mode: "stage5"` is accepted. **Which controls the panel offers is decided in PR 1b (section 1.1); PR 1 offered too many (it kept the HD2D walls and composition switches of mode 3).**
@@ -34,6 +34,21 @@ Mechanism: the registry row has a new optional list `drop: [ids]` that `plan()` 
 
 Branch of the research: `docs/25d-vessel-pp3`. This folder is documentation only; per CLAUDE.md, a concept that changes
 changes in `docs/concepts/` first (see section 9, "Concept changes pending").
+
+### 1.2 V1 "Escena" as built (branch `stage5-v1-escena`; user's rule: it cannot affect the other viewers)
+
+**What it is.** `src/s5/ns.js` + `src/s5/scene.js`: the geometry of the 2.5D pass for ONE room of a DAC3 window, a port of stages A-D of `mock/gen25d_chain.py`: `E.s5.scene.build(S, roomId, { terH, ps = 2, route })` reads the output of `E.s3.shape` (S.fine, block, void, nowalk, roomMap, region, levelH, stairs) and returns NEW arrays; it writes nothing into S and calls nothing of the DAC chain. It returns the crop turned 180 degrees (yaw 180, margin 4 tiles, outside the map = blocked), the terraces from `levelH`, the gates, the connectors
+(w(D) x run(D), local vessel growth only over blocked / non-walkable tiles of the same room), the heights (native and with the ramp), the surface (floor / connector / wall or rail / doorway / pillar classes with their heights), the pillars by rule, the tile-painter ID buffer (no colour) and the numbers of the gate: floor visibility (mean, below 50 %, below 90 %, fully hidden), the DAC route stretch and the pauta check (BFS with the climb limit over the converted heights against the DAC region).
+Every constant of the mock is one named value in `E.s5.scene.HYP` (all of them PROVISIONAL, section 5.3).
+
+**Gate (met).** `node tools/test_scene25d.js` (91 checks, 1.4 s): for the five rooms 27, 20, 17, 6, 5, at PS 2 AND PS 1, the walkable tiles, pillar count, wall tiles, floor visibility, route stretch, pauta check, connectors and gates are EXACTLY those of `mock/golden/report_room<id>_ps<PS>.json` (room 17 at PS 2: 28 pillars, 47 wall tiles, 64 of 319 floor tiles fully hidden = 20.1 %, valid route of 16 tiles, reach 302 = the native 302). Also checked: S is not modified (hash before / after), the build is deterministic, loading `src/s5` adds only `s5` to `window.EVO`, and `E.s5` THROWS if a name of the original DAC chain is read through it.
+Five mutations make the test fail (pillar spacing 12 -> 8 cells, the tie rule of the nearest floor tile, the rail look-up rows, the connector centre, the wall height); the SNES numbers 5.81 / 7.77 / 3 are pinned by a check of their own because the visibility does not depend on the wall height.
+
+**One decision of the port, to know.** The wall base and the pillar base take the height of the nearest walkable tile; on a tie of distance the Python mock inherited the tie-break of scipy's `distance_transform_edt`. Measured on the 10 masks (5 rooms x 2 scales): 235 tied ring tiles, 235 resolved by "smallest x, then smallest y" (0 exceptions), so that is the rule in JS. Any nearest tile is equally valid for the look; the rule exists to make the numbers identical.
+
+**What the viewer shows (nothing drawn yet).** Only in mode 7, the info line adds `2.5D scene, room N: P pillars, W wall tiles, C connectors, H of T floor tiles hidden (x %)` for the hero's room (cached per shape and room, `scene25Text` in `src/ui.js`). `tools/ui/test_stage5_scene_ui.js` checks that the live page gives the golden numbers for the five rooms and that modes 3 and 1 show no such text. The camera Cam 9 and the painter that draw the scene are V2.
+
+**What it does not touch.** `E.shape` / `E.rooms` / `E.roomTypes` / `E.pocket` and the clone `src/s3/` (read only), `render.js`, `tech.js`, the cameras 1-8, the controls table and the modes table. The only shared files edited are `tools/build.py` (two entries of MODULES, after `modes`), `src/ui.js` (the readout, inside `stageText`, guarded by `st.modeId === 'stage5'`), the generated `index.html` / `dist/viewer.html`, and `tools/test_dist_modules.js` (it now also scans `src/s5`).
 
 ## 2. Goal
 
@@ -207,12 +222,12 @@ first when the user approves this draft.
 Made for ONE camera: orthographic, about 71 degrees, yaw 180 for the chain, 16 px per tile (D6). Tried: none other (the mock has no camera selector).
 Cam 1-8 are not offered (a different projection would break the sprite measures). Proposed: a new row of the bank (Cam 9, provisional name), `viewer.camera` in the manifest, hero tracking as the Stage hero.
 
-## Viewer plan (PR 1 done, V0-V5 not approved to start)
+## Viewer plan (PR 1 and V1 done, V2-V5 not approved to start)
 
 | Step | Content | Gate |
 |---|---|---|
 | V0 | this document: contract, PROV table, concepts updated (after approval) | the user approves D5-D7 and O1 |
-| V1 | `src/s5/` clone of the `src/s3/` pattern: crop, yaw 180, terrace from `levelH`, heights `KSC = TER_JUMP / 4`, connectors w(D) / run(D) with local growth, walls and pillars rule | the golden numbers of `mock/golden/` (room 17: 28 pillars, 47 walls, hidden 20.1 %, valid route) |
+| V1 | `src/s5/` clone of the `src/s3/` pattern: crop, yaw 180, terrace from `levelH`, heights `KSC = TER_JUMP / 4`, connectors w(D) / run(D) with local growth, walls and pillars rule | the golden numbers of `mock/golden/` (room 17: 28 pillars, 47 walls, hidden 20.1 %, valid route) **DONE (section 1.2)** |
 | V2 | camera row (Cam 9, orthographic 71 degrees) and a 16 px tile painter | Cam 1-8 golden hash unchanged |
 | V3 | depth pass A1 in JS, time-sliced | a full frame of room 6 under about 1 s, or fall back to baked (O1) |
 | PR 1 | DONE in this branch: the shell. `src/modes.js` row (internal 7, name "Stage 5") as a copy of the Stage, example `chain_27_20_17_6_5`, `isStage` | `tools/test_modes.js`, `tools/ui/test_modes_ui.js`, the hash table of modes 1-4 identical, `regress --sample 1/4` |
