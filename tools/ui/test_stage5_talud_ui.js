@@ -9,6 +9,7 @@
    (7) V7.1: the checkbox "Continuous wall under the pillars" (ON by default; Off = the V7 scene; { taludOverlap: false } only when off) and the slider "Talud: walls" (0 .. 2, 1 by default = 2 px a side; { taludWall } only when not 1): scene flags, pixels, manifest round trip, a manifest saved before V7.1, the requirement s5TaludOn, the reset on entering the mode and no other mode offering them.
    (9) V7.3: the checkbox "Stair treads" (ON by default, needs the relief; Off = the V7.2 scene; { treads: false } only when off): scene flag, pixels, manifest round trip, a manifest saved before V7.3, the requirement, the reset on mode entry, other modes.
    (10) V7.3b: the checkbox "Stair rails" (ON by default, needs the relief; Off = the V7.3a scene; { rails: false } only when off), independent of the treads: same list of checks as (9).
+   (11) V7.4: the sliders "Talud: floor steps" (0-2, 1), "Stair rails: width" (2-5, 3) and "Stair treads per tile" (1-5, 3): scene values, pixels, manifest (only when not the default), a manifest saved before V7.4, requirements, reset on mode entry, other modes.
      NODE_PATH=$(npm root -g) node tools/ui/test_stage5_talud_ui.js */
 const { open } = require('./common');
 let pass = 0, fail = 0;
@@ -155,6 +156,39 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   await setCheck('#t-s5Rails', false); await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle(); rc = await rlc();
   ok('entering the mode again resets the rails checkbox to ON (control and state)', rc.on === true && rc.st === true, rc);
   for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); const a1 = await rlc(); ok(`mode "${m}" does not offer the stair-rails checkbox`, a1 === null || a1.vis === false, a1); }
+  // (11) V7.4: one slider per group of the 2.5D scene (floor steps, rails, treads), each at the current look by default, each written to the manifest only when it is not the default
+  const slv = (id) => ev((id) => { const i = document.querySelector('#s-' + id), o = document.querySelector('#o-' + id); return i ? { v: +i.value, out: o && o.textContent, dis: i.disabled, vis: !i.closest('label').hidden && !i.closest('.mh') } : null; }, id);
+  const stv = () => ev(() => { const s = window.__evo.st; return { k: s.s5t.subK, w: s.s5r.railW, n: s.s5r.treadsN }; });
+  const scv = () => ev(() => { const e = window.__evo, sc = e.scene25Get(e.s5Room()); return sc && !sc.error ? { lean: sc.hyp && sc.hyp.LEAN_SUB, railW: sc.hyp && sc.hyp.RAIL_W, n: sc.treadsN } : sc; });
+  await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle();
+  await ev(() => { const e = window.__evo, S = e.S(), c = window.EVO.stage.roomCentre(S, 17); e.st.stageIdx = e.st.stageRooms.indexOf(17); e.st.follow = true; e.st.hero = { x: S.ox + c.x, y: S.oy + c.y }; e.redraw(); }); await idle(); await idle();
+  const hZ0 = await hashCanvas(); let sK = await slv('s5TaludSubK'), sW = await slv('s5RailW'), sN = await slv('s5TreadsN'), sc4 = await scv(); b = await vb();
+  ok('V7.4 defaults: the three sliders exist, are enabled at 1 / 3 / 3 with their readout, the scene is the V7.3 look (lean 2 px, rail 3 px, 3 treads) and nothing is written to the manifest',
+    sK && sW && sN && sK.v === 1 && sW.v === 3 && sN.v === 3 && sK.out === '1' && sW.out === '3' && sN.out === '3' && !sK.dis && !sW.dis && !sN.dis && sK.vis && sW.vis && sN.vis && sc4.lean === 2 && sc4.railW === 3 && sc4.n === 3 && !('stage5' in b), { sK, sW, sN, sc4, b: b.stage5 });
+  await setSlider('#s-s5RailW', 5); sc4 = await scv(); const hZ1 = await hashCanvas(); b = await vb();
+  ok('rail width 5: the scene says 5, another picture and { railW: 5 } is the only key written', sc4.railW === 5 && hZ1 !== hZ0 && JSON.stringify(b.stage5) === '{"railW":5}', { sc4, hZ0, hZ1, b: b.stage5 });
+  await setSlider('#s-s5RailW', 3); const hZ2 = await hashCanvas(); b = await vb(); ok('rail width back to 3: the same pixels as the default and no stage5 key', hZ2 === hZ0 && !('stage5' in b), { hZ0, hZ2, b: b.stage5 });
+  await setSlider('#s-s5TreadsN', 5); sc4 = await scv(); const hZ3 = await hashCanvas(); b = await vb();
+  ok('treads per tile 5: the scene says 5, another picture and { treadsN: 5 } is the only key written', sc4.n === 5 && hZ3 !== hZ0 && JSON.stringify(b.stage5) === '{"treadsN":5}', { sc4, hZ3, b: b.stage5 });
+  await setSlider('#s-s5TreadsN', 3); const hZ4 = await hashCanvas(); ok('treads per tile back to 3: the same pixels as the default', hZ4 === hZ0, { hZ0, hZ4 });
+  await setSlider('#s-s5TaludSubK', 2); sc4 = await scv(); const hZ5 = await hashCanvas(); b = await vb();
+  ok('floor-step lean 2: the scene says 4 px, another picture and { taludSubK: 2 } is the only key written', sc4.lean === 4 && hZ5 !== hZ0 && JSON.stringify(b.stage5) === '{"taludSubK":2}', { sc4, hZ5, b: b.stage5 });
+  await setSlider('#s-s5TaludSubK', 0); sc4 = await scv(); const hZ6 = await hashCanvas(); ok('floor-step lean 0: no lean (LEAN_SUB 0) and another picture than the default and than 2', sc4.lean === 0 && hZ6 !== hZ0 && hZ6 !== hZ5, { sc4, hZ0, hZ5, hZ6 });
+  await setSlider('#s-s5TaludSubK', 1); const hZ7 = await hashCanvas(); b = await vb(); ok('floor-step lean back to 1: the same pixels as the default and no stage5 key', hZ7 === hZ0 && !('stage5' in b), { hZ0, hZ7, b: b.stage5 });
+  const blk = { mode: 'stage5', camera: 's5', stage5: { railW: 5, treadsN: 2, taludSubK: 0.5 } };
+  await ev((v) => { window.__evo.applyViewerBlock(v); window.__evo.redraw(); }, blk); await idle(); await idle(); sK = await slv('s5TaludSubK'); sW = await slv('s5RailW'); sN = await slv('s5TreadsN'); let ss = await stv();
+  ok('applying a block restores the three sliders (control, readout and state)', sK.v === 0.5 && sK.out === '0.5' && sW.v === 5 && sW.out === '5' && sN.v === 2 && sN.out === '2' && ss.k === 0.5 && ss.w === 5 && ss.n === 2, { sK, sW, sN, ss });
+  await ev((v) => { const o = Object.assign({}, v); delete o.stage5; window.__evo.applyViewerBlock(o); window.__evo.redraw(); }, blk); await idle(); await idle(); sK = await slv('s5TaludSubK'); sW = await slv('s5RailW'); sN = await slv('s5TreadsN'); ss = await stv(); const hZ8 = await hashCanvas();
+  ok('a block without stage5 applies the defaults (a manifest saved before V7.4) and the default pixels', sK.v === 1 && sW.v === 3 && sN.v === 3 && ss.k === 1 && ss.w === 3 && ss.n === 3 && hZ8 === hZ0, { sK, sW, sN, ss, hZ0, hZ8 });
+  await setCheck('#t-s5Treads', false); sN = await slv('s5TreadsN'); await setCheck('#t-s5Treads', true);
+  await setCheck('#t-s5Rails', false); sW = await slv('s5RailW'); await setCheck('#t-s5Rails', true);
+  await setCheck('#t-s5TaludSub', false); sK = await slv('s5TaludSubK'); const sKt = sK; await setCheck('#t-s5TaludSub', true);
+  await setCheck('#t-s5Talud', false); const sK2 = await slv('s5TaludSubK'); await setCheck('#t-s5Talud', true); const sK3 = await slv('s5TaludSubK');
+  ok('each slider is disabled while its own switch is off (treads, rails, floor steps; the floor-step one also with the talud off) and enabled again after', sN.dis === true && sW.dis === true && sKt.dis === true && sK2.dis === true && sK3.dis === false, { sN, sW, sKt, sK2, sK3 });
+  await setSlider('#s-s5RailW', 4); await setSlider('#s-s5TreadsN', 2); await setSlider('#s-s5TaludSubK', 1.5);
+  await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle(); sK = await slv('s5TaludSubK'); sW = await slv('s5RailW'); sN = await slv('s5TreadsN'); ss = await stv();
+  ok('entering the mode again resets the three sliders to 1 / 3 / 3 (control, readout and state)', sK.v === 1 && sK.out === '1' && sW.v === 3 && sW.out === '3' && sN.v === 3 && sN.out === '3' && ss.k === 1 && ss.w === 3 && ss.n === 3, { sK, sW, sN, ss });
+  for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); const a1 = await slv('s5TaludSubK'), a2 = await slv('s5RailW'), a3 = await slv('s5TreadsN'); ok(`mode "${m}" does not offer the V7.4 sliders`, [a1, a2, a3].every((x) => x === null || x.vis === false), { a1, a2, a3 }); }
   ok('no page error', a.errs.length === 0, a.errs.slice(0, 3));
   console.log(`\n${pass} passed, ${fail} failed`); await a.browser.close(); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -45,5 +45,10 @@ for (const bad of ['yes', 1, 0, null, []]) { const m = err({ stage5: { treads: b
 for (const g of [{ rails: false }, { rails: true }, { relief: false, rails: false }, { rails: false, treads: false, depth: true }])
   ok(`stage5 ${JSON.stringify(g)}: rails is optional and survives a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
 for (const bad of ['yes', 1, 0, null, []]) { const m = err({ stage5: { rails: bad } }); ok(`stage5 rails = ${JSON.stringify(bad)} is rejected naming stage5.rails`, /viewer\.stage5\.rails/.test(m), m); }
+// V7.4 SLIDERS PER GROUP: railW (whole 2..5, default 3), treadsN (whole 1..5, default 3), taludSubK (number 0..2, default 1); the viewer writes each only when it is not the default
+for (const g of [{ railW: 2 }, { railW: 5 }, { treadsN: 1 }, { treadsN: 5 }, { taludSubK: 0 }, { taludSubK: 2 }, { taludSubK: 0.5 }, { railW: 4, treadsN: 2, taludSubK: 1.5, rails: false }])
+  ok(`stage5 ${JSON.stringify(g)}: the V7.4 sliders are optional and survive a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
+for (const [k, list] of [['railW', [1, 6, 2.5, '3', null, true, NaN, []]], ['treadsN', [0, 6, 1.5, '3', null, false, NaN, []]], ['taludSubK', [-0.1, 2.1, '1', null, true, NaN, []]]])
+  for (const bad of list) { const m = err({ stage5: { [k]: bad } }); ok(`stage5 ${k} = ${JSON.stringify(bad)} is rejected naming stage5.${k}`, new RegExp('viewer\\.stage5\\.' + k).test(m), m); }
 for (const bad of [3, 'on', true, [], null]) { const m = err({ stage5: bad }); ok(`stage5 = ${JSON.stringify(bad)} is rejected (it must be an object)`, /viewer\.stage5/.test(m), m); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

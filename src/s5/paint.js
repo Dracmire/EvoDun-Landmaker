@@ -59,7 +59,7 @@
         if (f === 1) faceTop++; else faceFront++;
         const row = (p / Wp) | 0, hs = HT[i + Wc], d = hs - hh, yw = ((row - OFF) + CELL * hh - CELL * d * y) / (DYT - CELL * d), hw = hh + d * (yw - y);   // NOT clamped to the tile: the edges of the tiles are rounded to whole rows, and the whole stair is ONE line, so a pixel one row past its tile still lies on it
         let k = (1 + RELIEF.GRAD * (0.5 - Math.max(0, Math.min(1, (yw - rr0[i]) / (rr1[i] + 1 - rr0[i]))))) * (1 + RELIEF.BAND * (((y - rr0[i]) & 1) ? -1 : 1)); const r = pal[0];
-        if (treads) { const u = (yw - rr0[i]) * TREAD.PER_TILE, f = u - Math.floor(u); if (f >= 1 - TREAD.RISER_W) k *= 1 - TREAD.RISER; else if (f >= 1 - TREAD.RISER_W - TREAD.LIP_W) k *= 1 + TREAD.LIP; }   // V7.3
+        if (treads) { const u = (yw - rr0[i]) * (sc.treadsN || TREAD.PER_TILE), f = u - Math.floor(u); if (f >= 1 - TREAD.RISER_W) k *= 1 - TREAD.RISER; else if (f >= 1 - TREAD.RISER_W - TREAD.LIP_W) k *= 1 + TREAD.LIP; }   // V7.3
         rgb[p * 3] = Math.min(r[0] * k, 255); rgb[p * 3 + 1] = Math.min(r[1] * k, 255); rgb[p * 3 + 2] = Math.min(r[2] * k, 255);
         Z[p] = -yw * ps * COS71 - hw * SIN71 * zg; sloped[p] = 1; gsl[p] = -d / ps; continue; }
       if (f === 1) {

@@ -195,5 +195,15 @@
     const o = (x) => E.s5.scene.build(S, id, { terH, ps: 2, route, talud: true, taludOverlap: true, taludSub: true, ...x }), d = o({}), w0 = o({ taludWall: 0 }), tag = `room ${id}`, latFloor = (sc) => Array.from(sc.paint.area).filter((a, i) => (sc.CL[i] === 1 || sc.CL[i] === 2) && a > 0).reduce((m, a) => m + a, 0), nLean = (sc) => sc.paint.face.reduce((m, f, p) => m + (f === 3 && (sc.CL[sc.paint.tid[p]] === 1 || sc.CL[sc.paint.tid[p]] === 2) ? 1 : 0), 0);   // the floor area of the tiles (what the lean insets) does not depend on what is drawn in front of them
     ok(`${tag}: the walls slider (taludWall 0) does not touch the floor steps (same floor area, same lean, lateral floor pixels present in both)`, latFloor(w0) === latFloor(d) && w0.hyp.LEAN_SUB === d.hyp.LEAN_SUB && nLean(w0) > 0 && nLean(d) > 0 && latFloor(d) < latFloor(E.s5.scene.build(S, id, { terH, ps: 2, route, talud: true, taludOverlap: true })), { w0: latFloor(w0), d: latFloor(d) });
     ok(`${tag}: taludSub + overlap + pillar base: the three options compose (no throw, more lateral pixels than without taludSub)`, o({ taludPillar: 0.5 }).paint.face.filter((f) => f === 3).length > E.s5.scene.build(S, id, { terH, ps: 2, route, talud: true, taludOverlap: true }).paint.face.filter((f) => f === 3).length); }
+  // V7.4: the lean of the floor steps has its own slider, opts.taludSubK (0 .. 2, default 1 = 2 px; the same unit as the walls slider)
+  for (const id of [27, 20, 17, 6, 5]) {
+    const o = (x) => E.s5.scene.build(S, id, { terH, ps: 2, route, relief: true, talud: true, taludOverlap: true, taludSub: true, ...x }), d = o({}), k1 = o({ taludSubK: 1 }), k0 = o({ taludSubK: 0 }), k2 = o({ taludSubK: 2 }), off = o({ taludSub: false }), tag = `room ${id} (taludSubK)`;
+    const sameBuf = (a, b) => a.paint.tid.every((v, i) => v === b.paint.tid[i]) && a.paint.face.every((v, i) => v === b.paint.face[i]);
+    ok(`${tag}: absent = 1 (the V7.2 default, 2 px) byte for byte`, d.hyp.LEAN_SUB === 2 && k1.hyp.LEAN_SUB === 2 && sameBuf(d, k1));
+    ok(`${tag}: 0 = no lean at all (the picture of taludSub off, no LEAN_SUB)`, k0.hyp.LEAN_SUB === 0 && sameBuf(k0, off));
+    ok(`${tag}: 2 = 4 px a side, another picture when the room has floor steps, no hole opens (every pixel painted at 1 is painted at 2) and the topology is the same`,
+      k2.hyp.LEAN_SUB === 4 && k2.paint.tid.every((t, i) => !(d.paint.tid[i] >= 0) || t >= 0) && (sameBuf(k2, d) === (d.paint.face.filter((f) => f === 3).length === off.paint.face.filter((f) => f === 3).length)) && Array.from(k2.CL).every((v, i) => v === d.CL[i]) && k2.HT.every((v, i) => Object.is(v, d.HT[i])));
+    ok(`${tag}: out of range is clamped (5 = 2, -1 = 0, NaN = 1)`, o({ taludSubK: 5 }).hyp.LEAN_SUB === 4 && o({ taludSubK: -1 }).hyp.LEAN_SUB === 0 && o({ taludSubK: NaN }).hyp.LEAN_SUB === 2);
+  }
   fx.done();
 })();

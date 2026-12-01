@@ -42,6 +42,15 @@
         const okStep = (a === 1 && b === 0) || (a === 0 && b === 2) || (a === 2 && b === 1) || (a === 1 && b === 2); if (!okStep) bad++; if (a !== 2 && b === 2) riserRuns++; } }
     ok(`${tag}: along the stair (far to near) the order is tread -> lip -> riser (never a riser straight into a lip, never a lip into a tread)`, cols > 0 && bad === 0 && riserRuns > 0, { cols, bad, runs, riserRuns });
   }
+  // V7.4: the number of treads per tile row is a parameter (treadsN, 1 .. 5, default 3)
+  { const id = 17, base = B(id, {}), fb = E.s5.paint.flat(base), { Wp, Hp } = base.paint;
+    const risers = (n) => { const sc = B(id, { treads: true, ...(n === undefined ? {} : { treadsN: n }) }), ft = E.s5.paint.flat(sc); let best = 0;
+      for (let c = 0; c < Wp; c++) { let runs = 0, prev = false, len = 0; for (let r = 0; r < Hp; r++) { const p = r * Wp + c; if (!fb.sloped[p]) { prev = false; continue; } len++; const q = fb.rgb[p * 3] > 0 ? ft.rgb[p * 3] / fb.rgb[p * 3] : 1, ris = q < 1 - TR.RISER / 2; if (ris && !prev) runs++; prev = ris; } if (len > 40) best = Math.max(best, runs); }
+      return { sc, runs: best }; };
+    const r1 = risers(1), r3 = risers(3), r5 = risers(5), rd = risers();
+    ok('treadsN: the scene reports it (default 3) and the treads per stair follow it (1, 3, 5 give about 1 : 3 : 5 risers on the same column)', rd.sc.treadsN === 3 && r1.sc.treadsN === 1 && r5.sc.treadsN === 5 && r3.runs / r1.runs > 2.2 && r3.runs / r1.runs < 3.8 && r5.runs / r3.runs > 1.3 && r5.runs / r3.runs < 2.0, { r1: r1.runs, r3: r3.runs, r5: r5.runs });
+    const rgbD = E.s5.paint.flat(rd.sc).rgb, rgb3 = E.s5.paint.flat(r3.sc).rgb;
+    ok('treadsN: absent = 3 byte for byte, and out of range is clamped (0 = 1, 9 = 5, NaN = 3)', same(Array.from(rgbD), Array.from(rgb3)) && B(id, { treads: true, treadsN: 0 }).treadsN === 1 && B(id, { treads: true, treadsN: 9 }).treadsN === 5 && B(id, { treads: true, treadsN: NaN }).treadsN === 3); }
   ok('at least one of the five rooms has a stair to tint', roomsWithStairs > 0, { roomsWithStairs });
   fx.done();
 })();

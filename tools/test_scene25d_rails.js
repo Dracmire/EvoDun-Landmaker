@@ -70,6 +70,15 @@
     // the rail pixels do not count as floor top in the visibility of the stair (a count above the area would be > 1)
     ok(`${tag}: the visibility share of every tile stays within 0..1`, (() => { const cnt = new Int32Array(Wc * Hc); for (let p = 0; p < tid.length; p++) if (face[p] === 1 && tid[p] >= 0 && !rail[p]) cnt[tid[p]]++; for (let i = 0; i < Wc * Hc; i++) if (rl.walk[i] && rl.paint.area[i] > 0 && cnt[i] > rl.paint.area[i]) return false; return true; })());
   }
+  // V7.4: the width of the top strip is a parameter (railW, px, 2 .. 5, default 3)
+  for (const id of [20, 17, 6]) {
+    const counts = {};
+    for (const w of [2, 3, 5]) { const sc = B(id, { rails: true, railW: w }), { tid, Wp } = sc.paint, rk = sc.paint.rail || new Uint8Array(tid.length), CT = 8 * sc.ps, drop = dropSet(sc); let n1 = 0, bad = 0;
+      for (let p = 0; p < rk.length; p++) { if (rk[p] !== 1) continue; n1++; const i = tid[p], x = i % sc.Wc, c = p % Wp, sx0 = pyRound(x * CT), sx1 = pyRound((x + 1) * CT); if (!((c >= sx0 && c < sx0 + w) || (c >= sx1 - w && c < sx1))) bad++; }
+      counts[w] = n1; ok(`room ${id} (railW ${w}): the scene reports it and every top pixel is in the outer ${w} columns of its tile`, sc.hyp.RAIL_W === w && n1 > 0 && bad === 0, { w: sc.hyp.RAIL_W, n1, bad }); }
+    ok(`room ${id} (railW): the rail grows with the width (5 px carries about 5 / 2 of the 2 px one) and absent = 3 byte for byte`, counts[5] / counts[2] > 2.0 && counts[5] / counts[2] < 3.0 && counts[3] === Array.from(B(id, { rails: true }).paint.rail).filter((k) => k === 1).length && B(id, { rails: true }).hyp.RAIL_W === 3, counts);
+    ok(`room ${id} (railW): out of range is clamped (1 = 2, 9 = 5, NaN = 3)`, B(id, { rails: true, railW: 1 }).hyp.RAIL_W === 2 && B(id, { rails: true, railW: 9 }).hyp.RAIL_W === 5 && B(id, { rails: true, railW: NaN }).hyp.RAIL_W === 3);
+  }
   ok('at least one of the five rooms has a stair to rail', roomsWithStairs > 0, { roomsWithStairs });
   fx.done();
 })();

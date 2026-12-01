@@ -58,7 +58,8 @@
     const WALLK = typeof opts.taludWall === 'number' && Number.isFinite(opts.taludWall) ? Math.min(2, Math.max(0, opts.taludWall)) : SC.TALUD.WALL;   // the lean of the walls in the talud unit (the page's "Talud: walls" slider, 0 .. 2); a non-number is ignored
     const LEAN = talud && WALLK > 0 ? Math.max(1, Math.round(WALLK * SC.TALUD.UNIT_CELLS * HYP.CELL)) : 0;   // px of inset of a leaning wall top, per lateral side (0 = plain boxes)
     const sub = talud && opts.taludSub === true;   // V7.2: the lean of the floor steps (opt-in at module level: absent = the V7.1 build byte for byte)
-    const LEAN_SUB = sub ? Math.max(1, Math.round(SC.TALUD.SUB_UNIT * SC.TALUD.UNIT_CELLS * HYP.CELL)) : 0;
+    const SUBK = typeof opts.taludSubK === 'number' && Number.isFinite(opts.taludSubK) ? Math.min(2, Math.max(0, opts.taludSubK)) : 1;   // V7.4: the slider of the floor-step lean in the walls' unit (1 = 2 px a side = the V7.2 default, 0 = none, 2 = 4 px)
+    const LEAN_SUB = sub && SUBK > 0 ? Math.max(1, Math.round(SC.TALUD.SUB_UNIT * SUBK * SC.TALUD.UNIT_CELLS * HYP.CELL)) : 0;
     const overlap = talud && opts.taludOverlap === true;   // V7.1: the wall under every talud pillar is drawn too (opt-in at module level: absent = the V7 build byte for byte)
     const relief = opts.relief === true;           // V6: the relief option (README 1.7); absent / false = the mock byte for byte
     const rails = relief && opts.rails === true;   // V7.3b: the stair rails (opt-in at module level, they need the relief: absent = the V7.3a build byte for byte)
@@ -186,7 +187,8 @@
     const dropT = rails ? new Uint8Array(N) : null;
     if (rails) for (const e of exp) if (e.fits) for (const [x, y] of e.footprint) { const i = y * Wc + x;
       if (CL[i] === 3 && y + 1 < Hc && !Number.isNaN(HT[i]) && !Number.isNaN(HT[i + Wc]) && CL[i + Wc] >= 1 && CL[i + Wc] <= 3 && HT[i] - HT[i + Wc] > 1e-6) dropT[i] = 1; }
-    const paintRail = (i, x, y, hh, hs, sx0, sx1) => { const W = SC.RAILS.W_PX, LP = talud ? SC.RAILS.LEAN_PX : 0, RH = HYP.RAIL_H;
+    const RW = typeof opts.railW === 'number' && Number.isFinite(opts.railW) ? Math.min(5, Math.max(2, Math.round(opts.railW))) : SC.RAILS.W_PX;   // V7.4: the width of the top strip of the rails, px (2 .. 5, default 3)
+    const paintRail = (i, x, y, hh, hs, sx0, sx1) => { const W = RW, LP = talud ? SC.RAILS.LEAN_PX : 0, RH = HYP.RAIL_H;
       const flank = (j) => !Number.isNaN(HT[j]) && !dropT[j] && CL[j] >= 1 && CL[j] <= 3, left = x > 0 && flank(i - 1), right = x < Wc - 1 && flank(i + 1);
       const rt0 = pyRound(rowOf(y, hh + RH)), rt1 = pyRound(rowOf(y + 1, hs + RH)), rEnd = pyRound(rowOf(y + 1, hs)), south = !dropT[i + Wc];   // the top strip follows the slope RAIL_H cells higher; the last (near) tile of the stair closes it with an end face down to the slope
       const draw = (c0, c1, l0, l1) => { rv = 1; fillRect(rt0, rt1, c0, c1, i, 1); if (south) { rv = 2; fillRect(rt1, rEnd, c0, c1, i, 2); } if (LP) { rv = 3; fillRect(rt0, south ? rEnd : rt1, l0, l1, i, 3); } rv = 0; };
@@ -246,6 +248,6 @@
         pauta = { entry: st, exit: gl, entryMap: toMap(st[0], st[1]), exitMap: toMap(gl[0], gl[1]), reachable: !!r25.seen[gi], routeTiles: route ? route.length : null, route, reach25: r25.count, reachNative: rN.count, dacRegion: dacN,
           sameSetRegion: only25 === 0 && onlyDac === 0, sameSetNative: sameN, only25, onlyDac, unreached }; } }
     return { room: rid, ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, wallTiles,
-      paint: { tid, face, area, OFF, Hp, Wp, ...(under ? { under } : {}), ...(sideH ? { sideH } : {}), ...(railM ? { rail: railM } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, ...(relief && opts.treads === true ? { treads: true } : {}), ...(rails ? { rails: true } : {}), hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}), ...(sub ? { LEAN_SUB } : {}) }, ...(talud ? { talud: true } : {}) };
+      paint: { tid, face, area, OFF, Hp, Wp, ...(under ? { under } : {}), ...(sideH ? { sideH } : {}), ...(railM ? { rail: railM } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, ...(relief && opts.treads === true ? { treads: true, treadsN: typeof opts.treadsN === 'number' && Number.isFinite(opts.treadsN) ? Math.min(5, Math.max(1, Math.round(opts.treadsN))) : 3 } : {}), ...(rails ? { rails: true } : {}), hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}), ...(sub ? { LEAN_SUB } : {}), ...(rails ? { RAIL_W: RW } : {}) }, ...(talud ? { talud: true } : {}) };
   };
 })(window.EVO);
