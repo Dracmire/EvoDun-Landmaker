@@ -18,6 +18,9 @@
   const BG = PNT.BG = [26, 22, 38];          // the background of the mock (BGC)
   const CHECKER = [0.94, 0.06], TERRACE_STEP = 0.06, FRONT_TOP = 0.92, FRONT_FOOT = 0.30, PAD = 10;
   const SIN71 = Math.sin(71 * Math.PI / 180), COS71 = Math.cos(71 * Math.PI / 180);
+  /* V6 RELIEF (the scene was built with opts.relief, README 1.7; off = the mock byte for byte): the connector is ONE sloped surface. PROV: GRAD = the tone spread from the high end (+GRAD/2) to the low end (-GRAD/2) of the slope,
+     BAND = the amplitude of the light / dark tread of every tile row (the rows are the same in every column, so the bands line up across the stair). */
+  const RELIEF = PNT.RELIEF = { GRAD: 0.20, BAND: 0.05, TERR: 0.15 };   // TERR (PROV): the tone step per terrace of the floors, from ONE palette (PAL[2]) x (1 + TERR (ter - 2)): the mock gave 15 % between terrace 1 and 2 (two palettes) but only 6 % from the third one, so two high floors read as one height
   const cache = new WeakMap(); // scene -> { flat, frame, cv } (the scene object is the key: a new scene is a new entry)
 
   /* The flat paint of a scene: float colour (R, G, B per pixel), Z, the face (0 none / 1 top / 2 front), the class and the tile of every pixel of the buffer. */
@@ -25,27 +28,39 @@
     const { tid, face, OFF, Hp, Wp } = sc.paint, { Wc, Hc, HT, CL, BASE, ter, ps } = sc, { DYT } = sc.hyp, H = E.scene.HYP, CELL = H.CELL, n = Hp * Wp;
     const rgb = new Float32Array(n * 3), Z = new Float32Array(n).fill(Infinity), cls = new Uint8Array(n);
     let painted = 0, faceTop = 0, faceFront = 0;
+    const zg = sc.zGain || 1;   // V6: the gain on the height term of Z (1 = the mock)
+    // V6: the tiles of a stair that DROP onto the next tile (their top and their front are ONE sloped surface), with the first / last row of their stair
+    const relief = sc.relief === true, N = Wc * Hc, rr0 = relief ? new Int32Array(N).fill(-1) : null, rr1 = relief ? new Int32Array(N) : null, sloped = relief ? new Uint8Array(n) : null, gsl = relief ? new Float32Array(n) : null;
+    if (relief) for (const e of sc.connectors) if (e.fits) for (const [x, y] of e.footprint) { const i = y * Wc + x;
+      if (CL[i] === 3 && y + 1 < Hc && !Number.isNaN(HT[i]) && !Number.isNaN(HT[i + Wc]) && CL[i + Wc] >= 1 && CL[i + Wc] <= 3 && HT[i] - HT[i + Wc] > 1e-6) { rr0[i] = e.rows[0]; rr1[i] = e.rows[1]; } }
     // the height of the face below a tile (the mock's `hs`): the tile in front of it, or, at the edge of the scene, a drop of its own class
     const below = (x, y, i) => { let hs = y + 1 < Hc ? HT[i + Wc] : NaN, c = CL[i], hh = HT[i];
       if (Number.isNaN(hs)) { const drop = c === 4 ? H.WALL_H : (c === 5 ? H.PILLAR_H : 2.0); hs = c !== 5 ? hh - drop : (!Number.isNaN(BASE[i]) ? BASE[i] : hh - H.PILLAR_H); if (c === 4) hs = BASE[i]; }
       return hs; };
     for (let p = 0; p < n; p++) {
       const f = face[p]; if (!f) continue; const i = tid[p], x = i % Wc, y = (i / Wc) | 0, c = CL[i], hh = HT[i], pal = PAL[c]; cls[p] = c; painted++;
+      if (relief && rr0[i] >= 0) {   // V6: a point of the sloped surface of the stair; its screen row fixes where along the tile it is (row = DYT yw - CELL h + OFF with h linear in yw)
+        if (f === 1) faceTop++; else faceFront++;
+        const row = (p / Wp) | 0, hs = HT[i + Wc], d = hs - hh, yw = ((row - OFF) + CELL * hh - CELL * d * y) / (DYT - CELL * d), hw = hh + d * (yw - y);   // NOT clamped to the tile: the edges of the tiles are rounded to whole rows, and the whole stair is ONE line, so a pixel one row past its tile still lies on it
+        const s = Math.max(0, Math.min(1, (yw - rr0[i]) / (rr1[i] + 1 - rr0[i]))), k = (1 + RELIEF.GRAD * (0.5 - s)) * (1 + RELIEF.BAND * (((y - rr0[i]) & 1) ? -1 : 1)), r = pal[0];
+        rgb[p * 3] = Math.min(r[0] * k, 255); rgb[p * 3 + 1] = Math.min(r[1] * k, 255); rgb[p * 3 + 2] = Math.min(r[2] * k, 255);
+        Z[p] = -yw * ps * COS71 - hw * SIN71 * zg; sloped[p] = 1; gsl[p] = -d / ps; continue; }
       if (f === 1) {
         faceTop++; let k = 1; const r = pal[0];
         if (c === 1 || c === 2 || c === 3) k = CHECKER[0] + CHECKER[1] * ((x + y) % 2);
         let R = r[0] * k, G = r[1] * k, B = r[2] * k;
-        if (c === 2 && ter[i] >= 3) { const m = 1 + TERRACE_STEP * (ter[i] - 2); R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }
+        if (relief && (c === 1 || c === 2)) { const m = 1 + RELIEF.TERR * (ter[i] - 2), r2 = PAL[2][0]; R = Math.min(r2[0] * k * m, 255); G = Math.min(r2[1] * k * m, 255); B = Math.min(r2[2] * k * m, 255); }   // V6: one tone step per terrace
+        else if (c === 2 && ter[i] >= 3) { const m = 1 + TERRACE_STEP * (ter[i] - 2); R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }
         rgb[p * 3] = R; rgb[p * 3 + 1] = G; rgb[p * 3 + 2] = B;
-        Z[p] = -(y + 0.5) * ps * COS71 - hh * SIN71;
+        Z[p] = -(y + 0.5) * ps * COS71 - hh * SIN71 * zg;
       } else {
         faceFront++; const row = (p / Wp) | 0, hs = below(x, y, i), wh = (DYT * (y + 1) - (row - OFF)) / CELL;      // world height at this row
         const t = Math.max(0, Math.min(1, (hh - wh) / Math.max(hh - hs, 1e-6))), k = FRONT_TOP - FRONT_FOOT * t, r = pal[1];
         rgb[p * 3] = r[0] * k; rgb[p * 3 + 1] = r[1] * k; rgb[p * 3 + 2] = r[2] * k;
-        Z[p] = -(y + 1) * ps * COS71 - wh * SIN71;
+        Z[p] = -(y + 1) * ps * COS71 - wh * SIN71 * zg;
       }
     }
-    return { Wp, Hp, OFF, rgb, Z, face, cls, tid, painted, faceTop, faceFront };
+    return { Wp, Hp, OFF, rgb, Z, face, cls, tid, painted, faceTop, faceFront, sloped, g: gsl };
   };
 
   /* The trim box of the mock (`trim`, pad 10): [row0, row1, col0, col1] around the painted pixels; row1 and col1 are not clamped (the mock slices past the end). */

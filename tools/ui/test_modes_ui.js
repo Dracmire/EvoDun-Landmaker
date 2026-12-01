@@ -158,10 +158,19 @@ const PNG = path.join(__dirname, '../../data/samples/skeleton_heightmap_256.png'
       await sl(v0); await a.idle(); if (!on0) { await page.click('#t-stagePlanes'); await a.idle(); } await page.waitForTimeout(150);
       return c0 !== c1;
     };
-    const EXEMPT_WHY = { stageUnits: "switching it changes the plan's terrain controls (terH enters / leaves)", exag: 'with Planes by room on, moving it 1.00 -> 1.50 changes the canvas (nothing above the ground to exaggerate at the default example)' };
+    /* NAMED EXEMPTION (V6, mode 7 only, announced in the PR): `vScale` ("Cam 6 vertical scale") is the height scale of the PERSPECTIVE cameras (Cam 6 and Cam 8). Mode 7 opens at Cam 9 (orthographic, fixed), where it does nothing, and the control is shared with mode 3, so it is not greyed (that would change another viewer). What it does is checked here: at Cam 6 moving it changes the canvas. Mode 3 is NOT exempt (it opens at Cam 6 and the picture rule holds there). */
+    EXEMPT.vScale = async () => {
+      const pre = await ev(() => { const b = document.querySelector('#presets button.on'); return b ? b.dataset.id : null; });
+      await ev(() => document.querySelector('#presets button[data-id="stage"]').click()); await a.idle(); await page.waitForTimeout(250); const c0 = await csigE();
+      await ev(() => { const i = document.querySelector('#s-vScale'); i.value = String(+i.max); i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); }); await a.idle(); await page.waitForTimeout(250); const c1 = await csigE();
+      await ev(() => { const i = document.querySelector('#s-vScale'); i.value = '1'; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); }); await a.idle();
+      if (pre) { await ev((p) => { const b = document.querySelector(`#presets button[data-id="${p}"]`); if (b) b.click(); }, pre); await a.idle(); await page.waitForTimeout(150); }
+      return c0 !== c1;
+    };
+    const EXEMPT_WHY = { vScale: 'mode 7 opens at Cam 9 (orthographic), where the perspective height scale does nothing; at Cam 6 moving it changes the canvas', stageUnits: "switching it changes the plan's terrain controls (terH enters / leaves)", exag: 'with Planes by room on, moving it 1.00 -> 1.50 changes the canvas (nothing above the ground to exaggerate at the default example)' };
     const exempt = [];
     for (const id of m.main) {
-      if (STAGE_IDS.includes(m.id) && EXEMPT[id] && !startDisabled[id]) { ok(`${tag}: ${id} is exempt from the picture rule: ${EXEMPT_WHY[id]}`, await EXEMPT[id]()); exempt.push(id); continue; }
+      if (STAGE_IDS.includes(m.id) && EXEMPT[id] && (id !== 'vScale' || m.id === 'stage5') && !startDisabled[id]) { ok(`${tag}: ${id} is exempt from the picture rule: ${EXEMPT_WHY[id]}`, await EXEMPT[id]()); exempt.push(id); continue; }
       if (STAGE_IDS.includes(m.id) && id === 'stageWindow' && !startDisabled[id] && !(await ev(() => document.querySelectorAll('#stageWindow .wrow').length > 1))) { ok(`${tag}: stageWindow (M2c) has no list at the default example: exempt from the picture rule`, true); exempt.push(id); continue; } // M2c commit 1: the list is of zones (PNG, Forest); the rooms of DAC come with commit 2
       if (startDisabled[id]) { skipped.push(id); continue; }
       if (m.id === 'rooms' && (id === 'pocketFraming' || id === 'pocketHeight')) await PREP.rooms(); // the Pocket sliders change nothing until a Diorama room is chosen (with Framing by room type on, Whole map has no pocket drawn): choose room 31 first, as for the Pocket switch
