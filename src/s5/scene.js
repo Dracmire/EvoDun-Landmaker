@@ -161,7 +161,7 @@
         const seg = idx.slice(0, end + 1).map((k) => toC(opts.route[k] % W, (opts.route[k] / W) | 0)), st = seg[0], gl = seg[seg.length - 1];
         const stretches = idx.reduce((n, k, j) => n + (j === 0 || k !== idx[j - 1] + 1 ? 1 : 0), 0);
         const climbOk = (hh) => seg.every((p, j) => j === 0 || Math.abs(hh[p[1] * Wc + p[0]] - hh[seg[j - 1][1] * Wc + seg[j - 1][0]]) <= CLIMB + 1e-6);
-        routeStretch = { tiles: seg.length, stretches, validConverted: seg.every(([x, y]) => walkX[y * Wc + x]) && climbOk(hExp), validNative: climbOk(hNative), terraces: [...new Set(seg.map(([x, y]) => ter[y * Wc + x]))].sort((a, b) => a - b) };
+        routeStretch = { tiles: seg.length, seg, stretches, validConverted: seg.every(([x, y]) => walkX[y * Wc + x]) && climbOk(hExp), validNative: climbOk(hNative), terraces: [...new Set(seg.map(([x, y]) => ter[y * Wc + x]))].sort((a, b) => a - b) };
         const r25 = bfs(hExp, walkX, st), rN = bfs(hNative, walkN, st), reg = regC[st[1] * Wc + st[0]], dac = new Uint8Array(N); let dacN = 0;
         for (let i = 0; i < N; i++) if (walkN[i] && regC[i] === reg) { dac[i] = 1; dacN++; }
         let only25 = 0, onlyDac = 0, sameN = true; const unreached = [];

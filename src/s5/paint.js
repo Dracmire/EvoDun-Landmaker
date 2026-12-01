@@ -78,16 +78,31 @@
 
   /* Draws the scene into a panel canvas (the same size / dpr handling as E.render). view = { zoom, panX, panY } of the viewer (the wheel and the pan of every camera); nothing else of the view applies: the camera is fixed.
      Returns { w, h, scale, painted, ms, cached }. The coloured frame is built once per scene (it is the slow part) and kept in a WeakMap. */
+  const entry = (sc) => { let ent = cache.get(sc); if (ent) return [ent, true];
+    const flat = PNT.flat(sc), frame = PNT.frame(flat), off = document.createElement('canvas'); off.width = frame.w; off.height = frame.h;
+    off.getContext('2d').putImageData(new ImageData(frame.rgba, frame.w, frame.h), 0, 0); ent = { flat, frame, off }; cache.set(sc, ent); return [ent, false]; };
+  /* The flat paint of a scene (the A1 pass of V3 reads its colours and Z; built once, shared with `render`). */
+  PNT.flatOf = function (sc) { return entry(sc)[0].flat; };
   PNT.render = function (cv, sc, view, o) {
     const t0 = performance.now(); view = view || {}; o = o || {};
     const dpr = window.devicePixelRatio || 1, pw = cv.clientWidth, ph = cv.clientHeight;
     const ctx = clearPanel(cv, pw, ph, dpr);
-    let ent = cache.get(sc), cached = true;
-    if (!ent) { cached = false; const flat = PNT.flat(sc), frame = PNT.frame(flat), off = document.createElement('canvas'); off.width = frame.w; off.height = frame.h;
-      off.getContext('2d').putImageData(new ImageData(frame.rgba, frame.w, frame.h), 0, 0); ent = { flat, frame, off }; cache.set(sc, ent); }
+    const [ent, cached] = entry(sc);
     const fit = PNT.fit(ent.frame.w, ent.frame.h, pw, ph), z = Math.max(0.1, view.zoom || 1), s = fit.scale * z;
     const x = (pw - ent.frame.w * s) / 2 + (view.panX || 0), y = (ph - ent.frame.h * s) / 2 + (view.panY || 0);   // zoom around the centre of the panel, pan in screen px
     ctx.imageSmoothingEnabled = false; ctx.drawImage(ent.off, Math.round(x), Math.round(y), Math.round(ent.frame.w * s), Math.round(ent.frame.h * s));
     return { w: ent.frame.w, h: ent.frame.h, scale: s, painted: ent.flat.painted, ms: performance.now() - t0, cached };
+  };
+  /* The same panel, with a frame of the depth pass (V3: { w, h, rgba } of E.s5.depth.fx) instead of the flat one. The scale is the one of the FLAT frame of the scene (same pixels per cell, so the room does not jump when the pass
+     arrives); the depth frame is centred where the flat one is (its content is a few px off: the crops differ by PAD 40 - CROP 26 against the flat pad 10). */
+  const offs = new WeakMap();
+  PNT.renderFrame = function (cv, sc, img, view, o) {
+    const t0 = performance.now(); view = view || {}; o = o || {};
+    const dpr = window.devicePixelRatio || 1, pw = cv.clientWidth, ph = cv.clientHeight, ctx = clearPanel(cv, pw, ph, dpr), [ent] = entry(sc);
+    let off = offs.get(img); if (!off) { off = document.createElement('canvas'); off.width = img.w; off.height = img.h; off.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(img.rgba.buffer, img.rgba.byteOffset, img.w * img.h * 4), img.w, img.h), 0, 0); offs.set(img, off); }
+    const fit = PNT.fit(ent.frame.w, ent.frame.h, pw, ph), z = Math.max(0.1, view.zoom || 1), s = fit.scale * z;
+    const x = (pw - img.w * s) / 2 + (view.panX || 0), y = (ph - img.h * s) / 2 + (view.panY || 0);
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(off, Math.round(x), Math.round(y), Math.round(img.w * s), Math.round(img.h * s));
+    return { w: img.w, h: img.h, scale: s, painted: ent.flat.painted, ms: performance.now() - t0, cached: true };
   };
 })(window.EVO);
