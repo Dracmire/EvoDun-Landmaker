@@ -7,6 +7,7 @@
    (5) with the depth pass on, the switch gives another scene and another set of frames (the pose goes back to the base one and a depth frame arrives);
    (6) no page error;
    (7) V7.1: the checkbox "Continuous wall under the pillars" (ON by default; Off = the V7 scene; { taludOverlap: false } only when off) and the slider "Talud: walls" (0 .. 2, 1 by default = 2 px a side; { taludWall } only when not 1): scene flags, pixels, manifest round trip, a manifest saved before V7.1, the requirement s5TaludOn, the reset on entering the mode and no other mode offering them.
+   (9) V7.3: the checkbox "Stair treads" (ON by default, needs the relief; Off = the V7.2 scene; { treads: false } only when off): scene flag, pixels, manifest round trip, a manifest saved before V7.3, the requirement, the reset on mode entry, other modes.
      NODE_PATH=$(npm root -g) node tools/ui/test_stage5_talud_ui.js */
 const { open } = require('./common');
 let pass = 0, fail = 0;
@@ -109,6 +110,27 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   await setCheck('#t-s5TaludSub', false); await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle(); qc = await subc();
   ok('entering the mode again resets the floor-step checkbox to ON', qc.on === true && qc.st === true, qc);
   for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); const a1 = await subc(); ok(`mode "${m}" does not offer the floor-step checkbox`, a1 === null || a1.vis === false, a1); }
+  // (9) V7.3: the stair treads (a tone of the relief slope of every stair), [U] 2026-12-01 14:30, ON by default; they need the relief (requirement s5ReliefOn)
+  const trOf = () => ev(() => { const e = window.__evo, sc = e.scene25Get(e.s5Room()); return sc && !sc.error ? { treads: sc.treads === true, relief: sc.relief === true } : sc; });
+  const trc = () => ev(() => { const i = document.querySelector('#t-s5Treads'); return i ? { on: i.checked, st: window.__evo.st.s5r.treads, dis: i.disabled, vis: !i.closest('label').hidden && !i.closest('.mh') } : null; });
+  await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle();   // the V7.2 block ends in mode 'curves'
+  await ev(() => { const e = window.__evo, S = e.S(), c = window.EVO.stage.roomCentre(S, 17); e.st.stageIdx = e.st.stageRooms.indexOf(17); e.st.follow = true; e.st.hero = { x: S.ox + c.x, y: S.oy + c.y }; e.redraw(); }); await idle(); await idle();   // room 17 has the stair the treads are measured on (the default room 27 has none)
+  const hT0 = await hashCanvas(); let tc = await trc(), to = await trOf(); b = await vb();
+  ok('V7.3 default: the stair-treads checkbox exists, is ON and enabled; the scene carries the treads on the relief; nothing is written to the manifest', tc && tc.on === true && tc.st === true && tc.dis === false && tc.vis && to.treads === true && to.relief === true && !('stage5' in b), { tc, to, b: b.stage5 });
+  await setCheck('#t-s5Treads', false); to = await trOf(); const hT1 = await hashCanvas(); b = await vb();
+  ok('treads Off: the V7.2 scene (no treads flag, still the relief), another picture, and { treads: false } is the only key written', to.treads === false && to.relief === true && hT1 !== hT0 && JSON.stringify(b.stage5) === '{"treads":false}', { to, hT0, hT1, b: b.stage5 });
+  const bT = b;
+  await setCheck('#t-s5Treads', true); const hT2 = await hashCanvas(); b = await vb();
+  ok('treads On again: the same pixels as the default and no stage5 key', hT2 === hT0 && !('stage5' in b), { hT0, hT2, b: b.stage5 });
+  await ev((v) => { window.__evo.applyViewerBlock(v); window.__evo.redraw(); }, bT); await idle(); await idle(); tc = await trc(); const hT3 = await hashCanvas();
+  ok('applying the block restores the checkbox (control and state) and the V7.2 pixels', tc.on === false && tc.st === false && hT3 === hT1, { tc, hT1, hT3 });
+  await ev((v) => { const o = Object.assign({}, v); delete o.stage5; window.__evo.applyViewerBlock(o); window.__evo.redraw(); }, bT); await idle(); await idle(); tc = await trc(); const hT4 = await hashCanvas();
+  ok('a block without stage5 applies treads ON (a manifest saved before V7.3) and the default pixels', tc.on === true && tc.st === true && hT4 === hT0, { tc, hT0, hT4 });
+  await setCheck('#t-s5Relief', false); tc = await trc(); to = await trOf(); ok('relief Off disables the treads checkbox (requirement s5ReliefOn) and the scene has no treads', tc.dis === true && to.treads === false, { tc, to }); await setCheck('#t-s5Relief', true);
+  tc = await trc(); ok('relief On again enables it and the treads come back (the state was kept)', tc.dis === false && tc.on === true, tc);
+  await setCheck('#t-s5Treads', false); await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle(); tc = await trc();
+  ok('entering the mode again resets the treads checkbox to ON (control and state)', tc.on === true && tc.st === true, tc);
+  for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); const a1 = await trc(); ok(`mode "${m}" does not offer the stair-treads checkbox`, a1 === null || a1.vis === false, a1); }
   ok('no page error', a.errs.length === 0, a.errs.slice(0, 3));
   console.log(`\n${pass} passed, ${fail} failed`); await a.browser.close(); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

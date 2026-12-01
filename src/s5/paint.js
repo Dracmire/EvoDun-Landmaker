@@ -21,6 +21,9 @@
   /* V6 RELIEF (the scene was built with opts.relief, README 1.7; off = the mock byte for byte): the connector is ONE sloped surface. PROV: GRAD = the tone spread from the high end (+GRAD/2) to the low end (-GRAD/2) of the slope,
      BAND = the amplitude of the light / dark tread of every tile row (the rows are the same in every column, so the bands line up across the stair). */
   const RELIEF = PNT.RELIEF = { GRAD: 0.20, BAND: 0.05, TERR: 0.15 };   // TERR (PROV): the tone step per terrace of the floors, from ONE palette (PAL[2]) x (1 + TERR (ter - 2)): the mock gave 15 % between terrace 1 and 2 (two palettes) but only 6 % from the third one, so two high floors read as one height
+  /* V7.3 TREADS (the scene was built with opts.relief AND opts.treads, README 1.8 V7.3; off = V7.2 byte for byte): the sloped surface of a stair is tinted as a flight of steps. TONE ONLY, the Z / ids / faces do not change. PROV: PER_TILE = treads per tile row of the stair;
+     each period (far / high end to near / low end) is a plain tread, then a light LIP (the nosing at the near edge of the tread, tone x (1 + LIP), share LIP_W of the period), then the RISER (the face that drops from it toward the camera, tone x (1 - RISER), share RISER_W). */
+  const TREAD = PNT.TREAD = { PER_TILE: 3, LIP: 0.10, LIP_W: 0.15, RISER: 0.18, RISER_W: 0.28 };
   /* TALUD (the scene was built with opts.talud, README 1.8; off = the mock byte for byte): PROV, the tone of the leaning side of a wall = its front tone x LATERAL (the side catches less light than the front). */
   const TALUD = PNT.TALUD = { LATERAL: 0.70 };
   const cache = new WeakMap(); // scene -> { flat, frame, cv } (the scene object is the key: a new scene is a new entry)
@@ -33,7 +36,7 @@
     const zg = sc.zGain || 1;   // V6: the gain on the height term of Z (1 = the mock)
     const und = sc.paint.under || null;   // V7.1: the pixels of the wall drawn under a pillar (only in a scene built with opts.taludOverlap)
     // V6: the tiles of a stair that DROP onto the next tile (their top and their front are ONE sloped surface), with the first / last row of their stair
-    const relief = sc.relief === true, N = Wc * Hc, rr0 = relief ? new Int32Array(N).fill(-1) : null, rr1 = relief ? new Int32Array(N) : null, sloped = relief ? new Uint8Array(n) : null, gsl = relief ? new Float32Array(n) : null;
+    const relief = sc.relief === true, treads = relief && sc.treads === true, N = Wc * Hc, rr0 = relief ? new Int32Array(N).fill(-1) : null, rr1 = relief ? new Int32Array(N) : null, sloped = relief ? new Uint8Array(n) : null, gsl = relief ? new Float32Array(n) : null;
     if (relief) for (const e of sc.connectors) if (e.fits) for (const [x, y] of e.footprint) { const i = y * Wc + x;
       if (CL[i] === 3 && y + 1 < Hc && !Number.isNaN(HT[i]) && !Number.isNaN(HT[i + Wc]) && CL[i + Wc] >= 1 && CL[i + Wc] <= 3 && HT[i] - HT[i + Wc] > 1e-6) { rr0[i] = e.rows[0]; rr1[i] = e.rows[1]; } }
     // the height of the face below a tile (the mock's `hs`): the tile in front of it, or, at the edge of the scene, a drop of its own class
@@ -47,7 +50,8 @@
       if (relief && rr0[i] >= 0) {   // V6: a point of the sloped surface of the stair; its screen row fixes where along the tile it is (row = DYT yw - CELL h + OFF with h linear in yw)
         if (f === 1) faceTop++; else faceFront++;
         const row = (p / Wp) | 0, hs = HT[i + Wc], d = hs - hh, yw = ((row - OFF) + CELL * hh - CELL * d * y) / (DYT - CELL * d), hw = hh + d * (yw - y);   // NOT clamped to the tile: the edges of the tiles are rounded to whole rows, and the whole stair is ONE line, so a pixel one row past its tile still lies on it
-        const s = Math.max(0, Math.min(1, (yw - rr0[i]) / (rr1[i] + 1 - rr0[i]))), k = (1 + RELIEF.GRAD * (0.5 - s)) * (1 + RELIEF.BAND * (((y - rr0[i]) & 1) ? -1 : 1)), r = pal[0];
+        let k = (1 + RELIEF.GRAD * (0.5 - Math.max(0, Math.min(1, (yw - rr0[i]) / (rr1[i] + 1 - rr0[i]))))) * (1 + RELIEF.BAND * (((y - rr0[i]) & 1) ? -1 : 1)); const r = pal[0];
+        if (treads) { const u = (yw - rr0[i]) * TREAD.PER_TILE, f = u - Math.floor(u); if (f >= 1 - TREAD.RISER_W) k *= 1 - TREAD.RISER; else if (f >= 1 - TREAD.RISER_W - TREAD.LIP_W) k *= 1 + TREAD.LIP; }   // V7.3
         rgb[p * 3] = Math.min(r[0] * k, 255); rgb[p * 3 + 1] = Math.min(r[1] * k, 255); rgb[p * 3 + 2] = Math.min(r[2] * k, 255);
         Z[p] = -yw * ps * COS71 - hw * SIN71 * zg; sloped[p] = 1; gsl[p] = -d / ps; continue; }
       if (f === 1) {
