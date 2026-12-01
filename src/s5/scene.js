@@ -35,8 +35,8 @@
        WALL (27-nov 03:16-03:26, "talud 2", "un cuadrado grande al que se le corta la punta ... mas grande hacia los pies"): the top of a wall tile is inset by WALL * UNIT_CELLS cells (1 * 0.25 = 0.25 cell = 2 px) on every lateral side that touches
             no wall / pillar; the foot stays flush with the tile. UNIT_CELLS is OUR unit: "talud 1" = 0.25 cell, "talud 2" = 0.5 cell. A wall of 1 tile is 16 px wide at PS 2: WALL 2 (4 px a side) was tried first and read as spikes with a staircase
             lean edge and dark slivers (rooms 17 and 6), so the default is WALL 1; both are one constant (tools/s5_talud_sheet.js, TALUD_WALL=2 to see it).
-       PILLAR (27-nov 16:07 / 16:54, "ancho en el top y delgado en la base", gradient 0 -> 3): the cap keeps the tile width, the shaft narrows to PILLAR_BASE of it over the top PILLAR_FLARE of its height (quadratic: a capital) and is straight below = 3.086 / 6, the base and top widths of the v4.6 pillars. */
-  SC.TALUD = { WALL: 1, UNIT_CELLS: 0.25, PILLAR_BASE: 3.086 / 6, PILLAR_FLARE: 0.35 };
+       PILLAR (27-nov 16:07 / 16:54, "ancho en el top y delgado en la base", gradient 0 -> 3): the cap keeps the tile width, the shaft narrows to PILLAR_BASE of it over the top PILLAR_FLARE of its height (quadratic: a capital) and is straight below. PILLAR_BASE was 3.086 / 6 = 0.51 (the base and top widths of the v4.6 pillars), which read as a nail with a cap on our 2 x 2 cell pillars; [U] preferred 0.70 on a sheet of 0.51 | 0.70 | 0.85 (2026-12-01 13:28) and asked for a slider: `opts.taludPillar` (0.3 .. 1, absent = PILLAR_BASE) is the page's slider. */
+  SC.TALUD = { WALL: 1, UNIT_CELLS: 0.25, PILLAR_BASE: 0.7, PILLAR_FLARE: 0.35, PILLAR_BASE_MIN: 0.3 };
   const NB = [[1, 0], [-1, 0], [0, 1], [0, -1]];
   const pyRound = (x) => { const f = Math.floor(x), d = x - f; return d < 0.5 ? f : d > 0.5 ? f + 1 : (f % 2 === 0 ? f : f + 1); }; // half to even, like Python / numpy (the mock)
   const connW = (D) => 2 + pyRound(D / 2);             // w(D): calibration of [R] (hypothesis)
@@ -49,6 +49,7 @@
     if (!(terH > 0)) throw new Error('E.s5.scene.build: opts.terH (P.terH of the shape) is required');
     const doExpand = opts.expand !== false, doWalls = opts.walls !== false, doPillars = doWalls && opts.pillars !== false;
     const talud = opts.talud === true;             // TALUD: the talud option (README 1.8); absent / false = the mock byte for byte
+    const PBASE = typeof opts.taludPillar === 'number' && Number.isFinite(opts.taludPillar) ? Math.min(1, Math.max(SC.TALUD.PILLAR_BASE_MIN, opts.taludPillar)) : SC.TALUD.PILLAR_BASE;   // the width of the talud pillar shaft over its cap (the page's slider); a non-number is ignored
     const LEAN = talud ? Math.max(1, Math.round(SC.TALUD.WALL * SC.TALUD.UNIT_CELLS * HYP.CELL)) : 0;   // px of inset of a leaning wall top, per lateral side
     const relief = opts.relief === true;           // V6: the relief option (README 1.7); absent / false = the mock byte for byte
     const W = S.W, H = S.H, levelH = S.levelH, NL = levelH.length;
@@ -175,7 +176,7 @@
       if (hs < hh - 1e-6) { const rF = pyRound(rowOf(y + 1, hs)), q = talud && c === 5 ? pil.get(i) : null;
         if (!q) fillRect(r1, rF, sx0, sx1, i, 2);
         else { const pc0 = pyRound(q.x * CT), pc1 = pyRound((q.x + PT) * CT), mid = (pc0 + pc1) / 2, hw = (pc1 - pc0) / 2;   // PILLAR WITH TALUD: the cap keeps its width, the shaft narrows to PILLAR_BASE of it over the top PILLAR_FLARE of its height (quadratic: a capital) and is straight below
-          for (let r = r1; r < rF; r++) { const u = (r - r1 + 0.5) / (HYP.CELL * HYP.PILLAR_H), w = hw * (SC.TALUD.PILLAR_BASE + (1 - SC.TALUD.PILLAR_BASE) * Math.max(0, 1 - u / SC.TALUD.PILLAR_FLARE) ** 2); fillRect(r, r + 1, Math.max(sx0, Math.round(mid - w)), Math.min(sx1, Math.round(mid + w)), i, 2); } } } }
+          for (let r = r1; r < rF; r++) { const u = (r - r1 + 0.5) / (HYP.CELL * HYP.PILLAR_H), w = hw * (PBASE + (1 - PBASE) * Math.max(0, 1 - u / SC.TALUD.PILLAR_FLARE) ** 2); fillRect(r, r + 1, Math.max(sx0, Math.round(mid - w)), Math.min(sx1, Math.round(mid + w)), i, 2); } } } }
     // ---------------------------------------------------------------- floor visibility: the share of each walkable tile's area that keeps its top face in the final buffer
     const cnt = new Int32Array(N); for (let p = 0; p < tid.length; p++) if (face[p] === 1 && tid[p] >= 0) cnt[tid[p]]++;
     const vs = []; for (let i = 0; i < N; i++) if (walk[i] && area[i] > 0) vs.push(cnt[i] / area[i]);
@@ -201,6 +202,6 @@
         pauta = { entry: st, exit: gl, entryMap: toMap(st[0], st[1]), exitMap: toMap(gl[0], gl[1]), reachable: !!r25.seen[gi], routeTiles: route ? route.length : null, route, reach25: r25.count, reachNative: rN.count, dacRegion: dacN,
           sameSetRegion: only25 === 0 && onlyDac === 0, sameSetNative: sameN, only25, onlyDac, unreached }; } }
     return { room: rid, ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, wallTiles,
-      paint: { tid, face, area, OFF, Hp, Wp }, visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN } : {}) }, ...(talud ? { talud: true } : {}) };
+      paint: { tid, face, area, OFF, Hp, Wp }, visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}) }, ...(talud ? { talud: true } : {}) };
   };
 })(window.EVO);

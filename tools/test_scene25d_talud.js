@@ -61,5 +61,21 @@
     ok(`${tag}: lateral faces are darker than the brightest front tone of their class`, tot > 0 && dark === tot, { tot, dark });
   }
   ok('the gate saw a lateral wall, an interior wall and a pillar', lateralChecked > 0 && interiorChecked > 0 && pillarsChecked > 0, { lateralChecked, interiorChecked, pillarsChecked });
+
+  // PILLAR BASE AS AN OPTION (the page's slider, [U] 2026-12-01 13:28: "se ve mejor" than 0.51, "puede ser un slider"): opts.taludPillar = the shaft width / cap width of the talud pillars, clamped to 0.3 .. 1, absent = TALUD.PILLAR_BASE
+  ok('the default PILLAR_BASE is 0.70 (the value [U] preferred on the sheet of 0.51 | 0.70 | 0.85)', Math.abs(T.PILLAR_BASE - 0.7) < 1e-12, T.PILLAR_BASE);
+  let basesChecked = 0;
+  for (const id of [17, 6, 20]) {
+    const bp = (v, talud = true) => E.s5.scene.build(S, id, { terH, ps: 2, route, talud, taludPillar: v }), off = build(id, false), dflt = build(id, true), lo = bp(0.4), hi = bp(0.9), tag = `room ${id}`, Wc = lo.Wc;
+    const q = lo.pillars.find((p) => { const i = p.y * Wc + p.x; return pix(off, i, 2).rows.size >= 40 && pix(off, i, 1).n > 8; });
+    if (q) { basesChecked++; const i = q.y * Wc + q.x, rowsOf = (sc) => pix(sc, i, 2).rows, bot = Math.max(...rowsOf(off).keys()), top = Math.min(...rowsOf(off).keys());
+      ok(`${tag}: taludPillar sets the width of the foot of a pillar (0.4 < default 0.7 < 0.9)`, rowsOf(lo).get(bot) < rowsOf(dflt).get(bot) && rowsOf(dflt).get(bot) < rowsOf(hi).get(bot), { lo: rowsOf(lo).get(bot), dflt: rowsOf(dflt).get(bot), hi: rowsOf(hi).get(bot) });
+      ok(`${tag}: ... and the cap keeps its width whatever the value`, rowsOf(lo).get(top) === rowsOf(hi).get(top) && rowsOf(lo).get(top) === rowsOf(dflt).get(top), { lo: rowsOf(lo).get(top), hi: rowsOf(hi).get(top), dflt: rowsOf(dflt).get(top) }); }
+    ok(`${tag}: absent taludPillar = taludPillar TALUD.PILLAR_BASE (the default build)`, same(Array.from(bp(T.PILLAR_BASE).paint.tid), Array.from(dflt.paint.tid)) && same(Array.from(bp(T.PILLAR_BASE).paint.face), Array.from(dflt.paint.face)));
+    ok(`${tag}: without the talud the option changes nothing (the mock byte for byte)`, same(Array.from(bp(0.4, false).paint.tid), Array.from(off.paint.tid)) && same(Array.from(bp(0.4, false).paint.face), Array.from(off.paint.face)) && bp(0.4, false).talud !== true);
+    ok(`${tag}: out-of-range values clamp to 0.3 .. 1 and a non-number is ignored`, same(Array.from(bp(5).paint.face), Array.from(bp(1).paint.face)) && same(Array.from(bp(0).paint.face), Array.from(bp(0.3).paint.face)) && same(Array.from(bp(NaN).paint.face), Array.from(dflt.paint.face)) && same(Array.from(bp('0.4').paint.face), Array.from(dflt.paint.face)));
+    ok(`${tag}: the build reports the pillar base it used (hyp.PILLAR_BASE)`, lo.hyp.PILLAR_BASE === 0.4 && dflt.hyp.PILLAR_BASE === T.PILLAR_BASE && off.hyp.PILLAR_BASE === undefined, { lo: lo.hyp.PILLAR_BASE, dflt: dflt.hyp.PILLAR_BASE, off: off.hyp.PILLAR_BASE });
+  }
+  ok('the gate saw a pillar whose shaft shows, to compare the bases', basesChecked > 0, { basesChecked });
   fx.done();
 })();

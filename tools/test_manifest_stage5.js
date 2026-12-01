@@ -1,4 +1,4 @@
-/* STAGE 5 (mode 7), V5: the optional `viewer.stage5` block of the manifest { depth, halo, guide, relief, talud } (src/fields.js). Run: node tools/test_manifest_stage5.js (no dependencies).
+/* STAGE 5 (mode 7), V5: the optional `viewer.stage5` block of the manifest { depth, halo, guide, relief, talud, taludPillar } (src/fields.js). Run: node tools/test_manifest_stage5.js (no dependencies).
    Round trip, the known key, every field optional, absent = fine (a manifest saved before V5 loads), a clear error for each wrong value, the other viewer blocks untouched. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 global.window = global;
@@ -20,9 +20,13 @@ ok('stage and stage5 can sit in one block (each its own object)', (() => { const
 const cases = [[{ depth: 'yes' }, 'stage5.depth'], [{ depth: 1 }, 'stage5.depth'], [{ depth: null }, 'stage5.depth'], [{ halo: -0.1 }, 'stage5.halo'], [{ halo: 1.1 }, 'stage5.halo'], [{ halo: '0.4' }, 'stage5.halo'], [{ halo: null }, 'stage5.halo'],
   [{ guide: 'no' }, 'stage5.guide'], [{ guide: 0 }, 'stage5.guide'], [{ guide: null }, 'stage5.guide']];
 for (const [g, key] of cases) { const m = err({ stage5: g }); ok(`stage5 ${JSON.stringify(g)} is rejected naming ${key}`, new RegExp('viewer\\.' + key.replace('.', '\\.')).test(m), m); }
-// TALUD (V7): one more optional boolean, written by the viewer only when it is on (the default is off)
+// TALUD (V7): one more optional boolean (since [U] 2026-12-01 13:28 the talud is ON by default: the viewer writes talud: false only when it is off)
 for (const g of [{ talud: true }, { talud: false }, { depth: true, talud: true }, { relief: false, talud: true }])
   ok(`stage5 ${JSON.stringify(g)}: talud is optional and survives a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
 for (const bad of ['yes', 1, 0, null, []]) { const m = err({ stage5: { talud: bad } }); ok(`stage5 talud = ${JSON.stringify(bad)} is rejected naming stage5.talud`, /viewer\.stage5\.talud/.test(m), m); }
+// TALUD PILLAR BASE (V7, the slider): optional number 0.3 .. 1 (the shaft width over the cap width), written by the viewer only when it is not the default 0.70
+for (const g of [{ taludPillar: 0.3 }, { taludPillar: 1 }, { taludPillar: 0.55 }, { talud: false, taludPillar: 0.9 }, { talud: true, taludPillar: 0.5, depth: true }])
+  ok(`stage5 ${JSON.stringify(g)}: taludPillar is optional and survives a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
+for (const bad of [0.29, 0, -1, 1.01, 2, '0.7', null, true, [], NaN]) { const m = err({ stage5: { taludPillar: bad } }); ok(`stage5 taludPillar = ${JSON.stringify(bad)} is rejected naming stage5.taludPillar`, /viewer\.stage5\.taludPillar/.test(m), m); }
 for (const bad of [3, 'on', true, [], null]) { const m = err({ stage5: bad }); ok(`stage5 = ${JSON.stringify(bad)} is rejected (it must be an object)`, /viewer\.stage5/.test(m), m); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

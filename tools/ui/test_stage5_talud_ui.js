@@ -1,9 +1,11 @@
-/* STAGE 5 (mode 7), V7 "TALUD": the Display switch of Cam 9 in the viewer (src/ui.js, src/controls.js, src/modes.js, src/fields.js; the node gates are tools/test_scene25d_talud.js and tools/test_manifest_stage5.js).
-   (1) it is OFF by default in mode 7, enabled in Cam 9 and disabled elsewhere (requirement `s5Cam9`); no other mode offers it; the scene of the room is the V6 scene (no talud flag);
-   (2) On: the scene of the room is the talud scene (flag, lean in px) and the picture changes; Off again gives back the SAME pixels as the first time;
-   (3) the manifest: `viewer.stage5.talud` is written only when ON ({ talud: true }), an absent key loads as OFF, the round trip keeps the state and the pixels; entering the mode again resets the switch to OFF;
-   (4) with the depth pass on, the switch gives another scene and another set of frames (the pose goes back to the base one and a depth frame arrives);
-   (5) no page error.
+/* STAGE 5 (mode 7), V7 "TALUD": the Display switch and the pillar-base slider of Cam 9 in the viewer (src/ui.js, src/controls.js, src/modes.js, src/fields.js; the node gates are tools/test_scene25d_talud.js and tools/test_manifest_stage5.js).
+   [U] 2026-12-01 13:28: "el talud por defecto activado y checkbox para desactivarlo", "el valor del pilar base puede ser un slider" (the first test of this file was written for the OFF default of the first V7 commits).
+   (1) it is ON by default in mode 7 (switch and scene), enabled in Cam 9 and disabled elsewhere (requirement `s5Cam9`); no other mode offers it; the pillar-base slider (0.70) is enabled while the talud is on and disabled when it is off (requirement `s5TaludOn`);
+   (2) Off: the scene of the room is the V6 scene (no talud flag) and the picture changes; On again gives back the SAME pixels as the first time;
+   (3) the slider: another pillar base = another scene (hyp.PILLAR_BASE) and another picture; back to 0.70 gives the same pixels;
+   (4) the manifest: nothing is written at the defaults; Off writes { talud: false }, a slider value other than 0.70 writes { taludPillar }; an absent key loads as ON / 0.70 (a manifest saved before V7), the round trip keeps the state and the pixels; entering the mode again resets both;
+   (5) with the depth pass on, the switch gives another scene and another set of frames (the pose goes back to the base one and a depth frame arrives);
+   (6) no page error.
      NODE_PATH=$(npm root -g) node tools/ui/test_stage5_talud_ui.js */
 const { open } = require('./common');
 let pass = 0, fail = 0;
@@ -13,40 +15,55 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   const hashCanvas = () => ev(() => { const cv = document.querySelector('#stage figure:not([hidden]) canvas'), d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let h = 2166136261 >>> 0; for (let i = 0; i < d.length; i += 4) { h ^= d[i] | (d[i + 1] << 8) | (d[i + 2] << 16); h = Math.imul(h, 16777619) >>> 0; } return h; });
   const waitFor = async (fn, arg, ms = 90000) => { const t0 = Date.now(); for (;;) { if (await ev(fn, arg)) return Date.now() - t0; if (Date.now() - t0 > ms) return -1; await page.waitForTimeout(25); } };
   const setCheck = async (id, on) => { await page.evaluate(([id, on]) => { const i = document.querySelector(id); i.checked = on; i.dispatchEvent(new Event('change', { bubbles: true })); }, [id, on]); await idle(); await idle(); };
+  const setSlider = async (id, v) => { await page.evaluate(([id, v]) => { const i = document.querySelector(id); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); }, [id, v]); await idle(); await idle(); };
   const vb = () => ev(() => JSON.parse(JSON.stringify(window.__evo.viewerBlock())));
-  const taludOf = () => ev(() => { const e = window.__evo, sc = e.scene25Get(e.s5Room()); return sc && !sc.error ? { talud: !!sc.talud, lean: sc.hyp && sc.hyp.LEAN, relief: !!sc.relief } : sc; });
+  const taludOf = () => ev(() => { const e = window.__evo, sc = e.scene25Get(e.s5Room()); return sc && !sc.error ? { talud: !!sc.talud, lean: sc.hyp && sc.hyp.LEAN, base: sc.hyp && sc.hyp.PILLAR_BASE, relief: !!sc.relief } : sc; });
   const sw = () => ev(() => { const i = document.querySelector('#t-s5Talud'); return i ? { on: i.checked, st: window.__evo.st.s5t.on, dis: i.disabled, vis: !i.closest('label').hidden && !i.closest('.mh') } : null; });
+  const sl = () => ev(() => { const i = document.querySelector('#s-s5TaludPillar'), o = document.querySelector('#o-s5TaludPillar'); return i ? { v: +i.value, out: o && o.textContent, st: window.__evo.st.s5t.pillar, dis: i.disabled, vis: !i.closest('label').hidden && !i.closest('.mh') } : null; });
 
   await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle();
-  // (1) the default
-  let c = await sw(); ok('mode 7: the Talud switch exists, is OFF and enabled in Cam 9', c && c.on === false && c.st === false && c.dis === false && c.vis, c);
-  let r = await taludOf(); ok('the scene of the room is the V6 scene (no talud flag, no lean)', r.talud === false && r.lean === undefined && r.relief === true, r);
-  const hOff = await hashCanvas();
-  await page.click('#presets button[data-id="oblique"]'); await idle(); await idle(); c = await sw();
-  ok('at another camera the switch is disabled (requires Cam 9)', c.dis === true, c); await page.click('#presets button[data-id="s5"]'); await idle(); await idle();
-  for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); const here = await sw(); ok(`mode "${m}" does not offer the switch`, here === null || here.vis === false, here); }
+  // (1) the defaults
+  let c = await sw(); ok('mode 7: the Talud switch exists, is ON and enabled in Cam 9', c && c.on === true && c.st === true && c.dis === false && c.vis, c);
+  let sd = await sl(); ok('the pillar-base slider exists at 0.70 and is enabled while the talud is on', sd && sd.v === 0.7 && sd.out === '0.7' && sd.st === 0.7 && sd.dis === false && sd.vis, sd);
+  let r = await taludOf(); ok('the scene of the room is the talud scene (flag, a lean of 2 px per side at PS 2, pillar base 0.70)', r.talud === true && r.lean === 2 && r.base === 0.7 && r.relief === true, r);
+  const hOn = await hashCanvas();
+  await page.click('#presets button[data-id="oblique"]'); await idle(); await idle(); c = await sw(); sd = await sl();
+  ok('at another camera the switch and the slider are disabled (requires Cam 9)', c.dis === true && sd.dis === true, { c, sd }); await page.click('#presets button[data-id="s5"]'); await idle(); await idle();
+  for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); const here = await sw(), hs = await sl(); ok(`mode "${m}" does not offer the switch or the slider`, (here === null || here.vis === false) && (hs === null || hs.vis === false), { here, hs }); }
   await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle();
-  // (2) on = the talud scene
-  await setCheck('#t-s5Talud', true); r = await taludOf(); const hOn = await hashCanvas();
-  ok('On: the talud scene (flag and a lean of 2 px per side at PS 2)', r.talud === true && r.lean === 2 && r.relief === true, r);
-  ok('On: another picture than Off (the walls lean, the pillars flare)', hOn !== hOff, { hOff, hOn });
-  await setCheck('#t-s5Talud', false); const hOff2 = await hashCanvas(); ok('Off again: the same pixels as the first time', hOff2 === hOff, { hOff, hOff2 });
-  // (3) the manifest
+  // (2) off = the V6 scene
+  await setCheck('#t-s5Talud', false); r = await taludOf(); const hOff = await hashCanvas(); sd = await sl();
+  ok('Off: the V6 scene (no talud flag, no lean)', r.talud === false && r.lean === undefined && r.base === undefined && r.relief === true, r);
+  ok('Off: another picture than On, and the pillar-base slider is disabled', hOff !== hOn && sd.dis === true, { hOn, hOff, sd });
+  await setCheck('#t-s5Talud', true); const hOn2 = await hashCanvas(); ok('On again: the same pixels as the first time', hOn2 === hOn, { hOn, hOn2 });
+  // (3) the slider
+  await setSlider('#s-s5TaludPillar', 0.4); r = await taludOf(); sd = await sl(); const hS = await hashCanvas();
+  ok('slider 0.4: the scene is built with that base and the output follows', r.talud === true && r.base === 0.4 && sd.v === 0.4 && sd.out === '0.4' && sd.st === 0.4, { r, sd });
+  ok('slider 0.4: another picture than 0.70', hS !== hOn, { hOn, hS });
+  await setSlider('#s-s5TaludPillar', 0.7); const hS2 = await hashCanvas(); ok('slider back to 0.70: the same pixels as the default', hS2 === hOn, { hOn, hS2 });
+  // (4) the manifest
   let b = await vb(); ok('defaults: no stage5 key', !('stage5' in b), b.stage5);
-  await setCheck('#t-s5Talud', true); b = await vb(); ok('On alone writes { talud: true }', JSON.stringify(b.stage5) === '{"talud":true}', b.stage5);
-  const hA = await hashCanvas(); await setCheck('#t-s5Talud', false);
-  await ev((v) => { window.__evo.applyViewerBlock(v); window.__evo.redraw(); }, b); await idle(); await idle(); c = await sw(); const hB = await hashCanvas();
-  ok('applying the block restores On (control and state) and the pixels', c.on === true && c.st === true && hB === hA, { c, hA, hB });
-  await ev((v) => { const o = Object.assign({}, v); delete o.stage5; window.__evo.applyViewerBlock(o); window.__evo.redraw(); }, b); await idle(); await idle(); c = await sw();
-  ok('a block without stage5 applies OFF (a manifest saved before V7)', c.on === false && c.st === false, c);
-  await setCheck('#t-s5Talud', true); await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle(); c = await sw();
-  ok('entering the mode again resets the switch to OFF', c.on === false && c.st === false, c);
-  // (4) the depth pass: another scene, another set of frames
+  await setCheck('#t-s5Talud', false); b = await vb(); ok('Off alone writes { talud: false }', JSON.stringify(b.stage5) === '{"talud":false}', b.stage5); await setCheck('#t-s5Talud', true);
+  await setSlider('#s-s5TaludPillar', 0.5); b = await vb(); ok('a slider value alone writes { taludPillar }', JSON.stringify(b.stage5) === '{"taludPillar":0.5}', b.stage5);
+  await setCheck('#t-s5Talud', false); b = await vb(); ok('both write both', JSON.stringify(b.stage5) === '{"talud":false,"taludPillar":0.5}', b.stage5); await setCheck('#t-s5Talud', true);
+  const bA = await (async () => { const v = await vb(); return v; })(), hA = await hashCanvas(); await setSlider('#s-s5TaludPillar', 0.7);
+  await ev((v) => { window.__evo.applyViewerBlock(v); window.__evo.redraw(); }, bA); await idle(); await idle(); c = await sw(); sd = await sl(); const hB = await hashCanvas();
+  ok('applying the block restores the slider (control and state) and the pixels', sd.v === 0.5 && sd.st === 0.5 && sd.out === '0.5' && c.on === true && hB === hA, { c, sd, hA, hB });
+  await setCheck('#t-s5Talud', false); b = await vb();
+  await ev((v) => { window.__evo.applyViewerBlock(v); window.__evo.redraw(); }, b); await idle(); await idle(); c = await sw(); sd = await sl();
+  ok('applying { talud: false, taludPillar } restores Off and the slider value', c.on === false && c.st === false && sd.v === 0.5, { c, sd });
+  await ev((v) => { const o = Object.assign({}, v); delete o.stage5; window.__evo.applyViewerBlock(o); window.__evo.redraw(); }, b); await idle(); await idle(); c = await sw(); sd = await sl();
+  ok('a block without stage5 applies ON and 0.70 (a manifest saved before V7)', c.on === true && c.st === true && sd.v === 0.7 && sd.st === 0.7, { c, sd });
+  await setCheck('#t-s5Talud', false); await setSlider('#s-s5TaludPillar', 0.9); await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle(); c = await sw(); sd = await sl();
+  ok('entering the mode again resets the switch to ON and the slider to 0.70', c.on === true && c.st === true && sd.v === 0.7 && sd.st === 0.7 && sd.out === '0.7', { c, sd });
+  // (5) the depth pass: another scene, another set of frames
   await setCheck('#t-s5Depth', true); const t1 = await waitFor(() => { const s = window.__evo.st.s5Stats; return s && s.depth && s.pose.join() === '0,0'; }), hD0 = await hashCanvas();
-  await setCheck('#t-s5Talud', true); const t2 = await waitFor(() => { const s = window.__evo.st.s5Stats; return s && s.depth && s.pose.join() === '0,0'; }), hD1 = await hashCanvas();
+  await setCheck('#t-s5Talud', false); const t2 = await waitFor(() => { const s = window.__evo.st.s5Stats; return s && s.depth && s.pose.join() === '0,0'; }), hD1 = await hashCanvas();
   ok('with the depth pass the switch gives another scene and its own depth frame', t1 > 0 && t2 > 0 && hD1 !== hD0, { t1, t2, hD0, hD1 });
-  await setCheck('#t-s5Talud', false); const t3 = await waitFor(() => { const s = window.__evo.st.s5Stats; return s && s.depth && s.pose.join() === '0,0'; }), hD2 = await hashCanvas();
-  ok('and Off again gives back the first depth frame, pixel for pixel', t3 > 0 && hD2 === hD0, { t3, hD0, hD2 });
+  await setCheck('#t-s5Talud', true); const t3 = await waitFor(() => { const s = window.__evo.st.s5Stats; return s && s.depth && s.pose.join() === '0,0'; }), hD2 = await hashCanvas();
+  ok('and On again gives back the first depth frame, pixel for pixel', t3 > 0 && hD2 === hD0, { t3, hD0, hD2 });
+  await setSlider('#s-s5TaludPillar', 0.4); const t4 = await waitFor(() => { const s = window.__evo.st.s5Stats; return s && s.depth && s.pose.join() === '0,0'; }), hD3 = await hashCanvas();
+  ok('the slider gives another depth frame too', t4 > 0 && hD3 !== hD0, { t4, hD0, hD3 });
   ok('no page error', a.errs.length === 0, a.errs.slice(0, 3));
   console.log(`\n${pass} passed, ${fail} failed`); await a.browser.close(); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

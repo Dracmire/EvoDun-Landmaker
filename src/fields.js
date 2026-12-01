@@ -297,7 +297,7 @@
           g.billboards.forEach((q, k) => { const m = q && typeof q === 'object' ? E.checkLandmark(q) : 'an entry must be an object'; if (m) bad('billboards[' + k + '] (' + m + ')'); });
         }
       }
-      if (v.stage5 !== undefined) { // STAGE 5 (mode 7, V5): the depth pass, its halo, the guide, the relief and the talud, all optional (absent = depth off, halo 0.4, guide on, relief on, talud off); written by the viewer only when not the default
+      if (v.stage5 !== undefined) { // STAGE 5 (mode 7, V5): the depth pass, its halo, the guide, the relief, the talud and the base of its pillars, all optional (absent = depth off, halo 0.4, guide on, relief on, talud on, pillar base 0.70); written by the viewer only when not the default
         const g = v.stage5, bad = (k) => { throw new Error('Manifest: viewer.stage5.' + k + ' is not valid.'); };
         if (!g || typeof g !== 'object' || Array.isArray(g)) throw new Error('Manifest: viewer.stage5 must be an object.');
         if (g.depth !== undefined && typeof g.depth !== 'boolean') bad('depth (true or false: the depth pass of Cam 9)');
@@ -305,6 +305,7 @@
         if (g.guide !== undefined && typeof g.guide !== 'boolean') bad('guide (true or false: the route, the marks and the hero over the scene)');
         if (g.relief !== undefined && typeof g.relief !== 'boolean') bad('relief (true or false: the stair slope, the tone and depth step per terrace and the wider parallax of Cam 9)');
         if (g.talud !== undefined && typeof g.talud !== 'boolean') bad('talud (true or false: the walls lean and the pillars flare in the 2.5D scene of Cam 9)');
+        if (g.taludPillar !== undefined && !(typeof g.taludPillar === 'number' && g.taludPillar >= 0.3 && g.taludPillar <= 1)) bad('taludPillar (a number from 0.3 to 1: the shaft width of the talud pillars over their cap)');
       }
       if (v.sliced !== undefined && typeof v.sliced !== 'boolean') throw new Error('Manifest: viewer.sliced must be true or false (absent = false).');
       if (v.dioProto !== undefined && !E.VIEWER_PROTOS.includes(v.dioProto)) throw new Error('Manifest: viewer.dioProto must be one of ' + E.VIEWER_PROTOS.join(', ') + ' (absent = none).');
