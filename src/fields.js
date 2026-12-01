@@ -231,7 +231,7 @@
   };
 
   /* ---- manifest (evodun-pack/0.3 json: roles by image name, slice, stake and objectives in tiles of the whole map; 0.2 is read too) ---- */
-  E.VIEWER_KEYS = ['preset', 'rooms', 'cake', 'terraces', 'roomsMinCore', 'rRadius', 'minPlateau', 'camera', 'curves', 'wallPass', 'wallExtrude', 'wallStrata', 'wallColumn', 't2Spacing', 't2Rows', 't2Group', 't2Jitter', 'mode', 'dacAuto', 'dacShow', 'dacView', 'anchors', 'anchorH', 'chainExtra', 'ascCut', 'ascGate', 'roomRule', 'cakeCut', 'dioChain', 'dioProto', 'panCache', 'sliced', 'stage']; // the optional `viewer` block of the manifest
+  E.VIEWER_KEYS = ['preset', 'rooms', 'cake', 'terraces', 'roomsMinCore', 'rRadius', 'minPlateau', 'camera', 'curves', 'wallPass', 'wallExtrude', 'wallStrata', 'wallColumn', 't2Spacing', 't2Rows', 't2Group', 't2Jitter', 'mode', 'dacAuto', 'dacShow', 'dacView', 'anchors', 'anchorH', 'chainExtra', 'ascCut', 'ascGate', 'roomRule', 'cakeCut', 'dioChain', 'dioProto', 'panCache', 'sliced', 'stage', 'stage5']; // the optional `viewer` block of the manifest
   E.VIEWER_PROTOS = ['cima-leaf', 'cima-corridor', 'arena-leaf', 'arena-corridor', 'isla-leaf', 'isla-corridor', 'quebrada', 'mirador']; // the ids of the prototypes of src/modes.js (tools/test_diocorr.js checks that they agree)
   E.VIEWER_MODES = ['terrain', 'rooms', 'stage', 'curves', 'floors', 'macroform', 'stage5']; // the ids of src/modes.js (tools/test_modes.js checks that they agree)
   /* S4c: the parameters of a `landmark` billboard entry travel in the entry itself: hFar, hNear, dFar, dNear in H, numbers > 0, hFar <= hNear and dNear < dFar (an absent one takes the default of src/objects.js). Returns an error text or null; other kinds are not checked here. */
@@ -296,6 +296,13 @@
           if (!Array.isArray(g.billboards)) bad('billboards (a list)');
           g.billboards.forEach((q, k) => { const m = q && typeof q === 'object' ? E.checkLandmark(q) : 'an entry must be an object'; if (m) bad('billboards[' + k + '] (' + m + ')'); });
         }
+      }
+      if (v.stage5 !== undefined) { // STAGE 5 (mode 7, V5): the depth pass, its halo and the guide, all optional (absent = depth off, halo 0.4, guide on); written by the viewer only when not the default
+        const g = v.stage5, bad = (k) => { throw new Error('Manifest: viewer.stage5.' + k + ' is not valid.'); };
+        if (!g || typeof g !== 'object' || Array.isArray(g)) throw new Error('Manifest: viewer.stage5 must be an object.');
+        if (g.depth !== undefined && typeof g.depth !== 'boolean') bad('depth (true or false: the depth pass of Cam 9)');
+        if (g.halo !== undefined && !(typeof g.halo === 'number' && g.halo >= 0 && g.halo <= 1)) bad('halo (a number from 0 to 1)');
+        if (g.guide !== undefined && typeof g.guide !== 'boolean') bad('guide (true or false: the route, the marks and the hero over the scene)');
       }
       if (v.sliced !== undefined && typeof v.sliced !== 'boolean') throw new Error('Manifest: viewer.sliced must be true or false (absent = false).');
       if (v.dioProto !== undefined && !E.VIEWER_PROTOS.includes(v.dioProto)) throw new Error('Manifest: viewer.dioProto must be one of ' + E.VIEWER_PROTOS.join(', ') + ' (absent = none).');

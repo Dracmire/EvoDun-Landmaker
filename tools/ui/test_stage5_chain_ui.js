@@ -28,6 +28,9 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   // (1) where the strip is
   for (const m of ['terrain', 'rooms', 'stage', 'curves', 'floors', 'macroform']) { await ev((m) => window.__evo.setMode(m), m); await idle(); await idle(); const s = await ev(() => { const e = document.querySelector('#s5chain'); return e ? { shown: !!e.offsetParent, n: e.children.length } : null; }), g = await vis('#t-s5Guide'); ok(`mode "${m}": no chain strip and no guide switch`, s && !s.shown && s.n === 0 && (!g || !g.shown), { s, g }); }
   await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle();
+  // the strip is shown by the info pass AFTER the first draw: the canvas shrinks and its bitmap must follow without any input (found by tools/ui/test_modes_ui.js in the closing pass of V5: 1 canvas of 1220 x 767 laid out at 1220 x 684, so the browser squeezed the picture)
+  const bmp = () => ev(() => [...document.querySelectorAll('#stage canvas')].filter((c) => !c.closest('figure').hidden).map((c) => [c.width, c.height, c.clientWidth, c.clientHeight]));
+  const b9 = await bmp(); ok('entering mode 7, no input: every visible canvas has the bitmap size of its laid-out size (the strip appears after the first draw)', b9.length > 0 && b9.every((x) => x[0] === x[2] && x[1] === x[3]), b9);
   const size9 = await canvasSize(), c9 = await chips();
   ok('mode 7: the strip shows one chip per room of the window in order 27, 20, 17, 6, 5', c9.length === 5 && c9.map((c) => c.room).join() === '27,20,17,6,5', c9.map((c) => c.room));
   ok('every chip carries the numbers of its scene: pillars, % hidden and the tiles of the route', c9.every((c) => /\d+ pillars · \d+ % hidden · route \d+/.test(c.text)), c9.map((c) => c.text));
@@ -129,6 +132,8 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   const gv = await vis('#t-s5Guide'); ok('Cam 9 of mode 7: the guide switch is offered and enabled (on by default)', gv && gv.shown && !gv.disabled && await ev(() => document.querySelector('#t-s5Guide').checked), gv);
   await page.click('#presets button[data-id="oblique"]'); await idle(); await idle(); const gv3 = await vis('#t-s5Guide'), tt = await ev(() => document.querySelector('#t-s5Guide').closest('label').title || '');
   ok('Cam 3: the guide switch is greyed with "Requires: ..."', gv3 && gv3.disabled && /Requires/.test(tt), { gv3, tt: tt.slice(0, 100) });
+  await ev(() => window.__evo.setMode('terrain')); await idle(); await idle(); await idle();
+  const bt = await bmp(); ok('leaving mode 7 (the strip hides, the canvas grows back), no input: the bitmap still equals the laid-out size', bt.length > 0 && bt.every((x) => x[0] === x[2] && x[1] === x[3]), bt);
   ok('no page error', a.errs.length === 0, a.errs.slice(0, 3));
   console.log(`\n${pass} passed, ${fail} failed`); await a.browser.close(); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

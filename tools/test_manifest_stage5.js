@@ -1,0 +1,24 @@
+/* STAGE 5 (mode 7), V5: the optional `viewer.stage5` block of the manifest { depth, halo, guide } (src/fields.js). Run: node tools/test_manifest_stage5.js (no dependencies).
+   Round trip, the known key, every field optional, absent = fine (a manifest saved before V5 loads), a clear error for each wrong value, the other viewer blocks untouched. */
+const fs = require('fs'), path = require('path'), vm = require('vm');
+global.window = global;
+vm.runInThisContext(fs.readFileSync(path.join(__dirname, '../src/fields.js'), 'utf8'));
+const E = window.EVO;
+let pass = 0, fail = 0;
+const ok = (name, cond, extra) => { cond ? pass++ : (fail++, console.log('FAIL', name, extra === undefined ? '' : extra)); };
+const rt = (viewer) => E.parseManifest(JSON.parse(JSON.stringify(E.buildManifest({ name: 'v', roles: {}, viewer }))));
+const err = (viewer) => { try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer }); return ''; } catch (e) { return e.message; } };
+
+ok('stage5 is a known viewer key', E.VIEWER_KEYS.includes('stage5'));
+{ const v0 = { mode: 'stage5', camera: 's5', stage5: { depth: true, halo: 0.9, guide: false } }, r = rt(v0);
+  ok('stage5 survives a round trip with the mode and the camera', r.viewer.mode === 'stage5' && r.viewer.camera === 's5' && JSON.stringify(r.viewer.stage5) === JSON.stringify(v0.stage5) && Object.keys(r.viewer).length === 3, JSON.stringify(r.viewer)); }
+for (const g of [{ depth: true }, { halo: 0 }, { halo: 1 }, { halo: 0.25 }, { guide: false }, { guide: true }, { depth: false, halo: 0.4, guide: true }, {}])
+  ok(`stage5 ${JSON.stringify(g)}: every field is optional and survives`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
+ok('a manifest of mode stage5 without the block loads (absent = off, 0.4, on)', E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { mode: 'stage5', camera: 's5' } }).viewer.stage5 === undefined);
+ok('a viewer block without stage5 is unchanged by the key (the stage block of mode 3 beside it)', JSON.stringify(rt({ mode: 'stage', stage: { tilesPerH: 3 } }).viewer) === JSON.stringify({ mode: 'stage', stage: { tilesPerH: 3 } }));
+ok('stage and stage5 can sit in one block (each its own object)', (() => { const v = { stage: { tilesPerH: 3 }, stage5: { depth: true } }, r = rt(v).viewer; return JSON.stringify(r.stage) === '{"tilesPerH":3}' && JSON.stringify(r.stage5) === '{"depth":true}'; })());
+const cases = [[{ depth: 'yes' }, 'stage5.depth'], [{ depth: 1 }, 'stage5.depth'], [{ depth: null }, 'stage5.depth'], [{ halo: -0.1 }, 'stage5.halo'], [{ halo: 1.1 }, 'stage5.halo'], [{ halo: '0.4' }, 'stage5.halo'], [{ halo: null }, 'stage5.halo'],
+  [{ guide: 'no' }, 'stage5.guide'], [{ guide: 0 }, 'stage5.guide'], [{ guide: null }, 'stage5.guide']];
+for (const [g, key] of cases) { const m = err({ stage5: g }); ok(`stage5 ${JSON.stringify(g)} is rejected naming ${key}`, new RegExp('viewer\\.' + key.replace('.', '\\.')).test(m), m); }
+for (const bad of [3, 'on', true, [], null]) { const m = err({ stage5: bad }); ok(`stage5 = ${JSON.stringify(bad)} is rejected (it must be an object)`, /viewer\.stage5/.test(m), m); }
+console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
