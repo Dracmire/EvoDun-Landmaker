@@ -151,16 +151,16 @@ Banner: **INCOMPLETE: one baked example that cannot be produced or tuned from th
 
 ## 7 Stage 5
 
-Stage 5 (the 2.5D pass): a chain of rooms of the DAC data as a Stage window with a hero, to be drawn as sprites with the measures of a fixed 71 degree camera. PR 1 is the shell: the Stage viewer as a mode of its own (nothing of the 2.5D pass is built yet).
+Stage 5 (the 2.5D pass): a chain of rooms of the DAC data as a Stage window with a hero, to be drawn as sprites with the measures of a fixed 71 degree camera. Cam 9 draws the flat 2.5D scene of the hero's room (V1 geometry, V2 camera and painter); the depth pass and the chain panel are next.
 
-Banner: **2.5D crystallizer (Stage 5): in construction (PR 1: the shell, the Stage viewer copied; the 2.5D camera and the depth pass are next)**
+Banner: **2.5D crystallizer (Stage 5): in construction (V2: Cam 9 and the flat painter; the depth pass and the chain panel are next)**
 
 | field | value |
 |---|---|
 | id | `stage5` |
 | examples (first = default) | Chain 27 > 20 > 17 > 6 > 5 (2.5D mock) (`real_map`) |
-| camera (default) | `stage` |
-| cameras offered | `isoE`, `isoW`, `oblique`, `low`, `top`, `stage`, `classic`, `stagez` |
+| camera (default) | `s5` |
+| cameras offered | `isoE`, `isoW`, `oblique`, `low`, `top`, `stage`, `classic`, `stagez`, `s5` |
 | technique (default) | `box` |
 | techniques offered | `box`, `B` |
 | compare | no |
