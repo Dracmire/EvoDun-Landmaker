@@ -2,7 +2,7 @@
    (1) Cam 9 is offered by mode 7 ONLY and is its default; modes 1 and 3 do not show the button and keep their own default camera;
    (2) in Cam 9 the panel shows the sprite scene of the hero's room: for each room of the chain 27 > 20 > 17 > 6 > 5 the frame has the size of the golden trim box, the painted-pixel count of the
        golden (mock/golden/paint_room<id>_ps2.json) and, at the 48 golden sample points, the canvas colour is the golden colour truncated like numpy's astype(uint8) (the real canvas, read back);
-   (3) zoom and pan of the viewer move / scale the scene (sample points follow); a click on the canvas does not place the hero, the stake or an objective (the terrain pickers do not apply);
+   (3) zoom and pan of the viewer move / scale the scene (sample points follow); a click on the background of the canvas does not place the hero, the stake or an objective (the terrain pickers do not apply; since V4 a click on a tile of the scene moves the hero, see test_stage5_chain_ui.js);
    (4) Cam 1-8 of mode 7 still show the terrain (no scene caption) and Cam 9 brings the scene back; a manifest saved at Cam 9 carries `camera: s5` and loads back;
    (5) no page error.
      NODE_PATH=$(npm root -g) node tools/ui/test_stage5_cam9_ui.js */
@@ -45,6 +45,8 @@ const BG = [26, 22, 38];
   ok('mode 1 (Terrain) does not show Cam 9 and keeps Cam 3', b && !b.shown && s0.preset === 'oblique', { b, preset: s0.preset });
   // (2) the scene of each room of the chain
   await ev(() => window.__evo.setMode('stage5')); await idle(); await idle();
+  // V4 (announced in the PR): the guide (route, entry / exit marks, hero) is drawn OVER the scene and covers some golden sample points; this test measures the V2 painter, so the guide is off here (test_stage5_chain_ui.js tests it)
+  await page.evaluate(() => { const i = document.querySelector('#t-s5Guide'); if (i) { i.checked = false; i.dispatchEvent(new Event('change', { bubbles: true })); } }); await idle();
   for (const id of [27, 20, 17, 6, 5]) {
     await goRoom(id); const g = JSON.parse(fs.readFileSync(path.join(GOLD, `paint_room${id}_ps2.json`), 'utf8')), st = await stats(), w = g.box[3] - g.box[2], h = g.box[1] - g.box[0];
     ok(`room ${id}: one panel, caption "2.5D scene · room ${id}", frame ${w} x ${h}, ${g.painted} painted px (the golden of the mock)`,
@@ -71,9 +73,9 @@ const BG = [26, 22, 38];
       await page.dblclick('#stage figure:not([hidden]) canvas'); await idle();
       const rs = await ev(() => window.__evo.st.s5v); ok('a double click resets the Cam 9 view (zoom 1, no pan)', rs === null || (rs.zoom === 1 && rs.panX === 0 && rs.panY === 0), rs);
       const before = await ev(() => { const e = window.__evo; return JSON.stringify({ hero: e.st.hero, idx: e.st.stageIdx, stake: e.inc && e.inc.stake, obj: e.inc && e.inc.objectives }); });
-      const bb = await page.locator('#stage figure:not([hidden]) canvas').boundingBox(); await page.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2); await idle();
+      const bb = await page.locator('#stage figure:not([hidden]) canvas').boundingBox(); await page.mouse.click(bb.x + 4, bb.y + 4); await idle(); // V4 (announced in the PR): a click on a TILE of the scene now moves the hero (test_stage5_chain_ui.js); the corner of the panel is outside the scene
       const after = await ev(() => { const e = window.__evo; return JSON.stringify({ hero: e.st.hero, idx: e.st.stageIdx, stake: e.inc && e.inc.stake, obj: e.inc && e.inc.objectives }); });
-      ok('a click on the Cam 9 canvas does not move the hero, the room or the marks (the terrain pickers do not apply)', before === after, { before, after });
+      ok('a click on the background of the Cam 9 canvas (outside the scene) does not move the hero, the room or the marks (the terrain pickers do not apply)', before === after, { before, after });
       const scoped = await ev(() => window.EVO.s5.scene.build && true); ok('the scene module is the namespace `E.s5` (no new top-level name)', scoped === true);
     }
   }
