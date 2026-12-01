@@ -89,6 +89,26 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   await setCheck('#t-s5TaludOverlap', false); await setSlider('#s-s5TaludWall', 1.5); await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle(); oc = await ovc(); ws = await wsl();
   ok('entering the mode again resets the checkbox to ON and the slider to 1', oc.on === true && oc.st === true && ws.v === 1 && ws.st === 1 && ws.out === '1', { oc, ws });
   for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); const a1 = await ovc(), a2 = await wsl(); ok(`mode "${m}" does not offer the continuous-wall checkbox or the wall slider`, (a1 === null || a1.vis === false) && (a2 === null || a2.vis === false), { a1, a2 }); }
+  // (8) V7.2: the lean of the floor steps (sub-terrace and terrace sides), [U] 2026-12-01 14:30 "terminemos los pases", ON by default like the rest of the talud
+  const subOf = () => ev(() => { const e = window.__evo, sc = e.scene25Get(e.s5Room()); return sc && !sc.error ? { leanSub: sc.hyp && sc.hyp.LEAN_SUB, side: !!(sc.paint && sc.paint.sideH), lean: sc.hyp && sc.hyp.LEAN } : sc; });
+  const subc = () => ev(() => { const i = document.querySelector('#t-s5TaludSub'); return i ? { on: i.checked, st: window.__evo.st.s5t.sub, dis: i.disabled, vis: !i.closest('label').hidden && !i.closest('.mh') } : null; });
+  await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle();   // the V7.1 block ends in mode 'curves' (the loop over the other modes)
+  await setCheck('#t-s5Talud', true); await setCheck('#t-s5TaludOverlap', true); await setSlider('#s-s5TaludWall', 1);
+  const hQ0 = await hashCanvas(); let qc = await subc(), qo = await subOf(); b = await vb();
+  ok('V7.2 default: the floor-step checkbox exists, is ON and enabled; the scene carries LEAN_SUB 2 and the side-height map; nothing is written to the manifest', qc && qc.on === true && qc.st === true && qc.dis === false && qc.vis && qo.leanSub === 2 && qo.side === true && !('stage5' in b), { qc, qo, b: b.stage5 });
+  await setCheck('#t-s5TaludSub', false); qo = await subOf(); const hQ1 = await hashCanvas(); b = await vb();
+  ok('floor steps Off: the V7.1 scene (no LEAN_SUB, no side map), another picture, and { taludSub: false } is the only key written', qo.leanSub === undefined && qo.side === false && hQ1 !== hQ0 && JSON.stringify(b.stage5) === '{"taludSub":false}', { qo, hQ0, hQ1, b: b.stage5 });
+  const bQ = b;
+  await setCheck('#t-s5TaludSub', true); const hQ2 = await hashCanvas(); b = await vb();
+  ok('floor steps On again: the same pixels as the default and no stage5 key', hQ2 === hQ0 && !('stage5' in b), { hQ0, hQ2, b: b.stage5 });
+  await ev((v) => { window.__evo.applyViewerBlock(v); window.__evo.redraw(); }, bQ); await idle(); await idle(); qc = await subc(); const hQ3 = await hashCanvas();
+  ok('applying the block restores the checkbox (control and state) and the V7.1 pixels', qc.on === false && qc.st === false && hQ3 === hQ1, { qc, hQ1, hQ3 });
+  await ev((v) => { const o = Object.assign({}, v); delete o.stage5; window.__evo.applyViewerBlock(o); window.__evo.redraw(); }, bQ); await idle(); await idle(); qc = await subc(); const hQ4 = await hashCanvas();
+  ok('a block without stage5 applies floor steps ON (a manifest saved before V7.2) and the default pixels', qc.on === true && qc.st === true && hQ4 === hQ0, { qc, hQ0, hQ4 });
+  await setCheck('#t-s5Talud', false); qc = await subc(); ok('talud Off disables the floor-step checkbox (requirement s5TaludOn)', qc.dis === true, qc); await setCheck('#t-s5Talud', true);
+  await setCheck('#t-s5TaludSub', false); await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle(); qc = await subc();
+  ok('entering the mode again resets the floor-step checkbox to ON', qc.on === true && qc.st === true, qc);
+  for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); const a1 = await subc(); ok(`mode "${m}" does not offer the floor-step checkbox`, a1 === null || a1.vis === false, a1); }
   ok('no page error', a.errs.length === 0, a.errs.slice(0, 3));
   console.log(`\n${pass} passed, ${fail} failed`); await a.browser.close(); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

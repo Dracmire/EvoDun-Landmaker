@@ -36,7 +36,9 @@
             no wall / pillar; the foot stays flush with the tile. UNIT_CELLS is OUR unit: "talud 1" = 0.25 cell, "talud 2" = 0.5 cell. A wall of 1 tile is 16 px wide at PS 2: WALL 2 (4 px a side) was tried first and read as spikes with a staircase
             lean edge and dark slivers (rooms 17 and 6), so the default is WALL 1; both are one constant (tools/s5_talud_sheet.js, TALUD_WALL=2 to see it).
        PILLAR (27-nov 16:07 / 16:54, "ancho en el top y delgado en la base", gradient 0 -> 3): the cap keeps the tile width, the shaft narrows to PILLAR_BASE of it over the top PILLAR_FLARE of its height (quadratic: a capital) and is straight below. PILLAR_BASE was 3.086 / 6 = 0.51 (the base and top widths of the v4.6 pillars), which read as a nail with a cap on our 2 x 2 cell pillars; [U] preferred 0.70 on a sheet of 0.51 | 0.70 | 0.85 (2026-12-01 13:28) and asked for a slider: `opts.taludPillar` (0.3 .. 1, absent = PILLAR_BASE) is the page's slider. */
-  SC.TALUD = { WALL: 1, UNIT_CELLS: 0.25, PILLAR_BASE: 0.7, PILLAR_FLARE: 0.35, PILLAR_BASE_MIN: 0.3 };
+  /* V7.2 FLOOR STEPS ([U], 2026-12-01 14:30, "aun no veo el trabajo sobre el piso y los sub terrazas"; opts.taludSub): a FLOOR tile (class 1 / 2) that stands higher than a floor tile at its left or right gets the same cut corner as a wall: SUB_UNIT * UNIT_CELLS cells (1 * 0.25 = 2 px) of inset on that side
+     and a lateral face down to the height of the lower tile. SUB_MIN_DROP (cells, PROV): the smallest step that leans; the sub-terrace step of the rooms is 1.28 cells and the next one 3.25, anything below half a cell would only open a notch at the corner without a face to show. */
+  SC.TALUD = { WALL: 1, UNIT_CELLS: 0.25, PILLAR_BASE: 0.7, PILLAR_FLARE: 0.35, PILLAR_BASE_MIN: 0.3, SUB_UNIT: 1, SUB_MIN_DROP: 0.5 };
   const NB = [[1, 0], [-1, 0], [0, 1], [0, -1]];
   const pyRound = (x) => { const f = Math.floor(x), d = x - f; return d < 0.5 ? f : d > 0.5 ? f + 1 : (f % 2 === 0 ? f : f + 1); }; // half to even, like Python / numpy (the mock)
   const connW = (D) => 2 + pyRound(D / 2);             // w(D): calibration of [R] (hypothesis)
@@ -52,6 +54,8 @@
     const PBASE = typeof opts.taludPillar === 'number' && Number.isFinite(opts.taludPillar) ? Math.min(1, Math.max(SC.TALUD.PILLAR_BASE_MIN, opts.taludPillar)) : SC.TALUD.PILLAR_BASE;   // the width of the talud pillar shaft over its cap (the page's slider); a non-number is ignored
     const WALLK = typeof opts.taludWall === 'number' && Number.isFinite(opts.taludWall) ? Math.min(2, Math.max(0, opts.taludWall)) : SC.TALUD.WALL;   // the lean of the walls in the talud unit (the page's "Talud: walls" slider, 0 .. 2); a non-number is ignored
     const LEAN = talud && WALLK > 0 ? Math.max(1, Math.round(WALLK * SC.TALUD.UNIT_CELLS * HYP.CELL)) : 0;   // px of inset of a leaning wall top, per lateral side (0 = plain boxes)
+    const sub = talud && opts.taludSub === true;   // V7.2: the lean of the floor steps (opt-in at module level: absent = the V7.1 build byte for byte)
+    const LEAN_SUB = sub ? Math.max(1, Math.round(SC.TALUD.SUB_UNIT * SC.TALUD.UNIT_CELLS * HYP.CELL)) : 0;
     const overlap = talud && opts.taludOverlap === true;   // V7.1: the wall under every talud pillar is drawn too (opt-in at module level: absent = the V7 build byte for byte)
     const relief = opts.relief === true;           // V6: the relief option (README 1.7); absent / false = the mock byte for byte
     const W = S.W, H = S.H, levelH = S.levelH, NL = levelH.length;
@@ -158,11 +162,14 @@
     const OFF = Math.trunc(HYP.HERO_CELLS * CELL + 8 * hmax + 16), Hp = Math.trunc(Math.ceil(DYT * Hc) + OFF + 40), Wp = Math.trunc(Wc * CT);
     const tid = new Int32Array(Hp * Wp).fill(-1), face = new Uint8Array(Hp * Wp), area = new Int32Array(N);
     const rowOf = (y, hh) => DYT * y - CELL * hh + OFF;
+    const sideH = sub ? new Float32Array(Hp * Wp).fill(NaN) : null; let shv = NaN;   // V7.2: sideH[p] = the height of the middle of the slope on the pixels of the lateral face of a floor step (NaN elsewhere: the paint reads it for the Z)
     const under = overlap ? new Uint8Array(Hp * Wp) : null; let uf = 0;   // V7.1: under[p] = 1 on the pixels of the wall drawn under a pillar (the paint colours them as wall); uf is the flag fillRect stamps
-    const fillRect = (r0, r1, a, b, id, f) => { for (let r = Math.max(0, r0); r < Math.min(Hp, r1); r++) for (let c = Math.max(0, a); c < Math.min(Wp, b); c++) { tid[r * Wp + c] = id; face[r * Wp + c] = f; if (under) under[r * Wp + c] = uf; } };
+    const fillRect = (r0, r1, a, b, id, f) => { for (let r = Math.max(0, r0); r < Math.min(Hp, r1); r++) for (let c = Math.max(0, a); c < Math.min(Wp, b); c++) { tid[r * Wp + c] = id; face[r * Wp + c] = f; if (under) under[r * Wp + c] = uf; if (sideH) sideH[r * Wp + c] = shv; } };
     // TALUD (opts.talud, README 1.8; off = the mock byte for byte): the pillar of every tile (its taper spans the whole PT x PT footprint) and the lean of a wall tile on the lateral sides that touch no wall / pillar
     const pil = talud ? new Map() : null; if (talud) for (const q of pillars) for (let dy = 0; dy < PT; dy++) for (let dx = 0; dx < PT; dx++) pil.set((q.y + dy) * Wc + q.x + dx, q);
     const solid = (j) => CL[j] === 4 || CL[j] === 5;
+    // V7.2: the height of the floor tile at the side dx (-1 left, +1 right) of tile i when tile i is a floor tile standing at least SUB_MIN_DROP cells above it, else NaN (class 3 connectors, walls, doorways and the edge of the scene never lean)
+    const floorStep = (i, x, dx) => { if (!sub || (CL[i] !== 1 && CL[i] !== 2) || x + dx < 0 || x + dx >= Wc) return NaN; const j = i + dx; if ((CL[j] !== 1 && CL[j] !== 2) || Number.isNaN(HT[j])) return NaN; return HT[i] - HT[j] >= SC.TALUD.SUB_MIN_DROP ? HT[j] : NaN; };
     // V7.1 THE WALL UNDER A PILLAR: the wall / rail the pillar replaced, full tile width, at its own height, with the same lean rule as any wall tile; drawn BEFORE the pillar, which then stands on it (the shaft is narrower than the tile, so without it the floor behind shows through)
     const wallUnder = (i, x, y) => { const wh = WTOP[i], sx0 = pyRound(x * CT), sx1 = pyRound((x + 1) * CT), r0 = pyRound(rowOf(y, wh)), r1 = pyRound(rowOf(y + 1, wh));
       let hs = y + 1 < Hc ? HT[i + Wc] : NaN; if (Number.isNaN(hs)) hs = BASE[i];
@@ -183,6 +190,16 @@
         const side = (ins, colOf) => { for (let k = 0; k < ins; k++) { const hk = hf + (hh - hf) * (k + 0.5) / ins, a = pyRound(rowOf(y, hk)), b = pyRound(rowOf(y + 1, hk)), col = colOf(k);
           fillRect(a, b, col, col + 1, i, 3); if (rF > b) fillRect(b, rF, col, col + 1, i, 2); } };
         side(insL, (k) => sx0 + k); side(insR, (k) => sx1 - 1 - k); continue; }
+      if (sub) {   // FLOOR STEP WITH TALUD (V7.2): a floor tile with a lower floor tile at its side: the top is inset on that side, the slope is a lateral face (3) from the inset top down to the height of the lower tile, the front face keeps going under it
+        const fL = floorStep(i, x, -1), fR = floorStep(i, x, 1), wide = sx1 - sx0 > 2 * LEAN_SUB + 1, fInsL = wide && !Number.isNaN(fL) ? LEAN_SUB : 0, fInsR = wide && !Number.isNaN(fR) ? LEAN_SUB : 0;
+        if (fInsL || fInsR) { const rF = hs < hh - 1e-6 ? pyRound(rowOf(y + 1, hs)) : r1;
+          fillRect(r0, r1, sx0 + fInsL, sx1 - fInsR, i, 1); area[i] = (r1 - r0) * (sx1 - sx0 - fInsL - fInsR);
+          if (rF > r1) fillRect(r1, rF, sx0 + fInsL, sx1 - fInsR, i, 2);
+          const fside = (ins, foot, colOf) => { for (let k = 0; k < ins; k++) { const hk = foot + (hh - foot) * (k + 0.5) / ins, a = pyRound(rowOf(y, hk)), b = pyRound(rowOf(y + 1, hk)), col = colOf(k);
+            shv = (hh + foot) / 2;
+            for (let r = Math.max(0, r0); r < Math.min(Hp, a); r++) { const p = r * Wp + col; if (tid[p] < 0) { tid[p] = i; face[p] = 3; if (under) under[p] = uf; sideH[p] = shv; } }   // the corner above the slope of the outer columns: the plain top used to cover it and the inset leaves it empty (a hole of background); it takes the lateral face, only where nothing was painted before
+            fillRect(a, b, col, col + 1, i, 3); shv = NaN; if (rF > b) fillRect(b, rF, col, col + 1, i, 2); } };
+          fside(fInsL, fL, (k) => sx0 + k); fside(fInsR, fR, (k) => sx1 - 1 - k); continue; } }
       fillRect(r0, r1, sx0, sx1, i, 1); area[i] = (r1 - r0) * (sx1 - sx0);
       if (hs < hh - 1e-6) { const rF = pyRound(rowOf(y + 1, hs)), q = talud && c === 5 ? pil.get(i) : null;
         if (!q) fillRect(r1, rF, sx0, sx1, i, 2);
@@ -213,6 +230,6 @@
         pauta = { entry: st, exit: gl, entryMap: toMap(st[0], st[1]), exitMap: toMap(gl[0], gl[1]), reachable: !!r25.seen[gi], routeTiles: route ? route.length : null, route, reach25: r25.count, reachNative: rN.count, dacRegion: dacN,
           sameSetRegion: only25 === 0 && onlyDac === 0, sameSetNative: sameN, only25, onlyDac, unreached }; } }
     return { room: rid, ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, wallTiles,
-      paint: { tid, face, area, OFF, Hp, Wp, ...(under ? { under } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}) }, ...(talud ? { talud: true } : {}) };
+      paint: { tid, face, area, OFF, Hp, Wp, ...(under ? { under } : {}), ...(sideH ? { sideH } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}), ...(sub ? { LEAN_SUB } : {}) }, ...(talud ? { talud: true } : {}) };
   };
 })(window.EVO);

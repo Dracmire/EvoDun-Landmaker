@@ -61,7 +61,8 @@
       } else if (f === 3) {   // TALUD: the leaning side of a wall (README 1.8): the front tone, darker (it catches less light); Z of the middle of the slope (a patch the depth pass reads as one tilted face)
         faceSide++; const r = pal[1], k = TALUD.LATERAL;
         rgb[p * 3] = r[0] * k; rgb[p * 3 + 1] = r[1] * k; rgb[p * 3 + 2] = r[2] * k;
-        Z[p] = -(y + 0.5) * ps * COS71 - (hh + BASE[i]) / 2 * SIN71 * zg;
+        const sh = sc.paint.sideH && Number.isFinite(sc.paint.sideH[p]) ? sc.paint.sideH[p] : (hh + BASE[i]) / 2;   // V7.2: the side of a floor step has its own middle height (the lower tile's top and its own); a wall side keeps the base
+        Z[p] = -(y + 0.5) * ps * COS71 - sh * SIN71 * zg;
       } else {
         faceFront++; const row = (p / Wp) | 0, hs = below(x, y, i, c, hh), wh = (DYT * (y + 1) - (row - OFF)) / CELL;      // world height at this row
         const t = Math.max(0, Math.min(1, (hh - wh) / Math.max(hh - hs, 1e-6))), k = FRONT_TOP - FRONT_FOOT * t, r = pal[1];

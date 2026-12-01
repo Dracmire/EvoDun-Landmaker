@@ -308,6 +308,7 @@
         if (g.taludPillar !== undefined && !(typeof g.taludPillar === 'number' && g.taludPillar >= 0.3 && g.taludPillar <= 1)) bad('taludPillar (a number from 0.3 to 1: the shaft width of the talud pillars over their cap)');
         if (g.taludOverlap !== undefined && typeof g.taludOverlap !== 'boolean') bad('taludOverlap (true or false: the continuous wall under the talud pillars)');
         if (g.taludWall !== undefined && !(typeof g.taludWall === 'number' && g.taludWall >= 0 && g.taludWall <= 2)) bad('taludWall (a number from 0 to 2: the lean of the walls, in the talud unit)');
+        if (g.taludSub !== undefined && typeof g.taludSub !== 'boolean') bad('taludSub (true or false: the lean of the floor steps, sub-terrace and terrace sides)');
       }
       if (v.sliced !== undefined && typeof v.sliced !== 'boolean') throw new Error('Manifest: viewer.sliced must be true or false (absent = false).');
       if (v.dioProto !== undefined && !E.VIEWER_PROTOS.includes(v.dioProto)) throw new Error('Manifest: viewer.dioProto must be one of ' + E.VIEWER_PROTOS.join(', ') + ' (absent = none).');

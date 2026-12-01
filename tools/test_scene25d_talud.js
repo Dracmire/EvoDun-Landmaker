@@ -123,5 +123,77 @@
     ok(`${tag}: absent taludWall = TALUD.WALL (the V7 build); out-of-range values clamp to 0 .. 2; a non-number is ignored`, same(Array.from(o({ taludWall: T.WALL }).paint.face), Array.from(d.paint.face)) && same(Array.from(o({ taludWall: 9 }).paint.face), Array.from(w2.paint.face)) && same(Array.from(o({ taludWall: -3 }).paint.face), Array.from(z.paint.face)) && same(Array.from(o({ taludWall: NaN }).paint.face), Array.from(d.paint.face)) && same(Array.from(o({ taludWall: '2' }).paint.face), Array.from(d.paint.face)));
     ok(`${tag}: without the talud taludWall changes nothing`, same(Array.from(E.s5.scene.build(S, id, { terH, ps: 2, route, taludWall: 2 }).paint.face), Array.from(build(id, false).paint.face)));
     ok(`${tag}: the overlap follows the lean (the wall under a pillar leans with taludWall too)`, o({ taludOverlap: true, taludWall: 0 }).paint.face.every((f) => f !== 3) && o({ taludOverlap: true }).paint.face.some((f) => f === 3)); }
+  // V7.2 TALUD ON THE FLOOR STEPS ([U] 2026-12-01 14:30: "aun no veo el trabajo sobre el piso y los sub terrazas"): opts.taludSub gives the same cut corner to a FLOOR tile (class 1 / 2) that stands higher than a floor tile at its left or right
+  // (a sub-terrace step of 1.28 cells or a terrace step of 3.25): the top is inset by hyp.LEAN_SUB px on that side and the slope is a lateral face (code 3) down to the height of the lower tile, so the step reads as a leaning side and not as a staircase of rectangles.
+  // Opt-in at module level (needs the talud; absent = the V7.1 build byte for byte); the walls, pillars, connectors and doorways are not touched, and neither is the topology.
+  const SUBMIN = T.SUB_MIN_DROP, LS = (E.s5.scene.build(S, 17, { terH, ps: 2, route, talud: true, taludSub: true }).hyp || {}).LEAN_SUB;
+  ok('the TALUD constants of the floor steps exist (SUB_MIN_DROP in cells, SUB_UNIT) and the lean is 1 .. 4 px', SUBMIN > 0 && SUBMIN < 1.28 && T.SUB_UNIT > 0 && LS >= 1 && LS <= 4, { SUBMIN, SUB_UNIT: T.SUB_UNIT, LS });
+  let subTiles = 0, subBoth = 0, subSmall = 0, subZ = 0;
+  for (const id of [27, 20, 17, 6, 5]) {
+    const o = (x) => E.s5.scene.build(S, id, { terH, ps: 2, route, talud: true, taludOverlap: true, ...x }), base = o({}), sub = o({ taludSub: true }), tag = `room ${id} (floor steps)`, { Wc, Hc, CL, HT } = sub, { Wp, tid, face } = sub.paint, CT = sub.hyp.CT, LN = sub.hyp.LEAN_SUB;
+    ok(`${tag}: absent taludSub = the V7.1 build (tid, face, area) and it reports no floor lean`, same(Array.from(o({ taludSub: false }).paint.tid), Array.from(base.paint.tid)) && same(Array.from(o({ taludSub: false }).paint.face), Array.from(base.paint.face)) && same(Array.from(o({ taludSub: false }).paint.area), Array.from(base.paint.area)) && base.hyp.LEAN_SUB === undefined && base.paint.sideH === undefined);
+    ok(`${tag}: without the talud the option changes nothing (the mock byte for byte)`, same(Array.from(E.s5.scene.build(S, id, { terH, ps: 2, route, taludSub: true }).paint.tid), Array.from(build(id, false).paint.tid)) && E.s5.scene.build(S, id, { terH, ps: 2, route, taludSub: true }).hyp.LEAN_SUB === undefined);
+    ok(`${tag}: it keeps the topology (walk, CL, HT, BASE, ter, pillars, WTOP)`, same(Array.from(sub.walk), Array.from(base.walk)) && same(Array.from(sub.CL), Array.from(base.CL)) && same(sub.HT, base.HT) && same(sub.BASE, base.BASE) && same(Array.from(sub.ter), Array.from(base.ter)) && sub.pillars.length === base.pillars.length && same(sub.WTOP, base.WTOP));
+    ok(`${tag}: it reports itself (hyp.LEAN_SUB, paint.sideH per pixel)`, LN === LS && sub.paint.sideH instanceof Float32Array && sub.paint.sideH.length === tid.length);
+    // the rule, written again here: a floor tile (class 1 / 2) with a floor tile (class 1 / 2) at its left / right lower by SUB_MIN_DROP cells or more
+    const rule = (i, dx) => { const x = i % Wc; if (CL[i] !== 1 && CL[i] !== 2) return false; if (x + dx < 0 || x + dx >= Wc) return false; const j = i + dx; return (CL[j] === 1 || CL[j] === 2) && HT[i] - HT[j] >= SUBMIN; };
+    const colsL = (i) => { const x = i % Wc, a = Math.round(x * CT), b = Math.round((x + 1) * CT); return [[a, a + LN], [b - LN, b]]; };
+    // 1. every changed pixel is in the lean columns of a tile that follows the rule
+    let stray = 0, changed = 0;
+    for (let p = 0; p < tid.length; p++) { if (base.paint.tid[p] === tid[p] && base.paint.face[p] === face[p]) continue; changed++;
+      const c = p % Wp, cand = new Set([base.paint.tid[p], tid[p]]); let hit = false;
+      for (const t of cand) { if (t < 0) continue; for (const [dx, k] of [[-1, 0], [1, 1]]) if (rule(t, dx)) { const [a, b] = colsL(t)[k]; if (c >= a && c < b) hit = true; } } if (!hit) stray++; }
+    ok(`${tag}: every changed pixel lies in the lean columns of a floor tile that has a lower floor tile on that side`, stray === 0 && changed > 0, { stray, changed });
+    // 1b. the lean opens no hole: a pixel the V7.1 build paints is never empty (-1) in the V7.2 one (the corner above the slope of the outer lean column used to show the background)
+    let holes = 0; for (let p = 0; p < tid.length; p++) if (base.paint.tid[p] >= 0 && tid[p] < 0) holes++;
+    ok(`${tag}: the lean opens no hole (no pixel painted in V7.1 is empty in V7.2)`, holes === 0, { holes });
+    // 2. the qualifying tiles with a visible top have a lateral face in the columns of that side, inside the old silhouette; the top is inset on that side only
+    let seen = 0;
+    for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x;
+      for (const [dx, k] of [[-1, 0], [1, 1]]) { if (!rule(i, dx)) continue; const a0 = pix(base, i, 1); if (a0.n < 40) continue; seen++; subTiles++; const l = pix(sub, i, 3), t = pix(sub, i, 1), [ca, cb] = colsL(i)[k], other = rule(i, -dx);
+        if (!(l.n > 0 && l.c0 >= Math.min(ca, a0.c0) && l.c1 < Math.max(cb, a0.c1 + 1))) { ok(`${tag}: tile (${x},${y}) side ${dx}: a lateral face inside the lean columns`, false, { lat: [l.n, l.c0, l.c1], cols: [ca, cb] }); continue; }
+        const topCols = new Set(); for (let r = 0; r < sub.paint.Hp; r++) for (let c = ca; c < cb; c++) if (tid[r * Wp + c] === i && face[r * Wp + c] === 1) topCols.add(c);
+        if (topCols.size) { ok(`${tag}: tile (${x},${y}) side ${dx}: no top face in the lean columns`, false, { topCols: [...topCols] }); continue; }
+        if (other) subBoth++;
+        if (!(t.n > 0 && t.n < a0.n)) ok(`${tag}: tile (${x},${y}) the inset top is smaller than the plain top and still there`, false, { on: t.n, off: a0.n }); } }
+    ok(`${tag}: the floor tiles with a lower floor beside them lean (lateral faces, inset tops)`, seen > 0, { seen });
+    // 3. the other side of a tile is untouched: a floor tile that follows the rule on one side only keeps the full width on the other side
+    let flush = 0, notFlush = 0;
+    for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x; if (!(rule(i, -1) && !rule(i, 1)) || x + 1 >= Wc || (CL[i + 1] !== 1 && CL[i + 1] !== 2 && CL[i + 1] !== 3 && CL[i + 1] !== 4 && CL[i + 1] !== 5) ) continue; const a0 = pix(base, i, 1), t = pix(sub, i, 1); if (a0.n < 40) continue; if (t.c1 === a0.c1) flush++; else notFlush++; }
+    ok(`${tag}: ... and the side without a lower floor tile keeps its edge flush`, notFlush === 0, { flush, notFlush });
+    // 4. steps below the minimum drop, steps to a connector and walls are not leaned: no lateral face on a floor tile that never follows the rule, and the wall / pillar / connector / doorway tiles are the same pixels as before
+    let bad = 0, wallsSame = true, small = 0;
+    for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x; if ((CL[i] === 1 || CL[i] === 2) && !rule(i, -1) && !rule(i, 1)) { small++; if (pix(sub, i, 3).n > 0) bad++; } }
+    for (let p = 0; p < tid.length; p++) { const t = base.paint.tid[p]; if (t >= 0 && CL[t] >= 3 && face[p] !== 0 && (tid[p] !== t || face[p] !== base.paint.face[p])) { const c = p % Wp, tt = tid[p]; let near = false; for (const q of [t, tt]) for (const [dx, k] of [[-1, 0], [1, 1]]) if (q >= 0 && rule(q, dx)) { const [a, b] = colsL(q)[k]; if (c >= a && c < b) near = true; } if (!near) wallsSame = false; } }
+    subSmall += small;
+    ok(`${tag}: a floor tile without a lower floor tile at its side has no lateral face`, bad === 0 && small > 0, { bad, small });
+    ok(`${tag}: walls, pillars, connectors and doorways keep their pixels outside the lean columns`, wallsSame);
+    // 5. the paint: the side of a floor step is the front tone of its class times LATERAL, with the Z of the middle of the slope (sideH = (top + foot) / 2); the wall sides keep Z from BASE (sideH NaN)
+    const fl = E.s5.paint.flat(sub), flb = E.s5.paint.flat(base), PAL = E.s5.paint.PAL, LAT = E.s5.paint.TALUD.LATERAL, zg = sub.zGain || 1, SIN71 = Math.sin(71 * Math.PI / 180), COS71 = Math.cos(71 * Math.PI / 180);
+    let badC = 0, badZ = 0, floorSide = 0, wallSideKept = true, nanSide = 0;
+    for (let p = 0; p < tid.length; p++) { if (face[p] !== 3) continue; const t = tid[p], x = t % Wc, y = (t / Wc) | 0;
+      if (CL[t] === 1 || CL[t] === 2) { floorSide++; const pal = PAL[CL[t]][1]; if (Math.abs(fl.rgb[p * 3] - pal[0] * LAT) > 1e-3 || Math.abs(fl.rgb[p * 3 + 1] - pal[1] * LAT) > 1e-3 || Math.abs(fl.rgb[p * 3 + 2] - pal[2] * LAT) > 1e-3) badC++;
+        const sh = sub.paint.sideH ? sub.paint.sideH[p] : NaN; if (!Number.isFinite(sh) || sh >= HT[t] || sh <= HT[t] - 4) badZ++; else if (Math.abs(fl.Z[p] - (-(y + 0.5) * 2 * COS71 - sh * SIN71 * zg)) > 1e-3) badZ++; subZ++; }
+      else { if (sub.paint.sideH && Number.isFinite(sub.paint.sideH[p])) nanSide++; if (Math.abs(fl.Z[p] - flb.Z[p]) > 1e-6 && base.paint.face[p] === 3) wallSideKept = false; } }
+    ok(`${tag}: the lateral floor faces have the front tone x LATERAL and Z of the middle of the slope (finite, between the top and the foot)`, floorSide > 0 && badC === 0 && badZ === 0, { floorSide, badC, badZ });
+    ok(`${tag}: the lateral faces of the walls keep their paint (no sideH on them)`, nanSide === 0 && wallSideKept, { nanSide });
+    ok(`${tag}: every painted pixel has a finite Z`, (() => { for (let p = 0; p < tid.length; p++) if (fl.face[p] && !Number.isFinite(fl.Z[p])) return false; return true; })());
+    // 6. the foot of the slope is flush with the lower tile. Measured on the scene WITHOUT walls and pillars (opts.walls false) and only where the lower tile's top and the whole lean column are visible: a wall or a pillar drawn later
+    // hides part of both (room 6, tile (46,23): a pillar three rows in front covers rows 462-478 of the column), so the visible pixels of an occluded tile say nothing about the slope
+    const clean = E.s5.scene.build(S, id, { terH, ps: 2, route, talud: true, taludSub: true, walls: false }), { CL: cCL, HT: cHT, Wc: cW } = clean, ctid = clean.paint.tid, cface = clean.paint.face, cWp = clean.paint.Wp, cHp = clean.paint.Hp, rowC = (y, hh) => clean.hyp.DYT * y - E.s5.scene.HYP.CELL * hh + clean.paint.OFF;
+    let feet = 0, feetBad = 0, feetSkipped = 0;
+    for (let y = 0; y < clean.Hc; y++) for (let x = 1; x < cW - 1; x++) { const i = y * cW + x, j = i - 1; if (!((cCL[i] === 1 || cCL[i] === 2) && (cCL[j] === 1 || cCL[j] === 2) && cHT[i] - cHT[j] >= SUBMIN)) continue;
+      const nb = pix(clean, j, 1), l = pix(clean, i, 3); if (!l.n) continue; const drop = cHT[i] - cHT[j], c0 = Math.round(x * CT), hk0 = cHT[j] + drop * 0.5 / LN, aE = Math.round(rowC(y, hk0)), bE = Math.round(rowC(y + 1, hk0));
+      let a = 1e9, m = 0; for (let r = 0; r < cHp; r++) if (ctid[r * cWp + c0] === i && cface[r * cWp + c0] === 3) { if (a === 1e9) a = r; m++; }
+      if (nb.n < clean.paint.area[j] || m !== bE - aE) { feetSkipped++; continue; }   // occluded by a higher floor in front: nothing to measure
+      const rowsNb = [...nb.rows.keys()].sort((u, v) => u - v); feet++; if (!(a === aE && Math.abs(a - rowsNb[0]) <= 8 * drop / (2 * LN) + 1)) feetBad++; }
+    ok(`${tag}: the foot of the slope meets the top of the lower tile (the outer column starts within half a slice of the lower tile's top)`, feet > 0 && feetBad === 0, { feet, feetBad, feetSkipped });
+  }
+  ok('the gate saw leaning floor tiles, two-sided ones, tiles that do not lean and floor sides painted', subTiles > 0 && subBoth > 0 && subSmall > 0 && subZ > 0, { subTiles, subBoth, subSmall, subZ });
+  // the lean of the floor steps is its own unit: taludSub follows taludWall = 0? no: the walls slider does not move the floor lean, and the pillar slider neither
+  for (const id of [17, 6]) {
+    const o = (x) => E.s5.scene.build(S, id, { terH, ps: 2, route, talud: true, taludOverlap: true, taludSub: true, ...x }), d = o({}), w0 = o({ taludWall: 0 }), tag = `room ${id}`, latFloor = (sc) => Array.from(sc.paint.area).filter((a, i) => (sc.CL[i] === 1 || sc.CL[i] === 2) && a > 0).reduce((m, a) => m + a, 0), nLean = (sc) => sc.paint.face.reduce((m, f, p) => m + (f === 3 && (sc.CL[sc.paint.tid[p]] === 1 || sc.CL[sc.paint.tid[p]] === 2) ? 1 : 0), 0);   // the floor area of the tiles (what the lean insets) does not depend on what is drawn in front of them
+    ok(`${tag}: the walls slider (taludWall 0) does not touch the floor steps (same floor area, same lean, lateral floor pixels present in both)`, latFloor(w0) === latFloor(d) && w0.hyp.LEAN_SUB === d.hyp.LEAN_SUB && nLean(w0) > 0 && nLean(d) > 0 && latFloor(d) < latFloor(E.s5.scene.build(S, id, { terH, ps: 2, route, talud: true, taludOverlap: true })), { w0: latFloor(w0), d: latFloor(d) });
+    ok(`${tag}: taludSub + overlap + pillar base: the three options compose (no throw, more lateral pixels than without taludSub)`, o({ taludPillar: 0.5 }).paint.face.filter((f) => f === 3).length > E.s5.scene.build(S, id, { terH, ps: 2, route, talud: true, taludOverlap: true }).paint.face.filter((f) => f === 3).length); }
   fx.done();
 })();

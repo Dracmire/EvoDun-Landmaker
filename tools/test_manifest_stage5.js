@@ -33,5 +33,9 @@ for (const g of [{ taludOverlap: false }, { taludOverlap: true }, { talud: false
   ok(`stage5 ${JSON.stringify(g)}: taludOverlap / taludWall are optional and survive a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
 for (const bad of ['yes', 1, 0, null, []]) { const m = err({ stage5: { taludOverlap: bad } }); ok(`stage5 taludOverlap = ${JSON.stringify(bad)} is rejected naming stage5.taludOverlap`, /viewer\.stage5\.taludOverlap/.test(m), m); }
 for (const bad of [-0.1, 2.1, 3, '1', null, true, [], NaN]) { const m = err({ stage5: { taludWall: bad } }); ok(`stage5 taludWall = ${JSON.stringify(bad)} is rejected naming stage5.taludWall`, /viewer\.stage5\.taludWall/.test(m), m); }
+// V7.2 FLOOR STEPS (boolean, written only when off)
+for (const g of [{ taludSub: false }, { taludSub: true }, { talud: false, taludSub: false }, { taludSub: false, taludOverlap: false, taludWall: 0.5, taludPillar: 0.5 }])
+  ok(`stage5 ${JSON.stringify(g)}: taludSub is optional and survives a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
+for (const bad of ['yes', 1, 0, null, []]) { const m = err({ stage5: { taludSub: bad } }); ok(`stage5 taludSub = ${JSON.stringify(bad)} is rejected naming stage5.taludSub`, /viewer\.stage5\.taludSub/.test(m), m); }
 for (const bad of [3, 'on', true, [], null]) { const m = err({ stage5: bad }); ok(`stage5 = ${JSON.stringify(bad)} is rejected (it must be an object)`, /viewer\.stage5/.test(m), m); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
