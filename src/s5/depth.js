@@ -36,7 +36,8 @@
     // Z continuous across a top face (gen25d_a1.py: zrow), the fronts as the flat paint has them
     const Z = new Float32Array(fl.Z);
     const zg = sc.zGain || 1, slp = fl.sloped;   // V6 relief: the pixels of a stair slope keep the Z of the paint (already continuous) and get the normal of the slope below
-    for (let p = 0; p < n; p++) if (face[p] === 1 && !(slp && slp[p])) { const h = HT[tid[p]], r = (p / Wp) | 0; Z[p] = -(((r - OFF + CELL * h) / DYT) * ps) * COS71 - h * SIN71 * zg; }
+    const und = sc.paint.under || null;   // V7.1: the top of the wall under a pillar is at the height of that wall
+    for (let p = 0; p < n; p++) if (face[p] === 1 && !(slp && slp[p])) { const h = und && und[p] ? sc.WTOP[tid[p]] : HT[tid[p]], r = (p / Wp) | 0; Z[p] = -(((r - OFF + CELL * h) / DYT) * ps) * COS71 - h * SIN71 * zg; }
     let zmin = Infinity; for (let p = 0; p < n; p++) if (face[p] && Z[p] < zmin) zmin = Z[p];
     const prof = new Float32Array(n).fill(NaN), ids = new Uint8Array(n), nrm = new Float32Array(n * 3), rgb = new Float32Array(n * 3);
     for (let p = 0; p < n; p++) {
