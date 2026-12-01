@@ -7,7 +7,7 @@
 **Design draft V0 (2026-11-30). PR 1 = THE SHELL (this branch, `stage5-pr1-shell`): the viewer has a mode 7 "Stage 5", a copy of the Stage (mode 3) as a mode of its own, so the tool can be merged and published and used from the page; the 2.5D pass itself is NOT built. PR 1b (same branch, section 1.1): the panel is cleaned to what applies and works.** What exists of the pass is
 a throwaway mock-up in Python (folder `mock/`), made from the real DAC3 data, that shows the conversion DAC room ->
 2.5D sprite scene -> depth pass on the chain of rooms 27 -> 20 -> 17 -> 6 -> 5. The viewer plan is in section 5;
-V1 was approved by the user on 2026-11-30 21:02 ("procede con el plan, esto no puede afectar los otros viewer, solo el viewer Stage 5") and is built (section 1.2); V2-V5 are not approved to start.
+V1 was approved by the user on 2026-11-30 21:02 ("procede con el plan, esto no puede afectar los otros viewer, solo el viewer Stage 5") and is built (section 1.2); on 2026-11-30 22:58 the user asked to go on with V2 to V5 ("procede con V2 a v5"): V2 is built (section 1.3), V3-V5 follow, each its own PR.
 
 **What the shell is (PR 1, user's request 2026-11-30: "copy that viewer", keep what the previous viewers keep).** `src/modes.js` has a row `stage5` (number 7, group main) with the example `chain_27_20_17_6_5` (the Stage's `dac_stage` with the room set 27, 20, 17, 6, 5, no declared objects or volumes); `E.modes.isStage(id)` says which modes run the Stage machinery of `src/ui.js`
 (the 29 `st.modeId === 'stage'` checks became `isStageMode()`; modes 1-4 and 6 are byte-identical: the 21-state canvas hash table `tools/ui/m2_hashes.js` is identical against `origin/main`). Cameras, techniques and the default camera (Cam 6) are the Stage's; manifest `viewer.mode: "stage5"` is accepted. **Which controls the panel offers is decided in PR 1b (section 1.1); PR 1 offered too many (it kept the HD2D walls and composition switches of mode 3).**
@@ -49,6 +49,18 @@ Five mutations make the test fail (pillar spacing 12 -> 8 cells, the tie rule of
 **What the viewer shows (nothing drawn yet).** Only in mode 7, the info line adds `2.5D scene, room N: P pillars, W wall tiles, C connectors, H of T floor tiles hidden (x %)` for the hero's room (cached per shape and room, `scene25Text` in `src/ui.js`). `tools/ui/test_stage5_scene_ui.js` checks that the live page gives the golden numbers for the five rooms and that modes 3 and 1 show no such text. The camera Cam 9 and the painter that draw the scene are V2.
 
 **What it does not touch.** `E.shape` / `E.rooms` / `E.roomTypes` / `E.pocket` and the clone `src/s3/` (read only), `render.js`, `tech.js`, the cameras 1-8, the controls table and the modes table. The only shared files edited are `tools/build.py` (two entries of MODULES, after `modes`), `src/ui.js` (the readout, inside `stageText`, guarded by `st.modeId === 'stage5'`), the generated `index.html` / `dist/viewer.html`, and `tools/test_dist_modules.js` (it now also scans `src/s5`).
+
+### 1.3 V2 "Cam 9 + flat painter" as built (branch `stage5-v2-camara`, stacked on `stage5-v1-escena`; same rule: it cannot affect the other viewers)
+
+**What it is.** `src/s5/paint.js` (`E.s5.paint`) draws the V1 scene: `flat(scene)` ports the tile painter's COLOUR of the mock (stage D of `gen25d_chain.py`: per tile top / front faces from the V1 id buffer, the checker `0.94 + 0.06 * ((x + y) % 2)` on classes 1-3, the terrace shading of class 2 from terrace 3 up, the front gradient `0.92 - 0.30 * t`, and the Z of every pixel for V3), `frame(flat)` trims it with the box of the mock (pad 10) into RGBA (truncated like numpy `astype(uint8)`, background 26 22 38), `fit` picks the panel scale and `render(canvas, scene, view)` draws it (nearest neighbour, cached per scene). Cam 9 is the preset `s5` of the camera bank of the viewer: orthographic, pitch 71, yaw 180 (`PRESETS` in `src/ui.js`); the shared renderers never see it because mode 7 swaps the panel for the scene before they run. Only mode 7 offers it (`cameras: CAMS.concat(['s5'])`, `CAMS` itself is unchanged) and it is the default of the mode; Cam 1-8 of mode 7 still show the terrain. In Cam 9 the panel is ONE panel with the scene of the hero's room (the room under the hero, else the window room the Previous / Next buttons point at); the wheel zooms (own state `st.s5v`, 0.25-8), a drag pans, a double click resets; the hero tracking of Cam 6 (follow, zoom) is not touched; a click does not place the hero, the stake or objectives (they are terrain pickers: V4 decides what a click means on the scene).
+
+**Gate (met).** `node tools/test_scene25d_paint.js` (70 checks): for the five rooms at PS 2 AND PS 1 the buffer size, the painted pixels (per class and face), the float sums of R, G, B and Z (1e-6), the trim box and 48 sampled pixels (colour and Z 1e-3) equal `mock/golden/paint_room<id>_ps<PS>.json`, written by the Python mock itself (`mock/dump_flat_golden.py` patches an in-memory copy of `gen25d_chain.py` to stop after stage D; the record file is untouched). Seven mutations (palette, checker, gradient, Z sign, box pad, truncation, fit) make it fail. `tools/ui/test_stage5_cam9_ui.js` (27 checks) reads the REAL canvas: the frame size and painted pixels of the golden for the five rooms, the golden colour at the sampled pixels (integer scale), zoom, pan, wheel, drag, double click, the terrain cameras of the mode, the manifest round trip, and that modes 1 and 3 do not show the button; one mutation (the scene drawn with the tracking view) fails it in 3 checks. The canvas of room 17 equals the frame buffer pixel for pixel (0 of 184212 differ).
+
+**Decisions of this PR (mine, to confirm).** (1) O4 is closed: the painter is a sprite painter of its own; `render.js`, `tech.js` and the cameras are untouched (a preset row is enough). (2) The scale rule: an integer scale when the trimmed frame fits at 1 or more (nearest neighbour keeps the pixels square: room 17 is 387 x 476 px, so x1 in a 1220 x 767 panel; the wheel goes on from there), the exact fraction when it does not (room 6: x0.90). It is a HYPOTHESIS of the look, one line in `PNT.fit`. (3) The colours are the mock's `PAL` (class -> top / front); the sprite art (D6, D7) is not designed. (4) Expectations changed in two checks of `tools/test_modes.js` that said "Stage 5 has the cameras and the default camera of mode 3" (PR 1 statements): mode 7 now has the cameras of mode 3 plus `s5` and defaults to it, and no other mode offers `s5`; and `src/fields.js` accepts `s5` in `viewer.camera` (otherwise a manifest saved at Cam 9 would not load back; `docs/pack-format.md`, one new check in `tools/test_cams.js`).
+
+**What it does not touch.** `E.shape` / `E.rooms` / `E.roomTypes` / `E.pocket`, the clone `src/s3/`, `render.js`, `tech.js`, `curves.js`, the cameras 1-8 (golden hash of `tools/test_cams.js`), the controls table. Shared files edited: `src/ui.js` (the preset row, the Cam 9 view and its handlers, all guarded by `s5ViewOn()` = mode 7 and Cam 9), `src/modes.js` (one row field and two texts of mode 7), `src/fields.js` (one id in a list), `tools/build.py` (`s5/paint` in MODULES), and the generated `index.html`, `dist/viewer.html`, `docs/modes.md`. Shots: `shots/v2/` (`tools/ui/stage5_cam9_shots.js`).
+
+**Not done (next).** The depth pass (V3), the chain panel, the hero and the route in the scene (V4), the manifest block (V5). The class 6 colour (pale yellow) is the mock's `PAL[6]` for the route / goal marks of the pauta; nothing draws a route on the scene yet.
 
 ## 2. Goal
 
@@ -208,7 +220,7 @@ route tile with the most visible pixels. Call used: `fx(rm, tx, ty, light=0.4, c
 - **O1** (section 6): live JS or baked.
 - **O2**: depth by real Z (A1190) for DAC and MiDaS only for a capture without geometry; the user's list names MiDaS inside "depth", to confirm.
 - **O3**: the pillar rule ("largest gap" + counted declarations) and `tilesPerH` 4 are unverified; Z = 8/3 against 3.07; the JSON of pillars has no sha256 in the repo.
-- **O4**: does the Cam 9 painter reuse the Box technique of `render.js`? Not checked (render.js unread for this); the plan assumes a sprite painter of its own and says so at V2.
+- **O4** (closed in V2): the Cam 9 painter does NOT reuse the Box technique of `render.js`; it is a sprite painter of its own in `src/s5/paint.js` and the shared renderers are untouched (section 1.3).
 - **O5**: the organic outline of the DAC is noisy in the mock (T101): the sprites follow tiles, the outline does not; no rule yet.
 - **O6**: cuts and the diorama assembly, and the global expansion of the vessel, are not done.
 - **O7**: the halo slider range (D7) and the scale slider range (D6) are not set.
@@ -220,15 +232,15 @@ first when the user approves this draft.
 ## 10. Camera contract
 
 Made for ONE camera: orthographic, about 71 degrees, yaw 180 for the chain, 16 px per tile (D6). Tried: none other (the mock has no camera selector).
-Cam 1-8 are not offered (a different projection would break the sprite measures). Proposed: a new row of the bank (Cam 9, provisional name), `viewer.camera` in the manifest, hero tracking as the Stage hero.
+Cam 1-8 are not offered as the view of the scene (a different projection would break the sprite measures): in mode 7 they still show the terrain, Cam 9 shows the scene. BUILT in V2: Cam 9 = preset `s5` (orthographic, pitch 71, yaw 180), offered by mode 7 only and its default, `viewer.camera: s5` accepted; zoom and pan of its own, no hero tracking yet (V4).
 
-## Viewer plan (PR 1 and V1 done, V2-V5 not approved to start)
+## Viewer plan (PR 1, V1 and V2 done; V3-V5 next, user's go of 2026-11-30 22:58)
 
 | Step | Content | Gate |
 |---|---|---|
 | V0 | this document: contract, PROV table, concepts updated (after approval) | the user approves D5-D7 and O1 |
 | V1 | `src/s5/` clone of the `src/s3/` pattern: crop, yaw 180, terrace from `levelH`, heights `KSC = TER_JUMP / 4`, connectors w(D) / run(D) with local growth, walls and pillars rule | the golden numbers of `mock/golden/` (room 17: 28 pillars, 47 walls, hidden 20.1 %, valid route) **DONE (section 1.2)** |
-| V2 | camera row (Cam 9, orthographic 71 degrees) and a 16 px tile painter | Cam 1-8 golden hash unchanged |
+| V2 | camera row (Cam 9, orthographic 71 degrees) and a 16 px tile painter | Cam 1-8 golden hash unchanged **DONE (section 1.3)**: the painter equals the golden of the mock (10 cases), the canvas equals the frame, `tools/test_cams.js` 132 / 0 |
 | V3 | depth pass A1 in JS, time-sliced | a full frame of room 6 under about 1 s, or fall back to baked (O1) |
 | PR 1 | DONE in this branch: the shell. `src/modes.js` row (internal 7, name "Stage 5") as a copy of the Stage, example `chain_27_20_17_6_5`, `isStage` | `tools/test_modes.js`, `tools/ui/test_modes_ui.js`, the hash table of modes 1-4 identical, `regress --sample 1/4` |
 | V4 | (the row itself is in PR 1) per-stage panel of the chain, hero and route of the 2.5D scene | `regress --sample 1/4` and the hash table of the examples of modes 1-4 and 6 |

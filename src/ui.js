@@ -16,7 +16,10 @@
     { id: 'top', cam: 5, label: 'Cam 5', title: 'Cam 5 · Top 80° (orthographic, yaw 0)', yaw: 0, pitch: 80, kind: 'ortho' },
     { id: 'stage', cam: 6, label: 'Cam 6', title: 'Cam 6 · Stage (perspective, FOV 30, pitch 25, yaw 0)', yaw: 0, pitch: 25, kind: 'persp' },
     { id: 'classic', cam: 7, label: 'Cam 7', title: 'Cam 7 · Classic 3/4 (oblique projection, ground scale 1, height scale 1)', yaw: 0, pitch: 0, kind: 'oblique' },
-    { id: 'stagez', cam: 8, label: 'Cam 8', title: 'Cam 8 · Stage compressed (Cam 6 with the ground depth x ' + E.CAM8_ZSCALE + ': perspective, FOV 30, pitch 25, yaw 0)', yaw: 0, pitch: 25, kind: 'persp', zScale: E.CAM8_ZSCALE }
+    { id: 'stagez', cam: 8, label: 'Cam 8', title: 'Cam 8 · Stage compressed (Cam 6 with the ground depth x ' + E.CAM8_ZSCALE + ': perspective, FOV 30, pitch 25, yaw 0)', yaw: 0, pitch: 25, kind: 'persp', zScale: E.CAM8_ZSCALE },
+    /* Cam 9 (STAGE 5, mode 7 only: no other mode offers it; docs/crystallizers/07-stage5/README.md V2): the 2.5D camera, orthographic about 71 degrees, yaw 180, 16 px per DAC tile. In Stage 5 it draws the 2.5D SCENE of the hero's room (src/s5/paint.js,
+       native pixels); for every other piece of code it is an ordinary orthographic preset (kind 'ortho'), so nothing of Cam 1-8 changes */
+    { id: 's5', cam: 9, label: 'Cam 9', title: 'Cam 9 · 2.5D (Stage 5: orthographic 71°, yaw 180, 16 px per tile; draws the sprite scene of the hero\'s room)', yaw: 180, pitch: 71, kind: 'ortho' }
   ];
   const MACRO_NAMES = { exterior: 'Exterior', quad: 'Quadrant removed', interior: 'Interior only', cut: 'Horizontal cut' };
   const SLIDERS = [
@@ -181,7 +184,7 @@
     const tick = (id, v) => { const el = $('#' + id); if (el) el.checked = v; };
     // the base every scenario starts from (so the same click always gives the same state): the defaults of the parameters the scenarios touch
     setParam('terraces', 5); setParam('spread', 1); setParam('minPlateau', 5); P.spreadCentre = 'largest'; P.cake = false; P.ascWalls = false; O.contract = false; tick('t-cake', false); tick('t-ascWalls', false); tick('t-contract', false);
-    st.tech = mode ? mode.tech : 'A'; st.mode = !mode || mode.compareDefault ? 'compare' : 'single'; st.preset = mode ? mode.camera : 'oblique'; st.yawOff = st.pitchOff = st.panX = st.panY = 0; st.zoom = 1; st.floors = 'single'; st.layer = 0; st.macro = sc.macro || 'off'; st.macroFloor = 1;
+    st.tech = mode ? mode.tech : 'A'; st.mode = !mode || mode.compareDefault ? 'compare' : 'single'; st.preset = mode ? mode.camera : 'oblique'; st.s5v = null; st.yawOff = st.pitchOff = st.panX = st.panY = 0; st.zoom = 1; st.floors = 'single'; st.layer = 0; st.macro = sc.macro || 'off'; st.macroFloor = 1;
     P.rooms = !!sc.rooms || !!(mode && mode.fixed.includes('t-rooms')); tick('t-rooms', P.rooms); P.pocket = !!sc.pocket; tick('t-pocket', P.pocket);
     if (sc.preset) applyRoomsPreset(sc.preset);
     sliceSel.rooms.clear(); if (sc.room) { sliceSel.whole = false; sliceSel.rooms.add(sc.room); } else sliceSel.whole = true;
@@ -318,7 +321,7 @@
     const pb = $('#presets');
     for (const p of PRESETS) {
       const b = document.createElement('button'); b.textContent = p.label; b.title = p.title; b.dataset.id = p.id;
-      b.addEventListener('click', () => { const wasCam1 = st.preset === 'isoE'; st.preset = p.id; st.yawOff = 0; st.pitchOff = 0; st.panX = st.panY = 0; st.zoom = 1; invalidate(!!P.backdrop && wasCam1 !== (p.id === 'isoE')); }); // the floor backdrop is part of the shape and is composed for Cam 1 only: crossing into or out of Cam 1 rebuilds it
+      b.addEventListener('click', () => { const wasCam1 = st.preset === 'isoE'; st.preset = p.id; st.s5v = null; st.yawOff = 0; st.pitchOff = 0; st.panX = st.panY = 0; st.zoom = 1; invalidate(!!P.backdrop && wasCam1 !== (p.id === 'isoE')); }); // the floor backdrop is part of the shape and is composed for Cam 1 only: crossing into or out of Cam 1 rebuilds it
       pb.appendChild(b);
     }
     const tb = $('#techs');
@@ -338,7 +341,7 @@
     document.getElementById('m-clear').addEventListener('click', () => { inc.stake = null; inc.objectives = []; setIncMode(null); invalidate(false); });
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && inc.mode) setIncMode(null); });
     window.addEventListener('keydown', stageKey); // mode 3: the arrow keys move the hero
-    $('#reset').addEventListener('click', () => { st.yawOff = st.pitchOff = st.panX = st.panY = 0; st.zoom = 1; if (stageOn()) { st.follow = true; syncStageUI(); } invalidate(false); }); // (mode 3: back to tracking)
+    $('#reset').addEventListener('click', () => { st.s5v = null; st.yawOff = st.pitchOff = st.panX = st.panY = 0; st.zoom = 1; if (stageOn()) { st.follow = true; syncStageUI(); } invalidate(false); }); // (mode 3: back to tracking)
     for (const k of ['backdropGap', 'backdropHeight']) { const inp = $('#s-' + k), out = $('#o-' + k); inp.value = P[k]; out.textContent = P[k]; inp.addEventListener('input', () => { out.textContent = inp.value; }); inp.addEventListener('change', () => { P[k] = +inp.value; out.textContent = P[k]; invalidate(true); }); } // the backdrop is part of the shape of the floor: recompute on release
     $('#t-backdrop').addEventListener('change', (e) => { P.backdrop = e.target.checked; invalidate(true); }); // the backdrop is part of the shape of the floor
     $('#macroView').addEventListener('change', (e) => { st.macro = e.target.value; buildMacroChips(); invalidate(false); }); // the volume view of crystallizer 6: only the draw changes (the shape of the exterior stays)
@@ -346,15 +349,17 @@
     window.addEventListener('resize', () => invalidate(false));
     $('#stage').addEventListener('wheel', (e) => {
       e.preventDefault(); const f = e.deltaY < 0 ? 1.1 : 0.9;
-      if (stageOn()) { stageSuspend(); st.zoom = Math.max(0.5, Math.min(Math.max(4, 2 * (st.trackZoom || 0)), st.zoom * f)); } // mode 3: the step starts from the CURRENT zoom (the tracking zoom may be above 4: it is not snapped back), one wheel factor around the frozen focus; the cap is max(4, 2 x the last tracking zoom), so the wheel can always get back to the tracking zoom
+      if (s5ViewOn()) { const w5 = s5v(); w5.zoom = Math.max(0.25, Math.min(8, w5.zoom * f)); } // Cam 9 of Stage 5: its own zoom and pan (the hero tracking of Cam 6 is not touched)
+      else if (stageOn()) { stageSuspend(); st.zoom = Math.max(0.5, Math.min(Math.max(4, 2 * (st.trackZoom || 0)), st.zoom * f)); } // mode 3: the step starts from the CURRENT zoom (the tracking zoom may be above 4: it is not snapped back), one wheel factor around the frozen focus; the cap is max(4, 2 x the last tracking zoom), so the wheel can always get back to the tracking zoom
       else st.zoom = Math.max(0.5, Math.min(4, st.zoom * f));
       invalidate(false);
     }, { passive: false });
     let drag = null;
-    $('#stage').addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, yo: st.yawOff, po: st.pitchOff, px: st.panX, py: st.panY, shift: e.shiftKey || e.button === 2 }; st.dragging = !drag.shift; e.currentTarget.setPointerCapture(e.pointerId); });
+    $('#stage').addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, yo: st.yawOff, po: st.pitchOff, px: s5ViewOn() ? s5v().panX : st.panX, py: s5ViewOn() ? s5v().panY : st.panY, shift: e.shiftKey || e.button === 2 }; st.dragging = !drag.shift; e.currentTarget.setPointerCapture(e.pointerId); });
     $('#stage').addEventListener('pointermove', (e) => {
       if (!drag) return;
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (s5ViewOn()) { const w5 = s5v(); w5.panX = drag.px + dx; w5.panY = drag.py + dy; invalidate(false); return; } // Cam 9 of Stage 5: one fixed camera, a drag pans the scene (no orbit, the hero tracking is not suspended)
       if (stageOn() && st.follow && Math.hypot(dx, dy) >= 4) stageSuspend(); // a manual pan / orbit suspends the tracking (the camera does not move)
       if (drag.shift) { st.panX = drag.px + dx; st.panY = drag.py + dy; }
       else { st.yawOff = Math.max(-20, Math.min(20, drag.yo + dx * 0.15)); st.pitchOff = Math.max(-15, Math.min(15, drag.po - dy * 0.15)); }
@@ -363,6 +368,7 @@
     $('#stage').addEventListener('pointerup', (e) => {
       const moved = drag ? Math.hypot(e.clientX - drag.x, e.clientY - drag.y) : 99, was = drag; drag = null;
       if (st.dragging) { st.dragging = false; if (E.hasFloors(packs[st.pack].pack) && st.floors === 'cut') invalidate(false); } // the cutaway plane follows the yaw: recomputed on release, not on every move
+      if (s5ViewOn()) return; // Cam 9 draws the scene, not the terrain: the terrain pickers (stake, objectives, hero) do not apply (V4)
       if (inc.mode && was && !was.shift && e.button === 0 && moved < 4) clickMap(e);
       else if (!inc.mode && stageOn() && was && !was.shift && e.button === 0 && moved < 4) clickHero(e);
       else if (!inc.mode && P.pocket && P.rooms && was && !was.shift && e.button === 0 && moved < 4) clickRoom(e);
@@ -908,10 +914,20 @@
     const n = E.stage.move(S, heroWin(), dir, view().yaw, st.stage.tilesPerH); if (n) setHero(S.ox + n.x, S.oy + n.y);
   }
   const scene25Cache = new WeakMap(); // STAGE 5 (mode 7), V1: the 2.5D scene of a room is built once per shape (src/s5/scene.js reads the shape and writes nothing into it)
-  function scene25Text(room) { // mode 7 only (the caller checks the mode): the numbers of the 2.5D scene of the hero's room in the readout; no drawing yet (V2 is the camera and the painter)
-    if (!S || !room || !E.s5 || !E.s5.scene) return ''; let m = scene25Cache.get(S); if (!m) scene25Cache.set(S, m = new Map());
+  function scene25Get(room) { // the 2.5D scene of a room of this shape (built once per shape, room and terH; { error } when it cannot be built)
+    if (!S || !room || !E.s5 || !E.s5.scene) return null; let m = scene25Cache.get(S); if (!m) scene25Cache.set(S, m = new Map());
     const key = room + ':' + P.terH; if (!m.has(key)) { let r; try { r = E.s5.scene.build(S, room, { terH: P.terH }); } catch (err) { r = { error: err.message }; } m.set(key, r); }
-    const r = m.get(key); if (r.error) return ` · 2.5D scene, room ${room}: ${r.error}`; const v = r.visibility;
+    return m.get(key);
+  }
+  const s5v = () => st.s5v || (st.s5v = { zoom: 1, panX: 0, panY: 0 }); // the view of Cam 9 (zoom and pan on screen, reset by a camera click and by a new example)
+  const s5ViewOn = () => !NO_MODES && st.modeId === 'stage5' && st.preset === 's5' && !!S && !!E.s5 && !!E.s5.paint; // Cam 9 in mode 7: the panel shows the 2.5D scene (V2), not the terrain
+  function s5Room() { // the room of the hero (the zone map of the shape under the hero's tile), else the room of the window the Previous / Next buttons point at
+    if (!S || !st.hero) return st.stageRooms && st.stageRooms.length ? st.stageRooms[st.stageIdx || 0] : 0;
+    const i = E.stage.cellOf(S, st.hero.x - S.ox, st.hero.y - S.oy), zm = E.stage.zoneMap(S), id = i >= 0 && zm && i < zm.length ? zm[i] : 0;
+    return id || (st.stageRooms && st.stageRooms.length ? st.stageRooms[st.stageIdx || 0] : 0);
+  }
+  function scene25Text(room) { // mode 7 only (the caller checks the mode): the numbers of the 2.5D scene of the hero's room in the readout
+    const r = scene25Get(room); if (!r) return ''; if (r.error) return ` · 2.5D scene, room ${room}: ${r.error}`; const v = r.visibility;
     return ` · 2.5D scene, room ${room}: ${r.pillars.length} pillars, ${r.wallTiles} wall tiles, ${r.connectors.length} connector${r.connectors.length === 1 ? '' : 's'}, ${v.fullyHidden} of ${v.tiles} floor tiles hidden (${(100 * v.fullyHidden / Math.max(1, v.tiles)).toFixed(1)} %)`;
   }
   function stageText() { // the readout of mode 3 (a window example only)
@@ -1034,7 +1050,7 @@
     $('#incInfo').innerHTML = (incursion.lines.join('<br>') || (inc.mode ? '' : 'No stake or objectives.')) + (incursion.roomLines.length ? (incursion.lines.length ? '<br>' : '') + incursion.roomLines.join('<br>') : '');
     const volOn = !!(E.volume && E.volume.has(raw) && st.macro !== 'off'), volView = volOn && view().kind === 'ortho', mvk = { kind: st.macro, floor: st.macroFloor }; // crystallizer 6: the volume view is ONE panel, orthographic cameras only (Cam 6 / 7 show the heightmap)
     if (volView) O.incursion = null; // no stake, objectives or route in the volume view
-    const techs = volView ? ['box'] : st.mode === 'compare' ? ALL_TECH : [st.tech];
+    const s5View = !volView && s5ViewOn(), techs = volView || s5View ? ['box'] : st.mode === 'compare' ? ALL_TECH : [st.tech]; // Stage 5, Cam 9: ONE panel, the 2.5D scene
     if (hybridOn() && !volView) { E.s3.edge.yaw = baseYaw(); for (let ti = 0; ti < techs.length; ti++) if (techs[ti] === 'box') techs[ti] = 'Ah'; } // the technique id of the hybrid edge (DAC3)
     const stage = $('#stage'); stage.dataset.n = techs.length;
     while (stage.children.length < techs.length) {
@@ -1053,11 +1069,15 @@
       const f = stage.children[i], cv = f.querySelector('canvas'), pend = f.querySelector('.pending');
       if (pend) pend.remove();
       if (volView) { const r = E.volume.render(cv, raw, mvk, v, O); st.volStats = r.stats; f.querySelector('figcaption').innerHTML = `<b>Macroform · ${MACRO_NAMES[st.macro] || st.macro}${st.macro === 'cut' ? ' ' + st.macroFloor : ''}</b><span>${r.faces} faces (${r.stats.top} tops, ${r.stats.side} sides, ${r.stats.cutFaces} section) · ${r.ms.toFixed(0)} ms</span>`; return; }
+      if (s5View) { const rm = s5Room(), sc = scene25Get(rm), cap = f.querySelector('figcaption');
+        if (!sc || sc.error) { E.s5.paint.empty(cv); cap.innerHTML = `<b>Stage 5 · 2.5D scene</b><span>${sc ? sc.error : 'no room under the hero'}</span>`; return; }
+        const r = E.s5.paint.render(cv, sc, s5v(), O); st.s5Stats = { room: rm, w: r.w, h: r.h, scale: r.scale, painted: r.painted, cached: r.cached };
+        cap.innerHTML = `<b>Stage 5 · 2.5D scene · room ${rm}</b><span>${r.w} x ${r.h} px · x${+r.scale.toFixed(2)} · ${r.painted} painted px · ${r.cached ? 'cached' : r.ms.toFixed(0) + ' ms'}</span>`; return; }
       const r = FLS ? E.renderLayers(cv, FLS.list, P, t, v, O) : E.render(cv, S, P, t, v, O);
       f.querySelector('figcaption').innerHTML = `<b>${(TECH.find((x) => x[0] === t) || [t, 'Hybrid edge'])[1]}</b><span>${r.polys} polys · ${r.walls} walls · ${r.verts} verts · ${r.ms.toFixed(0)} ms</span>`;
       if (t === 'B' || t === 'C') S.cache[lateKey(t)] = true;
     };
-    if (O.sliced && !FLS && !volView && techs.length === 1 && !O.contract && !O.hero && v.kind !== 'persp' && !late.includes(techs[0])) { slicedFrame(techs[0], v, techs, token, t0); return; } // PR F1': the exact frame in slices (the others: the monolithic frame below)
+    if (O.sliced && !FLS && !volView && !s5View && techs.length === 1 && !O.contract && !O.hero && v.kind !== 'persp' && !late.includes(techs[0])) { slicedFrame(techs[0], v, techs, token, t0); return; } // PR F1': the exact frame in slices (the others: the monolithic frame below)
     slCancel(); // (a frame of the sliced option that was pending belongs to a state that is gone)
     const surv = {}, survOf = (t, now) => { if (t !== 'box' && techs.includes(t) && (now || !late.includes(t))) surv[t] = E.stairSurvival(S, P, t); };
     techs.forEach((t, i) => {

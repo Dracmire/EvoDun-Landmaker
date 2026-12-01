@@ -78,6 +78,7 @@ for (const persH of [400, 700]) for (const zoom of [1, 2, 5]) {
   ok('manifest viewer.camera takes the bank ids', m.viewer.camera === 'stage' && ['isoE', 'isoW', 'oblique', 'low', 'top', 'stage', 'classic', 'stagez'].every((id) => E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { camera: id } }).viewer.camera === id));
   let bad = 0; for (const c of ['iso', 'Cam 6', 6, 'A']) { try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { camera: c } }); } catch (e) { bad++; } }
   ok('manifest viewer.camera rejects ids that are not in the bank', bad === 4, bad);
+  ok('manifest viewer.camera accepts `s5` (Cam 9 of Stage 5, V2): a manifest saved at Cam 9 loads back', E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { camera: 's5' } }).viewer.camera === 's5');
   ok('a viewer block without camera is unchanged (absent = default camera)', E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { terraces: 3 } }).viewer.camera === undefined); }
 
 { // CAM 8 (B6): the optional depth scale zScale of makePersp. Golden hash of Cam 6 (taken from main before the field existed): nothing changes without zScale.

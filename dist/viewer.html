@@ -532,7 +532,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
       const v = json.viewer, num = (k, lo, hi) => { if (v[k] !== undefined && !(Number.isInteger(v[k]) && v[k] >= lo && v[k] <= hi)) throw new Error(`Manifest: viewer.${k} must be an integer from ${lo} to ${hi}.`); };
       if (typeof v !== 'object') throw new Error('Manifest: viewer must be an object.');
       if (v.preset !== undefined && !['default', 'balanced', 'custom'].includes(v.preset)) throw new Error('Manifest: viewer.preset must be "default", "balanced" or "custom".');
-      if (v.camera !== undefined && !['isoE', 'isoW', 'oblique', 'low', 'top', 'stage', 'classic', 'stagez'].includes(v.camera)) throw new Error('Manifest: viewer.camera must be one of the camera bank ids (isoE, isoW, oblique, low, top, stage, classic, stagez).');
+      if (v.camera !== undefined && !['isoE', 'isoW', 'oblique', 'low', 'top', 'stage', 'classic', 'stagez', 's5'].includes(v.camera)) throw new Error('Manifest: viewer.camera must be one of the camera bank ids (isoE, isoW, oblique, low, top, stage, classic, stagez, s5).');
       if (v.wallPass !== undefined && !['t3', 't2', 'off'].includes(v.wallPass)) throw new Error('Manifest: viewer.wallPass must be "t3", "t2" or "off".');
       for (const [k, lo, hi] of [['wallExtrude', 0.1, 0.4], ['wallStrata', 2, 4], ['wallColumn', 0.8, 2], ['t2Spacing', 0.6, 1.5], ['t2Rows', 5, 10], ['t2Group', 0.6, 2], ['t2Jitter', 0, 0.6]]) if (v[k] !== undefined && !(typeof v[k] === 'number' && v[k] >= lo && v[k] <= hi)) throw new Error(`Manifest: viewer.${k} must be a number from ${lo} to ${hi}.`);
       if (v.mode !== undefined && !E.VIEWER_MODES.includes(v.mode)) throw new Error('Manifest: viewer.mode must be one of ' + E.VIEWER_MODES.join(', ') + '.');
@@ -9830,9 +9830,9 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
          (terrain, walls and the vertical exaggeration kept; the experiments of mode 3 that belong to Cam 6 or to its hypotheses are not offered). The geometry, the window machinery and the renderer are the Stage's (DAC3, `src/s3/`, shared renderer): this mode adds NOTHING of its own yet.
          The 2.5D camera (Cam 9, V2), the depth pass (V3) and the chain panel / manifest (V4, V5) come in the next PRs. `isStage(id)` below says which ids run the Stage machinery of `src/ui.js`. */
       id: 'stage5', number: 7, name: 'Stage 5', group: 'main',
-      purpose: 'Stage 5 (the 2.5D pass): a chain of rooms of the DAC data as a Stage window with a hero, to be drawn as sprites with the measures of a fixed 71 degree camera. PR 1 is the shell: the Stage viewer as a mode of its own (nothing of the 2.5D pass is built yet).', banner: '2.5D crystallizer (Stage 5): in construction (PR 1: the shell, the Stage viewer copied; the 2.5D camera and the depth pass are next)',
+      purpose: 'Stage 5 (the 2.5D pass): a chain of rooms of the DAC data as a Stage window with a hero, to be drawn as sprites with the measures of a fixed 71 degree camera. Cam 9 draws the flat 2.5D scene of the hero\'s room (V1 geometry, V2 camera and painter); the depth pass and the chain panel are next.', banner: '2.5D crystallizer (Stage 5): in construction (V2: Cam 9 and the flat painter; the depth pass and the chain panel are next)',
       examples: [], // the example of the chain is built below from the one of mode 3 (it needs its fields)
-      camera: 'stage', cameras: CAMS, tech: 'box', techs: ['box', 'B'], compare: false, compareDefault: false,
+      camera: 's5', cameras: CAMS.concat(['s5']), tech: 'box', techs: ['box', 'B'], compare: false, compareDefault: false, // Cam 9 (V2) is the 2.5D camera: only this mode offers it, and it is the default; Cam 1-8 show the terrain of the same window as before
       main: ['stageTerraces', 'tilesPerH', 'heroFrac', 'vScale', 'stageUnits', 'stageReset', 'stageFollow', 'stageWindow', 'stagePrev', 'stageNext'], advanced: ['roomBorders', 'roomTint', 'nowalk'], slice: [], fixed: [], terrain: 'folded',
       /* PR 1b (user, 2026-11-30: "there is no HD2D yet"; only what can be applied to a 2.5D pass stays in the UI; the audit is in docs/crystallizers/07-stage5/README.md "Controls of PR 1b"):
          OFFERED = the terrain (folded), the rooms of the DAC chain (the window, its display aids), the hero scale and the vertical scale of the camera (vScale), the shared dress (the extrusions that decorate the walls).
@@ -10266,6 +10266,100 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
   };
 })(window.EVO);
 
+/* STAGE 5 (mode 7), V2 "CAMERA AND PAINTER": the flat paint of the 2.5D scene and the panel that shows it (docs/crystallizers/07-stage5/README.md, plan V2; Cam 9 is the camera row of src/ui.js).
+   The camera is ONE: orthographic, about 71 degrees (HYP.PITCH of src/s5/scene.js), yaw 180, 16 px per DAC tile at PS 2, so the 2.5D scene is drawn in NATIVE pixels and the view is a pixel-art frame scaled by an INTEGER factor when it can be
+   (nearest neighbour: the sprite measures of the SNES camera are the point). The projection lives in the tile-painter id buffer of src/s5/scene.js (V1: row = DYT y - CELL h + OFF); this file only COLOURS that buffer, the way the mock does
+   (gen25d_chain.py `paint`): back-to-front painter, the flat albedo per class (PAL: top, front), the checker (+-6 %) of the floor / high floor / connector tops, the terrace shading of the high floor (terrace >= 3: +6 % per terrace above 2),
+   the front face darker towards the foot (0.92 - 0.30 t), and the Z of every pixel in camera-axis cells (the input of the depth pass A1, V3). It is derived from the FINAL (tid, face) of V1, which is what the mock's last write per pixel is.
+   PURE: it reads the scene, writes nothing into it, calls nothing of the DAC chain. Gate: tools/test_scene25d_paint.js against mock/golden/paint_room<id>_ps<PS>.json (made by the mock itself). Every number is PROVISIONAL like the rest of the pass (README 5.3). */
+(function (E0) {
+  const E = E0.s5; if (!E || !E.scene) throw new Error('src/s5/paint.js must be loaded after src/s5/scene.js');
+  const PNT = E.paint = {};
+  const PAL = PNT.PAL = { // flat albedo per class: [top, front] (mock `PAL`)
+    1: [[150, 136, 112], [112, 98, 84]],     // floor, low terrace
+    2: [[172, 158, 130], [122, 106, 90]],    // floor, high terrace
+    3: [[196, 178, 140], [140, 122, 98]],    // stair / ramp (the expanded connector)
+    4: [[66, 60, 76], [128, 108, 100]],      // wall
+    5: [[92, 84, 100], [160, 136, 116]],     // pillar
+    6: [[255, 236, 190], [255, 236, 190]]    // doorway (backlight)
+  };
+  const BG = PNT.BG = [26, 22, 38];          // the background of the mock (BGC)
+  const CHECKER = [0.94, 0.06], TERRACE_STEP = 0.06, FRONT_TOP = 0.92, FRONT_FOOT = 0.30, PAD = 10;
+  const SIN71 = Math.sin(71 * Math.PI / 180), COS71 = Math.cos(71 * Math.PI / 180);
+  const cache = new WeakMap(); // scene -> { flat, frame, cv } (the scene object is the key: a new scene is a new entry)
+
+  /* The flat paint of a scene: float colour (R, G, B per pixel), Z, the face (0 none / 1 top / 2 front), the class and the tile of every pixel of the buffer. */
+  PNT.flat = function (sc) {
+    const { tid, face, OFF, Hp, Wp } = sc.paint, { Wc, Hc, HT, CL, BASE, ter, ps } = sc, { DYT } = sc.hyp, H = E.scene.HYP, CELL = H.CELL, n = Hp * Wp;
+    const rgb = new Float32Array(n * 3), Z = new Float32Array(n).fill(Infinity), cls = new Uint8Array(n);
+    let painted = 0, faceTop = 0, faceFront = 0;
+    // the height of the face below a tile (the mock's `hs`): the tile in front of it, or, at the edge of the scene, a drop of its own class
+    const below = (x, y, i) => { let hs = y + 1 < Hc ? HT[i + Wc] : NaN, c = CL[i], hh = HT[i];
+      if (Number.isNaN(hs)) { const drop = c === 4 ? H.WALL_H : (c === 5 ? H.PILLAR_H : 2.0); hs = c !== 5 ? hh - drop : (!Number.isNaN(BASE[i]) ? BASE[i] : hh - H.PILLAR_H); if (c === 4) hs = BASE[i]; }
+      return hs; };
+    for (let p = 0; p < n; p++) {
+      const f = face[p]; if (!f) continue; const i = tid[p], x = i % Wc, y = (i / Wc) | 0, c = CL[i], hh = HT[i], pal = PAL[c]; cls[p] = c; painted++;
+      if (f === 1) {
+        faceTop++; let k = 1; const r = pal[0];
+        if (c === 1 || c === 2 || c === 3) k = CHECKER[0] + CHECKER[1] * ((x + y) % 2);
+        let R = r[0] * k, G = r[1] * k, B = r[2] * k;
+        if (c === 2 && ter[i] >= 3) { const m = 1 + TERRACE_STEP * (ter[i] - 2); R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }
+        rgb[p * 3] = R; rgb[p * 3 + 1] = G; rgb[p * 3 + 2] = B;
+        Z[p] = -(y + 0.5) * ps * COS71 - hh * SIN71;
+      } else {
+        faceFront++; const row = (p / Wp) | 0, hs = below(x, y, i), wh = (DYT * (y + 1) - (row - OFF)) / CELL;      // world height at this row
+        const t = Math.max(0, Math.min(1, (hh - wh) / Math.max(hh - hs, 1e-6))), k = FRONT_TOP - FRONT_FOOT * t, r = pal[1];
+        rgb[p * 3] = r[0] * k; rgb[p * 3 + 1] = r[1] * k; rgb[p * 3 + 2] = r[2] * k;
+        Z[p] = -(y + 1) * ps * COS71 - wh * SIN71;
+      }
+    }
+    return { Wp, Hp, OFF, rgb, Z, face, cls, tid, painted, faceTop, faceFront };
+  };
+
+  /* The trim box of the mock (`trim`, pad 10): [row0, row1, col0, col1] around the painted pixels; row1 and col1 are not clamped (the mock slices past the end). */
+  PNT.box = function (fl, pad) {
+    pad = pad == null ? PAD : pad; const { face, Wp, Hp } = fl; let r0 = Hp, r1 = -1, c0 = Wp, c1 = -1;
+    for (let r = 0; r < Hp; r++) for (let c = 0; c < Wp; c++) if (face[r * Wp + c]) { if (r < r0) r0 = r; if (r > r1) r1 = r; if (c < c0) c0 = c; if (c > c1) c1 = c; }
+    return [Math.max(r0 - pad, 0), r1 + pad, Math.max(c0 - pad, 0), c1 + pad];
+  };
+
+  /* The frame the panel draws: the trimmed region as RGBA bytes, the background where nothing is painted, colours truncated like numpy's astype(uint8). */
+  PNT.frame = function (fl) {
+    const [r0, r1, c0, c1] = PNT.box(fl), R1 = Math.min(r1, fl.Hp), C1 = Math.min(c1, fl.Wp), w = C1 - c0, h = R1 - r0, rgba = new Uint8ClampedArray(w * h * 4);
+    for (let r = r0; r < R1; r++) for (let c = c0; c < C1; c++) { const p = r * fl.Wp + c, o = ((r - r0) * w + (c - c0)) * 4, on = fl.face[p] !== 0;
+      rgba[o] = on ? Math.floor(fl.rgb[p * 3]) : BG[0]; rgba[o + 1] = on ? Math.floor(fl.rgb[p * 3 + 1]) : BG[1]; rgba[o + 2] = on ? Math.floor(fl.rgb[p * 3 + 2]) : BG[2]; rgba[o + 3] = 255; }
+    return { w, h, rgba, box: [r0, r1, c0, c1] };
+  };
+
+  /* The scale and the offset of a frame fw x fh in a panel pw x ph: the largest INTEGER scale that fits when the frame fits at 1 or more (crisp pixels), the exact fraction when it does not; centred. */
+  PNT.fit = function (fw, fh, pw, ph) {
+    const f = Math.min(pw / fw, ph / fh), scale = f >= 1 ? Math.floor(f) : f;
+    return { scale, x: Math.round((pw - fw * scale) / 2), y: Math.round((ph - fh * scale) / 2) };
+  };
+
+  const clearPanel = (cv, pw, ph, dpr) => { // size the canvas to the panel (device pixels) and paint the background of every panel (the same vertical gradient as E.render)
+    if (cv.width !== (pw * dpr | 0) || cv.height !== (ph * dpr | 0)) { cv.width = pw * dpr; cv.height = ph * dpr; }
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const bg = ctx.createLinearGradient(0, 0, 0, ph); bg.addColorStop(0, '#2a2540'); bg.addColorStop(1, '#171424'); ctx.fillStyle = bg; ctx.fillRect(0, 0, pw, ph); return ctx; };
+  /* An empty panel (no scene to show: the caption says why). */
+  PNT.empty = function (cv) { clearPanel(cv, cv.clientWidth, cv.clientHeight, window.devicePixelRatio || 1); };
+
+  /* Draws the scene into a panel canvas (the same size / dpr handling as E.render). view = { zoom, panX, panY } of the viewer (the wheel and the pan of every camera); nothing else of the view applies: the camera is fixed.
+     Returns { w, h, scale, painted, ms, cached }. The coloured frame is built once per scene (it is the slow part) and kept in a WeakMap. */
+  PNT.render = function (cv, sc, view, o) {
+    const t0 = performance.now(); view = view || {}; o = o || {};
+    const dpr = window.devicePixelRatio || 1, pw = cv.clientWidth, ph = cv.clientHeight;
+    const ctx = clearPanel(cv, pw, ph, dpr);
+    let ent = cache.get(sc), cached = true;
+    if (!ent) { cached = false; const flat = PNT.flat(sc), frame = PNT.frame(flat), off = document.createElement('canvas'); off.width = frame.w; off.height = frame.h;
+      off.getContext('2d').putImageData(new ImageData(frame.rgba, frame.w, frame.h), 0, 0); ent = { flat, frame, off }; cache.set(sc, ent); }
+    const fit = PNT.fit(ent.frame.w, ent.frame.h, pw, ph), z = Math.max(0.1, view.zoom || 1), s = fit.scale * z;
+    const x = (pw - ent.frame.w * s) / 2 + (view.panX || 0), y = (ph - ent.frame.h * s) / 2 + (view.panY || 0);   // zoom around the centre of the panel, pan in screen px
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(ent.off, Math.round(x), Math.round(y), Math.round(ent.frame.w * s), Math.round(ent.frame.h * s));
+    return { w: ent.frame.w, h: ent.frame.h, scale: s, painted: ent.flat.painted, ms: performance.now() - t0, cached };
+  };
+})(window.EVO);
+
 /* UI wiring */
 (function (E) {
   const $ = (s) => document.querySelector(s);
@@ -10284,7 +10378,10 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     { id: 'top', cam: 5, label: 'Cam 5', title: 'Cam 5 · Top 80° (orthographic, yaw 0)', yaw: 0, pitch: 80, kind: 'ortho' },
     { id: 'stage', cam: 6, label: 'Cam 6', title: 'Cam 6 · Stage (perspective, FOV 30, pitch 25, yaw 0)', yaw: 0, pitch: 25, kind: 'persp' },
     { id: 'classic', cam: 7, label: 'Cam 7', title: 'Cam 7 · Classic 3/4 (oblique projection, ground scale 1, height scale 1)', yaw: 0, pitch: 0, kind: 'oblique' },
-    { id: 'stagez', cam: 8, label: 'Cam 8', title: 'Cam 8 · Stage compressed (Cam 6 with the ground depth x ' + E.CAM8_ZSCALE + ': perspective, FOV 30, pitch 25, yaw 0)', yaw: 0, pitch: 25, kind: 'persp', zScale: E.CAM8_ZSCALE }
+    { id: 'stagez', cam: 8, label: 'Cam 8', title: 'Cam 8 · Stage compressed (Cam 6 with the ground depth x ' + E.CAM8_ZSCALE + ': perspective, FOV 30, pitch 25, yaw 0)', yaw: 0, pitch: 25, kind: 'persp', zScale: E.CAM8_ZSCALE },
+    /* Cam 9 (STAGE 5, mode 7 only: no other mode offers it; docs/crystallizers/07-stage5/README.md V2): the 2.5D camera, orthographic about 71 degrees, yaw 180, 16 px per DAC tile. In Stage 5 it draws the 2.5D SCENE of the hero's room (src/s5/paint.js,
+       native pixels); for every other piece of code it is an ordinary orthographic preset (kind 'ortho'), so nothing of Cam 1-8 changes */
+    { id: 's5', cam: 9, label: 'Cam 9', title: 'Cam 9 · 2.5D (Stage 5: orthographic 71°, yaw 180, 16 px per tile; draws the sprite scene of the hero\'s room)', yaw: 180, pitch: 71, kind: 'ortho' }
   ];
   const MACRO_NAMES = { exterior: 'Exterior', quad: 'Quadrant removed', interior: 'Interior only', cut: 'Horizontal cut' };
   const SLIDERS = [
@@ -10449,7 +10546,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     const tick = (id, v) => { const el = $('#' + id); if (el) el.checked = v; };
     // the base every scenario starts from (so the same click always gives the same state): the defaults of the parameters the scenarios touch
     setParam('terraces', 5); setParam('spread', 1); setParam('minPlateau', 5); P.spreadCentre = 'largest'; P.cake = false; P.ascWalls = false; O.contract = false; tick('t-cake', false); tick('t-ascWalls', false); tick('t-contract', false);
-    st.tech = mode ? mode.tech : 'A'; st.mode = !mode || mode.compareDefault ? 'compare' : 'single'; st.preset = mode ? mode.camera : 'oblique'; st.yawOff = st.pitchOff = st.panX = st.panY = 0; st.zoom = 1; st.floors = 'single'; st.layer = 0; st.macro = sc.macro || 'off'; st.macroFloor = 1;
+    st.tech = mode ? mode.tech : 'A'; st.mode = !mode || mode.compareDefault ? 'compare' : 'single'; st.preset = mode ? mode.camera : 'oblique'; st.s5v = null; st.yawOff = st.pitchOff = st.panX = st.panY = 0; st.zoom = 1; st.floors = 'single'; st.layer = 0; st.macro = sc.macro || 'off'; st.macroFloor = 1;
     P.rooms = !!sc.rooms || !!(mode && mode.fixed.includes('t-rooms')); tick('t-rooms', P.rooms); P.pocket = !!sc.pocket; tick('t-pocket', P.pocket);
     if (sc.preset) applyRoomsPreset(sc.preset);
     sliceSel.rooms.clear(); if (sc.room) { sliceSel.whole = false; sliceSel.rooms.add(sc.room); } else sliceSel.whole = true;
@@ -10586,7 +10683,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     const pb = $('#presets');
     for (const p of PRESETS) {
       const b = document.createElement('button'); b.textContent = p.label; b.title = p.title; b.dataset.id = p.id;
-      b.addEventListener('click', () => { const wasCam1 = st.preset === 'isoE'; st.preset = p.id; st.yawOff = 0; st.pitchOff = 0; st.panX = st.panY = 0; st.zoom = 1; invalidate(!!P.backdrop && wasCam1 !== (p.id === 'isoE')); }); // the floor backdrop is part of the shape and is composed for Cam 1 only: crossing into or out of Cam 1 rebuilds it
+      b.addEventListener('click', () => { const wasCam1 = st.preset === 'isoE'; st.preset = p.id; st.s5v = null; st.yawOff = 0; st.pitchOff = 0; st.panX = st.panY = 0; st.zoom = 1; invalidate(!!P.backdrop && wasCam1 !== (p.id === 'isoE')); }); // the floor backdrop is part of the shape and is composed for Cam 1 only: crossing into or out of Cam 1 rebuilds it
       pb.appendChild(b);
     }
     const tb = $('#techs');
@@ -10606,7 +10703,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     document.getElementById('m-clear').addEventListener('click', () => { inc.stake = null; inc.objectives = []; setIncMode(null); invalidate(false); });
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && inc.mode) setIncMode(null); });
     window.addEventListener('keydown', stageKey); // mode 3: the arrow keys move the hero
-    $('#reset').addEventListener('click', () => { st.yawOff = st.pitchOff = st.panX = st.panY = 0; st.zoom = 1; if (stageOn()) { st.follow = true; syncStageUI(); } invalidate(false); }); // (mode 3: back to tracking)
+    $('#reset').addEventListener('click', () => { st.s5v = null; st.yawOff = st.pitchOff = st.panX = st.panY = 0; st.zoom = 1; if (stageOn()) { st.follow = true; syncStageUI(); } invalidate(false); }); // (mode 3: back to tracking)
     for (const k of ['backdropGap', 'backdropHeight']) { const inp = $('#s-' + k), out = $('#o-' + k); inp.value = P[k]; out.textContent = P[k]; inp.addEventListener('input', () => { out.textContent = inp.value; }); inp.addEventListener('change', () => { P[k] = +inp.value; out.textContent = P[k]; invalidate(true); }); } // the backdrop is part of the shape of the floor: recompute on release
     $('#t-backdrop').addEventListener('change', (e) => { P.backdrop = e.target.checked; invalidate(true); }); // the backdrop is part of the shape of the floor
     $('#macroView').addEventListener('change', (e) => { st.macro = e.target.value; buildMacroChips(); invalidate(false); }); // the volume view of crystallizer 6: only the draw changes (the shape of the exterior stays)
@@ -10614,15 +10711,17 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     window.addEventListener('resize', () => invalidate(false));
     $('#stage').addEventListener('wheel', (e) => {
       e.preventDefault(); const f = e.deltaY < 0 ? 1.1 : 0.9;
-      if (stageOn()) { stageSuspend(); st.zoom = Math.max(0.5, Math.min(Math.max(4, 2 * (st.trackZoom || 0)), st.zoom * f)); } // mode 3: the step starts from the CURRENT zoom (the tracking zoom may be above 4: it is not snapped back), one wheel factor around the frozen focus; the cap is max(4, 2 x the last tracking zoom), so the wheel can always get back to the tracking zoom
+      if (s5ViewOn()) { const w5 = s5v(); w5.zoom = Math.max(0.25, Math.min(8, w5.zoom * f)); } // Cam 9 of Stage 5: its own zoom and pan (the hero tracking of Cam 6 is not touched)
+      else if (stageOn()) { stageSuspend(); st.zoom = Math.max(0.5, Math.min(Math.max(4, 2 * (st.trackZoom || 0)), st.zoom * f)); } // mode 3: the step starts from the CURRENT zoom (the tracking zoom may be above 4: it is not snapped back), one wheel factor around the frozen focus; the cap is max(4, 2 x the last tracking zoom), so the wheel can always get back to the tracking zoom
       else st.zoom = Math.max(0.5, Math.min(4, st.zoom * f));
       invalidate(false);
     }, { passive: false });
     let drag = null;
-    $('#stage').addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, yo: st.yawOff, po: st.pitchOff, px: st.panX, py: st.panY, shift: e.shiftKey || e.button === 2 }; st.dragging = !drag.shift; e.currentTarget.setPointerCapture(e.pointerId); });
+    $('#stage').addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, yo: st.yawOff, po: st.pitchOff, px: s5ViewOn() ? s5v().panX : st.panX, py: s5ViewOn() ? s5v().panY : st.panY, shift: e.shiftKey || e.button === 2 }; st.dragging = !drag.shift; e.currentTarget.setPointerCapture(e.pointerId); });
     $('#stage').addEventListener('pointermove', (e) => {
       if (!drag) return;
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (s5ViewOn()) { const w5 = s5v(); w5.panX = drag.px + dx; w5.panY = drag.py + dy; invalidate(false); return; } // Cam 9 of Stage 5: one fixed camera, a drag pans the scene (no orbit, the hero tracking is not suspended)
       if (stageOn() && st.follow && Math.hypot(dx, dy) >= 4) stageSuspend(); // a manual pan / orbit suspends the tracking (the camera does not move)
       if (drag.shift) { st.panX = drag.px + dx; st.panY = drag.py + dy; }
       else { st.yawOff = Math.max(-20, Math.min(20, drag.yo + dx * 0.15)); st.pitchOff = Math.max(-15, Math.min(15, drag.po - dy * 0.15)); }
@@ -10631,6 +10730,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     $('#stage').addEventListener('pointerup', (e) => {
       const moved = drag ? Math.hypot(e.clientX - drag.x, e.clientY - drag.y) : 99, was = drag; drag = null;
       if (st.dragging) { st.dragging = false; if (E.hasFloors(packs[st.pack].pack) && st.floors === 'cut') invalidate(false); } // the cutaway plane follows the yaw: recomputed on release, not on every move
+      if (s5ViewOn()) return; // Cam 9 draws the scene, not the terrain: the terrain pickers (stake, objectives, hero) do not apply (V4)
       if (inc.mode && was && !was.shift && e.button === 0 && moved < 4) clickMap(e);
       else if (!inc.mode && stageOn() && was && !was.shift && e.button === 0 && moved < 4) clickHero(e);
       else if (!inc.mode && P.pocket && P.rooms && was && !was.shift && e.button === 0 && moved < 4) clickRoom(e);
@@ -11176,10 +11276,20 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     const n = E.stage.move(S, heroWin(), dir, view().yaw, st.stage.tilesPerH); if (n) setHero(S.ox + n.x, S.oy + n.y);
   }
   const scene25Cache = new WeakMap(); // STAGE 5 (mode 7), V1: the 2.5D scene of a room is built once per shape (src/s5/scene.js reads the shape and writes nothing into it)
-  function scene25Text(room) { // mode 7 only (the caller checks the mode): the numbers of the 2.5D scene of the hero's room in the readout; no drawing yet (V2 is the camera and the painter)
-    if (!S || !room || !E.s5 || !E.s5.scene) return ''; let m = scene25Cache.get(S); if (!m) scene25Cache.set(S, m = new Map());
+  function scene25Get(room) { // the 2.5D scene of a room of this shape (built once per shape, room and terH; { error } when it cannot be built)
+    if (!S || !room || !E.s5 || !E.s5.scene) return null; let m = scene25Cache.get(S); if (!m) scene25Cache.set(S, m = new Map());
     const key = room + ':' + P.terH; if (!m.has(key)) { let r; try { r = E.s5.scene.build(S, room, { terH: P.terH }); } catch (err) { r = { error: err.message }; } m.set(key, r); }
-    const r = m.get(key); if (r.error) return ` · 2.5D scene, room ${room}: ${r.error}`; const v = r.visibility;
+    return m.get(key);
+  }
+  const s5v = () => st.s5v || (st.s5v = { zoom: 1, panX: 0, panY: 0 }); // the view of Cam 9 (zoom and pan on screen, reset by a camera click and by a new example)
+  const s5ViewOn = () => !NO_MODES && st.modeId === 'stage5' && st.preset === 's5' && !!S && !!E.s5 && !!E.s5.paint; // Cam 9 in mode 7: the panel shows the 2.5D scene (V2), not the terrain
+  function s5Room() { // the room of the hero (the zone map of the shape under the hero's tile), else the room of the window the Previous / Next buttons point at
+    if (!S || !st.hero) return st.stageRooms && st.stageRooms.length ? st.stageRooms[st.stageIdx || 0] : 0;
+    const i = E.stage.cellOf(S, st.hero.x - S.ox, st.hero.y - S.oy), zm = E.stage.zoneMap(S), id = i >= 0 && zm && i < zm.length ? zm[i] : 0;
+    return id || (st.stageRooms && st.stageRooms.length ? st.stageRooms[st.stageIdx || 0] : 0);
+  }
+  function scene25Text(room) { // mode 7 only (the caller checks the mode): the numbers of the 2.5D scene of the hero's room in the readout
+    const r = scene25Get(room); if (!r) return ''; if (r.error) return ` · 2.5D scene, room ${room}: ${r.error}`; const v = r.visibility;
     return ` · 2.5D scene, room ${room}: ${r.pillars.length} pillars, ${r.wallTiles} wall tiles, ${r.connectors.length} connector${r.connectors.length === 1 ? '' : 's'}, ${v.fullyHidden} of ${v.tiles} floor tiles hidden (${(100 * v.fullyHidden / Math.max(1, v.tiles)).toFixed(1)} %)`;
   }
   function stageText() { // the readout of mode 3 (a window example only)
@@ -11302,7 +11412,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     $('#incInfo').innerHTML = (incursion.lines.join('<br>') || (inc.mode ? '' : 'No stake or objectives.')) + (incursion.roomLines.length ? (incursion.lines.length ? '<br>' : '') + incursion.roomLines.join('<br>') : '');
     const volOn = !!(E.volume && E.volume.has(raw) && st.macro !== 'off'), volView = volOn && view().kind === 'ortho', mvk = { kind: st.macro, floor: st.macroFloor }; // crystallizer 6: the volume view is ONE panel, orthographic cameras only (Cam 6 / 7 show the heightmap)
     if (volView) O.incursion = null; // no stake, objectives or route in the volume view
-    const techs = volView ? ['box'] : st.mode === 'compare' ? ALL_TECH : [st.tech];
+    const s5View = !volView && s5ViewOn(), techs = volView || s5View ? ['box'] : st.mode === 'compare' ? ALL_TECH : [st.tech]; // Stage 5, Cam 9: ONE panel, the 2.5D scene
     if (hybridOn() && !volView) { E.s3.edge.yaw = baseYaw(); for (let ti = 0; ti < techs.length; ti++) if (techs[ti] === 'box') techs[ti] = 'Ah'; } // the technique id of the hybrid edge (DAC3)
     const stage = $('#stage'); stage.dataset.n = techs.length;
     while (stage.children.length < techs.length) {
@@ -11321,11 +11431,15 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
       const f = stage.children[i], cv = f.querySelector('canvas'), pend = f.querySelector('.pending');
       if (pend) pend.remove();
       if (volView) { const r = E.volume.render(cv, raw, mvk, v, O); st.volStats = r.stats; f.querySelector('figcaption').innerHTML = `<b>Macroform · ${MACRO_NAMES[st.macro] || st.macro}${st.macro === 'cut' ? ' ' + st.macroFloor : ''}</b><span>${r.faces} faces (${r.stats.top} tops, ${r.stats.side} sides, ${r.stats.cutFaces} section) · ${r.ms.toFixed(0)} ms</span>`; return; }
+      if (s5View) { const rm = s5Room(), sc = scene25Get(rm), cap = f.querySelector('figcaption');
+        if (!sc || sc.error) { E.s5.paint.empty(cv); cap.innerHTML = `<b>Stage 5 · 2.5D scene</b><span>${sc ? sc.error : 'no room under the hero'}</span>`; return; }
+        const r = E.s5.paint.render(cv, sc, s5v(), O); st.s5Stats = { room: rm, w: r.w, h: r.h, scale: r.scale, painted: r.painted, cached: r.cached };
+        cap.innerHTML = `<b>Stage 5 · 2.5D scene · room ${rm}</b><span>${r.w} x ${r.h} px · x${+r.scale.toFixed(2)} · ${r.painted} painted px · ${r.cached ? 'cached' : r.ms.toFixed(0) + ' ms'}</span>`; return; }
       const r = FLS ? E.renderLayers(cv, FLS.list, P, t, v, O) : E.render(cv, S, P, t, v, O);
       f.querySelector('figcaption').innerHTML = `<b>${(TECH.find((x) => x[0] === t) || [t, 'Hybrid edge'])[1]}</b><span>${r.polys} polys · ${r.walls} walls · ${r.verts} verts · ${r.ms.toFixed(0)} ms</span>`;
       if (t === 'B' || t === 'C') S.cache[lateKey(t)] = true;
     };
-    if (O.sliced && !FLS && !volView && techs.length === 1 && !O.contract && !O.hero && v.kind !== 'persp' && !late.includes(techs[0])) { slicedFrame(techs[0], v, techs, token, t0); return; } // PR F1': the exact frame in slices (the others: the monolithic frame below)
+    if (O.sliced && !FLS && !volView && !s5View && techs.length === 1 && !O.contract && !O.hero && v.kind !== 'persp' && !late.includes(techs[0])) { slicedFrame(techs[0], v, techs, token, t0); return; } // PR F1': the exact frame in slices (the others: the monolithic frame below)
     slCancel(); // (a frame of the sliced option that was pending belongs to a state that is gone)
     const surv = {}, survOf = (t, now) => { if (t !== 'box' && techs.includes(t) && (now || !late.includes(t))) surv[t] = E.stairSurvival(S, P, t); };
     techs.forEach((t, i) => {
