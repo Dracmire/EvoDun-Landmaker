@@ -21,13 +21,15 @@
   /* V6 RELIEF (the scene was built with opts.relief, README 1.7; off = the mock byte for byte): the connector is ONE sloped surface. PROV: GRAD = the tone spread from the high end (+GRAD/2) to the low end (-GRAD/2) of the slope,
      BAND = the amplitude of the light / dark tread of every tile row (the rows are the same in every column, so the bands line up across the stair). */
   const RELIEF = PNT.RELIEF = { GRAD: 0.20, BAND: 0.05, TERR: 0.15 };   // TERR (PROV): the tone step per terrace of the floors, from ONE palette (PAL[2]) x (1 + TERR (ter - 2)): the mock gave 15 % between terrace 1 and 2 (two palettes) but only 6 % from the third one, so two high floors read as one height
+  /* TALUD (the scene was built with opts.talud, README 1.8; off = the mock byte for byte): PROV, the tone of the leaning side of a wall = its front tone x LATERAL (the side catches less light than the front). */
+  const TALUD = PNT.TALUD = { LATERAL: 0.70 };
   const cache = new WeakMap(); // scene -> { flat, frame, cv } (the scene object is the key: a new scene is a new entry)
 
   /* The flat paint of a scene: float colour (R, G, B per pixel), Z, the face (0 none / 1 top / 2 front), the class and the tile of every pixel of the buffer. */
   PNT.flat = function (sc) {
     const { tid, face, OFF, Hp, Wp } = sc.paint, { Wc, Hc, HT, CL, BASE, ter, ps } = sc, { DYT } = sc.hyp, H = E.scene.HYP, CELL = H.CELL, n = Hp * Wp;
     const rgb = new Float32Array(n * 3), Z = new Float32Array(n).fill(Infinity), cls = new Uint8Array(n);
-    let painted = 0, faceTop = 0, faceFront = 0;
+    let painted = 0, faceTop = 0, faceFront = 0, faceSide = 0;
     const zg = sc.zGain || 1;   // V6: the gain on the height term of Z (1 = the mock)
     // V6: the tiles of a stair that DROP onto the next tile (their top and their front are ONE sloped surface), with the first / last row of their stair
     const relief = sc.relief === true, N = Wc * Hc, rr0 = relief ? new Int32Array(N).fill(-1) : null, rr1 = relief ? new Int32Array(N) : null, sloped = relief ? new Uint8Array(n) : null, gsl = relief ? new Float32Array(n) : null;
@@ -53,6 +55,10 @@
         else if (c === 2 && ter[i] >= 3) { const m = 1 + TERRACE_STEP * (ter[i] - 2); R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }
         rgb[p * 3] = R; rgb[p * 3 + 1] = G; rgb[p * 3 + 2] = B;
         Z[p] = -(y + 0.5) * ps * COS71 - hh * SIN71 * zg;
+      } else if (f === 3) {   // TALUD: the leaning side of a wall (README 1.8): the front tone, darker (it catches less light); Z of the middle of the slope (a patch the depth pass reads as one tilted face)
+        faceSide++; const r = pal[1], k = TALUD.LATERAL;
+        rgb[p * 3] = r[0] * k; rgb[p * 3 + 1] = r[1] * k; rgb[p * 3 + 2] = r[2] * k;
+        Z[p] = -(y + 0.5) * ps * COS71 - (hh + BASE[i]) / 2 * SIN71 * zg;
       } else {
         faceFront++; const row = (p / Wp) | 0, hs = below(x, y, i), wh = (DYT * (y + 1) - (row - OFF)) / CELL;      // world height at this row
         const t = Math.max(0, Math.min(1, (hh - wh) / Math.max(hh - hs, 1e-6))), k = FRONT_TOP - FRONT_FOOT * t, r = pal[1];
@@ -60,7 +66,7 @@
         Z[p] = -(y + 1) * ps * COS71 - wh * SIN71 * zg;
       }
     }
-    return { Wp, Hp, OFF, rgb, Z, face, cls, tid, painted, faceTop, faceFront, sloped, g: gsl };
+    return { Wp, Hp, OFF, rgb, Z, face, cls, tid, painted, faceTop, faceFront, ...(faceSide ? { faceSide } : {}), sloped, g: gsl };
   };
 
   /* The trim box of the mock (`trim`, pad 10): [row0, row1, col0, col1] around the painted pixels; row1 and col1 are not clamped (the mock slices past the end). */

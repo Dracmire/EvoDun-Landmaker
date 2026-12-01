@@ -30,6 +30,13 @@
   /* V6 RELIEF (README 1.7), PROV: ZH = the gain on the HEIGHT term of the depth Z (the pass sees heights ZH times taller; the screen position and the walkable heights do not change). The camera sits Z_NEAR = 84 cells away, so two terraces 5.5 cells
      apart differ by about 5 % in 1 / Z and their floors shift 2-5 px at the extreme pose against 24 for a wall: they do not read as different heights. The gain widens that gap; 1 = the mock. */
   SC.RELIEF = { ZH: 3.0 };
+  /* TALUD (README 1.8), the converter's adjustment that gives perspective to the hard planimetric view ([U], 2026-12-01 05:13: the walls are thick vertical lines, with talud they lean; it also gives thickness to walls and pillars).
+     NOTHING in the project defines "talud 2" numerically, so every number is a PROVISIONAL reading of ours, chosen by looking at the shots:
+       WALL (27-nov 03:16-03:26, "talud 2", "un cuadrado grande al que se le corta la punta ... mas grande hacia los pies"): the top of a wall tile is inset by WALL * UNIT_CELLS cells (1 * 0.25 = 0.25 cell = 2 px) on every lateral side that touches
+            no wall / pillar; the foot stays flush with the tile. UNIT_CELLS is OUR unit: "talud 1" = 0.25 cell, "talud 2" = 0.5 cell. A wall of 1 tile is 16 px wide at PS 2: WALL 2 (4 px a side) was tried first and read as spikes with a staircase
+            lean edge and dark slivers (rooms 17 and 6), so the default is WALL 1; both are one constant (tools/s5_talud_sheet.js, TALUD_WALL=2 to see it).
+       PILLAR (27-nov 16:07 / 16:54, "ancho en el top y delgado en la base", gradient 0 -> 3): the cap keeps the tile width, the shaft narrows to PILLAR_BASE of it over the top PILLAR_FLARE of its height (quadratic: a capital) and is straight below = 3.086 / 6, the base and top widths of the v4.6 pillars. */
+  SC.TALUD = { WALL: 1, UNIT_CELLS: 0.25, PILLAR_BASE: 3.086 / 6, PILLAR_FLARE: 0.35 };
   const NB = [[1, 0], [-1, 0], [0, 1], [0, -1]];
   const pyRound = (x) => { const f = Math.floor(x), d = x - f; return d < 0.5 ? f : d > 0.5 ? f + 1 : (f % 2 === 0 ? f : f + 1); }; // half to even, like Python / numpy (the mock)
   const connW = (D) => 2 + pyRound(D / 2);             // w(D): calibration of [R] (hypothesis)
@@ -41,6 +48,8 @@
     const ps = opts.ps == null ? HYP.PS : opts.ps, terH = opts.terH;
     if (!(terH > 0)) throw new Error('E.s5.scene.build: opts.terH (P.terH of the shape) is required');
     const doExpand = opts.expand !== false, doWalls = opts.walls !== false, doPillars = doWalls && opts.pillars !== false;
+    const talud = opts.talud === true;             // TALUD: the talud option (README 1.8); absent / false = the mock byte for byte
+    const LEAN = talud ? Math.max(1, Math.round(SC.TALUD.WALL * SC.TALUD.UNIT_CELLS * HYP.CELL)) : 0;   // px of inset of a leaning wall top, per lateral side
     const relief = opts.relief === true;           // V6: the relief option (README 1.7); absent / false = the mock byte for byte
     const W = S.W, H = S.H, levelH = S.levelH, NL = levelH.length;
     const CELL = HYP.CELL, SIN = Math.sin(HYP.PITCH * Math.PI / 180);
@@ -147,12 +156,26 @@
     const tid = new Int32Array(Hp * Wp).fill(-1), face = new Uint8Array(Hp * Wp), area = new Int32Array(N);
     const rowOf = (y, hh) => DYT * y - CELL * hh + OFF;
     const fillRect = (r0, r1, a, b, id, f) => { for (let r = Math.max(0, r0); r < Math.min(Hp, r1); r++) for (let c = Math.max(0, a); c < Math.min(Wp, b); c++) { tid[r * Wp + c] = id; face[r * Wp + c] = f; } };
+    // TALUD (opts.talud, README 1.8; off = the mock byte for byte): the pillar of every tile (its taper spans the whole PT x PT footprint) and the lean of a wall tile on the lateral sides that touch no wall / pillar
+    const pil = talud ? new Map() : null; if (talud) for (const q of pillars) for (let dy = 0; dy < PT; dy++) for (let dx = 0; dx < PT; dx++) pil.set((q.y + dy) * Wc + q.x + dx, q);
+    const solid = (j) => CL[j] === 4 || CL[j] === 5;
     for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x, hh = HT[i]; if (Number.isNaN(hh)) continue; const c = CL[i];
       const sx0 = pyRound(x * CT), sx1 = pyRound((x + 1) * CT), r0 = pyRound(rowOf(y, hh)), r1 = pyRound(rowOf(y + 1, hh));
-      fillRect(r0, r1, sx0, sx1, i, 1); area[i] = (r1 - r0) * (sx1 - sx0);
       let hs = y + 1 < Hc ? HT[i + Wc] : NaN;
       if (Number.isNaN(hs)) { const drop = c === 4 ? HYP.WALL_H : (c === 5 ? HYP.PILLAR_H : 2.0); hs = c !== 5 ? hh - drop : (!Number.isNaN(BASE[i]) ? BASE[i] : hh - HYP.PILLAR_H); if (c === 4) hs = BASE[i]; }
-      if (hs < hh - 1e-6) fillRect(r1, pyRound(rowOf(y + 1, hs)), sx0, sx1, i, 2); }
+      const insL = talud && c === 4 && sx1 - sx0 > 2 * LEAN + 1 && (x === 0 || !solid(i - 1)) ? LEAN : 0, insR = talud && c === 4 && sx1 - sx0 > 2 * LEAN + 1 && (x === Wc - 1 || !solid(i + 1)) ? LEAN : 0;
+      if (insL || insR) {   // WALL WITH TALUD: the foot is flush with the tile, the top is inset on the leaning sides, the leaning side is its own face (3) between the two
+        const hasFront = hs < hh - 1e-6, hf = hasFront ? hs : BASE[i], rF = hasFront ? pyRound(rowOf(y + 1, hs)) : r1;   // the foot of the lean is the foot of the front face (flush), or the base of the wall inside a run
+        fillRect(r0, r1, sx0 + insL, sx1 - insR, i, 1); area[i] = (r1 - r0) * (sx1 - sx0 - insL - insR);
+        if (rF > r1) fillRect(r1, rF, sx0 + insL, sx1 - insR, i, 2);
+        const side = (ins, colOf) => { for (let k = 0; k < ins; k++) { const hk = hf + (hh - hf) * (k + 0.5) / ins, a = pyRound(rowOf(y, hk)), b = pyRound(rowOf(y + 1, hk)), col = colOf(k);
+          fillRect(a, b, col, col + 1, i, 3); if (rF > b) fillRect(b, rF, col, col + 1, i, 2); } };
+        side(insL, (k) => sx0 + k); side(insR, (k) => sx1 - 1 - k); continue; }
+      fillRect(r0, r1, sx0, sx1, i, 1); area[i] = (r1 - r0) * (sx1 - sx0);
+      if (hs < hh - 1e-6) { const rF = pyRound(rowOf(y + 1, hs)), q = talud && c === 5 ? pil.get(i) : null;
+        if (!q) fillRect(r1, rF, sx0, sx1, i, 2);
+        else { const pc0 = pyRound(q.x * CT), pc1 = pyRound((q.x + PT) * CT), mid = (pc0 + pc1) / 2, hw = (pc1 - pc0) / 2;   // PILLAR WITH TALUD: the cap keeps its width, the shaft narrows to PILLAR_BASE of it over the top PILLAR_FLARE of its height (quadratic: a capital) and is straight below
+          for (let r = r1; r < rF; r++) { const u = (r - r1 + 0.5) / (HYP.CELL * HYP.PILLAR_H), w = hw * (SC.TALUD.PILLAR_BASE + (1 - SC.TALUD.PILLAR_BASE) * Math.max(0, 1 - u / SC.TALUD.PILLAR_FLARE) ** 2); fillRect(r, r + 1, Math.max(sx0, Math.round(mid - w)), Math.min(sx1, Math.round(mid + w)), i, 2); } } } }
     // ---------------------------------------------------------------- floor visibility: the share of each walkable tile's area that keeps its top face in the final buffer
     const cnt = new Int32Array(N); for (let p = 0; p < tid.length; p++) if (face[p] === 1 && tid[p] >= 0) cnt[tid[p]]++;
     const vs = []; for (let i = 0; i < N; i++) if (walk[i] && area[i] > 0) vs.push(cnt[i] / area[i]);
@@ -178,6 +201,6 @@
         pauta = { entry: st, exit: gl, entryMap: toMap(st[0], st[1]), exitMap: toMap(gl[0], gl[1]), reachable: !!r25.seen[gi], routeTiles: route ? route.length : null, route, reach25: r25.count, reachNative: rN.count, dacRegion: dacN,
           sameSetRegion: only25 === 0 && onlyDac === 0, sameSetNative: sameN, only25, onlyDac, unreached }; } }
     return { room: rid, ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, wallTiles,
-      paint: { tid, face, area, OFF, Hp, Wp }, visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT } };
+      paint: { tid, face, area, OFF, Hp, Wp }, visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN } : {}) }, ...(talud ? { talud: true } : {}) };
   };
 })(window.EVO);
