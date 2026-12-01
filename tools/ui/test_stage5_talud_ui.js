@@ -5,7 +5,8 @@
    (3) the slider: another pillar base = another scene (hyp.PILLAR_BASE) and another picture; back to 0.70 gives the same pixels;
    (4) the manifest: nothing is written at the defaults; Off writes { talud: false }, a slider value other than 0.70 writes { taludPillar }; an absent key loads as ON / 0.70 (a manifest saved before V7), the round trip keeps the state and the pixels; entering the mode again resets both;
    (5) with the depth pass on, the switch gives another scene and another set of frames (the pose goes back to the base one and a depth frame arrives);
-   (6) no page error.
+   (6) no page error;
+   (7) V7.1: the checkbox "Continuous wall under the pillars" (ON by default; Off = the V7 scene; { taludOverlap: false } only when off) and the slider "Talud: walls" (0 .. 2, 1 by default = 2 px a side; { taludWall } only when not 1): scene flags, pixels, manifest round trip, a manifest saved before V7.1, the requirement s5TaludOn, the reset on entering the mode and no other mode offering them.
      NODE_PATH=$(npm root -g) node tools/ui/test_stage5_talud_ui.js */
 const { open } = require('./common');
 let pass = 0, fail = 0;
@@ -64,6 +65,30 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   ok('and On again gives back the first depth frame, pixel for pixel', t3 > 0 && hD2 === hD0, { t3, hD0, hD2 });
   await setSlider('#s-s5TaludPillar', 0.4); const t4 = await waitFor(() => { const s = window.__evo.st.s5Stats; return s && s.depth && s.pose.join() === '0,0'; }), hD3 = await hashCanvas();
   ok('the slider gives another depth frame too', t4 > 0 && hD3 !== hD0, { t4, hD0, hD3 });
+  await setCheck('#t-s5Depth', false); await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle();
+  // (7) V7.1: the continuous wall under the pillars (checkbox, ON by default, [U] 2026-12-01 14:03 "overlap default") and the wall-lean slider
+  const ovOf = () => ev(() => { const e = window.__evo, sc = e.scene25Get(e.s5Room()); return sc && !sc.error ? { overlap: sc.hyp && sc.hyp.OVERLAP === true, under: !!(sc.paint && sc.paint.under), lean: sc.hyp && sc.hyp.LEAN } : sc; });
+  const ovc = () => ev(() => { const i = document.querySelector('#t-s5TaludOverlap'); return i ? { on: i.checked, st: window.__evo.st.s5t.overlap, dis: i.disabled, vis: !i.closest('label').hidden && !i.closest('.mh') } : null; });
+  const wsl = () => ev(() => { const i = document.querySelector('#s-s5TaludWall'), o = document.querySelector('#o-s5TaludWall'); return i ? { v: +i.value, out: o && o.textContent, st: window.__evo.st.s5t.wall, dis: i.disabled, vis: !i.closest('label').hidden && !i.closest('.mh') } : null; });
+  const hDef = await hashCanvas(); let oc = await ovc(), ws = await wsl(), ov = await ovOf();
+  ok('V7.1 defaults: the continuous-wall checkbox is ON and enabled, the wall slider is at 1', oc && oc.on === true && oc.st === true && oc.dis === false && oc.vis && ws && ws.v === 1 && ws.out === '1' && ws.st === 1 && ws.dis === false && ws.vis, { oc, ws });
+  ok('V7.1 defaults: the scene is built with the overlap (hyp.OVERLAP, under mask) and the default lean 2 px', ov.overlap === true && ov.under === true && ov.lean === 2, ov);
+  await setCheck('#t-s5TaludOverlap', false); ov = await ovOf(); const hNoOv = await hashCanvas(); b = await vb();
+  ok('overlap Off: the V7 scene (no OVERLAP flag, no under mask), another picture, and { taludOverlap: false } is written', ov.overlap === false && ov.under === false && hNoOv !== hDef && JSON.stringify(b.stage5) === '{"taludOverlap":false}', { ov, hDef, hNoOv, b: b.stage5 });
+  await setCheck('#t-s5TaludOverlap', true); const hOv2 = await hashCanvas(); b = await vb(); ok('overlap On again: the same pixels as the default and no stage5 key', hOv2 === hDef && !('stage5' in b), { hDef, hOv2, b: b.stage5 });
+  await setSlider('#s-s5TaludWall', 0); ov = await ovOf(); ws = await wsl(); const hW0 = await hashCanvas(); b = await vb();
+  ok('wall slider 0: plain boxes (lean 0), another picture, and { taludWall: 0 } is written', ov.lean === 0 && ws.v === 0 && ws.out === '0' && ws.st === 0 && hW0 !== hDef && JSON.stringify(b.stage5) === '{"taludWall":0}', { ov, ws, hDef, hW0, b: b.stage5 });
+  await setSlider('#s-s5TaludWall', 2); ov = await ovOf(); b = await vb(); ok('wall slider 2: a lean of 4 px and { taludWall: 2 } is written', ov.lean === 4 && JSON.stringify(b.stage5) === '{"taludWall":2}', { ov, b: b.stage5 });
+  await setCheck('#t-s5TaludOverlap', false); const bW = await vb(), hW = await hashCanvas(); await setCheck('#t-s5TaludOverlap', true); await setSlider('#s-s5TaludWall', 1);
+  ok('both write both', JSON.stringify(bW.stage5) === '{"taludOverlap":false,"taludWall":2}', bW.stage5);
+  await ev((v) => { window.__evo.applyViewerBlock(v); window.__evo.redraw(); }, bW); await idle(); await idle(); oc = await ovc(); ws = await wsl(); const hW2 = await hashCanvas();
+  ok('applying the block restores the checkbox, the slider (control and state) and the pixels', oc.on === false && oc.st === false && ws.v === 2 && ws.st === 2 && ws.out === '2' && hW2 === hW, { oc, ws, hW, hW2 });
+  await ev((v) => { const o = Object.assign({}, v); delete o.stage5; window.__evo.applyViewerBlock(o); window.__evo.redraw(); }, bW); await idle(); await idle(); oc = await ovc(); ws = await wsl(); const hOld = await hashCanvas();
+  ok('a block without stage5 applies overlap ON and wall 1 (a manifest saved before V7.1) and the default pixels', oc.on === true && oc.st === true && ws.v === 1 && ws.st === 1 && hOld === hDef, { oc, ws, hDef, hOld });
+  await setCheck('#t-s5Talud', false); oc = await ovc(); ws = await wsl(); ok('talud Off disables the checkbox and the wall slider (requirement s5TaludOn)', oc.dis === true && ws.dis === true, { oc, ws }); await setCheck('#t-s5Talud', true);
+  await setCheck('#t-s5TaludOverlap', false); await setSlider('#s-s5TaludWall', 1.5); await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle(); oc = await ovc(); ws = await wsl();
+  ok('entering the mode again resets the checkbox to ON and the slider to 1', oc.on === true && oc.st === true && ws.v === 1 && ws.st === 1 && ws.out === '1', { oc, ws });
+  for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); const a1 = await ovc(), a2 = await wsl(); ok(`mode "${m}" does not offer the continuous-wall checkbox or the wall slider`, (a1 === null || a1.vis === false) && (a2 === null || a2.vis === false), { a1, a2 }); }
   ok('no page error', a.errs.length === 0, a.errs.slice(0, 3));
   console.log(`\n${pass} passed, ${fail} failed`); await a.browser.close(); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

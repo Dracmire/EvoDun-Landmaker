@@ -77,5 +77,51 @@
     ok(`${tag}: the build reports the pillar base it used (hyp.PILLAR_BASE)`, lo.hyp.PILLAR_BASE === 0.4 && dflt.hyp.PILLAR_BASE === T.PILLAR_BASE && off.hyp.PILLAR_BASE === undefined, { lo: lo.hyp.PILLAR_BASE, dflt: dflt.hyp.PILLAR_BASE, off: off.hyp.PILLAR_BASE });
   }
   ok('the gate saw a pillar whose shaft shows, to compare the bases', basesChecked > 0, { basesChecked });
+
+  // V7.1 CONTINUOUS WALL UNDER THE PILLARS ([U] 2026-12-01 13:28 and 14:03: "el muro sur deberia tener un muro continuo ... el talud deja hoyos ... como un overlap"; "overlap default"): opts.taludOverlap draws, under every talud pillar,
+  // the wall (or rail) the pillar replaced, full tile width and at its own height, BEFORE the pillar, so the narrow shaft no longer opens a notch that shows the floor behind. Opt-in at module level (absent = V7 byte for byte); the page turns it on.
+  // opts.taludWall = the lean of the walls in the talud unit (0 .. 2, absent = TALUD.WALL): 0 = plain boxes.
+  const rowOf = (sc, y, hh) => sc.hyp.DYT * y - E.s5.scene.HYP.CELL * hh + sc.paint.OFF;
+  let underChecked = 0, notchesBefore = 0;
+  for (const id of [27, 20, 17, 6, 5]) {
+    const o = (x) => E.s5.scene.build(S, id, { terH, ps: 2, route, talud: true, ...x }), base = o({}), ov = o({ taludOverlap: true }), tag = `room ${id} (overlap)`, { Wc, Hc } = ov, { Wp, Hp, tid, face } = ov.paint, CT = ov.hyp.CT;
+    ok(`${tag}: absent taludOverlap = the V7 talud build (tid, face)`, same(Array.from(o({ taludOverlap: false }).paint.tid), Array.from(base.paint.tid)) && same(Array.from(o({ taludOverlap: false }).paint.face), Array.from(base.paint.face)) && base.paint.under === undefined && base.WTOP === undefined);
+    ok(`${tag}: without the talud the option changes nothing (the mock byte for byte)`, same(Array.from(E.s5.scene.build(S, id, { terH, ps: 2, route, taludOverlap: true }).paint.tid), Array.from(build(id, false).paint.tid)) && E.s5.scene.build(S, id, { terH, ps: 2, route, taludOverlap: true }).paint.under === undefined);
+    ok(`${tag}: it keeps the topology (walk, CL, HT, BASE, ter, pillars)`, same(Array.from(ov.walk), Array.from(base.walk)) && same(Array.from(ov.CL), Array.from(base.CL)) && same(ov.HT, base.HT) && same(ov.BASE, base.BASE) && same(Array.from(ov.ter), Array.from(base.ter)) && JSON.stringify(ov.pillars) === JSON.stringify(base.pillars));
+    ok(`${tag}: it reports itself (hyp.OVERLAP, paint.under, WTOP)`, ov.hyp.OVERLAP === true && ov.paint.under instanceof Uint8Array && ov.paint.under.length === tid.length && ov.WTOP instanceof Float64Array && base.hyp.OVERLAP === undefined);
+    // 1. the notches: for the pillars with a floor tile in front, the columns of the tile between the top of the wall it stands on and the floor must be painted in the overlap build (the LEAN px of a free side are the talud's cut corner, not a notch); the V7 build leaves them open on every pillar
+    let open0 = 0, open1 = 0, n = 0, outside = 0;
+    for (const q of ov.pillars) { const x = q.x, y = q.y, i = y * Wc + x; if (y + 1 >= Hc || !ov.walk[i + Wc]) continue; const wh = ov.WTOP[i], hs = ov.HT[i + Wc]; if (!(hs < wh - 1e-6)) continue;
+      const sol = (j) => ov.CL[j] === 4 || ov.CL[j] === 5, lf = x === 0 || !sol(i - 1) ? ov.hyp.LEAN : 0, rf = x === Wc - 1 || !sol(i + 1) ? ov.hyp.LEAN : 0, c0 = Math.round(x * CT) + lf, c1 = Math.round((x + 1) * CT) - rf, ra = Math.round(rowOf(ov, y + 1, wh)) + 2, rb = Math.round(rowOf(ov, y + 1, hs)) - 2; if (rb <= ra) continue; n++;
+      for (let r = ra; r < rb; r++) for (let c = c0; c < c1; c++) { const p = r * Wp + c; if (!ov.paint.face[p]) open1++; if (!base.paint.face[p]) open0++; } }
+    notchesBefore += open0;
+    ok(`${tag}: no open pixel left in the wall band of a pillar tile (columns of the tile, from the wall top to the floor)`, n > 0 ? open1 === 0 : true, { pillars: n, open1, open0 });
+    ok(`${tag}: ... and the overlap only ever adds pixels (never removes a painted one)`, (() => { for (let p = 0; p < tid.length; p++) if (base.paint.face[p] && !face[p]) return false; return true; })());
+    // 2. the pillar itself is drawn exactly as before, on top of the wall
+    let same2 = true, onTop = 0; const pill = new Set(); for (const q of ov.pillars) pill.add(q.y * Wc + q.x);
+    for (let p = 0; p < tid.length; p++) { const t = tid[p]; if (t >= 0 && pill.has(t) && !ov.paint.under[p]) { onTop++; if (base.paint.tid[p] !== t || base.paint.face[p] !== face[p]) same2 = false; } if (base.paint.tid[p] >= 0 && pill.has(base.paint.tid[p]) && (tid[p] !== base.paint.tid[p] || face[p] !== base.paint.face[p])) same2 = false; }
+    ok(`${tag}: the pillar (cap and shaft) is pixel for pixel what it was, drawn over the wall`, same2 && onTop > 0, { onTop });
+    // 3. the pixels that changed are all inside the columns of a pillar tile, and the wall pixels are marked under = 1
+    let stray = 0, marked = 0, unmarked = 0; const colsOf = (t) => [Math.round((t % Wc) * CT), Math.round((t % Wc + 1) * CT)];
+    for (let p = 0; p < tid.length; p++) { const diff = base.paint.tid[p] !== tid[p] || base.paint.face[p] !== face[p], u = ov.paint.under[p];
+      if (u) { marked++; const c = p % Wp, [a, b] = colsOf(tid[p]); if (!pill.has(tid[p]) || c < a || c >= b) stray++; }
+      if (diff) { const c = p % Wp; if (!u) unmarked++; let inCols = false; for (const q of ov.pillars) { const a = Math.round(q.x * CT), b = Math.round((q.x + 1) * CT); if (c >= a && c < b) { inCols = true; break; } } if (!inCols) stray++; } }
+    ok(`${tag}: every changed pixel is a marked wall pixel inside the columns of a pillar tile`, stray === 0 && unmarked === 0 && marked > 0, { stray, unmarked, marked });
+    // 4. the paint: wall class and finite Z
+    const fl = E.s5.paint.flat(ov); let wallPx = 0, badZ = 0, badCls = 0;
+    for (let p = 0; p < tid.length; p++) { if (!fl.face[p]) continue; if (!Number.isFinite(fl.Z[p])) badZ++; if (ov.paint.under[p]) { wallPx++; if (fl.cls[p] !== 4) badCls++; } }
+    ok(`${tag}: the wall under a pillar is painted as wall (class 4) and every painted pixel has a finite Z`, wallPx > 0 && badZ === 0 && badCls === 0, { wallPx, badZ, badCls });
+    ok(`${tag}: with the overlap off the paint has no under pixels (flat of the V7 build)`, E.s5.paint.flat(base).cls.every((c, p) => base.paint.face[p] ? c === base.CL[base.paint.tid[p]] : true));
+    underChecked += n; }
+  ok('the gate saw pillars with a floor in front and V7 left notches open on them', underChecked > 0 && notchesBefore > 0, { underChecked, notchesBefore });
+
+  // taludWall: the lean of the walls (talud unit, 0 .. 2)
+  for (const id of [17, 6]) {
+    const o = (x) => E.s5.scene.build(S, id, { terH, ps: 2, route, talud: true, ...x }), d = o({}), z = o({ taludWall: 0 }), w2 = o({ taludWall: 2 }), tag = `room ${id}`, lat = (sc) => sc.paint.face.reduce((m, f) => m + (f === 3 ? 1 : 0), 0);
+    ok(`${tag}: taludWall 0 = plain boxes (no lateral face, hyp.LEAN 0)`, lat(z) === 0 && z.hyp.LEAN === 0, { lat: lat(z), lean: z.hyp.LEAN });
+    ok(`${tag}: taludWall 2 leans more than the default (hyp.LEAN 4 > 2) and has more lateral pixels`, w2.hyp.LEAN > d.hyp.LEAN && d.hyp.LEAN === 2 && lat(w2) > lat(d), { d: d.hyp.LEAN, w2: w2.hyp.LEAN, latD: lat(d), latW: lat(w2) });
+    ok(`${tag}: absent taludWall = TALUD.WALL (the V7 build); out-of-range values clamp to 0 .. 2; a non-number is ignored`, same(Array.from(o({ taludWall: T.WALL }).paint.face), Array.from(d.paint.face)) && same(Array.from(o({ taludWall: 9 }).paint.face), Array.from(w2.paint.face)) && same(Array.from(o({ taludWall: -3 }).paint.face), Array.from(z.paint.face)) && same(Array.from(o({ taludWall: NaN }).paint.face), Array.from(d.paint.face)) && same(Array.from(o({ taludWall: '2' }).paint.face), Array.from(d.paint.face)));
+    ok(`${tag}: without the talud taludWall changes nothing`, same(Array.from(E.s5.scene.build(S, id, { terH, ps: 2, route, taludWall: 2 }).paint.face), Array.from(build(id, false).paint.face)));
+    ok(`${tag}: the overlap follows the lean (the wall under a pillar leans with taludWall too)`, o({ taludOverlap: true, taludWall: 0 }).paint.face.every((f) => f !== 3) && o({ taludOverlap: true }).paint.face.some((f) => f === 3)); }
   fx.done();
 })();

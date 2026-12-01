@@ -50,7 +50,9 @@
     const doExpand = opts.expand !== false, doWalls = opts.walls !== false, doPillars = doWalls && opts.pillars !== false;
     const talud = opts.talud === true;             // TALUD: the talud option (README 1.8); absent / false = the mock byte for byte
     const PBASE = typeof opts.taludPillar === 'number' && Number.isFinite(opts.taludPillar) ? Math.min(1, Math.max(SC.TALUD.PILLAR_BASE_MIN, opts.taludPillar)) : SC.TALUD.PILLAR_BASE;   // the width of the talud pillar shaft over its cap (the page's slider); a non-number is ignored
-    const LEAN = talud ? Math.max(1, Math.round(SC.TALUD.WALL * SC.TALUD.UNIT_CELLS * HYP.CELL)) : 0;   // px of inset of a leaning wall top, per lateral side
+    const WALLK = typeof opts.taludWall === 'number' && Number.isFinite(opts.taludWall) ? Math.min(2, Math.max(0, opts.taludWall)) : SC.TALUD.WALL;   // the lean of the walls in the talud unit (the page's "Talud: walls" slider, 0 .. 2); a non-number is ignored
+    const LEAN = talud && WALLK > 0 ? Math.max(1, Math.round(WALLK * SC.TALUD.UNIT_CELLS * HYP.CELL)) : 0;   // px of inset of a leaning wall top, per lateral side (0 = plain boxes)
+    const overlap = talud && opts.taludOverlap === true;   // V7.1: the wall under every talud pillar is drawn too (opt-in at module level: absent = the V7 build byte for byte)
     const relief = opts.relief === true;           // V6: the relief option (README 1.7); absent / false = the mock byte for byte
     const W = S.W, H = S.H, levelH = S.levelH, NL = levelH.length;
     const CELL = HYP.CELL, SIN = Math.sin(HYP.PITCH * Math.PI / 180);
@@ -123,14 +125,14 @@
     for (let i = 0; i < N; i++) if (walk[i]) { HT[i] = h[i]; BASE[i] = h[i]; CL[i] = (stairC[i] >= 0 || isBridge[i]) ? 3 : (ter[i] <= 1 ? 1 : 2); }
     if (doExpand) for (const e of exp) if (e.fits) for (const [x, y] of e.footprint) CL[y * Wc + x] = 3;
     const nearest = (x, y) => { let bd = 1e9, bx = -1, by = -1; for (let yy = Math.max(0, y - WALL_T); yy <= Math.min(Hc - 1, y + WALL_T); yy++) for (let xx = Math.max(0, x - WALL_T); xx <= Math.min(Wc - 1, x + WALL_T); xx++) { if (!walk[yy * Wc + xx]) continue; const d = (xx - x) * (xx - x) + (yy - y) * (yy - y); if (d < bd || (d === bd && (xx < bx || (xx === bx && yy < by)))) { bd = d; bx = xx; by = yy; } } return bx < 0 ? null : [bx, by]; };
-    const ring = new Uint8Array(N), pillars = [];
+    const ring = new Uint8Array(N), pillars = [], WTOP = overlap ? new Float64Array(N).fill(NaN) : null;   // WTOP: the top of the wall / rail a pillar replaced (V7.1)
     if (doWalls) {
       for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x; if (walk[i] || otherWalk[i] || voidC[i]) continue;
         let near = false; for (let yy = Math.max(0, y - WALL_T); yy <= Math.min(Hc - 1, y + WALL_T) && !near; yy++) for (let xx = Math.max(0, x - WALL_T); xx <= Math.min(Wc - 1, x + WALL_T); xx++) if (walk[yy * Wc + xx]) { near = true; break; }
         if (near) ring[i] = 1; }
       for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x; if (!ring[i]) continue; const [ix, iy] = nearest(x, y), b = h[iy * Wc + ix];
         let south = iy < y; if (!south) for (let yy = Math.max(0, y - HYP.RAIL_LOOK_ROWS); yy < y; yy++) if (walk[yy * Wc + x]) { south = true; break; }
-        HT[i] = b + (south ? HYP.RAIL_H : HYP.WALL_H); CL[i] = 4; BASE[i] = b; }
+        HT[i] = b + (south ? HYP.RAIL_H : HYP.WALL_H); CL[i] = 4; BASE[i] = b; if (WTOP) WTOP[i] = HT[i]; }
       for (const g of gates) for (const [gx, gy] of g.tiles) for (const p of pairsAt.get(gy * Wc + gx)) { const [ox, oy] = p.b;
         for (let t = 0; t < HYP.DOOR_TILES; t++) { const px = ox + (ox - p.a[0]) * t, py = oy + (oy - p.a[1]) * t; if (inb(px, py) && !walk[py * Wc + px]) { const j = py * Wc + px; HT[j] = h[gy * Wc + gx]; CL[j] = 6; BASE[j] = h[gy * Wc + gx]; } } }
     }
@@ -149,18 +151,27 @@
           add(a[0], a[1]); add(b[0] - (axis === 'x' ? 1 : 0), b[1] - (axis === 'y' ? 1 : 0)); const m = Math.max(1, Math.ceil(n * ps / HYP.PILLAR_EVERY_CELLS));
           for (let q = 1; q < m; q++) add(a[0] + (b[0] - a[0]) * q / m, a[1] + (b[1] - a[1]) * q / m); } }
       for (const g of gates) for (const [gx, gy] of g.tiles) for (const [dx, dy] of [[0, -PT], [0, 1], [-PT, 0], [1, 0]]) add(gx + dx, gy + dy);
-      for (const q of pillars) for (let dx = 0; dx < PT; dx++) for (let dy = 0; dy < PT; dy++) { const x = q.x + dx, y = q.y + dy; if (inb(x, y) && CL[y * Wc + x] === 4) { HT[y * Wc + x] = q.base + HYP.PILLAR_H; CL[y * Wc + x] = 5; } }
+      for (const q of pillars) for (let dx = 0; dx < PT; dx++) for (let dy = 0; dy < PT; dy++) { const x = q.x + dx, y = q.y + dy; if (inb(x, y) && CL[y * Wc + x] === 4) { if (WTOP) WTOP[y * Wc + x] = Math.min(WTOP[y * Wc + x], q.base + HYP.PILLAR_H); HT[y * Wc + x] = q.base + HYP.PILLAR_H; CL[y * Wc + x] = 5; } }
     }
     let wallTiles = 0, hmax = -Infinity; for (let i = 0; i < N; i++) { if (CL[i] === 4) wallTiles++; if (!Number.isNaN(HT[i]) && HT[i] > hmax) hmax = HT[i]; }
     // ---------------------------------------------------------------- the tile painter, id buffer only (back to front: rows from the far side, columns left to right; top face, then the front face under it)
     const OFF = Math.trunc(HYP.HERO_CELLS * CELL + 8 * hmax + 16), Hp = Math.trunc(Math.ceil(DYT * Hc) + OFF + 40), Wp = Math.trunc(Wc * CT);
     const tid = new Int32Array(Hp * Wp).fill(-1), face = new Uint8Array(Hp * Wp), area = new Int32Array(N);
     const rowOf = (y, hh) => DYT * y - CELL * hh + OFF;
-    const fillRect = (r0, r1, a, b, id, f) => { for (let r = Math.max(0, r0); r < Math.min(Hp, r1); r++) for (let c = Math.max(0, a); c < Math.min(Wp, b); c++) { tid[r * Wp + c] = id; face[r * Wp + c] = f; } };
+    const under = overlap ? new Uint8Array(Hp * Wp) : null; let uf = 0;   // V7.1: under[p] = 1 on the pixels of the wall drawn under a pillar (the paint colours them as wall); uf is the flag fillRect stamps
+    const fillRect = (r0, r1, a, b, id, f) => { for (let r = Math.max(0, r0); r < Math.min(Hp, r1); r++) for (let c = Math.max(0, a); c < Math.min(Wp, b); c++) { tid[r * Wp + c] = id; face[r * Wp + c] = f; if (under) under[r * Wp + c] = uf; } };
     // TALUD (opts.talud, README 1.8; off = the mock byte for byte): the pillar of every tile (its taper spans the whole PT x PT footprint) and the lean of a wall tile on the lateral sides that touch no wall / pillar
     const pil = talud ? new Map() : null; if (talud) for (const q of pillars) for (let dy = 0; dy < PT; dy++) for (let dx = 0; dx < PT; dx++) pil.set((q.y + dy) * Wc + q.x + dx, q);
     const solid = (j) => CL[j] === 4 || CL[j] === 5;
+    // V7.1 THE WALL UNDER A PILLAR: the wall / rail the pillar replaced, full tile width, at its own height, with the same lean rule as any wall tile; drawn BEFORE the pillar, which then stands on it (the shaft is narrower than the tile, so without it the floor behind shows through)
+    const wallUnder = (i, x, y) => { const wh = WTOP[i], sx0 = pyRound(x * CT), sx1 = pyRound((x + 1) * CT), r0 = pyRound(rowOf(y, wh)), r1 = pyRound(rowOf(y + 1, wh));
+      let hs = y + 1 < Hc ? HT[i + Wc] : NaN; if (Number.isNaN(hs)) hs = BASE[i];
+      const insL = LEAN > 0 && sx1 - sx0 > 2 * LEAN + 1 && (x === 0 || !solid(i - 1)) ? LEAN : 0, insR = LEAN > 0 && sx1 - sx0 > 2 * LEAN + 1 && (x === Wc - 1 || !solid(i + 1)) ? LEAN : 0, hasFront = hs < wh - 1e-6, hf = hasFront ? hs : BASE[i], rF = hasFront ? pyRound(rowOf(y + 1, hs)) : r1;
+      fillRect(r0, r1, sx0 + insL, sx1 - insR, i, 1); if (rF > r1) fillRect(r1, rF, sx0 + insL, sx1 - insR, i, 2);
+      const side = (ins, colOf) => { for (let k = 0; k < ins; k++) { const hk = hf + (wh - hf) * (k + 0.5) / ins, a = pyRound(rowOf(y, hk)), b = pyRound(rowOf(y + 1, hk)), col = colOf(k); fillRect(a, b, col, col + 1, i, 3); if (rF > b) fillRect(b, rF, col, col + 1, i, 2); } };
+      side(insL, (k) => sx0 + k); side(insR, (k) => sx1 - 1 - k); };
     for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x, hh = HT[i]; if (Number.isNaN(hh)) continue; const c = CL[i];
+      if (overlap && c === 5) { uf = 1; wallUnder(i, x, y); uf = 0; }
       const sx0 = pyRound(x * CT), sx1 = pyRound((x + 1) * CT), r0 = pyRound(rowOf(y, hh)), r1 = pyRound(rowOf(y + 1, hh));
       let hs = y + 1 < Hc ? HT[i + Wc] : NaN;
       if (Number.isNaN(hs)) { const drop = c === 4 ? HYP.WALL_H : (c === 5 ? HYP.PILLAR_H : 2.0); hs = c !== 5 ? hh - drop : (!Number.isNaN(BASE[i]) ? BASE[i] : hh - HYP.PILLAR_H); if (c === 4) hs = BASE[i]; }
@@ -202,6 +213,6 @@
         pauta = { entry: st, exit: gl, entryMap: toMap(st[0], st[1]), exitMap: toMap(gl[0], gl[1]), reachable: !!r25.seen[gi], routeTiles: route ? route.length : null, route, reach25: r25.count, reachNative: rN.count, dacRegion: dacN,
           sameSetRegion: only25 === 0 && onlyDac === 0, sameSetNative: sameN, only25, onlyDac, unreached }; } }
     return { room: rid, ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, wallTiles,
-      paint: { tid, face, area, OFF, Hp, Wp }, visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}) }, ...(talud ? { talud: true } : {}) };
+      paint: { tid, face, area, OFF, Hp, Wp, ...(under ? { under } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}) }, ...(talud ? { talud: true } : {}) };
   };
 })(window.EVO);

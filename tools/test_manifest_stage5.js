@@ -28,5 +28,10 @@ for (const bad of ['yes', 1, 0, null, []]) { const m = err({ stage5: { talud: ba
 for (const g of [{ taludPillar: 0.3 }, { taludPillar: 1 }, { taludPillar: 0.55 }, { talud: false, taludPillar: 0.9 }, { talud: true, taludPillar: 0.5, depth: true }])
   ok(`stage5 ${JSON.stringify(g)}: taludPillar is optional and survives a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
 for (const bad of [0.29, 0, -1, 1.01, 2, '0.7', null, true, [], NaN]) { const m = err({ stage5: { taludPillar: bad } }); ok(`stage5 taludPillar = ${JSON.stringify(bad)} is rejected naming stage5.taludPillar`, /viewer\.stage5\.taludPillar/.test(m), m); }
+// V7.1 CONTINUOUS WALL (boolean, written only when off) and WALL LEAN (number 0 .. 2, written only when not 1)
+for (const g of [{ taludOverlap: false }, { taludOverlap: true }, { talud: false, taludOverlap: false }, { taludWall: 0 }, { taludWall: 2 }, { taludWall: 0.5 }, { taludOverlap: false, taludWall: 1.5, taludPillar: 0.5 }])
+  ok(`stage5 ${JSON.stringify(g)}: taludOverlap / taludWall are optional and survive a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
+for (const bad of ['yes', 1, 0, null, []]) { const m = err({ stage5: { taludOverlap: bad } }); ok(`stage5 taludOverlap = ${JSON.stringify(bad)} is rejected naming stage5.taludOverlap`, /viewer\.stage5\.taludOverlap/.test(m), m); }
+for (const bad of [-0.1, 2.1, 3, '1', null, true, [], NaN]) { const m = err({ stage5: { taludWall: bad } }); ok(`stage5 taludWall = ${JSON.stringify(bad)} is rejected naming stage5.taludWall`, /viewer\.stage5\.taludWall/.test(m), m); }
 for (const bad of [3, 'on', true, [], null]) { const m = err({ stage5: bad }); ok(`stage5 = ${JSON.stringify(bad)} is rejected (it must be an object)`, /viewer\.stage5/.test(m), m); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
