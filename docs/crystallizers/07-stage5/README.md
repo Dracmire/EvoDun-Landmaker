@@ -140,6 +140,28 @@ Five mutations make the test fail (pillar spacing 12 -> 8 cells, the tie rule of
 
 **Shared files edited:** `src/ui.js`, `src/controls.js`, `src/modes.js`, `src/fields.js`, `docs/pack-format.md`, the generated `dist/viewer.html`, `docs/controls.md`, `docs/modes.md`. The hash table of 21 states is identical to `origin/main` (checked this session: main 43 s, branch 42 s, 0 page errors); `tools/verify.sh regress --sample 1/4` (K = 1: 8 of 22 blocks, 99 of 365 images, a SAMPLE, never a full pass) 0 differ in 398 s. NOT run: the full `regress`, `zbuf`, the whole UI battery (closing pass).
 
+### 1.8 V7 "Talud" as built (branch `stage5-talud`, stacked on V6; same rule: it cannot affect the other viewers)
+
+**Why (user, 2026-12-01 05:13).** "The talud's mission is to help you generate perspective: with a hard planimetric view the walls are basically thick vertical lines, with talud you can give them perspective ... it is your adjustment, it is used on the walls so they lean, even at a neutral angle, and on pillars or walls to give thickness." It belongs to the conversion stage of the chain the user gave at 05:04 (DAC -> planimetric conversion -> framing -> walls and pillars).
+
+**What the project says about it, and what it does not.** Documented (27-nov): walls "talud 2", the tile as a projection with the tip cut off and bigger toward the feet, lateral walls with talud 1 vs 2 samples, pillars with a gradient 0 -> 3 (reduced from 4), wide at the top and thin at the base, v4.6 pillar top 6 x 6 cells over a base of about 3.086 cells. NOTHING defines "talud 2" numerically, so every number below is a PROV reading of ours, one named constant, to be judged by [U].
+
+**What changed (all opt-in at module level: `opts.talud` of `E.s5.scene.build`; absent = the V1-V6 goldens byte for byte).**
+1. *Walls (`src/s5/scene.js`, `SC.TALUD.WALL`, `UNIT_CELLS`).* "talud N" = N x 0.25 cell (OUR unit). A wall tile with a FREE lateral side (the neighbour is not a wall or a pillar, or it is the room border) insets its top by `LEAN` = round(WALL x 0.25 x 8) px on that side; the foot stays flush with the tile. A lateral face (id-buffer code 3) joins the two, one parallelogram per column (`h_k` interpolated from the foot to the top); a wall inside a run keeps the plain box; the walkable ground, the gates, the doorways and the route never change (topology and floor visibility kept, checked). Default WALL 1 = 2 px per side on a 16 px wall; WALL 2 (4 px) was tried first and read as spikes with a staircase lean edge and dark slivers (rooms 17 and 6), so it is NOT the default (`TALUD_WALL=2 node tools/s5_talud_sheet.js` shows it).
+2. *Pillars (`PILLAR_BASE` 3.086 / 6, `PILLAR_FLARE` 0.35).* The cap keeps the tile width, the shaft narrows to PILLAR_BASE of it over the top 35 % of the pillar height (quadratic, a capital) and is straight below. A linear taper from the top to the foot was tried first and read as a needle.
+3. *Painter (`src/s5/paint.js`, `PNT.TALUD.LATERAL` 0.70).* Face 3 takes the front palette times 0.70 (the lateral face is the side of the block, darker than the front) and a Z of the mid-slope patch; `depth.js` needs no change (non-top faces take the painter's Z). The depth pass is NOT touched ("M0" is a separate question of [U]).
+4. *Page (`src/ui.js`, `src/controls.js`, `src/modes.js`, `src/fields.js`).* Display switch "Talud" (`s5Talud`, requirement `s5Cam9`, OFF by default, in the scene cache key, so a toggle rebuilds the scene and the depth frames); manifest `viewer.stage5.talud`, written only when `true`, an absent key loads OFF (a pack saved before V7 is unchanged); entering the mode again resets it.
+
+**Limits, said plainly.**
+- OFF by default on purpose: the numbers are PROV and V2-V6's measured goldens stay untouched until [U] judges the look. Turning it ON by default is one line in `ui.js` plus a line in each of the tests that measure V2-V6 numbers (the way V6 did with relief).
+- Stage 5 pillars are 2 x 2 cells (PT = 1 tile at PS 2), not the 6 x 6-cell cap of the v4.6 mock, so the ratio 0.51 applied to a 16 px column reads as a nail with a cap. It is the documented ratio; a thicker base (PILLAR_BASE 0.7) is a one-constant change. The pillar footprint itself is a separate open point (checklist C-rows).
+- "Neutral angle" (a wall that leans even without a camera offset) is read as: the lean is geometric, independent of the pose; it is not modelled as a separate angle parameter.
+- Lateral faces only exist on wall tiles with a free side; a wall that ends in open floor leans on that side only.
+
+**Tests.** `node tools/test_scene25d_talud.js` (77: off = the default build for the five rooms, topology and floor visibility kept, the lean and the lateral faces of a free-sided wall, an interior wall unchanged, pillar cap width, thin foot and straight shaft, finite Z, darker lateral faces, constants), `node tools/test_manifest_stage5.js` (+9), `tools/ui/test_stage5_talud_ui.js` (18: default OFF, requirement, no other mode, scene flag, pixels, manifest round trip, old pack, reset on entering, depth pass; a mutation that drops the flag turns 3 red), shots `tools/ui/stage5_talud_shots.js` and `tools/s5_talud_sheet.js` -> `shots/v7/` (`sheet{17,20,6}.png`: flat and depth-pass pose (-1.5, 0), off | on).
+
+**Expectations of earlier tests that changed ON PURPOSE (announced in the PR).** `tools/test_modes.js`: `s5Talud` is one more control only mode 7 offers (the Stage 5 list of its own controls goes from four to five).
+
 ## 2. Goal
 
 Materialize the same map data (the DAC3 rooms of mode 3) as a **2.5D scene drawn with sprites**, using the measures of
@@ -312,7 +334,7 @@ first when the user approves this draft.
 Made for ONE camera: orthographic, about 71 degrees, yaw 180 for the chain, 16 px per tile (D6). Tried: none other (the mock has no camera selector).
 Cam 1-8 are not offered as the view of the scene (a different projection would break the sprite measures): in mode 7 they still show the terrain, Cam 9 shows the scene. BUILT in V2: Cam 9 = preset `s5` (orthographic, pitch 71, yaw 180), offered by mode 7 only and its default, `viewer.camera: s5` accepted; zoom and pan of its own; the hero does not move the camera (the 2.5D scene is one fixed frame per room): V4 draws the hero as a sprite on the scene and a click sends it somewhere.
 
-## Viewer plan (PR 1 and V1-V6 done, user's go of 2026-11-30 22:58 and 2026-12-01 02:03)
+## Viewer plan (PR 1 and V1-V7 done, user's go of 2026-11-30 22:58 and 2026-12-01 02:03)
 
 | Step | Content | Gate |
 |---|---|---|
@@ -324,5 +346,6 @@ Cam 1-8 are not offered as the view of the scene (a different projection would b
 | V4 | (the row itself is in PR 1) per-stage panel of the chain, hero and route of the 2.5D scene | `regress --sample 1/4` and the hash table of the examples of modes 1-4 and 6 **DONE (section 1.5)**: the chain strip, the route and the hero over the scene, click to move the hero / place marks, the guide switch |
 | V5 | optional manifest block; closing-pass regress | the closing pass of CLAUDE.md **DONE (section 1.6)**: `viewer.stage5 { depth, halo, guide }`, only non-defaults written, absent = defaults; full `regress`, the hash table and the reduced UI set in the PR |
 | V6 | relief, opt-in (`opts.relief`, Display switch "Relief", ON in the page): one stair profile across the columns, a tone step per terrace, depth Z gain `ZH`, continuous wider poses with the nearest ready frame | the goldens of V1-V3 untouched with relief off; the hash table of 21 states identical to `origin/main`; `regress --sample 1/4` **DONE (section 1.7)**: 8 of 22 blocks, 99 images, 0 differ; tests 72 + 18 + 19, four mutations red |
+| V7 | talud, opt-in (`opts.talud`, Display switch "Talud", OFF in the page): walls with a free lateral side lean (top inset 2 px a side, a lateral face), pillars wide at the top and thin at the base | the goldens of V1-V6 untouched with it off; `tools/test_scene25d_talud.js` **DONE (section 1.8)**: 77 + 18 checks, all numbers PROV |
 
 Unchanged by all of it: DAC3 (read only), the original chain, modes 1-4 and 6, `render.js`, `tech.js`, cameras 1-8.
