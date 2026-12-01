@@ -310,6 +310,7 @@
         if (g.taludWall !== undefined && !(typeof g.taludWall === 'number' && g.taludWall >= 0 && g.taludWall <= 2)) bad('taludWall (a number from 0 to 2: the lean of the walls, in the talud unit)');
         if (g.taludSub !== undefined && typeof g.taludSub !== 'boolean') bad('taludSub (true or false: the lean of the floor steps, sub-terrace and terrace sides)');
         if (g.treads !== undefined && typeof g.treads !== 'boolean') bad('treads (true or false: the flight of steps tinted on every stair slope)');
+        if (g.rails !== undefined && typeof g.rails !== 'boolean') bad('rails (true or false: the low rails on both flanks of every stair)');
       }
       if (v.sliced !== undefined && typeof v.sliced !== 'boolean') throw new Error('Manifest: viewer.sliced must be true or false (absent = false).');
       if (v.dioProto !== undefined && !E.VIEWER_PROTOS.includes(v.dioProto)) throw new Error('Manifest: viewer.dioProto must be one of ' + E.VIEWER_PROTOS.join(', ') + ' (absent = none).');

@@ -39,6 +39,9 @@
   /* V7.2 FLOOR STEPS ([U], 2026-12-01 14:30, "aun no veo el trabajo sobre el piso y los sub terrazas"; opts.taludSub): a FLOOR tile (class 1 / 2) that stands higher than a floor tile at its left or right gets the same cut corner as a wall: SUB_UNIT * UNIT_CELLS cells (1 * 0.25 = 2 px) of inset on that side
      and a lateral face down to the height of the lower tile. SUB_MIN_DROP (cells, PROV): the smallest step that leans; the sub-terrace step of the rooms is 1.28 cells and the next one 3.25, anything below half a cell would only open a notch at the corner without a face to show. */
   SC.TALUD = { WALL: 1, UNIT_CELLS: 0.25, PILLAR_BASE: 0.7, PILLAR_FLARE: 0.35, PILLAR_BASE_MIN: 0.3, SUB_UNIT: 1, SUB_MIN_DROP: 0.5 };
+  /* V7.3b STAIR RAILS (README 1.8, checklist B6: low railings on both flanks of the stairs, RAIL_H = 3 cells; opts.rails, needs the relief): on the two OUTER columns of every stair that DROPS a thin rail stands. PROV: W_PX = the width of its top strip (3 px of a 16 px tile),
+     LEAN_PX = the lateral face of the talud on its inner side (1 px; only with opts.talud). A per-pixel mask over the id buffer (paint.rail: 1 top, 2 end face, 3 lateral), the tile grid does not change. */
+  SC.RAILS = { W_PX: 3, LEAN_PX: 1 };
   const NB = [[1, 0], [-1, 0], [0, 1], [0, -1]];
   const pyRound = (x) => { const f = Math.floor(x), d = x - f; return d < 0.5 ? f : d > 0.5 ? f + 1 : (f % 2 === 0 ? f : f + 1); }; // half to even, like Python / numpy (the mock)
   const connW = (D) => 2 + pyRound(D / 2);             // w(D): calibration of [R] (hypothesis)
@@ -58,6 +61,7 @@
     const LEAN_SUB = sub ? Math.max(1, Math.round(SC.TALUD.SUB_UNIT * SC.TALUD.UNIT_CELLS * HYP.CELL)) : 0;
     const overlap = talud && opts.taludOverlap === true;   // V7.1: the wall under every talud pillar is drawn too (opt-in at module level: absent = the V7 build byte for byte)
     const relief = opts.relief === true;           // V6: the relief option (README 1.7); absent / false = the mock byte for byte
+    const rails = relief && opts.rails === true;   // V7.3b: the stair rails (opt-in at module level, they need the relief: absent = the V7.3a build byte for byte)
     const W = S.W, H = S.H, levelH = S.levelH, NL = levelH.length;
     const CELL = HYP.CELL, SIN = Math.sin(HYP.PITCH * Math.PI / 180);
     const DYT = CELL * SIN * ps, CT = CELL * ps;
@@ -164,7 +168,8 @@
     const rowOf = (y, hh) => DYT * y - CELL * hh + OFF;
     const sideH = sub ? new Float32Array(Hp * Wp).fill(NaN) : null; let shv = NaN;   // V7.2: sideH[p] = the height of the middle of the slope on the pixels of the lateral face of a floor step (NaN elsewhere: the paint reads it for the Z)
     const under = overlap ? new Uint8Array(Hp * Wp) : null; let uf = 0;   // V7.1: under[p] = 1 on the pixels of the wall drawn under a pillar (the paint colours them as wall); uf is the flag fillRect stamps
-    const fillRect = (r0, r1, a, b, id, f) => { for (let r = Math.max(0, r0); r < Math.min(Hp, r1); r++) for (let c = Math.max(0, a); c < Math.min(Wp, b); c++) { tid[r * Wp + c] = id; face[r * Wp + c] = f; if (under) under[r * Wp + c] = uf; if (sideH) sideH[r * Wp + c] = shv; } };
+    const railM = rails ? new Uint8Array(Hp * Wp) : null; let rv = 0;   // V7.3b: railM[p] = 1 on the top strip of a stair rail, 2 on its end face, 3 on its lateral face (rv is the value fillRect stamps; every other tile paint resets it)
+    const fillRect = (r0, r1, a, b, id, f) => { for (let r = Math.max(0, r0); r < Math.min(Hp, r1); r++) for (let c = Math.max(0, a); c < Math.min(Wp, b); c++) { tid[r * Wp + c] = id; face[r * Wp + c] = f; if (under) under[r * Wp + c] = uf; if (sideH) sideH[r * Wp + c] = shv; if (railM) railM[r * Wp + c] = rv; } };
     // TALUD (opts.talud, README 1.8; off = the mock byte for byte): the pillar of every tile (its taper spans the whole PT x PT footprint) and the lean of a wall tile on the lateral sides that touch no wall / pillar
     const pil = talud ? new Map() : null; if (talud) for (const q of pillars) for (let dy = 0; dy < PT; dy++) for (let dx = 0; dx < PT; dx++) pil.set((q.y + dy) * Wc + q.x + dx, q);
     const solid = (j) => CL[j] === 4 || CL[j] === 5;
@@ -177,6 +182,16 @@
       fillRect(r0, r1, sx0 + insL, sx1 - insR, i, 1); if (rF > r1) fillRect(r1, rF, sx0 + insL, sx1 - insR, i, 2);
       const side = (ins, colOf) => { for (let k = 0; k < ins; k++) { const hk = hf + (wh - hf) * (k + 0.5) / ins, a = pyRound(rowOf(y, hk)), b = pyRound(rowOf(y + 1, hk)), col = colOf(k); fillRect(a, b, col, col + 1, i, 3); if (rF > b) fillRect(b, rF, col, col + 1, i, 2); } };
       side(insL, (k) => sx0 + k); side(insR, (k) => sx1 - 1 - k); };
+    // V7.3b: the tiles of a stair that DROPS onto the next tile (the same ones the flat painter draws as ONE sloped surface) and the rail painted on their outer columns, right after the tile itself
+    const dropT = rails ? new Uint8Array(N) : null;
+    if (rails) for (const e of exp) if (e.fits) for (const [x, y] of e.footprint) { const i = y * Wc + x;
+      if (CL[i] === 3 && y + 1 < Hc && !Number.isNaN(HT[i]) && !Number.isNaN(HT[i + Wc]) && CL[i + Wc] >= 1 && CL[i + Wc] <= 3 && HT[i] - HT[i + Wc] > 1e-6) dropT[i] = 1; }
+    const paintRail = (i, x, y, hh, hs, sx0, sx1) => { const W = SC.RAILS.W_PX, LP = talud ? SC.RAILS.LEAN_PX : 0, RH = HYP.RAIL_H;
+      const flank = (j) => !Number.isNaN(HT[j]) && !dropT[j] && CL[j] >= 1 && CL[j] <= 3, left = x > 0 && flank(i - 1), right = x < Wc - 1 && flank(i + 1);
+      const rt0 = pyRound(rowOf(y, hh + RH)), rt1 = pyRound(rowOf(y + 1, hs + RH)), rEnd = pyRound(rowOf(y + 1, hs)), south = !dropT[i + Wc];   // the top strip follows the slope RAIL_H cells higher; the last (near) tile of the stair closes it with an end face down to the slope
+      const draw = (c0, c1, l0, l1) => { rv = 1; fillRect(rt0, rt1, c0, c1, i, 1); if (south) { rv = 2; fillRect(rt1, rEnd, c0, c1, i, 2); } if (LP) { rv = 3; fillRect(rt0, south ? rEnd : rt1, l0, l1, i, 3); } rv = 0; };
+      if (left) draw(sx0, sx0 + W, sx0 + W, sx0 + W + LP);
+      if (right) draw(sx1 - W, sx1, sx1 - W - LP, sx1 - W); };
     for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x, hh = HT[i]; if (Number.isNaN(hh)) continue; const c = CL[i];
       if (overlap && c === 5) { uf = 1; wallUnder(i, x, y); uf = 0; }
       const sx0 = pyRound(x * CT), sx1 = pyRound((x + 1) * CT), r0 = pyRound(rowOf(y, hh)), r1 = pyRound(rowOf(y + 1, hh));
@@ -204,9 +219,10 @@
       if (hs < hh - 1e-6) { const rF = pyRound(rowOf(y + 1, hs)), q = talud && c === 5 ? pil.get(i) : null;
         if (!q) fillRect(r1, rF, sx0, sx1, i, 2);
         else { const pc0 = pyRound(q.x * CT), pc1 = pyRound((q.x + PT) * CT), mid = (pc0 + pc1) / 2, hw = (pc1 - pc0) / 2;   // PILLAR WITH TALUD: the cap keeps its width, the shaft narrows to PILLAR_BASE of it over the top PILLAR_FLARE of its height (quadratic: a capital) and is straight below
-          for (let r = r1; r < rF; r++) { const u = (r - r1 + 0.5) / (HYP.CELL * HYP.PILLAR_H), w = hw * (PBASE + (1 - PBASE) * Math.max(0, 1 - u / SC.TALUD.PILLAR_FLARE) ** 2); fillRect(r, r + 1, Math.max(sx0, Math.round(mid - w)), Math.min(sx1, Math.round(mid + w)), i, 2); } } } }
+          for (let r = r1; r < rF; r++) { const u = (r - r1 + 0.5) / (HYP.CELL * HYP.PILLAR_H), w = hw * (PBASE + (1 - PBASE) * Math.max(0, 1 - u / SC.TALUD.PILLAR_FLARE) ** 2); fillRect(r, r + 1, Math.max(sx0, Math.round(mid - w)), Math.min(sx1, Math.round(mid + w)), i, 2); } } }
+      if (railM && dropT[i]) paintRail(i, x, y, hh, hs, sx0, sx1); }   // V7.3b: the rail of a stair tile on its outer columns, over the tile and what was painted before it
     // ---------------------------------------------------------------- floor visibility: the share of each walkable tile's area that keeps its top face in the final buffer
-    const cnt = new Int32Array(N); for (let p = 0; p < tid.length; p++) if (face[p] === 1 && tid[p] >= 0) cnt[tid[p]]++;
+    const cnt = new Int32Array(N); for (let p = 0; p < tid.length; p++) if (face[p] === 1 && tid[p] >= 0 && !(railM && railM[p])) cnt[tid[p]]++;
     const vs = []; for (let i = 0; i < N; i++) if (walk[i] && area[i] > 0) vs.push(cnt[i] / area[i]);
     const visibility = { tiles: vs.length, mean: vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : 0, below50: vs.filter((v) => v < 0.5).length, below90: vs.filter((v) => v < 0.9).length, fullyHidden: vs.filter((v) => v < 0.01).length };
     // ---------------------------------------------------------------- the route check (BFS with the climb limit over the heights; needs opts.route = tile indices of the DAC3 route)
@@ -230,6 +246,6 @@
         pauta = { entry: st, exit: gl, entryMap: toMap(st[0], st[1]), exitMap: toMap(gl[0], gl[1]), reachable: !!r25.seen[gi], routeTiles: route ? route.length : null, route, reach25: r25.count, reachNative: rN.count, dacRegion: dacN,
           sameSetRegion: only25 === 0 && onlyDac === 0, sameSetNative: sameN, only25, onlyDac, unreached }; } }
     return { room: rid, ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, wallTiles,
-      paint: { tid, face, area, OFF, Hp, Wp, ...(under ? { under } : {}), ...(sideH ? { sideH } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, ...(relief && opts.treads === true ? { treads: true } : {}), hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}), ...(sub ? { LEAN_SUB } : {}) }, ...(talud ? { talud: true } : {}) };
+      paint: { tid, face, area, OFF, Hp, Wp, ...(under ? { under } : {}), ...(sideH ? { sideH } : {}), ...(railM ? { rail: railM } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, ...(relief && opts.treads === true ? { treads: true } : {}), ...(rails ? { rails: true } : {}), hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}), ...(sub ? { LEAN_SUB } : {}) }, ...(talud ? { talud: true } : {}) };
   };
 })(window.EVO);

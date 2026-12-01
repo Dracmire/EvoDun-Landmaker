@@ -41,5 +41,9 @@ for (const bad of ['yes', 1, 0, null, []]) { const m = err({ stage5: { taludSub:
 for (const g of [{ treads: false }, { treads: true }, { relief: false, treads: false }, { treads: false, taludSub: false, depth: true }])
   ok(`stage5 ${JSON.stringify(g)}: treads is optional and survives a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
 for (const bad of ['yes', 1, 0, null, []]) { const m = err({ stage5: { treads: bad } }); ok(`stage5 treads = ${JSON.stringify(bad)} is rejected naming stage5.treads`, /viewer\.stage5\.treads/.test(m), m); }
+// V7.3b STAIR RAILS (boolean, written only when off)
+for (const g of [{ rails: false }, { rails: true }, { relief: false, rails: false }, { rails: false, treads: false, depth: true }])
+  ok(`stage5 ${JSON.stringify(g)}: rails is optional and survives a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
+for (const bad of ['yes', 1, 0, null, []]) { const m = err({ stage5: { rails: bad } }); ok(`stage5 rails = ${JSON.stringify(bad)} is rejected naming stage5.rails`, /viewer\.stage5\.rails/.test(m), m); }
 for (const bad of [3, 'on', true, [], null]) { const m = err({ stage5: bad }); ok(`stage5 = ${JSON.stringify(bad)} is rejected (it must be an object)`, /viewer\.stage5/.test(m), m); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

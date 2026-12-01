@@ -34,7 +34,8 @@
     const rgb = new Float32Array(n * 3), Z = new Float32Array(n).fill(Infinity), cls = new Uint8Array(n);
     let painted = 0, faceTop = 0, faceFront = 0, faceSide = 0;
     const zg = sc.zGain || 1;   // V6: the gain on the height term of Z (1 = the mock)
-    const und = sc.paint.under || null;   // V7.1: the pixels of the wall drawn under a pillar (only in a scene built with opts.taludOverlap)
+    const und = sc.paint.under || null;
+    const rl = sc.paint.rail || null;   // V7.3b: the pixels of the stair rails (1 top, 2 end face, 3 lateral; only in a scene built with opts.rails)   // V7.1: the pixels of the wall drawn under a pillar (only in a scene built with opts.taludOverlap)
     // V6: the tiles of a stair that DROP onto the next tile (their top and their front are ONE sloped surface), with the first / last row of their stair
     const relief = sc.relief === true, treads = relief && sc.treads === true, N = Wc * Hc, rr0 = relief ? new Int32Array(N).fill(-1) : null, rr1 = relief ? new Int32Array(N) : null, sloped = relief ? new Uint8Array(n) : null, gsl = relief ? new Float32Array(n) : null;
     if (relief) for (const e of sc.connectors) if (e.fits) for (const [x, y] of e.footprint) { const i = y * Wc + x;
@@ -47,6 +48,13 @@
       const f = face[p]; if (!f) continue; const i = tid[p], x = i % Wc, y = (i / Wc) | 0; let c = CL[i], hh = HT[i];
       if (und && und[p]) { c = 4; hh = sc.WTOP[i]; }   // V7.1: a pixel of the wall under a pillar is wall (class 4) at the height of that wall
       const pal = PAL[c]; cls[p] = c; painted++;
+      if (rl && rl[p]) {   // V7.3b: a pixel of a stair rail = a low WALL (class 4, wall palette) RAIL_H cells above the slope: the top follows the slope, the end face closes it at the landing, the lateral is the talud face
+        cls[p] = 4; const k = rl[p], RH = H.RAIL_H, row = (p / Wp) | 0, hs = HT[i + Wc], d = hs - hh, w = PAL[4];
+        if (k === 2) { const wh = (DYT * (y + 1) - (row - OFF)) / CELL, t = Math.max(0, Math.min(1, (hs + RH - wh) / RH)), kk = FRONT_TOP - FRONT_FOOT * t;
+          rgb[p * 3] = w[1][0] * kk; rgb[p * 3 + 1] = w[1][1] * kk; rgb[p * 3 + 2] = w[1][2] * kk; Z[p] = -(y + 1) * ps * COS71 - wh * SIN71 * zg; faceFront++; continue; }
+        const yw = ((row - OFF) + CELL * (hh + RH) - CELL * d * y) / (DYT - CELL * d), hw = hh + d * (yw - y) + RH;
+        if (k === 1) { rgb[p * 3] = w[0][0]; rgb[p * 3 + 1] = w[0][1]; rgb[p * 3 + 2] = w[0][2]; Z[p] = -yw * ps * COS71 - hw * SIN71 * zg; faceTop++; continue; }
+        rgb[p * 3] = w[1][0] * TALUD.LATERAL; rgb[p * 3 + 1] = w[1][1] * TALUD.LATERAL; rgb[p * 3 + 2] = w[1][2] * TALUD.LATERAL; Z[p] = -yw * ps * COS71 - (hw - RH / 2) * SIN71 * zg; faceSide++; continue; }
       if (relief && rr0[i] >= 0) {   // V6: a point of the sloped surface of the stair; its screen row fixes where along the tile it is (row = DYT yw - CELL h + OFF with h linear in yw)
         if (f === 1) faceTop++; else faceFront++;
         const row = (p / Wp) | 0, hs = HT[i + Wc], d = hs - hh, yw = ((row - OFF) + CELL * hh - CELL * d * y) / (DYT - CELL * d), hw = hh + d * (yw - y);   // NOT clamped to the tile: the edges of the tiles are rounded to whole rows, and the whole stair is ONE line, so a pixel one row past its tile still lies on it

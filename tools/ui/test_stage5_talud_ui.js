@@ -8,6 +8,7 @@
    (6) no page error;
    (7) V7.1: the checkbox "Continuous wall under the pillars" (ON by default; Off = the V7 scene; { taludOverlap: false } only when off) and the slider "Talud: walls" (0 .. 2, 1 by default = 2 px a side; { taludWall } only when not 1): scene flags, pixels, manifest round trip, a manifest saved before V7.1, the requirement s5TaludOn, the reset on entering the mode and no other mode offering them.
    (9) V7.3: the checkbox "Stair treads" (ON by default, needs the relief; Off = the V7.2 scene; { treads: false } only when off): scene flag, pixels, manifest round trip, a manifest saved before V7.3, the requirement, the reset on mode entry, other modes.
+   (10) V7.3b: the checkbox "Stair rails" (ON by default, needs the relief; Off = the V7.3a scene; { rails: false } only when off), independent of the treads: same list of checks as (9).
      NODE_PATH=$(npm root -g) node tools/ui/test_stage5_talud_ui.js */
 const { open } = require('./common');
 let pass = 0, fail = 0;
@@ -131,6 +132,29 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   await setCheck('#t-s5Treads', false); await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle(); tc = await trc();
   ok('entering the mode again resets the treads checkbox to ON (control and state)', tc.on === true && tc.st === true, tc);
   for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); const a1 = await trc(); ok(`mode "${m}" does not offer the stair-treads checkbox`, a1 === null || a1.vis === false, a1); }
+  // (10) V7.3b: the stair rails (a per-pixel mask over the stair flanks), ON by default, they need the relief (requirement s5ReliefOn)
+  const rlOf = () => ev(() => { const e = window.__evo, sc = e.scene25Get(e.s5Room()); if (!sc || sc.error) return sc; let n = 0; const m = sc.paint.rail; if (m) for (let p = 0; p < m.length; p++) if (m[p]) n++; return { rails: sc.rails === true, mask: !!m, px: n }; });
+  const rlc = () => ev(() => { const i = document.querySelector('#t-s5Rails'); return i ? { on: i.checked, st: window.__evo.st.s5r.rails, dis: i.disabled, vis: !i.closest('label').hidden && !i.closest('.mh') } : null; });
+  await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle();
+  await ev(() => { const e = window.__evo, S = e.S(), c = window.EVO.stage.roomCentre(S, 17); e.st.stageIdx = e.st.stageRooms.indexOf(17); e.st.follow = true; e.st.hero = { x: S.ox + c.x, y: S.oy + c.y }; e.redraw(); }); await idle(); await idle();
+  const hR0 = await hashCanvas(); let rc = await rlc(), ro = await rlOf(); b = await vb();
+  ok('V7.3b default: the stair-rails checkbox exists, is ON and enabled; the scene carries the rail mask with pixels; nothing is written to the manifest', rc && rc.on === true && rc.st === true && rc.dis === false && rc.vis && ro.rails === true && ro.mask === true && ro.px > 100 && !('stage5' in b), { rc, ro, b: b.stage5 });
+  await setCheck('#t-s5Rails', false); ro = await rlOf(); const hR1 = await hashCanvas(); b = await vb();
+  ok('rails Off: the V7.3a scene (no flag, no mask), another picture, and { rails: false } is the only key written', ro.rails === false && ro.mask === false && hR1 !== hR0 && JSON.stringify(b.stage5) === '{"rails":false}', { ro, hR0, hR1, b: b.stage5 });
+  const bR = b;
+  await setCheck('#t-s5Rails', true); const hR2 = await hashCanvas(); b = await vb();
+  ok('rails On again: the same pixels as the default and no stage5 key', hR2 === hR0 && !('stage5' in b), { hR0, hR2, b: b.stage5 });
+  await ev((v) => { window.__evo.applyViewerBlock(v); window.__evo.redraw(); }, bR); await idle(); await idle(); rc = await rlc(); const hR3 = await hashCanvas();
+  ok('applying the block restores the checkbox (control and state) and the V7.3a pixels', rc.on === false && rc.st === false && hR3 === hR1, { rc, hR1, hR3 });
+  await ev((v) => { const o = Object.assign({}, v); delete o.stage5; window.__evo.applyViewerBlock(o); window.__evo.redraw(); }, bR); await idle(); await idle(); rc = await rlc(); const hR4 = await hashCanvas();
+  ok('a block without stage5 applies rails ON (a manifest saved before V7.3b) and the default pixels', rc.on === true && rc.st === true && hR4 === hR0, { rc, hR0, hR4 });
+  await setCheck('#t-s5Treads', false); const hR5 = await hashCanvas(); await setCheck('#t-s5Rails', false); const hR6 = await hashCanvas(); await setCheck('#t-s5Treads', true); await setCheck('#t-s5Rails', true);
+  ok('treads and rails are independent switches (each one alone changes the picture; both off differ from either)', hR5 !== hR0 && hR6 !== hR5 && hR6 !== hR1, { hR0, hR1, hR5, hR6 });
+  await setCheck('#t-s5Relief', false); rc = await rlc(); ro = await rlOf(); ok('relief Off disables the rails checkbox (requirement s5ReliefOn) and the scene has no rails', rc.dis === true && ro.rails === false && ro.mask === false, { rc, ro }); await setCheck('#t-s5Relief', true);
+  rc = await rlc(); ok('relief On again enables it and the rails come back (the state was kept)', rc.dis === false && rc.on === true, rc);
+  await setCheck('#t-s5Rails', false); await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle(); rc = await rlc();
+  ok('entering the mode again resets the rails checkbox to ON (control and state)', rc.on === true && rc.st === true, rc);
+  for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); const a1 = await rlc(); ok(`mode "${m}" does not offer the stair-rails checkbox`, a1 === null || a1.vis === false, a1); }
   ok('no page error', a.errs.length === 0, a.errs.slice(0, 3));
   console.log(`\n${pass} passed, ${fail} failed`); await a.browser.close(); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
