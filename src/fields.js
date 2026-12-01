@@ -311,6 +311,7 @@
         if (g.taludSub !== undefined && typeof g.taludSub !== 'boolean') bad('taludSub (true or false: the lean of the floor steps, sub-terrace and terrace sides)');
         if (g.treads !== undefined && typeof g.treads !== 'boolean') bad('treads (true or false: the flight of steps tinted on every stair slope)');
         if (g.rails !== undefined && typeof g.rails !== 'boolean') bad('rails (true or false: the low rails on both flanks of every stair)');
+        if (g.stairLen !== undefined && !(typeof g.stairLen === 'number' && g.stairLen >= 0.25 && g.stairLen <= 1)) bad('stairLen (a number from 0.25 to 1: the length of the expanded stairs over the DAC one)');
         if (g.railW !== undefined && !(typeof g.railW === 'number' && Number.isInteger(g.railW) && g.railW >= 2 && g.railW <= 5)) bad('railW (a whole number from 2 to 5: the width in px of the top strip of the stair rails)');
         if (g.treadsN !== undefined && !(typeof g.treadsN === 'number' && Number.isInteger(g.treadsN) && g.treadsN >= 1 && g.treadsN <= 5)) bad('treadsN (a whole number from 1 to 5: the treads per tile row of a stair)');
         if (g.taludSubK !== undefined && !(typeof g.taludSubK === 'number' && g.taludSubK >= 0 && g.taludSubK <= 2)) bad('taludSubK (a number from 0 to 2: the lean of the floor steps, in the talud unit)');

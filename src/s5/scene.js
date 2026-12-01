@@ -104,16 +104,20 @@
     const inb = (x, y) => x >= 0 && x < Wc && y >= 0 && y < Hc;
     const stairHere = []; { const seen = new Set(); for (let i = 0; i < N; i++) if (stairC[i] >= 0 && walkN[i]) seen.add(stairC[i]); stairHere.push(...[...seen].sort((a, b) => a - b)); }
     const exp = [];
+    const SLEN = typeof opts.stairLen === 'number' && Number.isFinite(opts.stairLen) ? Math.min(1, Math.max(0.25, opts.stairLen)) : 1;   // V7.6: the length of the expanded stairs over the DAC one (0.25 .. 1, absent = 1 = the V7.4 build byte for byte)
     for (const k of stairHere) {
       const s = S.stairs[k], bt = s.bottom.concat(s.top), all = bt.concat(...(s.steps || []).map((st) => st.tiles));
       const cols = [...new Set(bt.map((i) => toC(i % W, (i / W) | 0)[0]))].sort((a, b) => a - b), rows = [...new Set(all.map((i) => toC(i % W, (i / W) | 0)[1]))].sort((a, b) => a - b);
-      const D = TJ, w = Math.ceil(connW(D) / ps), run = Math.ceil(connRun(D) / ps);
+      const D = TJ, w = Math.ceil(connW(D) / ps); const runL = Math.ceil(connRun(D) / ps); let run = runL;
+      if (SLEN < 1) run = Math.max(1, Math.round(runL * SLEN));   // V7.6: the stair is cut at its LOW end (the first row stays), min 1 row; the profile below spreads the same drop over the fewer rows
       const cx = pyRound(cols.reduce((a, b) => a + b, 0) / cols.length), c0 = cx - Math.floor(w / 2), c1 = c0 + w - 1, rHigh = rows[0];
       const footprint = []; for (let y = rHigh; y < rHigh + run; y++) for (let x = c0; x <= c1; x++) footprint.push([x, y]);
       const okFp = footprint.every(([x, y]) => inb(x, y) && walkN[y * Wc + x]);
       const bad = footprint.filter(([x, y]) => !(inb(x, y) && walkN[y * Wc + x])).map(([x, y]) => [x1 - x, y1 - y, !inb(x, y) ? 'out' : blockC[y * Wc + x] ? 'block' : nowC[y * Wc + x] ? 'nowalk' : voidC[y * Wc + x] ? 'void' : rmC[y * Wc + x] !== rid ? 'other room' : '?']);
       const lowb = Math.trunc(Math.floor(Math.min(...s.bottom.map((i) => levelH[S.fine[i]])) / terH + 1e-6) * terH), highb = Math.trunc(Math.floor(Math.max(...s.top.map((i) => levelH[S.fine[i]])) / terH + 1e-6) * terH);
-      exp.push({ k, native: [cols.length, rows.length], rule: [w, run], cols: [c0, c1], rows: [rHigh, rHigh + run - 1], fits: okFp, footprint, bad, lowb, highb, D, grown: [] });
+      const rLong = Math.max(rHigh + runL - 1, rows[rows.length - 1]), cut = [];   // V7.6: the rows of the long stair, and the native bottom rows of the DAC stair beyond it, that the short stair gives back to the floor below
+      for (let y = rHigh + run; y <= rLong; y++) for (let x = c0; x <= c1; x++) if (inb(x, y) && walkN[y * Wc + x] && (y <= rHigh + runL - 1 || stairC[y * Wc + x] === k)) cut.push([x, y]);
+      exp.push({ k, native: [cols.length, rows.length], rule: [w, run], cols: [c0, c1], rows: [rHigh, rHigh + run - 1], fits: okFp, footprint, bad, lowb, highb, D, grown: [], ...(SLEN < 1 ? { cut, rowsLong: [rHigh, rLong] } : {}) });
     }
     const walkX = Uint8Array.from(walkN);
     for (const e of exp) { if (e.fits) continue; const grown = []; let fail = false;
@@ -122,17 +126,19 @@
     const walk = doExpand ? walkX : walkN;
     // ---------------------------------------------------------------- heights: the native ones, and the connector as a ramp from the landing to the first tile beyond the low end
     const hNative = Float64Array.from(hfl), hExp = Float64Array.from(hfl);
-    for (const e of exp) { if (!e.fits) continue; const [r0, r1] = e.rows, n = r1 - r0 + 1, fp = new Set(e.footprint.map(([x, y]) => y * Wc + x));
-      const cs = []; for (let x = e.cols[0]; x <= e.cols[1]; x++) { const yb = r1 + 1; cs.push({ x, A: hfl[r0 * Wc + x], B: (yb < Hc && walkX[yb * Wc + x] && !fp.has(yb * Wc + x)) ? hfl[yb * Wc + x] : e.lowb * KSC }); }
+    for (const e of exp) { if (!e.fits) continue; const [r0, r1] = e.rows, n = r1 - r0 + 1, rL = e.rowsLong ? e.rowsLong[1] : r1, fp = new Set(e.footprint.map(([x, y]) => y * Wc + x));
+      if (e.cut) for (const [x, y] of e.cut) fp.add(y * Wc + x);   // V7.6: the landing is the tile past the END OF THE LONG STAIR (the cut rows are not it)
+      const cs = []; for (let x = e.cols[0]; x <= e.cols[1]; x++) { const yb = rL + 1; cs.push({ x, A: hfl[r0 * Wc + x], B: (yb < Hc && walkX[yb * Wc + x] && !fp.has(yb * Wc + x)) ? hfl[yb * Wc + x] : e.lowb * KSC }); }
       // V6 RELIEF (opts.relief, off = the mock): ONE stair. The mock takes the landing of each column from its own native tile, so a column whose tile sits on a lower sub-level starts lower and its risers do not line up with the others
       // (room 17: 8.37 against 11.62). Here the columns that DROP (their end is lower than the highest landing) share that landing and the lowest end, so they are one linear profile; a column that does not drop stays as the mock has it.
       if (relief) { const aS = Math.max(...cs.map((c) => c.A)), dr = cs.filter((c) => c.B < aS - 1e-9); if (dr.length) { const bS = Math.min(...dr.map((c) => c.B)); for (const c of dr) { c.A = aS; c.B = bS; } } }
-      for (const c of cs) for (let y = r0; y <= r1; y++) hExp[y * Wc + c.x] = c.A + (c.B - c.A) * (y - r0) / n; }
+      for (const c of cs) { for (let y = r0; y <= r1; y++) hExp[y * Wc + c.x] = c.A + (c.B - c.A) * (y - r0) / n; for (let y = r1 + 1; y <= rL; y++) if (walkX[y * Wc + c.x] && e.cut.some(([cx, cy]) => cx === c.x && cy === y)) hExp[y * Wc + c.x] = c.B; } }
     const h = doExpand ? hExp : hNative;
     // ---------------------------------------------------------------- the surface: floors, connector, walls + rails, doorways, pillars
     const HT = new Float64Array(N).fill(NaN), BASE = new Float64Array(N).fill(NaN), CL = new Uint8Array(N);
     for (let i = 0; i < N; i++) if (walk[i]) { HT[i] = h[i]; BASE[i] = h[i]; CL[i] = (stairC[i] >= 0 || isBridge[i]) ? 3 : (ter[i] <= 1 ? 1 : 2); }
-    if (doExpand) for (const e of exp) if (e.fits) for (const [x, y] of e.footprint) CL[y * Wc + x] = 3;
+    if (doExpand) for (const e of exp) if (e.fits) { for (const [x, y] of e.footprint) CL[y * Wc + x] = 3;
+      if (e.cut) for (const [x, y] of e.cut) { const i = y * Wc + x, lt = e.rowsLong[1] + 1 < Hc && walk[(e.rowsLong[1] + 1) * Wc + x] ? ter[(e.rowsLong[1] + 1) * Wc + x] : ter[i]; CL[i] = lt <= 1 ? 1 : 2; } }   // V7.6: the cut rows are floor of the terrace below, not stair
     const nearest = (x, y) => { let bd = 1e9, bx = -1, by = -1; for (let yy = Math.max(0, y - WALL_T); yy <= Math.min(Hc - 1, y + WALL_T); yy++) for (let xx = Math.max(0, x - WALL_T); xx <= Math.min(Wc - 1, x + WALL_T); xx++) { if (!walk[yy * Wc + xx]) continue; const d = (xx - x) * (xx - x) + (yy - y) * (yy - y); if (d < bd || (d === bd && (xx < bx || (xx === bx && yy < by)))) { bd = d; bx = xx; by = yy; } } return bx < 0 ? null : [bx, by]; };
     const ring = new Uint8Array(N), pillars = [], WTOP = overlap ? new Float64Array(N).fill(NaN) : null;   // WTOP: the top of the wall / rail a pillar replaced (V7.1)
     if (doWalls) {
@@ -248,6 +254,6 @@
         pauta = { entry: st, exit: gl, entryMap: toMap(st[0], st[1]), exitMap: toMap(gl[0], gl[1]), reachable: !!r25.seen[gi], routeTiles: route ? route.length : null, route, reach25: r25.count, reachNative: rN.count, dacRegion: dacN,
           sameSetRegion: only25 === 0 && onlyDac === 0, sameSetNative: sameN, only25, onlyDac, unreached }; } }
     return { room: rid, ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, wallTiles,
-      paint: { tid, face, area, OFF, Hp, Wp, ...(under ? { under } : {}), ...(sideH ? { sideH } : {}), ...(railM ? { rail: railM } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, ...(relief && opts.treads === true ? { treads: true, treadsN: typeof opts.treadsN === 'number' && Number.isFinite(opts.treadsN) ? Math.min(5, Math.max(1, Math.round(opts.treadsN))) : 3 } : {}), ...(rails ? { rails: true } : {}), hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}), ...(sub ? { LEAN_SUB } : {}), ...(rails ? { RAIL_W: RW } : {}) }, ...(talud ? { talud: true } : {}) };
+      paint: { tid, face, area, OFF, Hp, Wp, ...(under ? { under } : {}), ...(sideH ? { sideH } : {}), ...(railM ? { rail: railM } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, ...(relief && opts.treads === true ? { treads: true, treadsN: typeof opts.treadsN === 'number' && Number.isFinite(opts.treadsN) ? Math.min(5, Math.max(1, Math.round(opts.treadsN))) : 3 } : {}), ...(rails ? { rails: true } : {}), ...(SLEN < 1 ? { stairLen: SLEN } : {}), hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}), ...(sub ? { LEAN_SUB } : {}), ...(rails ? { RAIL_W: RW } : {}) }, ...(talud ? { talud: true } : {}) };
   };
 })(window.EVO);

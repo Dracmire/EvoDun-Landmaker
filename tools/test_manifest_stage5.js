@@ -50,5 +50,9 @@ for (const g of [{ railW: 2 }, { railW: 5 }, { treadsN: 1 }, { treadsN: 5 }, { t
   ok(`stage5 ${JSON.stringify(g)}: the V7.4 sliders are optional and survive a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
 for (const [k, list] of [['railW', [1, 6, 2.5, '3', null, true, NaN, []]], ['treadsN', [0, 6, 1.5, '3', null, false, NaN, []]], ['taludSubK', [-0.1, 2.1, '1', null, true, NaN, []]]])
   for (const bad of list) { const m = err({ stage5: { [k]: bad } }); ok(`stage5 ${k} = ${JSON.stringify(bad)} is rejected naming stage5.${k}`, new RegExp('viewer\\.stage5\\.' + k).test(m), m); }
+// V7.6 STAIR LENGTH (number 0.25 .. 1, default 0.5; the viewer writes it only when it is not 0.5)
+for (const g of [{ stairLen: 0.25 }, { stairLen: 1 }, { stairLen: 0.75 }, { stairLen: 0.6 }, { stairLen: 1, rails: false, railW: 4 }])
+  ok(`stage5 ${JSON.stringify(g)}: stairLen is optional and survives a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
+for (const bad of [0.24, 0, -1, 1.01, 2, '0.5', null, true, [], NaN]) { const m = err({ stage5: { stairLen: bad } }); ok(`stage5 stairLen = ${JSON.stringify(bad)} is rejected naming stage5.stairLen`, /viewer\.stage5\.stairLen/.test(m), m); }
 for (const bad of [3, 'on', true, [], null]) { const m = err({ stage5: bad }); ok(`stage5 = ${JSON.stringify(bad)} is rejected (it must be an object)`, /viewer\.stage5/.test(m), m); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

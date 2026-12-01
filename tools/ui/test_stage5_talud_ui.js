@@ -10,6 +10,7 @@
    (9) V7.3: the checkbox "Stair treads" (ON by default, needs the relief; Off = the V7.2 scene; { treads: false } only when off): scene flag, pixels, manifest round trip, a manifest saved before V7.3, the requirement, the reset on mode entry, other modes.
    (10) V7.3b: the checkbox "Stair rails" (ON by default, needs the relief; Off = the V7.3a scene; { rails: false } only when off), independent of the treads: same list of checks as (9).
    (11) V7.4: the sliders "Talud: floor steps" (0-2, 1), "Stair rails: width" (2-5, 3) and "Stair treads per tile" (1-5, 3): scene values, pixels, manifest (only when not the default), a manifest saved before V7.4, requirements, reset on mode entry, other modes.
+   (12) V7.6: the slider "Stair length" (0.25-1, 0.5 by default = 2 of 4 tile rows; { stairLen } only when not 0.5): scene rows and rails, pixels, manifest, a manifest saved before V7.6, reset on mode entry, other modes.
      NODE_PATH=$(npm root -g) node tools/ui/test_stage5_talud_ui.js */
 const { open } = require('./common');
 let pass = 0, fail = 0;
@@ -189,6 +190,26 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle(); sK = await slv('s5TaludSubK'); sW = await slv('s5RailW'); sN = await slv('s5TreadsN'); ss = await stv();
   ok('entering the mode again resets the three sliders to 1 / 3 / 3 (control, readout and state)', sK.v === 1 && sK.out === '1' && sW.v === 3 && sW.out === '3' && sN.v === 3 && sN.out === '3' && ss.k === 1 && ss.w === 3 && ss.n === 3, { sK, sW, sN, ss });
   for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); const a1 = await slv('s5TaludSubK'), a2 = await slv('s5RailW'), a3 = await slv('s5TreadsN'); ok(`mode "${m}" does not offer the V7.4 sliders`, [a1, a2, a3].every((x) => x === null || x.vis === false), { a1, a2, a3 }); }
+  // (12) V7.6: the length of the stairs ([U] 2026-12-01 16:19, "acortalas en un 40 % ... un slider"): 0.25 .. 1, default 0.5 = 2 of the 4 tile rows, treads and rails follow
+  const slScene = () => ev(() => { const e = window.__evo, sc = e.scene25Get(e.s5Room()); if (!sc || sc.error) return sc; const fit = sc.connectors.filter((q) => q.fits); let rails = 0; const m = sc.paint.rail; if (m) for (let p = 0; p < m.length; p++) if (m[p] === 1) rails++; return { len: sc.stairLen, rows: fit.map((q) => q.rows[1] - q.rows[0] + 1), rails }; });
+  await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle();
+  await ev(() => { const e = window.__evo, S = e.S(), c = window.EVO.stage.roomCentre(S, 17); e.st.stageIdx = e.st.stageRooms.indexOf(17); e.st.follow = true; e.st.hero = { x: S.ox + c.x, y: S.oy + c.y }; e.redraw(); }); await idle(); await idle();
+  const hL0 = await hashCanvas(); let sLen = await slv('s5StairLen'), scL = await slScene(); b = await vb();
+  ok('V7.6 default: the stair-length slider exists, is enabled at 0.5 with its readout, the stair of room 17 has 2 rows (not 4) and nothing is written to the manifest', sLen && sLen.v === 0.5 && sLen.out === '0.5' && !sLen.dis && sLen.vis && scL.len === 0.5 && scL.rows.join() === '2' && !('stage5' in b), { sLen, scL, b: b.stage5 });
+  await setSlider('#s-s5StairLen', 1); scL = await slScene(); const hL1 = await hashCanvas(); b = await vb();
+  ok('stair length 1 (the DAC stair): 4 rows, the scene does not report a cut, more rail, another picture and { stairLen: 1 } is the only key written', scL.len === undefined && scL.rows.join() === '4' && hL1 !== hL0 && JSON.stringify(b.stage5) === '{"stairLen":1}', { scL, hL0, hL1, b: b.stage5 });
+  const rails4 = scL.rails; await setSlider('#s-s5StairLen', 0.75); scL = await slScene(); const hL2 = await hashCanvas(); b = await vb();
+  ok('stair length 0.75: 3 rows, the rails are between the 2-row and the 4-row ones (they follow the stair) and { stairLen: 0.75 } is written', scL.rows.join() === '3' && scL.len === 0.75 && scL.rails < rails4 && hL2 !== hL1 && hL2 !== hL0 && JSON.stringify(b.stage5) === '{"stairLen":0.75}', { scL, rails4, hL0, hL1, hL2, b: b.stage5 });
+  const rails3 = scL.rails; await setSlider('#s-s5StairLen', 0.25); scL = await slScene(); ok('stair length 0.25: 1 row and the shortest rail (the rail shrinks with the stair: it keeps the 3 cells of height, so it is not proportional)', scL.rows.join() === '1' && scL.rails < rails3 && scL.rails > 0, { scL, rails3, rails4 });
+  await setSlider('#s-s5StairLen', 0.5); const hL3 = await hashCanvas(); b = await vb(); ok('stair length back to 0.5: the same pixels as the default and no stage5 key', hL3 === hL0 && !('stage5' in b), { hL0, hL3, b: b.stage5 });
+  const blkL = { mode: 'stage5', camera: 's5', stage5: { stairLen: 1 } };
+  await ev((v) => { window.__evo.applyViewerBlock(v); window.__evo.redraw(); }, blkL); await idle(); await idle(); sLen = await slv('s5StairLen'); const hL4 = await hashCanvas(); scL = await slScene();
+  ok('applying a block with stairLen 1 restores the slider (control, readout) and the 4-row stair', sLen.v === 1 && sLen.out === '1' && scL.rows.join() === '4' && hL4 === hL1, { sLen, scL, hL1, hL4 });
+  await ev((v) => { const o = Object.assign({}, v); delete o.stage5; window.__evo.applyViewerBlock(o); window.__evo.redraw(); }, blkL); await idle(); await idle(); sLen = await slv('s5StairLen'); const hL5 = await hashCanvas();
+  ok('a block without stage5 applies 0.5 (a manifest saved before V7.6: the stairs open shorter) and the default pixels', sLen.v === 0.5 && hL5 === hL0, { sLen, hL0, hL5 });
+  await setSlider('#s-s5StairLen', 1); await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await idle(); sLen = await slv('s5StairLen');
+  ok('entering the mode again resets the slider to 0.5 (control, readout)', sLen.v === 0.5 && sLen.out === '0.5', sLen);
+  for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); const a1 = await slv('s5StairLen'); ok(`mode "${m}" does not offer the stair-length slider`, a1 === null || a1.vis === false, a1); }
   ok('no page error', a.errs.length === 0, a.errs.slice(0, 3));
   console.log(`\n${pass} passed, ${fail} failed`); await a.browser.close(); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
