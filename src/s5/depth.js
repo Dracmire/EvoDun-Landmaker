@@ -30,7 +30,8 @@
   const HERO_NRM = [0, f16(-0.95), f16(0.31)];
 
   /* ------------------------------------------------------------------------------------------------------------------------------------------------------------ the A1 input */
-  DEP.input = function (sc, fl) {
+  DEP.input = function (sc, fl, opts) {
+    opts = opts || {};
     const { Wp, Hp, OFF } = fl, { Wc, HT, hExp } = sc, ps = sc.ps, CELL = E.scene.HYP.CELL, { DYT, CT } = sc.hyp, n = Wp * Hp, face = fl.face, cls = fl.cls, tid = fl.tid;
     // Z continuous across a top face (gen25d_a1.py: zrow), the fronts as the flat paint has them
     const Z = new Float32Array(fl.Z);
@@ -52,13 +53,16 @@
       return { cnt, hf, zf }; };
     let seg = sc.routeStretch && sc.routeStretch.seg;
     if (!seg || !seg.length) { let b = null; for (let i = 0; i < sc.walk.length; i++) if (sc.walk[i]) { b = [i % Wc, (i / Wc) | 0]; break; } seg = [b || [0, 0]]; }   // no route given: the first walkable tile (the viewer always gives one)
+    // V4: the viewer may put the hero on a tile of its own (`opts.heroTile` = [cell x, cell y] of the scene, walkable); absent or not walkable = the rule of the mock, so the golden is untouched
+    const ht = opts.heroTile, own = !!ht && ht[0] >= 0 && ht[1] >= 0 && ht[0] < Wc && ht[1] < sc.Hc && !!sc.walk[ht[1] * Wc + ht[0]];
+    if (own) seg = [[ht[0], ht[1]]];
     let bi = 0, best = -1; seg.forEach(([x, y], i) => { const c = place(x, y, false).cnt; if (c > best) { best = c; bi = i; } });
     const hero = place(seg[bi][0], seg[bi][1], true);
     for (let p = 0; p < n; p++) if (!ids[p]) { rgb[p * 3] = HYP.BG[0]; rgb[p * 3 + 1] = HYP.BG[1]; rgb[p * 3 + 2] = HYP.BG[2]; }
     let ymin = Hp, ymax = -1, xmin = Wp, xmax = -1; for (let y = 0; y < Hp; y++) for (let x = 0; x < Wp; x++) if (ids[y * Wp + x]) { if (y < ymin) ymin = y; if (y > ymax) ymax = y; if (x < xmin) xmin = x; if (x > xmax) xmax = x; }
     const by0 = Math.max(ymin - HYP.PAD, 0), by1 = Math.min(ymax + HYP.PAD, Hp), bx0 = Math.max(xmin - HYP.PAD, 0), bx1 = Math.min(xmax + HYP.PAD, Wp), H = by1 - by0, W = bx1 - bx0, m = H * W;
     const o = { H, W, rgb: new Float32Array(m * 3), prof: new Float32Array(m), nrm: new Float32Array(m * 3), ids: new Uint8Array(m), heroFeet: [hero.hf[0] - bx0, hero.hf[1] - by0], Zh: fr(hero.zf), zNear: HYP.Z_NEAR,
-      heroTile: seg[bi], heroVisible: hero.cnt, box: [by0, by1, bx0, bx1], routeIndex: bi };
+      heroTile: seg[bi], heroVisible: hero.cnt, box: [by0, by1, bx0, bx1], routeIndex: own ? -1 : bi, heroOwn: own };
     for (let y = 0; y < H; y++) { const s = (y + by0) * Wp + bx0, d = y * W; o.prof.set(prof.subarray(s, s + W), d); o.ids.set(ids.subarray(s, s + W), d); o.rgb.set(rgb.subarray(s * 3, (s + W) * 3), d * 3); o.nrm.set(nrm.subarray(s * 3, (s + W) * 3), d * 3); }
     return o;
   };
@@ -123,6 +127,11 @@
     rm.NH = H * ss; rm.NW = W * ss; rm._cache = new Map();
     return rm;
   };
+
+  /* V4: where a point of the INPUT (pixel ix, iy) lands in the frame of pose (tx, ty): the splat moves it by -Kc (1/Z - 1/Zh) (tx, ty) px (the sub-sample shift of `warp` divided by ss), so an overlay (the route, the marks) can follow the floor it is drawn on. */
+  DEP.shiftOf = function (rm, ix, iy, tx, ty) {
+    ix = Math.max(0, Math.min(rm.W - 1, Math.round(ix))); iy = Math.max(0, Math.min(rm.H - 1, Math.round(iy)));
+    const m = -rm.Kc * (rm.uimg[iy * rm.W + ix] - rm.uh); return [m * tx, m * ty]; };
 
   /* ------------------------------------------------------------------------------------------------------------------------------------------------------------ the splat */
   /* a1real.py `warp`: every 1/3 px sub-sample (colour and u bilinear, u nearest on the discontinuities) goes to x + k (u - uh) tx, a z-buffer by u keeps the nearest, the 3 x 3 sub-samples are averaged back. */
@@ -201,7 +210,7 @@
     const crop = (planes) => { const w2 = W - 2 * CROP, h2 = H - 2 * CROP, rgba = new Uint8ClampedArray(w2 * h2 * 4);
       for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) { const i = (y + CROP) * W + x + CROP, o = (y * w2 + x) * 4; for (let c = 0; c < 3; c++) rgba[o + c] = Math.floor(Math.min(255, Math.max(0, planes[c][i]))); rgba[o + 3] = 255; }
       let holes = 0, wide = 0, hp = 0, hx = 0, hy = 0, ed = 0; for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) { const i = (y + CROP) * W + x + CROP; if (cov[i] < 0.5) holes++; if (hv[i]) wide++; if (hero[i] > 0.5) { hp++; hx += x; hy += y; } if (jmp[i] > 0.5 || crs[i] > 0.5) ed++; }
-      return { w: w2, h: h2, rgba, holesPct: 100 * holes / (w2 * h2), wideHolesPct: 100 * wide / (w2 * h2), heroPx: hp, heroCentroid: hp ? [hx / hp, hy / hp] : null, edgePct: 100 * ed / (w2 * h2) }; };
+      return { w: w2, h: h2, org: [rm.inp.box[2] + CROP, rm.inp.box[0] + CROP], shift: (bx, by) => DEP.shiftOf(rm, bx - rm.inp.box[2], by - rm.inp.box[0], tx, ty), rgba, holesPct: 100 * holes / (w2 * h2), wideHolesPct: 100 * wide / (w2 * h2), heroPx: hp, heroCentroid: hp ? [hx / hp, hy / hp] : null, edgePct: 100 * ed / (w2 * h2) }; };
     if (kw.nofx) return crop(P);
     const cs0 = P.map((a) => Float32Array.from(a)), keys = rm.keys, op = new Float32Array(n), d = new Float32Array(n), span = rm.zhi - rm.zlo;
     for (let i = 0; i < n; i++) { op[i] = interp3(Zf[i], keys, HYP.KEY_OP); d[i] = Math.min(1, Math.max(0, (Zf[i] - rm.zlo) / span)); }

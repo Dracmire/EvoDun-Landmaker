@@ -91,7 +91,7 @@
     const fit = PNT.fit(ent.frame.w, ent.frame.h, pw, ph), z = Math.max(0.1, view.zoom || 1), s = fit.scale * z;
     const x = (pw - ent.frame.w * s) / 2 + (view.panX || 0), y = (ph - ent.frame.h * s) / 2 + (view.panY || 0);   // zoom around the centre of the panel, pan in screen px
     ctx.imageSmoothingEnabled = false; ctx.drawImage(ent.off, Math.round(x), Math.round(y), Math.round(ent.frame.w * s), Math.round(ent.frame.h * s));
-    return { w: ent.frame.w, h: ent.frame.h, scale: s, painted: ent.flat.painted, ms: performance.now() - t0, cached };
+    return { w: ent.frame.w, h: ent.frame.h, scale: s, painted: ent.flat.painted, ms: performance.now() - t0, cached, x: Math.round(x), y: Math.round(y), org: [ent.frame.box[2], ent.frame.box[0]] };
   };
   /* The same panel, with a frame of the depth pass (V3: { w, h, rgba } of E.s5.depth.fx) instead of the flat one. The scale is the one of the FLAT frame of the scene (same pixels per cell, so the room does not jump when the pass
      arrives); the depth frame is centred where the flat one is (its content is a few px off: the crops differ by PAD 40 - CROP 26 against the flat pad 10). */
@@ -103,6 +103,38 @@
     const fit = PNT.fit(ent.frame.w, ent.frame.h, pw, ph), z = Math.max(0.1, view.zoom || 1), s = fit.scale * z;
     const x = (pw - img.w * s) / 2 + (view.panX || 0), y = (ph - img.h * s) / 2 + (view.panY || 0);
     ctx.imageSmoothingEnabled = false; ctx.drawImage(off, Math.round(x), Math.round(y), Math.round(img.w * s), Math.round(img.h * s));
-    return { w: img.w, h: img.h, scale: s, painted: ent.flat.painted, ms: performance.now() - t0, cached: true };
+    return { w: img.w, h: img.h, scale: s, painted: ent.flat.painted, ms: performance.now() - t0, cached: true, x: Math.round(x), y: Math.round(y), org: img.org || [ent.frame.box[2], ent.frame.box[0]] };
+  };
+  /* ------------------------------------------------------------------------------------------------------------------------------------------------------------ V4: the guide over the scene */
+  const HERO = PNT.HERO = { W: 12, H: 32, EDGE: [30, 20, 10], BODY: [255, 214, 74], HEAD: [236, 190, 150], HEAD_ROWS: 9 };   // the hero billboard (the same sprite as E.s5.depth.HYP: the depth pass has it in its input)
+  const GUIDE = PNT.GUIDE = { ROUTE: '#ffecbe', ROUTE_EDGE: 'rgba(20,14,30,0.85)', HIDDEN_ALPHA: 0.5, MARK_R: 4.5, LINE: 1.6 };   // PROV: the colour of the doorway class (PAL 6), a dark edge for contrast
+  /* The point of the painter's buffer where a tile's top face has its centre (the hero's feet): the formula of the mock's `toPx` (x * CT + CT / 2, DYT * (y + 0.5) - CELL * h + OFF). */
+  PNT.tilePx = function (sc, cx, cy) { const { CT, DYT } = sc.hyp, CELL = E.scene.HYP.CELL; return [cx * CT + CT / 2, DYT * (cy + 0.5) - CELL * sc.hExp[cy * sc.Wc + cx] + sc.paint.OFF]; };
+  /* The tile (scene cell) under a point of the painter's buffer, or null (the id buffer of the scene: which tile owns each pixel, tops and fronts). */
+  PNT.tileAt = function (sc, bx, by) { const { tid, face, Hp, Wp } = sc.paint, x = Math.floor(bx), y = Math.floor(by); if (x < 0 || y < 0 || x >= Wp || y >= Hp) return null; const p = y * Wp + x; if (!face[p]) return null; const i = tid[p]; return [i % sc.Wc, (i / sc.Wc) | 0]; };
+  const visibleTop = (sc, cx, cy) => { const [bx, by] = PNT.tilePx(sc, cx, cy), { tid, face, Hp, Wp } = sc.paint, x = Math.round(bx), y = Math.round(by); if (x < 0 || y < 0 || x >= Wp || y >= Hp) return false; const p = y * Wp + x; return face[p] === 1 && tid[p] === cy * sc.Wc + cx; };
+  /* Draws the guide over the panel the scene was just drawn in. g = { x, y, s, org } of the render (the frame's top-left on the panel, its scale, the painter-buffer point of its top-left pixel), `shift(bx, by)` = the parallax
+     of the depth pass at a buffer point (absent: the flat frame, no shift), `route` (draw the route of the room), `entry` / `exit` (the labels of its ends), `hero` = [cell x, cell y] to draw the sprite (the flat frame only: the depth frame has the hero in its pixels). */
+  PNT.overlay = function (cv, sc, g, o) {
+    o = o || {}; const ctx = cv.getContext('2d'), dpr = window.devicePixelRatio || 1; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const at = (bx, by) => { const d = g.shift ? g.shift(bx, by) : [0, 0]; return [g.x + (bx - g.org[0] + d[0]) * g.s, g.y + (by - g.org[1] + d[1]) * g.s]; };
+    const seg = sc.routeStretch && sc.routeStretch.seg, out = { points: 0, hidden: 0 };
+    if (o.route && seg && seg.length) {
+      const P = seg.map(([cx, cy]) => { const b = PNT.tilePx(sc, cx, cy), v = visibleTop(sc, cx, cy); return { p: at(b[0], b[1]), v }; }); out.points = P.length; out.hidden = P.filter((q) => !q.v).length;
+      const lw = Math.max(1.2, GUIDE.LINE * g.s);
+      ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      for (const [col, w] of [[GUIDE.ROUTE_EDGE, lw + 2], [GUIDE.ROUTE, lw]]) { ctx.strokeStyle = col; ctx.lineWidth = w;
+        for (let i = 0; i + 1 < P.length; i++) { const hid = !P[i].v || !P[i + 1].v; ctx.globalAlpha = hid ? GUIDE.HIDDEN_ALPHA : 1; ctx.setLineDash(hid ? [3 * g.s, 3 * g.s] : []); ctx.beginPath(); ctx.moveTo(P[i].p[0], P[i].p[1]); ctx.lineTo(P[i + 1].p[0], P[i + 1].p[1]); ctx.stroke(); } }
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+      const mark = (q, shape, label) => { const r = GUIDE.MARK_R * Math.max(1, g.s); ctx.fillStyle = GUIDE.ROUTE; ctx.strokeStyle = GUIDE.ROUTE_EDGE; ctx.lineWidth = 2; ctx.beginPath();
+        if (shape === 'ring') ctx.arc(q.p[0], q.p[1], r, 0, 2 * Math.PI); else { ctx.moveTo(q.p[0], q.p[1] - r * 1.3); ctx.lineTo(q.p[0] + r, q.p[1]); ctx.lineTo(q.p[0], q.p[1] + r * 1.3); ctx.lineTo(q.p[0] - r, q.p[1]); ctx.closePath(); }
+        ctx.stroke(); ctx.fill(); if (label) { ctx.font = '600 11px system-ui, sans-serif'; ctx.fillStyle = '#fff'; ctx.shadowColor = '#000'; ctx.shadowBlur = 3; ctx.fillText(label, q.p[0] + r + 3, q.p[1] - r); ctx.shadowBlur = 0; } };
+      mark(P[0], 'ring', o.entry || ''); if (P.length > 1) mark(P[P.length - 1], 'diamond', o.exit || '');
+      ctx.restore(); }
+    if (o.hero && !g.shift) { // the flat frame has no hero: the billboard of the depth input, on top
+      const [cx, cy] = o.hero, b = PNT.tilePx(sc, cx, cy), q = at(b[0], b[1]), w = HERO.W * g.s, h = HERO.H * g.s, x0 = q[0] - w / 2, y0 = q[1] - h, col = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+      ctx.save(); ctx.fillStyle = col(HERO.EDGE); ctx.fillRect(x0, y0, w, h); ctx.fillStyle = col(HERO.HEAD); ctx.fillRect(x0 + g.s, y0 + g.s, w - 2 * g.s, HERO.HEAD_ROWS * g.s - g.s);
+      ctx.fillStyle = col(HERO.BODY); ctx.fillRect(x0 + g.s, y0 + HERO.HEAD_ROWS * g.s, w - 2 * g.s, h - HERO.HEAD_ROWS * g.s - g.s); ctx.restore(); out.hero = true; }
+    return out;
   };
 })(window.EVO);

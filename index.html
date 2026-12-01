@@ -24,6 +24,13 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 #bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);position:relative}
 #info{color:var(--mut);padding:6px 12px;border-bottom:1px solid var(--line);font-size:12px;box-sizing:border-box;height:80.2px;overflow-y:auto} /* a FIXED height: 4 text lines (4 x 1.4 x 12 px = 67.2) + the padding (12) + the border (1) = 80.2 px; its height no longer depends on the state, so the canvases are painted at their final size (limitation 18). tools/ui/common.js injects this same rule (EVO_INFO_H) to compare with an older tree */
 #info b{color:var(--fg)}
+#s5chain{display:flex;gap:6px;align-items:stretch;padding:6px 12px;border-bottom:1px solid var(--line);overflow-x:auto;flex:none} /* STAGE 5, V4: the chain strip (mode 7, every camera; hidden elsewhere, so the other modes keep their canvas size) */
+#s5chain button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:132px;padding:4px 8px;text-align:left;font-size:12px;line-height:1.25;white-space:nowrap}
+#s5chain button span{color:var(--mut);font-size:11px}
+#s5chain button em{font-style:normal;font-size:10px;color:#111;background:var(--acc);border-radius:3px;padding:0 4px;margin-left:5px}
+#s5chain button.on{background:var(--acc);color:#111}
+#s5chain button.on span{color:#222}
+#s5chain button.on em{background:#111;color:var(--acc)}
 #stage.picking{cursor:crosshair}
 #incursion button.on{background:var(--acc);color:#111}
 #stage{flex:1;min-height:0;display:grid;gap:1px;background:var(--line);touch-action:none;cursor:grab}
@@ -134,6 +141,7 @@ aside.modes #roomChips,aside.modes #zoneChips{max-height:140px;overflow-y:auto;p
  <main>
   <div id="bar"><div class="row" id="presets"></div><div class="row" id="techs"></div><button id="mode">Compare</button><button id="reset">Reset view</button><span id="busy" hidden>computing…</span></div>
   <div id="info"></div>
+  <div id="s5chain" hidden></div>
   <div id="stage"></div>
  </main>
 </div>

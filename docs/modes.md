@@ -151,9 +151,9 @@ Banner: **INCOMPLETE: one baked example that cannot be produced or tuned from th
 
 ## 7 Stage 5
 
-Stage 5 (the 2.5D pass): a chain of rooms of the DAC data as a Stage window with a hero, to be drawn as sprites with the measures of a fixed 71 degree camera. Cam 9 draws the 2.5D scene of the hero's room (V1 geometry, V2 camera and painter, V3 depth pass: parallax, fog, AO, edges, backlight); the chain panel is next.
+Stage 5 (the 2.5D pass): a chain of rooms of the DAC data as a Stage window with a hero, to be drawn as sprites with the measures of a fixed 71 degree camera. Cam 9 draws the 2.5D scene of the hero's room (V1 geometry, V2 camera and painter, V3 depth pass: parallax, fog, AO, edges, backlight); V4: the route of the chain, the hero and the chain strip over it.
 
-Banner: **2.5D crystallizer (Stage 5): in construction (V3: Cam 9, the flat painter and the depth pass; the chain panel is next)**
+Banner: **2.5D crystallizer (Stage 5): in construction (V4: Cam 9, the depth pass, the route, the hero and the chain strip; the manifest block is next)**
 
 | field | value |
 |---|---|
@@ -164,7 +164,7 @@ Banner: **2.5D crystallizer (Stage 5): in construction (V3: Cam 9, the flat pain
 | technique (default) | `box` |
 | techniques offered | `box`, `B` |
 | compare | no |
-| main controls | `stageTerraces`, `tilesPerH`, `heroFrac`, `vScale`, `stageUnits`, `stageReset`, `stageFollow`, `s5Depth`, `s5Light`, `stageWindow`, `stagePrev`, `stageNext` |
+| main controls | `stageTerraces`, `tilesPerH`, `heroFrac`, `vScale`, `stageUnits`, `stageReset`, `stageFollow`, `s5Depth`, `s5Light`, `s5Guide`, `stageWindow`, `stagePrev`, `stageNext` |
 | advanced controls (folded) | `roomBorders`, `roomTint`, `nowalk` |
 | slice controls | - |
 | terrain controls | folded: `terraces`, `subs`, `terH`, `spread`, `stairW`, `stairStyle`, `rampDepth`, `smooth`, `radius`, `curvesPreset`, `wallPass`, `wallExtrude` |

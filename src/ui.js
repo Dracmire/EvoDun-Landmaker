@@ -37,7 +37,7 @@
   const packs = {};
   const inc = { stake: null, objectives: [], mode: null }; // marks in tiles of the WHOLE map
   const NO_MODES = !!window.EVO_NO_MODES; // test-only flag (tools/ui/common.js): the whole panel as before the modes layer
-  const st = { dioProto: 'off', dioFocus: null, dacAuto: true, dacShow: 'all', dacView: 'chain', roomRule: 'v164', modeId: null, exampleId: null, floors: 'single', layer: 0, macro: 'off', macroFloor: 1, pack: 'snake_surface', mode: 'compare', fitSc: 0, tech: 'A', preset: 'oblique', zoom: 1, yawOff: 0, pitchOff: 0, panX: 0, panY: 0, s5d: { on: false, light: 0.4, pose: [0, 0] } };
+  const st = { dioProto: 'off', dioFocus: null, dacAuto: true, dacShow: 'all', dacView: 'chain', roomRule: 'v164', modeId: null, exampleId: null, floors: 'single', layer: 0, macro: 'off', macroFloor: 1, pack: 'snake_surface', mode: 'compare', fitSc: 0, tech: 'A', preset: 'oblique', zoom: 1, yawOff: 0, pitchOff: 0, panX: 0, panY: 0, s5d: { on: false, light: 0.4, pose: [0, 0] }, s5g: { on: true } };
   const isStageMode = () => !!st.modeId && E.modes.isStage(st.modeId); // mode 3 (Stage) and mode 7 (Stage 5, its copy) run the Stage machinery below (window session, DAC3, orientation, planes, props...)
   /* STAGE (mode 3, PR S1; src/stage.js): the hero lives in MAP coordinates; stage = the unit H and the zoom; follow = Cam 6 tracks the hero; focus = the last camera target [x, y, h] in map coordinates (frozen while the tracking is suspended) */
   Object.assign(st, { stage: { tilesPerH: 2, heroFrac: 0.14, vScale: 1, exag: 1, border: 'off', objects: 'off', objectList: [], volumes: 'off', volumeList: [], ribbonList: [], heroScreen: null, orient: 'off', frame: 'hero', planes: 'off', props: 'off', camSpace: 'off', camProfile: 'auto', vert: 'off', cam7Depth: 1, onlyFront: 'off', platDebug: 'off', dolly: 'off', dollyGain: 0.3, frameNb: 'off', htSel: 'auto', cakeLego: 'rest', edge: 'square', htEx: 'mid' }, follow: true, hero: null, stageRooms: [], stageIdx: 0, focus: null, stageClamp: null, win: null, stageUnits: false });
@@ -184,7 +184,7 @@
     const tick = (id, v) => { const el = $('#' + id); if (el) el.checked = v; };
     // the base every scenario starts from (so the same click always gives the same state): the defaults of the parameters the scenarios touch
     setParam('terraces', 5); setParam('spread', 1); setParam('minPlateau', 5); P.spreadCentre = 'largest'; P.cake = false; P.ascWalls = false; O.contract = false; tick('t-cake', false); tick('t-ascWalls', false); tick('t-contract', false);
-    st.tech = mode ? mode.tech : 'A'; st.mode = !mode || mode.compareDefault ? 'compare' : 'single'; st.preset = mode ? mode.camera : 'oblique'; st.s5v = null; st.s5d.on = false; st.s5d.pose = [0, 0]; { const d5 = $('#t-s5Depth'); if (d5) d5.checked = false; } st.yawOff = st.pitchOff = st.panX = st.panY = 0; st.zoom = 1; st.floors = 'single'; st.layer = 0; st.macro = sc.macro || 'off'; st.macroFloor = 1;
+    st.tech = mode ? mode.tech : 'A'; st.mode = !mode || mode.compareDefault ? 'compare' : 'single'; st.preset = mode ? mode.camera : 'oblique'; st.s5v = null; st.s5d.on = false; st.s5d.pose = [0, 0]; st.s5g.on = true; st.s5geo = null; { const d5 = $('#t-s5Depth'); if (d5) d5.checked = false; const g5 = $('#t-s5Guide'); if (g5) g5.checked = true; } st.yawOff = st.pitchOff = st.panX = st.panY = 0; st.zoom = 1; st.floors = 'single'; st.layer = 0; st.macro = sc.macro || 'off'; st.macroFloor = 1;
     P.rooms = !!sc.rooms || !!(mode && mode.fixed.includes('t-rooms')); tick('t-rooms', P.rooms); P.pocket = !!sc.pocket; tick('t-pocket', P.pocket);
     if (sc.preset) applyRoomsPreset(sc.preset);
     sliceSel.rooms.clear(); if (sc.room) { sliceSel.whole = false; sliceSel.rooms.add(sc.room); } else sliceSel.whole = true;
@@ -198,6 +198,7 @@
     if (sc.cam) st.preset = sc.cam;
     if (sc.tech) { st.tech = sc.tech; st.mode = 'single'; }
     if (mode && sc.src !== 'image') { inc.stake = null; inc.objectives = []; setIncMode(null); } // marks belong to the example that placed them: they do not leak into the next example or mode (they would on the same source, onPackChanged does not run); loaded images keep the marks of their manifest
+    if (mode && mode.id === 'stage5') { if (sc.stake) inc.stake = { x: sc.stake.x, y: sc.stake.y }; if (sc.objectives) inc.objectives = sc.objectives.map((o) => Object.assign({}, o)); } // STAGE 5, V4: the example declares the stake and the goal of its chain (map coordinates, like mode 2's), the route of the 2.5D scene runs between them
     if (mode && mode.id !== 'rooms' && !(E.modesTest && E.modesTest.skipDisplayReset)) { O.typeTint = O0.typeTint; O.dioOutline = O0.dioOutline; O.roomBorders = O0.roomBorders; tick('t-typeTint', O.typeTint); tick('t-dioOutline', O.dioOutline); tick('t-roomBorders', O.roomBorders); } // S1b (limitation 22): only the examples of mode 2 set these three Display toggles, so every example of another mode starts from their fresh defaults (it used to inherit the last mode-2 example's tint and outline); MUTATION E.modesTest.skipDisplayReset (tools/ui/test_modes_leak_ui.js)
     if (mode && mode.id === 'rooms') { // an example of mode 2 starts with the rule on (the declared type: the new source has no classification yet), the selector on All, and its own tint / outline / marks
       O.typeTint = !!sc.tint; O.dioOutline = !!sc.outline; O.roomBorders = true; tick('t-typeTint', O.typeTint); tick('t-dioOutline', O.dioOutline); tick('t-roomBorders', true); // the mode's base Display state (room borders are on by default in the code: O.roomBorders = true), so re-clicking an example always gives the same look
@@ -368,12 +369,13 @@
     $('#stage').addEventListener('pointerup', (e) => {
       const moved = drag ? Math.hypot(e.clientX - drag.x, e.clientY - drag.y) : 99, was = drag; drag = null;
       if (st.dragging) { st.dragging = false; if (E.hasFloors(packs[st.pack].pack) && st.floors === 'cut') invalidate(false); } // the cutaway plane follows the yaw: recomputed on release, not on every move
-      if (s5ViewOn()) return; // Cam 9 draws the scene, not the terrain: the terrain pickers (stake, objectives, hero) do not apply (V4)
+      if (s5ViewOn()) { if (was && !was.shift && e.button === 0 && moved < 4) clickS5(e); return; } // Cam 9 draws the scene, not the terrain: the click is resolved on the scene (V4: the id buffer of the painter), not by the terrain pickers
       if (inc.mode && was && !was.shift && e.button === 0 && moved < 4) clickMap(e);
       else if (!inc.mode && stageOn() && was && !was.shift && e.button === 0 && moved < 4) clickHero(e);
       else if (!inc.mode && P.pocket && P.rooms && was && !was.shift && e.button === 0 && moved < 4) clickRoom(e);
     });
     $('#stage').addEventListener('dblclick', () => $('#reset').click());
+    { const ch = $('#s5chain'); if (ch) ch.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button[data-k]'); if (b) s5Go(+b.dataset.k); }); } // V4: the chain strip (delegated: the chips are rebuilt)
     $('#stage').addEventListener('contextmenu', (e) => e.preventDefault());
   }
 
@@ -914,10 +916,43 @@
     const n = E.stage.move(S, heroWin(), dir, view().yaw, st.stage.tilesPerH); if (n) setHero(S.ox + n.x, S.oy + n.y);
   }
   const scene25Cache = new WeakMap(); // STAGE 5 (mode 7), V1: the 2.5D scene of a room is built once per shape (src/s5/scene.js reads the shape and writes nothing into it)
-  function scene25Get(room) { // the 2.5D scene of a room of this shape (built once per shape, room and terH; { error } when it cannot be built)
+  function scene25Get(room) { // the 2.5D scene of a room of this shape (built once per shape, room, terH and route; { error } when it cannot be built)
     if (!S || !room || !E.s5 || !E.s5.scene) return null; let m = scene25Cache.get(S); if (!m) scene25Cache.set(S, m = new Map());
-    const key = room + ':' + P.terH; if (!m.has(key)) { let r; try { r = E.s5.scene.build(S, room, { terH: P.terH }); } catch (err) { r = { error: err.message }; } m.set(key, r); }
+    const rt = s5RouteTiles(), key = room + ':' + P.terH + ':' + (rt ? rt.length + ':' + rt[0] + ':' + rt[rt.length - 1] : '');
+    if (!m.has(key)) { let r; try { r = E.s5.scene.build(S, room, rt ? { terH: P.terH, route: rt } : { terH: P.terH }); } catch (err) { r = { error: err.message }; } m.set(key, r); }
     return m.get(key);
+  }
+  function s5RouteTiles() { // V4: the route of the incursion in the order the scene wants (the stake first, the last objective = the goal), tile indices of the shape; null without stake, objective or route
+    const oi = O.incursion, ob = oi && oi.objectives && oi.objectives.length ? oi.objectives[oi.objectives.length - 1] : null;
+    return ob && ob.route && ob.route.length ? ob.route.slice().reverse() : null;
+  }
+  function s5HeroCell(sc) { // V4: the hero's tile as a cell of the scene (turned 180 deg), or null when it is not on a walkable cell of it
+    if (!st.hero || !S) return null; const x = Math.floor(st.hero.x) - S.ox, y = Math.floor(st.hero.y) - S.oy; if (x < 0 || y < 0 || x >= S.W || y >= S.H) return null;
+    const [cx, cy] = sc.toC(x, y); return cx >= 0 && cy >= 0 && cx < sc.Wc && cy < sc.Hc && sc.walk[cy * sc.Wc + cx] ? [cx, cy] : null;
+  }
+  function s5Go(k) { // V4: the chain strip: the hero goes to room k of the window (the first tile of the route in it, else its centre) and the camera follows again
+    if (!S || st.modeId !== 'stage5' || !(k >= 0 && k < st.stageRooms.length)) return; st.stageIdx = k; const id = st.stageRooms[k], sc = scene25Get(id); let at = null;
+    if (sc && !sc.error && sc.routeStretch && sc.routeStretch.seg.length) { const m = sc.toMap(sc.routeStretch.seg[0][0], sc.routeStretch.seg[0][1]); at = { x: S.ox + m[0] + 0.5, y: S.oy + m[1] + 0.5 }; }
+    if (!at) { const c = E.stage.roomCentre(S, id); if (c) at = { x: S.ox + c.x, y: S.oy + c.y }; }
+    if (!at) return; st.follow = true; st.panX = st.panY = st.yawOff = st.pitchOff = 0; syncStageUI(); setHero(at.x, at.y);
+  }
+  function clickS5(e) { // V4: a click in Cam 9 is resolved on the SCENE: the tile that owns the pixel in the painter's id buffer (the depth pass moves the pixels, so the parallax of the pose is undone first); a mark mode places the mark there, else the hero goes there
+    const g = st.s5geo, f = $('#stage').children[0]; if (!g || !S || !f) return; const r = f.querySelector('canvas').getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    if (px < 0 || py < 0 || px > r.width || py > r.height) return;
+    const qx = g.org[0] + (px - g.x) / g.s, qy = g.org[1] + (py - g.y) / g.s; let bx = qx, by = qy; if (g.shift) for (let k = 0; k < 3; k++) { const d = g.shift(bx, by); bx = qx - d[0]; by = qy - d[1]; }
+    const hit = E.s5.paint.tileAt(g.sc, bx, by); if (!hit) { if (inc.mode) $('#incInfo').innerHTML = 'Nothing under the cursor.'; return; }
+    const m = g.sc.toMap(hit[0], hit[1]), x = m[0], y = m[1]; if (x < 0 || y < 0 || x >= S.W || y >= S.H) return; const tile = y * S.W + x;
+    if (inc.mode) { placeMark(tile); return; }
+    if (g.sc.walk[hit[1] * g.sc.Wc + hit[0]] && E.stage.walkable(S, tile)) setHero(S.ox + x + 0.5, S.oy + y + 0.5);
+  }
+  function s5ChainRefresh() { // V4 (mode 7, every camera): the chain strip, one chip per room of the window with the numbers of its 2.5D scene; the hero's room is lit; a click sends the hero there
+    const el = $('#s5chain'); if (!el) return; const on = !NO_MODES && st.modeId === 'stage5' && !!S && !!E.s5 && !!E.s5.scene && st.stageRooms.length > 0; el.hidden = !on;
+    if (!on) { if (el.dataset.key) { el.innerHTML = ''; el.dataset.key = ''; } return; }
+    const here = s5Room(), at = (m) => { const i = m ? incIdx(m) : -1; return i >= 0 && S.roomMap ? S.roomMap[i] : 0; }, sr = at(inc.stake), gr = inc.objectives.length ? at(inc.objectives[inc.objectives.length - 1]) : 0;
+    const html = st.stageRooms.map((id, k) => { const sc = scene25Get(id), v = sc && !sc.error ? sc.visibility : null, rs = sc && !sc.error ? sc.routeStretch : null;
+      const tag = (id === sr ? '<em>stake</em>' : '') + (id === gr ? '<em>goal</em>' : ''), nums = !sc ? '' : sc.error ? sc.error : `${sc.pillars.length} pillars · ${(100 * v.fullyHidden / Math.max(1, v.tiles)).toFixed(0)} % hidden` + (rs ? ` · route ${rs.tiles}` : '');
+      return `<button data-k="${k}" data-room="${id}"${id === here ? ' class="on"' : ''} title="Send the hero to room ${id}"><b>${k + 1}</b> room ${id}${tag}<span>${nums}</span></button>`; }).join('');
+    if (el.dataset.key !== html) { el.innerHTML = html; el.dataset.key = html; }
   }
   const s5v = () => st.s5v || (st.s5v = { zoom: 1, panX: 0, panY: 0 }); // the view of Cam 9 (zoom and pan on screen, reset by a camera click and by a new example)
   const s5ViewOn = () => !NO_MODES && st.modeId === 'stage5' && st.preset === 's5' && !!S && !!E.s5 && !!E.s5.paint; // Cam 9 in mode 7: the panel shows the 2.5D scene (V2), not the terrain
@@ -974,6 +1009,8 @@
       const di = ld.querySelector('input'); di.checked = st.s5d.on; di.addEventListener('change', () => { st.s5d.on = di.checked; if (!di.checked && st.s5ctl) st.s5ctl.cancel(); invalidate(false); }); sl.appendChild(ld); // V3: a redraw only; Off = the flat scene of V2, pixel for pixel
       const lh = document.createElement('label'); lh.className = 'sl'; lh.innerHTML = '<span>Halo (backlight of the void holes)</span><output id="o-s5Light"></output><input type="range" id="s-s5Light" min="0" max="1" step="0.05">'; if (NO_MODES) lh.hidden = true;
       const hi = lh.querySelector('input'), ho = lh.querySelector('output'); hi.value = st.s5d.light; ho.textContent = st.s5d.light; hi.addEventListener('input', () => { ho.textContent = hi.value; }); hi.addEventListener('change', () => { st.s5d.light = +hi.value; ho.textContent = st.s5d.light; invalidate(false); }); sl.appendChild(lh); } // D7: the halo is a slider (0.4 = the mock)
+    { const lg = document.createElement('label'); lg.className = 'tg'; lg.innerHTML = '<input type="checkbox" id="t-s5Guide"><span>Guide (Cam 9: the route of the incursion, entry and exit of the room, the hero)</span>'; if (NO_MODES) lg.hidden = true;
+      const gi = lg.querySelector('input'); gi.checked = st.s5g.on; gi.addEventListener('change', () => { st.s5g.on = gi.checked; invalidate(false); }); sl.appendChild(lg); } // V4: a redraw only; Off = the scene of V2 / V3 without the route, the marks or the flat hero
     const lf = document.createElement('label'); lf.className = 'tg'; lf.innerHTML = '<input type="checkbox" id="t-stageFollow"><span>Follow the hero (Cam 6)</span>'; if (NO_MODES) lf.hidden = true;
     const fi = lf.querySelector('input'); fi.checked = st.follow; fi.addEventListener('change', () => { st.follow = fi.checked; if (st.follow) st.panX = st.panY = st.yawOff = st.pitchOff = 0; invalidate(false); }); sl.appendChild(lf);
     for (const [id, label, d] of [['stagePrev', '‹ Previous room', -1], ['stageNext', 'Next room ›', 1]]) {
@@ -1076,14 +1113,15 @@
       if (pend) pend.remove();
       if (volView) { const r = E.volume.render(cv, raw, mvk, v, O); st.volStats = r.stats; f.querySelector('figcaption').innerHTML = `<b>Macroform · ${MACRO_NAMES[st.macro] || st.macro}${st.macro === 'cut' ? ' ' + st.macroFloor : ''}</b><span>${r.faces} faces (${r.stats.top} tops, ${r.stats.side} sides, ${r.stats.cutFaces} section) · ${r.ms.toFixed(0)} ms</span>`; return; }
       if (s5View) { const rm = s5Room(), sc = scene25Get(rm), cap = f.querySelector('figcaption');
-        if (!sc || sc.error) { E.s5.paint.empty(cv); cap.innerHTML = `<b>Stage 5 · 2.5D scene</b><span>${sc ? sc.error : 'no room under the hero'}</span>`; return; }
+        if (!sc || sc.error) { st.s5geo = null; E.s5.paint.empty(cv); cap.innerHTML = `<b>Stage 5 · 2.5D scene</b><span>${sc ? sc.error : 'no room under the hero'}</span>`; return; }
+        const hc = st.s5g.on ? s5HeroCell(sc) : null, rt = st.s5g.on ? s5RouteTiles() : null, rs = sc.routeStretch, here = (t) => !!rt && S.roomMap[t] === rm, guide = (r, fr) => { st.s5geo = { sc, x: r.x, y: r.y, s: r.scale, org: r.org, shift: fr ? fr.shift : null }; if (st.s5g.on) E.s5.paint.overlay(cv, sc, st.s5geo, { route: !!rs, entry: rt && here(rt[0]) ? 'stake' : 'in', exit: rt && here(rt[rt.length - 1]) ? 'goal' : 'out', hero: fr ? null : hc }); }; // V4: the guide over the scene (route, entry and exit, the hero in the flat frame); the click resolves on the same geometry
         if (s5DepthOn()) { // V3: the pass for the pose the pointer is on; until it is ready the flat scene stays on the panel (the pass runs in time slices, the page does not block)
-          const [tx, ty] = st.s5d.pose, fr = s5ctl().request(sc, E.s5.paint.flatOf(sc), tx, ty, st.s5d.light), sts = s5ctl().status();
-          if (fr) { const r = E.s5.paint.renderFrame(cv, sc, fr, s5v(), O); st.s5Stats = { room: rm, w: r.w, h: r.h, scale: r.scale, painted: r.painted, cached: true, depth: true, pose: [tx, ty], ms: fr.ms, frames: sts.frames, busy: sts.busy };
+          const [tx, ty] = st.s5d.pose, fr = s5ctl().request(sc, E.s5.paint.flatOf(sc), tx, ty, st.s5d.light, hc), sts = s5ctl().status();
+          if (fr) { const r = E.s5.paint.renderFrame(cv, sc, fr, s5v(), O); guide(r, fr); st.s5Stats = { room: rm, w: r.w, h: r.h, scale: r.scale, painted: r.painted, cached: true, depth: true, pose: [tx, ty], ms: fr.ms, frames: sts.frames, busy: sts.busy };
             cap.innerHTML = `<b>Stage 5 · 2.5D scene + depth pass · room ${rm}</b><span>pose (${tx}, ${ty}) · ${r.w} x ${r.h} px · x${+r.scale.toFixed(2)} · pass ${fr.ms.toFixed(0)} ms${sts.busy ? ' · preparing the other poses (' + sts.ready + ' of 6)' : ''}</span>`; return; }
-          const r = E.s5.paint.render(cv, sc, s5v(), O); st.s5Stats = { room: rm, w: r.w, h: r.h, scale: r.scale, painted: r.painted, cached: r.cached, depth: false, pose: [tx, ty], busy: true };
+          const r = E.s5.paint.render(cv, sc, s5v(), O); guide(r, null); st.s5Stats = { room: rm, w: r.w, h: r.h, scale: r.scale, painted: r.painted, cached: r.cached, depth: false, pose: [tx, ty], busy: true };
           cap.innerHTML = `<b>Stage 5 · 2.5D scene · room ${rm}</b><span>depth pass: computing pose (${tx}, ${ty})…</span>`; return; }
-        const r = E.s5.paint.render(cv, sc, s5v(), O); st.s5Stats = { room: rm, w: r.w, h: r.h, scale: r.scale, painted: r.painted, cached: r.cached };
+        const r = E.s5.paint.render(cv, sc, s5v(), O); guide(r, null); st.s5Stats = { room: rm, w: r.w, h: r.h, scale: r.scale, painted: r.painted, cached: r.cached };
         cap.innerHTML = `<b>Stage 5 · 2.5D scene · room ${rm}</b><span>${r.w} x ${r.h} px · x${+r.scale.toFixed(2)} · ${r.painted} painted px · ${r.cached ? 'cached' : r.ms.toFixed(0) + ' ms'}</span>`; return; }
       const r = FLS ? E.renderLayers(cv, FLS.list, P, t, v, O) : E.render(cv, S, P, t, v, O);
       f.querySelector('figcaption').innerHTML = `<b>${(TECH.find((x) => x[0] === t) || [t, 'Hybrid edge'])[1]}</b><span>${r.polys} polys · ${r.walls} walls · ${r.verts} verts · ${r.ms.toFixed(0)} ms</span>`;
@@ -1262,6 +1300,7 @@
     const si = S.sliceInfo, sinfo = si ? `slice ${si.tiles} tiles · window ${si.window.w}×${si.window.h} at (${si.window.x0}, ${si.window.y0}) of ${S.mapW}×${S.mapH}` : 'whole map';
     $('#sliceInfo').textContent = sinfo;
     $('#info').innerHTML = (NO_MODES ? '' : dioHostLine()) + stageText() + `<b>${S.name}</b> · ${S.mapW}×${S.mapH}${zn} · ${S.levelCount.terraces} terraces, ${S.levelCount.levels} levels in the ${si ? 'slice' : 'map'} · ${stairText}${borderText} · ${rs.length} regions in the ${si ? 'slice' : 'map'} (${Math.max(0, rs.length - 1)} not connected to the largest), largest ${(big / tot * 100).toFixed(0)}%` + roomsText() + typesText() + ascText() + pocketText() + contractText() + dressText() + curvesText() + wallText() + floorsText() + macroText();
+    s5ChainRefresh(); // V4: the chain strip of mode 7
     syncWindowList(); // M2c: the window list follows the state (rebuilt only when its key changes)
     E.controls.refresh(document, controlsCtx()); // requirements of every control, from the live state
     modeRefresh(); // the modes layer: what the current mode shows (after the requirements, so the greyed tooltips are already set)
@@ -1331,7 +1370,7 @@
     build(); E.controls.layout(document); E.controls.badges(document);
     if (!NO_MODES) buildModeUi(); else $('#modeBox').remove(); // without modes the panel is exactly the old one (the mode box is not even in the DOM)
     invalidate(true);
-    window.__evo = { stageSetWindow, stageSetRooms, stageOn, slStats: () => ({ pending: !!st.slPending || !!raf || !!(st.pickJob && st.pickJob.live), pick: !!(st.pickJob && st.pickJob.live), started: st.slStarted || 0, done: st.slDone || 0, last: st.slLastStats || null }), redraw: () => invalidate(false), fmtRoomSeq, routeRoomIds, enterMode, setMode: (id) => enterMode(id), controlsCtx, scenario: (id) => applyScenario(SCENARIOS.find((x) => x.id === id)), viewerBlock, applyViewerBlock, dioVis, clickRoom, timing: () => st.timing, roomsTiming: () => st.rooms, inc, setIncMode, clickMap, placeMark, P, O, st, packs, sliceSel, S: () => S, sliceSpec, view, draw: () => invalidate(true), set: (o) => Object.assign(st, o) };
+    window.__evo = { s5Go, s5Geo: () => st.s5geo, s5RouteTiles, scene25Get, s5Room, stageSetWindow, stageSetRooms, stageOn, slStats: () => ({ pending: !!st.slPending || !!raf || !!(st.pickJob && st.pickJob.live), pick: !!(st.pickJob && st.pickJob.live), started: st.slStarted || 0, done: st.slDone || 0, last: st.slLastStats || null }), redraw: () => invalidate(false), fmtRoomSeq, routeRoomIds, enterMode, setMode: (id) => enterMode(id), controlsCtx, scenario: (id) => applyScenario(SCENARIOS.find((x) => x.id === id)), viewerBlock, applyViewerBlock, dioVis, clickRoom, timing: () => st.timing, roomsTiming: () => st.rooms, inc, setIncMode, clickMap, placeMark, P, O, st, packs, sliceSel, S: () => S, sliceSpec, view, draw: () => invalidate(true), set: (o) => Object.assign(st, o) };
   }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
 })(window.EVO = window.EVO || {});
