@@ -1,0 +1,54 @@
+/* STAGE 5 (mode 7), V3 "DEPTH PASS" scheduler: what the page needs around src/s5/depth.js, and nothing else.
+   One controller per page. It owns, per scene, the prepared room (E.s5.depth.prepare) and the finished frames of the poses already seen, and it runs the pass as a TIME-SLICED job: E.s5.depth.fxGen is a generator, a slice
+   drives it for about SLICE_MS and gives the thread back, so the page never blocks (the frame of the biggest room costs 1.1-1.6 s in Node, README 1.4). It is the same pass as the monolithic E.s5.depth.fx (same bytes).
+     const c = E.s5.depthview.create({ onFrame })           // onFrame() = a frame finished: redraw
+     c.request(sc, flat, tx, ty, light)  -> { w, h, rgba, ... } when that pose is ready, else null (a job runs; the pose of the request is served first, the other poses of the grid are prefetched when the page is idle)
+     c.status()  -> { busy, key, ms, lastMs, frames }       c.cancel()      c.dispose()
+   The pose is one of the GRID = x in {-1, 0, 1} by y in {-1, 0} (the poses of the mock: left, base, right and up, plus the two up diagonals; 6 frames = 20 MB for the biggest room); `poseOf(nx, ny)` maps a pointer in [-1, 1]^2.
+   The scene and the flat paint are read, never written. Nothing here touches the DAC chain. */
+(function (E) {
+  'use strict';
+  const NS = E.s5 = E.s5 || {};
+  const DV = NS.depthview = {};
+  const HYP = DV.HYP = {
+    SLICE_MS: 16,                          // one slice of the generator: one display frame (the browser spaces the timers by 4 ms after a few, so a slice of 10 ms would spend a third of the time waiting)
+    KW: { core: 0.55, bl: [8, 24], ao: 0.8, ao_s: 10, fog: 0.5, edges: true, fast: true },   // a1_run.py + the fast blurs of the page (README 1.4); `light` is the slider (D7)
+    LIGHT: 0.4,                            // the backlight of the mock, the default of the slider
+    FRAMES_MAX: 6                          // finished frames kept per scene = the grid
+  };
+  const GRID = DV.GRID = [[0, 0], [-1, 0], [1, 0], [0, -1], [-1, -1], [1, -1]];            // base first: it is what the page shows before the pointer moves
+  const poseKey = (tx, ty) => tx + ',' + ty;
+  /* the pointer (nx, ny in [-1, 1], 0 = centre of the panel, y down) -> the nearest pose of the grid: left / middle / right thirds, and the top third = up */
+  DV.poseOf = function (nx, ny) { const tx = nx < -1 / 3 ? -1 : nx > 1 / 3 ? 1 : 0, ty = ny < -1 / 3 ? -1 : 0; return [tx, ty]; };
+
+  DV.create = function (o) {
+    o = o || {}; const onFrame = o.onFrame || (() => {}), sceneState = new WeakMap(); let job = null, timer = 0, want = null, disposed = false;
+    const stateOf = (sc, flat) => { let s = sceneState.get(sc); if (!s) { const D = NS.depth, inp = D.input(sc, flat); s = { sc, rm: D.prepare(inp), frames: new Map(), lastKey: '' }; sceneState.set(sc, s); } return s; };
+    const fkey = (tx, ty, light) => poseKey(tx, ty) + '|' + light;
+    const kwOf = (light) => Object.assign({}, HYP.KW, { light });
+    const pickNext = () => { if (!want) return null; const s = want.state;
+      if (!s.frames.has(fkey(want.tx, want.ty, want.light))) return { tx: want.tx, ty: want.ty };                  // the pose the pointer is on
+      for (const [tx, ty] of GRID) if (!s.frames.has(fkey(tx, ty, want.light))) return { tx, ty };                  // then the rest of the grid, while the page is idle
+      return null; };
+    const step = () => { timer = 0; if (disposed) return;
+      if (!job) { const nx = pickNext(); if (!nx) return; const s = want.state, light = want.light; job = { s, light, tx: nx.tx, ty: nx.ty, t0: performance.now(), busyMs: 0, gen: NS.depth.fxGen(s.rm, nx.tx, nx.ty, kwOf(light)) }; }
+      const t0 = performance.now(); let r; do { r = job.gen.next(); } while (!r.done && performance.now() - t0 < HYP.SLICE_MS); job.busyMs += performance.now() - t0;
+      if (r.done) { const j = job; job = null; const fr = r.value, key = fkey(j.tx, j.ty, j.light);
+        j.s.frames.set(key, fr); fr.ms = j.busyMs; if (j.s.frames.size > HYP.FRAMES_MAX * 2) j.s.frames.delete(j.s.frames.keys().next().value);       // (two lights of the grid at most)
+        j.s.last = { key, ms: j.busyMs };
+        if (want && want.state === j.s && j.light === want.light && j.tx === want.tx && j.ty === want.ty) onFrame(); }
+      else if (want && (want.state !== job.s || want.light !== job.light)) job = null;                                   // the scene or the light changed: the pass in flight is for a state that is gone
+      timer = setTimeout(step, 0); };
+    const kick = () => { if (!timer && !disposed) timer = setTimeout(step, 0); };
+    return {
+      request(sc, flat, tx, ty, light) {
+        const s = stateOf(sc, flat); light = light === undefined ? HYP.LIGHT : light;
+        want = { state: s, tx, ty, light };
+        if (job && (job.s !== s || job.light !== light || (!(job.tx === tx && job.ty === ty) && !s.frames.has(fkey(tx, ty, light))))) job = null;   // a pass for a state that is gone, or a prefetch while the pose the pointer is on is not ready: the pointer first
+        const fr = s.frames.get(fkey(tx, ty, light)); kick(); return fr || null; },
+      status() { const s = want && want.state; return { busy: !!job || (!!want && !!pickNext()), key: job ? poseKey(job.tx, job.ty) : null, lastMs: s && s.last ? s.last.ms : 0, frames: s ? s.frames.size : 0, ready: s ? GRID.filter(([tx, ty]) => s.frames.has(fkey(tx, ty, want.light))).length : 0, warps: s ? s.rm._cache.size : 0 }; },
+      cancel() { job = null; want = null; if (timer) { clearTimeout(timer); timer = 0; } },
+      dispose() { disposed = true; this.cancel(); }
+    };
+  };
+})(window.EVO);
