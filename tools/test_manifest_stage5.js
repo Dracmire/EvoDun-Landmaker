@@ -54,5 +54,9 @@ for (const [k, list] of [['railW', [1, 6, 2.5, '3', null, true, NaN, []]], ['tre
 for (const g of [{ stairLen: 0.25 }, { stairLen: 1 }, { stairLen: 0.75 }, { stairLen: 0.6 }, { stairLen: 1, rails: false, railW: 4 }])
   ok(`stage5 ${JSON.stringify(g)}: stairLen is optional and survives a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
 for (const bad of [0.24, 0, -1, 1.01, 2, '0.5', null, true, [], NaN]) { const m = err({ stage5: { stairLen: bad } }); ok(`stage5 stairLen = ${JSON.stringify(bad)} is rejected naming stage5.stairLen`, /viewer\.stage5\.stairLen/.test(m), m); }
+// V8 COMMON PLANE (boolean, written only when off)
+for (const g of [{ union: false }, { union: true }, { union: false, depth: true }, { union: false, relief: false, stairLen: 1 }])
+  ok(`stage5 ${JSON.stringify(g)}: union is optional and survives a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
+for (const bad of ['yes', 1, 0, null, []]) { const m = err({ stage5: { union: bad } }); ok(`stage5 union = ${JSON.stringify(bad)} is rejected naming stage5.union`, /viewer\.stage5\.union/.test(m), m); }
 for (const bad of [3, 'on', true, [], null]) { const m = err({ stage5: bad }); ok(`stage5 = ${JSON.stringify(bad)} is rejected (it must be an object)`, /viewer\.stage5/.test(m), m); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
