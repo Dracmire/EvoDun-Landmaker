@@ -26,8 +26,10 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   const vis = (id) => ev((id) => { const e = document.querySelector(id); return e ? { shown: !!e.offsetParent, disabled: !!e.disabled } : null; }, id);
   for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); await idle(); const v = await vis('#t-s5Depth'), h = await vis('#s-s5Light'); ok(`mode "${m}" does not offer the depth pass switch or the halo slider`, (!v || !v.shown) && (!h || !h.shown), { v, h }); }
   await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await goRoom(17);
+  await ev(() => { const i = document.querySelector('#t-s5Relief'); i.checked = false; i.dispatchEvent(new Event('change', { bubbles: true })); }); await idle(); // V6 (announced in the PR): this test measures the scene of the MOCK (golden colours / the V3-V4 behaviour of the flat fallback and the grid of six poses), so Relief is switched off; the relief itself is tools/ui/test_stage5_relief_ui.js
   let v = await vis('#t-s5Depth'), h = await vis('#s-s5Light');
-  ok('mode 7 at Cam 9 offers the switch (off) and the halo slider, both enabled', v && v.shown && !v.disabled && h && h.shown && !h.disabled && (await sts()).d.on === false, { v, h });
+  /* EXPECTATION CHANGED ON PURPOSE (V6, announced in the PR): V3 asserted that the halo slider is ENABLED with the pass off. With the pass off the halo changes nothing, so it now requires the pass ("Requires: turn on the Depth pass": `s5DepthOn`): shown but disabled until the switch is on (checked below). */
+ok('mode 7 at Cam 9 offers the switch (off, enabled) and shows the halo slider disabled until the depth pass is on', v && v.shown && !v.disabled && h && h.shown && h.disabled && (await sts()).d.on === false, { v, h });
   ok('the default state of the pass is OFF and the halo is 0.4 (the mock)', (await sts()).d.on === false && (await sts()).d.light === 0.4);
 
   // (2) OFF = V2
@@ -35,7 +37,12 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   ok('off: the caption is the V2 caption (room 17, painted px, no depth words)', /2\.5D scene · room 17/.test(cap0) && !/depth/i.test(cap0), cap0.slice(0, 120));
 
   // (3) ON
-  await setDepth(true); const capBusy = await cap(); const flatWhile = await hashCanvas();
+  // V6 (announced in the PR): `idle()` now waits for the depth pass too (slStats().pending counts the scheduler, so the main control s5Depth changes the canvas by the time a harness looks), so the moment "flat while computing" is observed
+  // WITHOUT waiting: the switch is dispatched and the caption is polled until it says computing (the pass takes 0.5-1.6 s)
+  await page.evaluate(() => { const i = document.querySelector('#t-s5Depth'); i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true })); });
+  { const t0 = Date.now(); while (!/computing pose/.test(await cap()) && Date.now() - t0 < 5000) await page.waitForTimeout(10); }
+  const capBusy = await cap(), flatWhile = await hashCanvas(); await idle();
+  { const h2 = await vis('#s-s5Light'); ok('on: the halo slider is enabled', h2 && h2.shown && !h2.disabled, h2); }
   ok('on: the flat scene stays on the panel while the pose is computed (same pixels, caption says computing)', flatWhile === flat0 && /computing pose \(0, 0\)/.test(capBusy), { capBusy: capBusy.slice(0, 120), same: flatWhile === flat0 });
   const t17 = await waitFrame([0, 0]); const base17 = await hashCanvas(), capOn = await cap();
   ok(`room 17: the frame of the base pose arrives (${t17} ms in this browser), caption "depth pass", the canvas is no longer the flat one`, t17 > 0 && base17 !== flat0 && /depth pass/.test(capOn) && /pose \(0, 0\)/.test(capOn), { t17, capOn: capOn.slice(0, 160) });

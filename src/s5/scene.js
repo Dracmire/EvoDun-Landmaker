@@ -27,6 +27,9 @@
     DOOR_TILES: 2,                                    // doorway: tiles of backlit opening outside every gate
     RAIL_LOOK_ROWS: 4                                 // a wall tile has "floor behind it" when walkable ground lies in the 4 rows above in its column
   };
+  /* V6 RELIEF (README 1.7), PROV: ZH = the gain on the HEIGHT term of the depth Z (the pass sees heights ZH times taller; the screen position and the walkable heights do not change). The camera sits Z_NEAR = 84 cells away, so two terraces 5.5 cells
+     apart differ by about 5 % in 1 / Z and their floors shift 2-5 px at the extreme pose against 24 for a wall: they do not read as different heights. The gain widens that gap; 1 = the mock. */
+  SC.RELIEF = { ZH: 3.0 };
   const NB = [[1, 0], [-1, 0], [0, 1], [0, -1]];
   const pyRound = (x) => { const f = Math.floor(x), d = x - f; return d < 0.5 ? f : d > 0.5 ? f + 1 : (f % 2 === 0 ? f : f + 1); }; // half to even, like Python / numpy (the mock)
   const connW = (D) => 2 + pyRound(D / 2);             // w(D): calibration of [R] (hypothesis)
@@ -38,6 +41,7 @@
     const ps = opts.ps == null ? HYP.PS : opts.ps, terH = opts.terH;
     if (!(terH > 0)) throw new Error('E.s5.scene.build: opts.terH (P.terH of the shape) is required');
     const doExpand = opts.expand !== false, doWalls = opts.walls !== false, doPillars = doWalls && opts.pillars !== false;
+    const relief = opts.relief === true;           // V6: the relief option (README 1.7); absent / false = the mock byte for byte
     const W = S.W, H = S.H, levelH = S.levelH, NL = levelH.length;
     const CELL = HYP.CELL, SIN = Math.sin(HYP.PITCH * Math.PI / 180);
     const DYT = CELL * SIN * ps, CT = CELL * ps;
@@ -98,7 +102,11 @@
     // ---------------------------------------------------------------- heights: the native ones, and the connector as a ramp from the landing to the first tile beyond the low end
     const hNative = Float64Array.from(hfl), hExp = Float64Array.from(hfl);
     for (const e of exp) { if (!e.fits) continue; const [r0, r1] = e.rows, n = r1 - r0 + 1, fp = new Set(e.footprint.map(([x, y]) => y * Wc + x));
-      for (let x = e.cols[0]; x <= e.cols[1]; x++) { const A = hfl[r0 * Wc + x], yb = r1 + 1, B = (yb < Hc && walkX[yb * Wc + x] && !fp.has(yb * Wc + x)) ? hfl[yb * Wc + x] : e.lowb * KSC; for (let y = r0; y <= r1; y++) hExp[y * Wc + x] = A + (B - A) * (y - r0) / n; } }
+      const cs = []; for (let x = e.cols[0]; x <= e.cols[1]; x++) { const yb = r1 + 1; cs.push({ x, A: hfl[r0 * Wc + x], B: (yb < Hc && walkX[yb * Wc + x] && !fp.has(yb * Wc + x)) ? hfl[yb * Wc + x] : e.lowb * KSC }); }
+      // V6 RELIEF (opts.relief, off = the mock): ONE stair. The mock takes the landing of each column from its own native tile, so a column whose tile sits on a lower sub-level starts lower and its risers do not line up with the others
+      // (room 17: 8.37 against 11.62). Here the columns that DROP (their end is lower than the highest landing) share that landing and the lowest end, so they are one linear profile; a column that does not drop stays as the mock has it.
+      if (relief) { const aS = Math.max(...cs.map((c) => c.A)), dr = cs.filter((c) => c.B < aS - 1e-9); if (dr.length) { const bS = Math.min(...dr.map((c) => c.B)); for (const c of dr) { c.A = aS; c.B = bS; } } }
+      for (const c of cs) for (let y = r0; y <= r1; y++) hExp[y * Wc + c.x] = c.A + (c.B - c.A) * (y - r0) / n; }
     const h = doExpand ? hExp : hNative;
     // ---------------------------------------------------------------- the surface: floors, connector, walls + rails, doorways, pillars
     const HT = new Float64Array(N).fill(NaN), BASE = new Float64Array(N).fill(NaN), CL = new Uint8Array(N);
@@ -170,6 +178,6 @@
         pauta = { entry: st, exit: gl, entryMap: toMap(st[0], st[1]), exitMap: toMap(gl[0], gl[1]), reachable: !!r25.seen[gi], routeTiles: route ? route.length : null, route, reach25: r25.count, reachNative: rN.count, dacRegion: dacN,
           sameSetRegion: only25 === 0 && onlyDac === 0, sameSetNative: sameN, only25, onlyDac, unreached }; } }
     return { room: rid, ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, wallTiles,
-      paint: { tid, face, area, OFF, Hp, Wp }, visibility, routeStretch, pauta, hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT } };
+      paint: { tid, face, area, OFF, Hp, Wp }, visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT } };
   };
 })(window.EVO);

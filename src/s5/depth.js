@@ -35,17 +35,18 @@
     const { Wp, Hp, OFF } = fl, { Wc, HT, hExp } = sc, ps = sc.ps, CELL = E.scene.HYP.CELL, { DYT, CT } = sc.hyp, n = Wp * Hp, face = fl.face, cls = fl.cls, tid = fl.tid;
     // Z continuous across a top face (gen25d_a1.py: zrow), the fronts as the flat paint has them
     const Z = new Float32Array(fl.Z);
-    for (let p = 0; p < n; p++) if (face[p] === 1) { const h = HT[tid[p]], r = (p / Wp) | 0; Z[p] = -(((r - OFF + CELL * h) / DYT) * ps) * COS71 - h * SIN71; }
+    const zg = sc.zGain || 1, slp = fl.sloped;   // V6 relief: the pixels of a stair slope keep the Z of the paint (already continuous) and get the normal of the slope below
+    for (let p = 0; p < n; p++) if (face[p] === 1 && !(slp && slp[p])) { const h = HT[tid[p]], r = (p / Wp) | 0; Z[p] = -(((r - OFF + CELL * h) / DYT) * ps) * COS71 - h * SIN71 * zg; }
     let zmin = Infinity; for (let p = 0; p < n; p++) if (face[p] && Z[p] < zmin) zmin = Z[p];
     const prof = new Float32Array(n).fill(NaN), ids = new Uint8Array(n), nrm = new Float32Array(n * 3), rgb = new Float32Array(n * 3);
     for (let p = 0; p < n; p++) {
-      if (face[p]) { prof[p] = Z[p] - zmin + HYP.Z_NEAR; ids[p] = ID_OF_CLASS[cls[p]]; if (face[p] === 1) nrm[p * 3 + 2] = 1; else nrm[p * 3 + 1] = -1;
+      if (face[p]) { prof[p] = Z[p] - zmin + HYP.Z_NEAR; ids[p] = ID_OF_CLASS[cls[p]]; if (slp && slp[p]) { const g = fl.g[p], q = Math.hypot(g, 1); nrm[p * 3 + 1] = -g / q; nrm[p * 3 + 2] = 1 / q; } else if (face[p] === 1) nrm[p * 3 + 2] = 1; else nrm[p * 3 + 1] = -1;
         rgb[p * 3] = Math.floor(fl.rgb[p * 3]); rgb[p * 3 + 1] = Math.floor(fl.rgb[p * 3 + 1]); rgb[p * 3 + 2] = Math.floor(fl.rgb[p * 3 + 2]); }
       else { rgb[p * 3] = HYP.BG[0]; rgb[p * 3 + 1] = HYP.BG[1]; rgb[p * 3 + 2] = HYP.BG[2]; }
     }
     // the hero billboard: feet at the centre of the route tile where it is most visible (ties: the first tile of the route)
     const toPx = (x, y, h) => [x * CT + CT / 2, DYT * (y + 0.5) - CELL * h + OFF];
-    const place = (tx, ty, draw) => { const h = hExp[ty * Wc + tx], hf = toPx(tx, ty, h), zf = -(ty + 0.5) * ps * COS71 - h * SIN71 - zmin + HYP.Z_NEAR;
+    const place = (tx, ty, draw) => { const h = hExp[ty * Wc + tx], hf = toPx(tx, ty, h), zf = -(ty + 0.5) * ps * COS71 - h * SIN71 * zg - zmin + HYP.Z_NEAR;
       const x0 = rhe(hf[0] - HYP.HERO_W / 2), x1 = rhe(hf[0] + HYP.HERO_W / 2), y0 = rhe(hf[1] - HYP.HERO_H), y1 = rhe(hf[1]); let cnt = 0;
       for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (y >= 0 && y < Hp && x >= 0 && x < Wp) { const p = y * Wp + x;
         if (Number.isNaN(prof[p]) || zf < prof[p]) { cnt++; if (draw) { const edge = y === y0 || y === y1 - 1 || x === x0 || x === x1 - 1, c = edge ? HYP.HERO_EDGE : (y >= y0 + HYP.HERO_HEAD_ROWS ? HYP.HERO_BODY : HYP.HERO_HEAD);

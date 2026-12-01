@@ -45,6 +45,7 @@ const BG = [26, 22, 38];
   ok('mode 1 (Terrain) does not show Cam 9 and keeps Cam 3', b && !b.shown && s0.preset === 'oblique', { b, preset: s0.preset });
   // (2) the scene of each room of the chain
   await ev(() => window.__evo.setMode('stage5')); await idle(); await idle();
+  await ev(() => { const i = document.querySelector('#t-s5Relief'); i.checked = false; i.dispatchEvent(new Event('change', { bubbles: true })); }); await idle(); // V6 (announced in the PR): this test measures the scene of the MOCK (golden colours / the V3-V4 behaviour of the flat fallback and the grid of six poses), so Relief is switched off; the relief itself is tools/ui/test_stage5_relief_ui.js
   // V4 (announced in the PR): the guide (route, entry / exit marks, hero) is drawn OVER the scene and covers some golden sample points; this test measures the V2 painter, so the guide is off here (test_stage5_chain_ui.js tests it)
   await page.evaluate(() => { const i = document.querySelector('#t-s5Guide'); if (i) { i.checked = false; i.dispatchEvent(new Event('change', { bubbles: true })); } }); await idle();
   for (const id of [27, 20, 17, 6, 5]) {
