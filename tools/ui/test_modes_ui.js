@@ -167,10 +167,32 @@ const PNG = path.join(__dirname, '../../data/samples/skeleton_heightmap_256.png'
       if (pre) { await ev((p) => { const b = document.querySelector(`#presets button[data-id="${p}"]`); if (b) b.click(); }, pre); await a.idle(); await page.waitForTimeout(150); }
       return c0 !== c1;
     };
+    /* NAMED EXEMPTION (V12, mode 7 ONLY, announced in the PR; the user's OK of 2026-12-02 02:31, "no toques los controles generales, solo los de este stage"): the five STAIR controls of Stage 5 (`s5Treads`, `s5TreadsN`, `s5Rails`, `s5RailW`, `s5StairLen`) act on the connectors of the hero's room. The default hero's room, 27, has 0 connectors (measured equal on the V8 commit and again on V11), so at the default example they change neither the canvas nor the info line and the picture rule cannot see them. What is checked here instead: with the hero in room 17 (chain chip 3: its scene has stairs that fit) the control changes the canvas; the control and the hero are then put back and the canvas is the one from before. Mode 3, every other control and every other mode are NOT exempt (mode 3's three known FAIL lines stay as they are). */
+    const STAIR5 = ['s5Treads', 's5TreadsN', 's5Rails', 's5RailW', 's5StairLen'];
+    const stairExempt = (id) => async () => {
+      const saved = await ev(() => ({ hero: { x: window.__evo.st.hero.x, y: window.__evo.st.hero.y }, idx: window.__evo.st.stageIdx }));
+      const c00 = await csigE();
+      await page.click('#s5chain button[data-k="2"]'); await a.idle(); await page.waitForTimeout(300);
+      const nfit = await ev(() => { const e = window.__evo, sc = e.scene25Get(e.s5Room()); return sc && sc.connectors ? sc.connectors.filter((q) => q.fits).length : -1; });
+      const c0 = await csigE();
+      const act = await ev((id) => {
+        const en = window.EVO.controls.TABLE.find((x) => x.id === id), el = document.querySelector(en.dom), fire = (n, t) => n.dispatchEvent(new Event(t, { bubbles: true }));
+        if (el.type === 'range') { const mn = +el.min, mx = +el.max, v = +el.value; el.value = String(v - mn < mx - v ? mx : mn); fire(el, 'input'); fire(el, 'change'); return { kind: 'range', old: v }; }
+        el.click(); return { kind: 'check' };
+      }, id);
+      await a.idle(); await page.waitForTimeout(400); const c1 = await csigE();
+      await ev((x) => { const en = window.EVO.controls.TABLE.find((q) => q.id === x.id), el = document.querySelector(en.dom), fire = (n, t) => n.dispatchEvent(new Event(t, { bubbles: true })); if (x.act.kind === 'range') { el.value = String(x.act.old); fire(el, 'input'); fire(el, 'change'); } else el.click(); }, { id, act });
+      await a.idle(); await page.waitForTimeout(300);
+      await ev((s) => { const e = window.__evo; e.st.hero.x = s.hero.x; e.st.hero.y = s.hero.y; e.st.stageIdx = s.idx; e.redraw(); }, saved);
+      await a.idle(); await page.waitForTimeout(400); const c2 = await csigE();
+      return nfit > 0 && c0 !== c1 && c2 === c00;
+    };
+    for (const sid of STAIR5) EXEMPT[sid] = stairExempt(sid);
     const EXEMPT_WHY = { vScale: 'mode 7 opens at Cam 9 (orthographic), where the perspective height scale does nothing; at Cam 6 moving it changes the canvas', stageUnits: "switching it changes the plan's terrain controls (terH enters / leaves)", exag: 'with Planes by room on, moving it 1.00 -> 1.50 changes the canvas (nothing above the ground to exaggerate at the default example)' };
+    for (const sid of STAIR5) EXEMPT_WHY[sid] = "the default hero's room (27) has 0 connectors; with the hero in room 17 it changes the canvas, and control and hero go back to the same picture";
     const exempt = [];
     for (const id of m.main) {
-      if (STAGE_IDS.includes(m.id) && EXEMPT[id] && (id !== 'vScale' || m.id === 'stage5') && !startDisabled[id]) { ok(`${tag}: ${id} is exempt from the picture rule: ${EXEMPT_WHY[id]}`, await EXEMPT[id]()); exempt.push(id); continue; }
+      if (STAGE_IDS.includes(m.id) && EXEMPT[id] && (id !== 'vScale' || m.id === 'stage5') && (!STAIR5.includes(id) || m.id === 'stage5') && !startDisabled[id]) { ok(`${tag}: ${id} is exempt from the picture rule: ${EXEMPT_WHY[id]}`, await EXEMPT[id]()); exempt.push(id); continue; }
       if (STAGE_IDS.includes(m.id) && id === 'stageWindow' && !startDisabled[id] && !(await ev(() => document.querySelectorAll('#stageWindow .wrow').length > 1))) { ok(`${tag}: stageWindow (M2c) has no list at the default example: exempt from the picture rule`, true); exempt.push(id); continue; } // M2c commit 1: the list is of zones (PNG, Forest); the rooms of DAC come with commit 2
       if (startDisabled[id]) { skipped.push(id); continue; }
       if (m.id === 'rooms' && (id === 'pocketFraming' || id === 'pocketHeight')) await PREP.rooms(); // the Pocket sliders change nothing until a Diorama room is chosen (with Framing by room type on, Whole map has no pocket drawn): choose room 31 first, as for the Pocket switch

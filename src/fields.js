@@ -314,6 +314,8 @@
         if (g.flow !== undefined && typeof g.flow !== 'boolean') bad('flow (true or false: the roles, progress points and door marks of the route)');
         if (g.pillarRule !== undefined && typeof g.pillarRule !== 'boolean') bad('pillarRule (true or false: the pillars of the mock thinned by priority and spacing)');
         if (g.pillarGap !== undefined && !(typeof g.pillarGap === 'number' && Number.isInteger(g.pillarGap) && g.pillarGap >= 0 && g.pillarGap <= 16)) bad('pillarGap (a whole number from 0 to 16: the cells between the edges of two kept pillars)');
+        if (g.roomTint !== undefined && typeof g.roomTint !== 'boolean') bad('roomTint (true or false: the floor of every room tinted with the hue of its room)');
+        if (g.roomTintK !== undefined && !(typeof g.roomTintK === 'number' && g.roomTintK >= 0 && g.roomTintK <= 1)) bad('roomTintK (a number from 0 to 1: the strength of the room tint)');
         if (g.treads !== undefined && typeof g.treads !== 'boolean') bad('treads (true or false: the flight of steps tinted on every stair slope)');
         if (g.rails !== undefined && typeof g.rails !== 'boolean') bad('rails (true or false: the low rails on both flanks of every stair)');
         if (g.stairLen !== undefined && !(typeof g.stairLen === 'number' && g.stairLen >= 0.25 && g.stairLen <= 1)) bad('stairLen (a number from 0.25 to 1: the length of the expanded stairs over the DAC one)');
