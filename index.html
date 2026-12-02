@@ -28,6 +28,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 #s5chain button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:132px;padding:4px 8px;text-align:left;font-size:12px;line-height:1.25;white-space:nowrap}
 #s5chain button span{color:var(--mut);font-size:11px}
 #s5chain button em{font-style:normal;font-size:10px;color:#111;background:var(--acc);border-radius:3px;padding:0 4px;margin-left:5px}
+#s5chain button .ft{display:flex;gap:4px;flex-wrap:nowrap}
+#s5chain button .ft em{margin-left:0} /* V9: with the flow marks on, the tags of a chip (stake / goal, role, step) are ONE row, so the strip grows by one line, not by one per tag */
 #s5chain button.on{background:var(--acc);color:#111}
 #s5chain button.on span{color:#222}
 #s5chain button.on em{background:#111;color:var(--acc)}
@@ -185,6 +187,7 @@ aside.modes #roomChips,aside.modes #zoneChips{max-height:140px;overflow-y:auto;p
 <script src="src/modes.js"></script>
 <script src="src/s5/ns.js"></script>
 <script src="src/s5/scene.js"></script>
+<script src="src/s5/flow.js"></script>
 <script src="src/s5/paint.js"></script>
 <script src="src/s5/depth.js"></script>
 <script src="src/s5/depthview.js"></script>

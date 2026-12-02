@@ -156,6 +156,16 @@
   /* The tile (scene cell) under a point of the painter's buffer, or null (the id buffer of the scene: which tile owns each pixel, tops and fronts). */
   PNT.tileAt = function (sc, bx, by) { const { tid, face, Hp, Wp } = sc.paint, x = Math.floor(bx), y = Math.floor(by); if (x < 0 || y < 0 || x >= Wp || y >= Hp) return null; const p = y * Wp + x; if (!face[p]) return null; const i = tid[p]; return [i % sc.Wc, (i / sc.Wc) | 0]; };
   const visibleTop = (sc, cx, cy) => { const [bx, by] = PNT.tilePx(sc, cx, cy), { tid, face, Hp, Wp } = sc.paint, x = Math.round(bx), y = Math.round(by); if (x < 0 || y < 0 || x >= Wp || y >= Hp) return false; const p = y * Wp + x; return face[p] === 1 && tid[p] === cy * sc.Wc + cx; };
+  /* V9 FLOW (src/s5/flow.js): the doors of the room graph on the scene. `doors` = `FL.analyse(..).doors` (map tiles: { kind, lead, room, to, x, y }), `org` = [S.ox, S.oy] (map -> window). Only the doors the route does NOT use are marked
+     (`false` = another way out of the room, `alt` = another door to a room of the route; `in` / `out` are the route itself, already drawn): each on the floor cell of its tile, `visible` = the top of that cell shows in the id buffer
+     (a door behind a wall is drawn faint). Pure: no canvas; the overlay draws what it returns. Colours: one per lead (where the false door goes), PROV. */
+  const DOORS = PNT.DOORS = { R: 3.5, COL: { dead: [150, 150, 165], ahead: [255, 176, 32], behind: [64, 160, 255], shortcut: [235, 70, 200], loop: [60, 220, 200], alt: [245, 245, 245] }, EDGE: 'rgba(20,16,12,0.92)', HIDDEN_ALPHA: 0.4 };
+  PNT.doorMarks = function (sc, doors, org) {
+    const out = [];
+    for (const d of doors || []) { if (d.kind !== 'false' && d.kind !== 'alt') continue; const [cx, cy] = sc.toC(d.x - org[0], d.y - org[1]);
+      if (!(cx >= 0 && cy >= 0 && cx < sc.Wc && cy < sc.Hc) || !sc.walk[cy * sc.Wc + cx]) continue; out.push({ cx, cy, kind: d.kind, lead: d.lead, room: d.room, to: d.to, visible: visibleTop(sc, cx, cy) }); }
+    return out;
+  };
   /* Draws the guide over the panel the scene was just drawn in. g = { x, y, s, org } of the render (the frame's top-left on the panel, its scale, the painter-buffer point of its top-left pixel), `shift(bx, by)` = the parallax
      of the depth pass at a buffer point (absent: the flat frame, no shift), `route` (draw the route of the room), `entry` / `exit` (the labels of its ends), `hero` = [cell x, cell y] to draw the sprite (the flat frame only: the depth frame has the hero in its pixels). */
   PNT.overlay = function (cv, sc, g, o) {
@@ -174,6 +184,11 @@
         ctx.stroke(); ctx.fill(); if (label) { ctx.font = '600 11px system-ui, sans-serif'; ctx.fillStyle = '#fff'; ctx.shadowColor = '#000'; ctx.shadowBlur = 3; ctx.fillText(label, q.p[0] + r + 3, q.p[1] - r); ctx.shadowBlur = 0; } };
       mark(P[0], 'ring', o.entry || ''); if (P.length > 1) mark(P[P.length - 1], 'diamond', o.exit || '');
       ctx.restore(); }
+    if (o.doors && o.doors.length) { // V9: the doors of the flow (see `doorMarks`): a filled disc in the colour of the lead for a false entrance, a white ring for another door of the route's rooms
+      const r = DOORS.R * Math.max(1, g.s); ctx.save(); ctx.lineWidth = 1.6; let n = 0;
+      for (const m of o.doors) { const b = PNT.tilePx(sc, m.cx, m.cy), q = at(b[0], b[1]), c = DOORS.COL[m.kind === 'alt' ? 'alt' : m.lead] || DOORS.COL.dead; ctx.globalAlpha = m.visible ? 1 : DOORS.HIDDEN_ALPHA; ctx.strokeStyle = DOORS.EDGE; ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 2 * Math.PI);
+        if (m.kind === 'alt') { ctx.lineWidth = 3; ctx.stroke(); ctx.strokeStyle = `rgb(${c[0]},${c[1]},${c[2]})`; ctx.lineWidth = 1.6; ctx.stroke(); } else { ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; ctx.fill(); ctx.stroke(); } n++; }
+      ctx.restore(); out.doors = n; }
     if (o.hero && !g.shift) { // the flat frame has no hero: the billboard of the depth input, on top
       const [cx, cy] = o.hero, b = PNT.tilePx(sc, cx, cy), q = at(b[0], b[1]), w = HERO.W * g.s, h = HERO.H * g.s, x0 = q[0] - w / 2, y0 = q[1] - h, col = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
       ctx.save(); ctx.fillStyle = col(HERO.EDGE); ctx.fillRect(x0, y0, w, h); ctx.fillStyle = col(HERO.HEAD); ctx.fillRect(x0 + g.s, y0 + g.s, w - 2 * g.s, HERO.HEAD_ROWS * g.s - g.s);
