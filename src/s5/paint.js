@@ -31,7 +31,7 @@
   /* The flat paint of a scene: float colour (R, G, B per pixel), Z, the face (0 none / 1 top / 2 front), the class and the tile of every pixel of the buffer. */
   PNT.flat = function (sc) {
     const { tid, face, OFF, Hp, Wp } = sc.paint, { Wc, Hc, HT, CL, BASE, ter, ps } = sc, { DYT } = sc.hyp, H = E.scene.HYP, CELL = H.CELL, n = Hp * Wp;
-    const rgb = new Float32Array(n * 3), Z = new Float32Array(n).fill(Infinity), cls = new Uint8Array(n);
+    const rgb = new Float32Array(n * 3), Z = new Float32Array(n).fill(Infinity), cls = new Uint8Array(n), ht = new Uint8Array(n).fill(255);   // V11: ht = the height above the foot of the wall / pillar face of each pixel, 255 = the top (T = 1) ... 0 = the foot; tops, floors, stairs, rails = 255
     let painted = 0, faceTop = 0, faceFront = 0, faceSide = 0;
     const zg = sc.zGain || 1;   // V6: the gain on the height term of Z (1 = the mock)
     const und = sc.paint.under || null;
@@ -75,14 +75,15 @@
         rgb[p * 3] = r[0] * k; rgb[p * 3 + 1] = r[1] * k; rgb[p * 3 + 2] = r[2] * k;
         const sh = sc.paint.sideH && Number.isFinite(sc.paint.sideH[p]) ? sc.paint.sideH[p] : (hh + BASE[i]) / 2;   // V7.2: the side of a floor step has its own middle height (the lower tile's top and its own); a wall side keeps the base
         Z[p] = -(y + 0.5) * ps * COS71 - sh * SIN71 * zg;
+        if ((c === 4 || c === 5) && !Number.isNaN(BASE[i]) && hh - BASE[i] > 1e-6) { const row = (p / Wp) | 0, wh = (DYT * (y + 1) - (row - OFF)) / CELL; ht[p] = Math.round(255 * Math.max(0, Math.min(1, (wh - BASE[i]) / (hh - BASE[i])))); }   // V11: the lean of a wall / pillar: the same rows-to-height as its front
       } else {
         faceFront++; const row = (p / Wp) | 0, hs = below(x, y, i, c, hh), wh = (DYT * (y + 1) - (row - OFF)) / CELL;      // world height at this row
-        const t = Math.max(0, Math.min(1, (hh - wh) / Math.max(hh - hs, 1e-6))), k = FRONT_TOP - FRONT_FOOT * t, r = pal[1];
+        const t = Math.max(0, Math.min(1, (hh - wh) / Math.max(hh - hs, 1e-6))), k = FRONT_TOP - FRONT_FOOT * t, r = pal[1]; ht[p] = Math.round(255 * (1 - t));
         rgb[p * 3] = r[0] * k; rgb[p * 3 + 1] = r[1] * k; rgb[p * 3 + 2] = r[2] * k;
         Z[p] = -(y + 1) * ps * COS71 - wh * SIN71 * zg;
       }
     }
-    return { Wp, Hp, OFF, rgb, Z, face, cls, tid, painted, faceTop, faceFront, ...(faceSide ? { faceSide } : {}), sloped, g: gsl };
+    return { Wp, Hp, OFF, rgb, Z, face, cls, tid, ht, painted, faceTop, faceFront, ...(faceSide ? { faceSide } : {}), sloped, g: gsl };
   };
 
   /* The trim box of the mock (`trim`, pad 10): [row0, row1, col0, col1] around the painted pixels; row1 and col1 are not clamped (the mock slices past the end). */

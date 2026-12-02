@@ -39,10 +39,10 @@
     const und = sc.paint.under || null;   // V7.1: the top of the wall under a pillar is at the height of that wall
     for (let p = 0; p < n; p++) if (face[p] === 1 && !(slp && slp[p])) { const h = und && und[p] ? sc.WTOP[tid[p]] : HT[tid[p]], r = (p / Wp) | 0; Z[p] = -(((r - OFF + CELL * h) / DYT) * ps) * COS71 - h * SIN71 * zg; }
     let zmin = Infinity; for (let p = 0; p < n; p++) if (face[p] && Z[p] < zmin) zmin = Z[p];
-    const prof = new Float32Array(n).fill(NaN), ids = new Uint8Array(n), nrm = new Float32Array(n * 3), rgb = new Float32Array(n * 3);
+    const prof = new Float32Array(n).fill(NaN), ids = new Uint8Array(n), nrm = new Float32Array(n * 3), rgb = new Float32Array(n * 3), htp = fl.ht ? new Uint8Array(n).fill(255) : null;   // V11: the height above the foot of each pixel's wall / pillar face (255 = the top)
     for (let p = 0; p < n; p++) {
       if (face[p]) { prof[p] = Z[p] - zmin + HYP.Z_NEAR; ids[p] = ID_OF_CLASS[cls[p]]; if (slp && slp[p]) { const g = fl.g[p], q = Math.hypot(g, 1); nrm[p * 3 + 1] = -g / q; nrm[p * 3 + 2] = 1 / q; } else if (face[p] === 1) nrm[p * 3 + 2] = 1; else nrm[p * 3 + 1] = -1;
-        rgb[p * 3] = Math.floor(fl.rgb[p * 3]); rgb[p * 3 + 1] = Math.floor(fl.rgb[p * 3 + 1]); rgb[p * 3 + 2] = Math.floor(fl.rgb[p * 3 + 2]); }
+        rgb[p * 3] = Math.floor(fl.rgb[p * 3]); rgb[p * 3 + 1] = Math.floor(fl.rgb[p * 3 + 1]); rgb[p * 3 + 2] = Math.floor(fl.rgb[p * 3 + 2]); if (htp) htp[p] = fl.ht[p]; }
       else { rgb[p * 3] = HYP.BG[0]; rgb[p * 3 + 1] = HYP.BG[1]; rgb[p * 3 + 2] = HYP.BG[2]; }
     }
     // the hero billboard: feet at the centre of the route tile where it is most visible (ties: the first tile of the route)
@@ -51,7 +51,7 @@
       const x0 = rhe(hf[0] - HYP.HERO_W / 2), x1 = rhe(hf[0] + HYP.HERO_W / 2), y0 = rhe(hf[1] - HYP.HERO_H), y1 = rhe(hf[1]); let cnt = 0;
       for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (y >= 0 && y < Hp && x >= 0 && x < Wp) { const p = y * Wp + x;
         if (Number.isNaN(prof[p]) || zf < prof[p]) { cnt++; if (draw) { const edge = y === y0 || y === y1 - 1 || x === x0 || x === x1 - 1, c = edge ? HYP.HERO_EDGE : (y >= y0 + HYP.HERO_HEAD_ROWS ? HYP.HERO_BODY : HYP.HERO_HEAD);
-          rgb[p * 3] = c[0]; rgb[p * 3 + 1] = c[1]; rgb[p * 3 + 2] = c[2]; prof[p] = zf; ids[p] = 7; nrm[p * 3] = HERO_NRM[0]; nrm[p * 3 + 1] = HERO_NRM[1]; nrm[p * 3 + 2] = HERO_NRM[2]; } } }
+          rgb[p * 3] = c[0]; rgb[p * 3 + 1] = c[1]; rgb[p * 3 + 2] = c[2]; prof[p] = zf; ids[p] = 7; if (htp) htp[p] = 255; nrm[p * 3] = HERO_NRM[0]; nrm[p * 3 + 1] = HERO_NRM[1]; nrm[p * 3 + 2] = HERO_NRM[2]; } } }
       return { cnt, hf, zf }; };
     let seg = sc.routeStretch && sc.routeStretch.seg;
     if (!seg || !seg.length) { let b = null; for (let i = 0; i < sc.walk.length; i++) if (sc.walk[i]) { b = [i % Wc, (i / Wc) | 0]; break; } seg = [b || [0, 0]]; }   // no route given: the first walkable tile (the viewer always gives one)
@@ -64,8 +64,8 @@
     let ymin = Hp, ymax = -1, xmin = Wp, xmax = -1; for (let y = 0; y < Hp; y++) for (let x = 0; x < Wp; x++) if (ids[y * Wp + x]) { if (y < ymin) ymin = y; if (y > ymax) ymax = y; if (x < xmin) xmin = x; if (x > xmax) xmax = x; }
     const by0 = Math.max(ymin - HYP.PAD, 0), by1 = Math.min(ymax + HYP.PAD, Hp), bx0 = Math.max(xmin - HYP.PAD, 0), bx1 = Math.min(xmax + HYP.PAD, Wp), H = by1 - by0, W = bx1 - bx0, m = H * W;
     const o = { H, W, rgb: new Float32Array(m * 3), prof: new Float32Array(m), nrm: new Float32Array(m * 3), ids: new Uint8Array(m), heroFeet: [hero.hf[0] - bx0, hero.hf[1] - by0], Zh: fr(hero.zf), zNear: HYP.Z_NEAR,
-      heroTile: seg[bi], heroVisible: hero.cnt, box: [by0, by1, bx0, bx1], routeIndex: own ? -1 : bi, heroOwn: own };
-    for (let y = 0; y < H; y++) { const s = (y + by0) * Wp + bx0, d = y * W; o.prof.set(prof.subarray(s, s + W), d); o.ids.set(ids.subarray(s, s + W), d); o.rgb.set(rgb.subarray(s * 3, (s + W) * 3), d * 3); o.nrm.set(nrm.subarray(s * 3, (s + W) * 3), d * 3); }
+      heroTile: seg[bi], heroVisible: hero.cnt, box: [by0, by1, bx0, bx1], routeIndex: own ? -1 : bi, heroOwn: own, ht: htp ? new Uint8Array(m) : null };
+    for (let y = 0; y < H; y++) { const s = (y + by0) * Wp + bx0, d = y * W; o.prof.set(prof.subarray(s, s + W), d); o.ids.set(ids.subarray(s, s + W), d); o.rgb.set(rgb.subarray(s * 3, (s + W) * 3), d * 3); o.nrm.set(nrm.subarray(s * 3, (s + W) * 3), d * 3); if (htp) o.ht.set(htp.subarray(s, s + W), d); }
     return o;
   };
 
@@ -112,7 +112,7 @@
   DEP.prepare = function (inp, o) {
     o = o || {}; const { H, W, prof, ids, nrm } = inp, n = H * W, ss = HYP.SS, uh = 1 / inp.Zh, V = new Uint8Array(n), u = new Float64Array(n); let nV = 0, umax = 0;
     for (let i = 0; i < n; i++) if (Number.isFinite(prof[i])) { V[i] = 1; nV++; u[i] = 1 / prof[i]; const d = Math.abs(u[i] - uh); if (d > umax) umax = d; }
-    const rm = { H, W, ss, V, uh, Zh: inp.Zh, rgb: inp.rgb, ids, inp }; rm.Kc = HYP.KC_PX / umax;
+    const rm = { H, W, ss, V, uh, Zh: inp.Zh, rgb: inp.rgb, ids, inp, ht: inp.ht || null }; rm.Kc = HYP.KC_PX / umax;
     const fin = new Float32Array(nV); { let k = 0; for (let i = 0; i < n; i++) if (V[i]) fin[k++] = prof[i]; fin.sort(); rm.zlo = pctl(fin, 1); rm.zhi = pctl(fin, 99); }
     const Z = new Float64Array(n), hero = new Uint8Array(n); for (let i = 0; i < n; i++) { Z[i] = V[i] ? prof[i] : rm.zhi; hero[i] = ids[i] === 7 ? 1 : 0; }
     // opacity keys: K = 3 on u of the geometry (not the hero), sorted by Z; near 100 %, middle 60 %, far 10 %
@@ -140,7 +140,7 @@
   DEP.warp = function (rm, tx, ty) { const it = DEP.warpGen(rm, tx, ty); let r = it.next(); while (!r.done) r = it.next(); return r.value; };
   DEP.warpGen = function* (rm, tx, ty) {
     const key = tx.toFixed(4) + ',' + ty.toFixed(4); if (rm._cache.has(key)) return rm._cache.get(key);
-    const { H, W, ss, NH, NW, uimg, Dm, rgb, hero, V, J, C } = rm, k32 = fr(-rm.Kc * ss), uh32 = fr(rm.uh), tx32 = fr(tx), ty32 = fr(ty);
+    const { H, W, ss, NH, NW, uimg, Dm, rgb, hero, V, J, C } = rm, HTp = rm.ht, k32 = fr(-rm.Kc * ss), uh32 = fr(rm.uh), tx32 = fr(tx), ty32 = fr(ty);
     // bilinear taps of the 3x upsample (cv2.resize, half-pixel centres, replicated border)
     const ty0 = new Int32Array(NH), ty1 = new Int32Array(NH), twy = new Float32Array(NH), tx0 = new Int32Array(NW), tx1 = new Int32Array(NW), twx = new Float32Array(NW);
     for (let s = 0; s < NH; s++) { const f = (s + 0.5) / ss - 0.5, a = Math.floor(f); ty0[s] = Math.max(0, a); ty1[s] = Math.min(H - 1, a + 1); twy[s] = f - a; }
@@ -156,21 +156,21 @@
         if (xd < 0 || xd >= NW || yd < 0 || yd >= NH) continue; const idx = yd * NW + xd; if (u32 >= zb[idx]) { zb[idx] = u32; win[idx] = syb + sx; } }
       if ((sy & 127) === 127) yield; }
     const ra0 = new Int32Array(NH), ra1 = new Int32Array(NH); for (let s = 0; s < NH; s++) { ra0[s] = ty0[s] * W; ra1[s] = ty1[s] * W; }
-    const t1 = pT ? performance.now() : 0, n = H * W, cs = new Float32Array(n * 3), cov = new Float32Array(n), u = new Float32Array(n), hf = new Float32Array(n), ext = new Float32Array(n), jmp = new Float32Array(n), crs = new Float32Array(n);
-    for (let y = 0; y < H; y++) { for (let x = 0; x < W; x++) { let c = 0, r = 0, g = 0, b = 0, um = 0, fh = 0, fe = 0, fj = 0, fc = 0;
+    const t1 = pT ? performance.now() : 0, n = H * W, cs = new Float32Array(n * 3), cov = new Float32Array(n), u = new Float32Array(n), hf = new Float32Array(n), ext = new Float32Array(n), jmp = new Float32Array(n), crs = new Float32Array(n), hT = HTp ? new Float32Array(n).fill(1) : null;
+    for (let y = 0; y < H; y++) { for (let x = 0; x < W; x++) { let c = 0, r = 0, g = 0, b = 0, um = 0, fh = 0, fe = 0, fj = 0, fc = 0, ft = 0;
         for (let a = 0; a < ss; a++) { const rowI = (y * ss + a) * NW + x * ss; for (let q = 0; q < ss; q++) { const idx = rowI + q, w = win[idx]; if (w < 0) continue; c++; const sy = w >>> 16, sx = w & 0xffff, p = yq[sy] * W + xq[sx];
           const wx = twx[sx], wy = twy[sy], wx1 = 1 - wx, wy1 = 1 - wy, i00 = (ra0[sy] + tx0[sx]) * 3, i01 = (ra0[sy] + tx1[sx]) * 3, i10 = (ra1[sy] + tx0[sx]) * 3, i11 = (ra1[sy] + tx1[sx]) * 3;
           r += (rgb[i00] * wx1 + rgb[i01] * wx) * wy1 + (rgb[i10] * wx1 + rgb[i11] * wx) * wy; g += (rgb[i00 + 1] * wx1 + rgb[i01 + 1] * wx) * wy1 + (rgb[i10 + 1] * wx1 + rgb[i11 + 1] * wx) * wy;
           b += (rgb[i00 + 2] * wx1 + rgb[i01 + 2] * wx) * wy1 + (rgb[i10 + 2] * wx1 + rgb[i11 + 2] * wx) * wy; if (zb[idx] > um) um = zb[idx];
-          fh += hero[p]; fe += V[p] ? 0 : 1; fj += J[p]; fc += C[p]; } }
-        const i = y * W + x; cov[i] = c / (ss * ss); if (c) { cs[i * 3] = r / c; cs[i * 3 + 1] = g / c; cs[i * 3 + 2] = b / c; hf[i] = fh / c; ext[i] = fe / c; jmp[i] = fj / c; crs[i] = fc / c; } u[i] = um; }
+          fh += hero[p]; fe += V[p] ? 0 : 1; fj += J[p]; fc += C[p]; if (HTp) ft += HTp[p]; } }
+        const i = y * W + x; cov[i] = c / (ss * ss); if (c) { cs[i * 3] = r / c; cs[i * 3 + 1] = g / c; cs[i * 3 + 2] = b / c; hf[i] = fh / c; ext[i] = fe / c; jmp[i] = fj / c; crs[i] = fc / c; if (hT) hT[i] = ft / c / 255; } u[i] = um; }
       if ((y & 63) === 63) yield; }
     if (pT) { pT.splat = (pT.splat || 0) + t1 - t0; pT.down = (pT.down || 0) + performance.now() - t1; }
-    const out = { cs, cov, u, hero: hf, ext, jmp, crs }; rm._cache.set(key, out); if (rm._cache.size > HYP.WARP_CACHE) rm._cache.delete(rm._cache.keys().next().value); return out;
+    const out = { cs, cov, u, hero: hf, ext, jmp, crs, ...(hT ? { ht: hT } : {}) }; rm._cache.set(key, out); if (rm._cache.size > HYP.WARP_CACHE) rm._cache.delete(rm._cache.keys().next().value); return out;
   };
 
   /* ------------------------------------------------------------------------------------------------------------------------------------------------------------ the effect */
-  const KW0 = { dark_max: 0.5, fog: 0.5, light: 0.0, core: 1.0, ao: 0.0, ao_s: 10.0, bl: [8, 24], edges: false, kj: 0.65, kc: 0.45, efloor: 0.35, nofx: false, fast: false };
+  const KW0 = { dark_max: 0.5, fog: 0.5, light: 0.0, core: 1.0, ao: 0.0, ao_s: 10.0, bl: [8, 24], edges: false, kj: 0.65, kc: 0.45, efloor: 0.35, nofx: false, fast: false, base: 1 };
   DEP.KW0 = KW0;
 
   /* the crack fill: the mock runs cv2.inpaint (Telea, radius 3) on the dilated hole mask; here the masked pixels take, ring by ring from the known ones, the mean of their known 8 neighbours. */
@@ -216,6 +216,9 @@
     if (kw.nofx) return crop(P);
     const cs0 = P.map((a) => Float32Array.from(a)), keys = rm.keys, op = new Float32Array(n), d = new Float32Array(n), span = rm.zhi - rm.zlo;
     for (let i = 0; i < n; i++) { op[i] = interp3(Zf[i], keys, HYP.KEY_OP); d[i] = Math.min(1, Math.max(0, (Zf[i] - rm.zlo) / span)); }
+    // V11: the strength of the effect at the FOOT of a wall / pillar face: op x (base + (1 - base) T), T = 1 at the top of the face, 0 at its foot; base 1 (or no T in the input) = the pass as it was
+    const bf = typeof kw.base === 'number' && Number.isFinite(kw.base) ? Math.min(1, Math.max(0, kw.base)) : 1;
+    if (bf < 1 && w.ht) for (let i = 0; i < n; i++) op[i] *= bf + (1 - bf) * w.ht[i];
     mark('op');
     if (fog > 0) {                                                                       // fog: blur by depth (sigma 3.2 d fog, in 0.4 steps) and a haze toward FOG; fast = the ladder 0, 0.8, 1.6, 2.0 (positions 0, 2, 4, 5), interpolated
       const pos = kw.fast ? [0, 2, 4, 5] : [0, 1, 2, 3, 4, 5], sg = pos.map((q) => 0.4 * q), lastq = pos.length - 1, k0 = new Uint8Array(n), fa = new Float32Array(n); let top = 0;
