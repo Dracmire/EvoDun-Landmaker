@@ -24,6 +24,7 @@
     WALL_T_CELLS: 2,                                  // thin wall thickness in cells
     PILLAR_CELLS: 2,                                  // pillar base in cells (2x2)
     PILLAR_MIN_RUN_CELLS: 6, PILLAR_EVERY_CELLS: 12,  // pillar rule: ends of straight wall runs of >= 6 cells + every <= 12 cells + gate jambs
+    PILLAR_GAP_CELLS: 6,                              // V10 (opts.pillarRule, README 1.11): the free space between the edges of two kept pillars; PROV = the 5F's "separation >= 6 between tops" (v4.6), read edge to edge
     DOOR_TILES: 2,                                    // doorway: tiles of backlit opening outside every gate
     RAIL_LOOK_ROWS: 4                                 // a wall tile has "floor behind it" when walkable ground lies in the 4 rows above in its column
   };
@@ -64,6 +65,7 @@
     const SUBK = typeof opts.taludSubK === 'number' && Number.isFinite(opts.taludSubK) ? Math.min(2, Math.max(0, opts.taludSubK)) : 1;   // V7.4: the slider of the floor-step lean in the walls' unit (1 = 2 px a side = the V7.2 default, 0 = none, 2 = 4 px)
     const LEAN_SUB = sub && SUBK > 0 ? Math.max(1, Math.round(SC.TALUD.SUB_UNIT * SUBK * SC.TALUD.UNIT_CELLS * HYP.CELL)) : 0;
     const overlap = talud && opts.taludOverlap === true;   // V7.1: the wall under every talud pillar is drawn too (opt-in at module level: absent = the V7 build byte for byte)
+    const pRule = doWalls && doPillars && opts.pillarRule === true, PGAP = typeof opts.pillarGap === 'number' && Number.isFinite(opts.pillarGap) ? Math.min(32, Math.max(0, opts.pillarGap)) : HYP.PILLAR_GAP_CELLS;   // V10: thin the pillars of the mock's rule (opt-in at module level: absent = the V9 build byte for byte)
     const relief = opts.relief === true;           // V6: the relief option (README 1.7); absent / false = the mock byte for byte
     const rails = relief && opts.rails === true;   // V7.3b: the stair rails (opt-in at module level, they need the relief: absent = the V7.3a build byte for byte)
     const W = S.W, H = S.H, levelH = S.levelH, NL = levelH.length;
@@ -154,6 +156,7 @@
       for (const g of gates) for (const [gx, gy] of g.tiles) for (const p of pairsAt.get(gy * Wc + gx)) { const [ox, oy] = p.b;
         for (let t = 0; t < HYP.DOOR_TILES; t++) { const px = ox + (ox - p.a[0]) * t, py = oy + (oy - p.a[1]) * t; if (inb(px, py) && !walk[py * Wc + px]) { const j = py * Wc + px; HT[j] = h[gy * Wc + gx]; CL[j] = 6; BASE[j] = h[gy * Wc + gx]; } } }
     }
+    let pillarRule = null;
     if (doPillars) {
       // the rule: a pillar (PT x PT) at each end of every straight run of the first ring row, every <= 12 cells inside a longer run, and at the jambs of every gate; never on a tile that is not wall, never overlapping another pillar
       const first = new Uint8Array(N); for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x; if (!ring[i]) continue; let t = false; for (let dy = -1; dy <= 1 && !t; dy++) for (let dx = -1; dx <= 1; dx++) if (inb(x + dx, y + dy) && walk[(y + dy) * Wc + x + dx]) { t = true; break; } if (t) first[i] = 1; }
@@ -168,7 +171,16 @@
         for (const [a, b] of runs) { const n = Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]) + 1; if (n * ps < HYP.PILLAR_MIN_RUN_CELLS) continue;
           add(a[0], a[1]); add(b[0] - (axis === 'x' ? 1 : 0), b[1] - (axis === 'y' ? 1 : 0)); const m = Math.max(1, Math.ceil(n * ps / HYP.PILLAR_EVERY_CELLS));
           for (let q = 1; q < m; q++) add(a[0] + (b[0] - a[0]) * q / m, a[1] + (b[1] - a[1]) * q / m); } }
-      for (const g of gates) for (const [gx, gy] of g.tiles) for (const [dx, dy] of [[0, -PT], [0, 1], [-PT, 0], [1, 0]]) add(gx + dx, gy + dy);
+      const jambKeys = pRule ? new Set() : null;
+      for (const g of gates) for (const [gx, gy] of g.tiles) for (const [dx, dy] of [[0, -PT], [0, 1], [-PT, 0], [1, 0]]) { add(gx + dx, gy + dy); if (jambKeys) jambKeys.add(Math.trunc(gy + dy) * Wc + Math.trunc(gx + dx)); }
+      if (pRule) {   // V10 PILLAR RULE: keep the candidates by priority (the jambs of a gate, then the corners, then the rest, each in the order the mock made them) while the free space between the edges of two kept pillars is >= PGAP cells; the rest go back to being wall
+        const isFirst = (x, y) => inb(x, y) && first[y * Wc + x] === 1, rank = { jamb: 0, corner: 1, run: 2 };
+        const cand = pillars.map((q, n) => ({ ...q, n, kind: jambKeys.has(q.y * Wc + q.x) ? 'jamb' : ((isFirst(q.x - 1, q.y) || isFirst(q.x + 1, q.y)) && (isFirst(q.x, q.y - 1) || isFirst(q.x, q.y + 1)) ? 'corner' : 'run') }));
+        const sep = (a, b) => ps * Math.hypot(Math.max(0, Math.abs(a.x - b.x) - PT), Math.max(0, Math.abs(a.y - b.y) - PT)), kept = [];   // cells, edge to edge
+        for (const c of cand.slice().sort((a, b) => rank[a.kind] - rank[b.kind] || a.n - b.n)) if (kept.every((k) => sep(c, k) >= PGAP - 1e-9)) kept.push(c);
+        kept.sort((a, b) => a.n - b.n); pillars.length = 0; for (const k of kept) pillars.push({ x: k.x, y: k.y, base: k.base, kind: k.kind });
+        pillarRule = { gap: PGAP, candidates: cand.length, kept: kept.length, dropped: cand.length - kept.length, all: cand.map((c) => ({ x: c.x, y: c.y, kind: c.kind })) };
+      }
       for (const q of pillars) for (let dx = 0; dx < PT; dx++) for (let dy = 0; dy < PT; dy++) { const x = q.x + dx, y = q.y + dy; if (inb(x, y) && CL[y * Wc + x] === 4) { if (WTOP) WTOP[y * Wc + x] = Math.min(WTOP[y * Wc + x], q.base + HYP.PILLAR_H); HT[y * Wc + x] = q.base + HYP.PILLAR_H; CL[y * Wc + x] = 5; } }
     }
     let wallTiles = 0, hmax = -Infinity; for (let i = 0; i < N; i++) { if (CL[i] === 4) wallTiles++; if (!Number.isNaN(HT[i]) && HT[i] > hmax) hmax = HT[i]; }
@@ -263,7 +275,7 @@
         const gi = gl[1] * Wc + gl[0]; let route = null; if (r25.seen[gi]) { route = []; for (let c = gi; c >= 0; c = r25.par[c]) route.push([c % Wc, (c / Wc) | 0]); route.reverse(); }
         pauta = { entry: st, exit: gl, entryMap: toMap(st[0], st[1]), exitMap: toMap(gl[0], gl[1]), reachable: !!r25.seen[gi], routeTiles: route ? route.length : null, route, reach25: r25.count, reachNative: rN.count, dacRegion: dacN,
           sameSetRegion: only25 === 0 && onlyDac === 0, sameSetNative: sameN, only25, onlyDac, unreached }; } }
-    return { room: rid, ...(many ? { rooms, perRoom } : {}), ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, wallTiles,
+    return { room: rid, ...(many ? { rooms, perRoom } : {}), ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, ...(pillarRule ? { pillarRule } : {}), wallTiles,
       paint: { tid, face, area, OFF, Hp, Wp, ...(under ? { under } : {}), ...(sideH ? { sideH } : {}), ...(railM ? { rail: railM } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, ...(relief && opts.treads === true ? { treads: true, treadsN: typeof opts.treadsN === 'number' && Number.isFinite(opts.treadsN) ? Math.min(5, Math.max(1, Math.round(opts.treadsN))) : 3 } : {}), ...(rails ? { rails: true } : {}), ...(SLEN < 1 ? { stairLen: SLEN } : {}), hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}), ...(sub ? { LEAN_SUB } : {}), ...(rails ? { RAIL_W: RW } : {}) }, ...(talud ? { talud: true } : {}) };
   };
 })(window.EVO);
