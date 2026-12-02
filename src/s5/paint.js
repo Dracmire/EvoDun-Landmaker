@@ -142,6 +142,12 @@
     ctx.imageSmoothingEnabled = false; ctx.drawImage(off, Math.round(x), Math.round(y), Math.round(img.w * s), Math.round(img.h * s));
     return { w: img.w, h: img.h, scale: s, painted: ent.flat.painted, ms: performance.now() - t0, cached: true, x: Math.round(x), y: Math.round(y), org: img.org || [ent.frame.box[2], ent.frame.box[0]] };
   };
+  /* V8 (PLANO COMUN): the pan (screen px, the same pan `render` takes) that puts a cell of the scene (the hero's feet) at the CENTRE of a panel at a zoom: the scene of the whole window is wider than the panel, zoomed in the view follows the hero.
+     Same maths as `render`: the frame is drawn at x = (pw - fw s) / 2 + panX and a point of the painter's buffer (bx, by) lands at x + (bx - org0) s. `frame` (PNT.frame(flat)) is optional: the page passes none and the cached frame of the scene is used. */
+  PNT.followPan = function (sc, cell, pw, ph, zoom, frame) {
+    frame = frame || entry(sc)[0].frame; const fit = PNT.fit(frame.w, frame.h, pw, ph), s = fit.scale * Math.max(0.1, zoom || 1), [bx, by] = PNT.tilePx(sc, cell[0], cell[1]);
+    return { panX: frame.w * s / 2 - (bx - frame.box[2]) * s, panY: frame.h * s / 2 - (by - frame.box[0]) * s, scale: s };
+  };
   /* ------------------------------------------------------------------------------------------------------------------------------------------------------------ V4: the guide over the scene */
   const HERO = PNT.HERO = { W: 12, H: 32, EDGE: [30, 20, 10], BODY: [255, 214, 74], HEAD: [236, 190, 150], HEAD_ROWS: 9 };   // the hero billboard (the same sprite as E.s5.depth.HYP: the depth pass has it in its input)
   const GUIDE = PNT.GUIDE = { ROUTE: '#ffecbe', ROUTE_EDGE: 'rgba(20,14,30,0.85)', HIDDEN_ALPHA: 0.5, MARK_R: 4.5, LINE: 1.6 };   // PROV: the colour of the doorway class (PAL 6), a dark edge for contrast

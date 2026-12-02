@@ -48,8 +48,11 @@
   const connRun = (D) => pyRound(D + 1);               // run(D)
   SC.connW = connW; SC.connRun = connRun;
 
-  SC.build = function (S, rid, opts) {
+  SC.build = function (S, room, opts) {
     opts = opts || {};
+    // V8 (PLANO COMUN, README 1.9): `room` is a room id (the scene of ONE room, as in V1-V7.6) or a LIST of room ids (ONE scene over all of them: their borders are floor, the walls close only what is not floor of the set)
+    const many = Array.isArray(room); if (many && !room.length) throw new Error('E.s5.scene.build: an empty list of rooms');
+    const rooms = many ? room.slice() : [room], RS = new Set(rooms), rid = rooms[0];
     const ps = opts.ps == null ? HYP.PS : opts.ps, terH = opts.terH;
     if (!(terH > 0)) throw new Error('E.s5.scene.build: opts.terH (P.terH of the shape) is required');
     const doExpand = opts.expand !== false, doWalls = opts.walls !== false, doPillars = doWalls && opts.pillars !== false;
@@ -70,8 +73,8 @@
     const TJ = HYP.TER_JUMP, KSC = TJ / terH, CLIMB = HYP.CLIMB_SUBS * HYP.SUB_FRAC * TJ;
     // ---------------------------------------------------------------- the crop of the room, turned 180 deg
     let xmin = 1e9, xmax = -1, ymin = 1e9, ymax = -1;
-    for (let i = 0; i < W * H; i++) if (S.roomMap[i] === rid) { const x = i % W, y = (i / W) | 0; if (x < xmin) xmin = x; if (x > xmax) xmax = x; if (y < ymin) ymin = y; if (y > ymax) ymax = y; }
-    if (xmax < 0) throw new Error(`E.s5.scene.build: room ${rid} has no tile in this shape`);
+    for (let i = 0; i < W * H; i++) if (RS.has(S.roomMap[i])) { const x = i % W, y = (i / W) | 0; if (x < xmin) xmin = x; if (x > xmax) xmax = x; if (y < ymin) ymin = y; if (y > ymax) ymax = y; }
+    if (xmax < 0) throw new Error(`E.s5.scene.build: room ${many ? rooms.join(',') : rid} has no tile in this shape`);
     const M = HYP.MARGIN, x0 = xmin - M, x1 = xmax + M, y0 = ymin - M, y1 = ymax + M, Wc = x1 - x0 + 1, Hc = y1 - y0 + 1, N = Wc * Hc;
     const crop = (a, fill, T) => { const o = new T(N); for (let cy = 0; cy < Hc; cy++) for (let cx = 0; cx < Wc; cx++) { const x = x1 - cx, y = y1 - cy; o[cy * Wc + cx] = (x >= 0 && x < W && y >= 0 && y < H) ? +a[y * W + x] : fill; } return o; };
     const none = new Uint8Array(W * H); // a shape without the rooms layer has no nowalk / region: nothing is non-walkable, one region
@@ -82,7 +85,7 @@
     const stairC = new Int32Array(N).fill(-1);
     for (const [t, k] of stairOf) { const yy = (t / W) | 0, xx = t % W; if (yy >= y0 && yy <= y1 && xx >= x0 && xx <= x1) stairC[(y1 - yy) * Wc + (x1 - xx)] = k; }
     const mine = new Uint8Array(N), walkN = new Uint8Array(N), otherWalk = new Uint8Array(N);
-    for (let i = 0; i < N; i++) { const free = !blockC[i] && !nowC[i] && !voidC[i]; mine[i] = rmC[i] === rid ? 1 : 0; walkN[i] = mine[i] && free ? 1 : 0; otherWalk[i] = rmC[i] !== rid && rmC[i] !== 0 && free ? 1 : 0; }
+    for (let i = 0; i < N; i++) { const free = !blockC[i] && !nowC[i] && !voidC[i]; mine[i] = RS.has(rmC[i]) ? 1 : 0; walkN[i] = mine[i] && free ? 1 : 0; otherWalk[i] = !RS.has(rmC[i]) && rmC[i] !== 0 && free ? 1 : 0; }
     // terraces from levelH: the global terrace of a level, and the bridge / stair levels
     const clipL = (v) => v < 0 ? 0 : v > NL - 1 ? NL - 1 : v;
     const ter = new Int32Array(N), isBridge = new Uint8Array(N), hfl = new Float64Array(N);
@@ -113,7 +116,7 @@
       const cx = pyRound(cols.reduce((a, b) => a + b, 0) / cols.length), c0 = cx - Math.floor(w / 2), c1 = c0 + w - 1, rHigh = rows[0];
       const footprint = []; for (let y = rHigh; y < rHigh + run; y++) for (let x = c0; x <= c1; x++) footprint.push([x, y]);
       const okFp = footprint.every(([x, y]) => inb(x, y) && walkN[y * Wc + x]);
-      const bad = footprint.filter(([x, y]) => !(inb(x, y) && walkN[y * Wc + x])).map(([x, y]) => [x1 - x, y1 - y, !inb(x, y) ? 'out' : blockC[y * Wc + x] ? 'block' : nowC[y * Wc + x] ? 'nowalk' : voidC[y * Wc + x] ? 'void' : rmC[y * Wc + x] !== rid ? 'other room' : '?']);
+      const bad = footprint.filter(([x, y]) => !(inb(x, y) && walkN[y * Wc + x])).map(([x, y]) => [x1 - x, y1 - y, !inb(x, y) ? 'out' : blockC[y * Wc + x] ? 'block' : nowC[y * Wc + x] ? 'nowalk' : voidC[y * Wc + x] ? 'void' : !RS.has(rmC[y * Wc + x]) ? 'other room' : '?']);
       const lowb = Math.trunc(Math.floor(Math.min(...s.bottom.map((i) => levelH[S.fine[i]])) / terH + 1e-6) * terH), highb = Math.trunc(Math.floor(Math.max(...s.top.map((i) => levelH[S.fine[i]])) / terH + 1e-6) * terH);
       const rLong = Math.max(rHigh + runL - 1, rows[rows.length - 1]), cut = [];   // V7.6: the rows of the long stair, and the native bottom rows of the DAC stair beyond it, that the short stair gives back to the floor below
       for (let y = rHigh + run; y <= rLong; y++) for (let x = c0; x <= c1; x++) if (inb(x, y) && walkN[y * Wc + x] && (y <= rHigh + runL - 1 || stairC[y * Wc + x] === k)) cut.push([x, y]);
@@ -121,7 +124,7 @@
     }
     const walkX = Uint8Array.from(walkN);
     for (const e of exp) { if (e.fits) continue; const grown = []; let fail = false;
-      for (const [x, y] of e.footprint) { if (!inb(x, y)) { fail = true; break; } const i = y * Wc + x; if (walkN[i]) continue; if (rmC[i] === rid && !voidC[i]) grown.push([x, y]); else { fail = true; break; } }
+      for (const [x, y] of e.footprint) { if (!inb(x, y)) { fail = true; break; } const i = y * Wc + x; if (walkN[i]) continue; if (RS.has(rmC[i]) && !voidC[i]) grown.push([x, y]); else { fail = true; break; } }
       if (!fail) { e.fits = true; e.grown = grown; for (const [x, y] of grown) walkX[y * Wc + x] = 1; } }
     const walk = doExpand ? walkX : walkN;
     // ---------------------------------------------------------------- heights: the native ones, and the connector as a ramp from the landing to the first tile beyond the low end
@@ -233,6 +236,13 @@
     const cnt = new Int32Array(N); for (let p = 0; p < tid.length; p++) if (face[p] === 1 && tid[p] >= 0 && !(railM && railM[p])) cnt[tid[p]]++;
     const vs = []; for (let i = 0; i < N; i++) if (walk[i] && area[i] > 0) vs.push(cnt[i] / area[i]);
     const visibility = { tiles: vs.length, mean: vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : 0, below50: vs.filter((v) => v < 0.5).length, below90: vs.filter((v) => v < 0.9).length, fullyHidden: vs.filter((v) => v < 0.01).length };
+    // V8: the numbers of every room of a UNION (the chain strip shows them per room): its floor tiles, how many are fully hidden, the pillars standing at its walls (by the room of the nearest floor tile) and its tiles of the route
+    let perRoom = null;
+    if (many) { perRoom = {}; for (const id of rooms) perRoom[id] = { tiles: 0, fullyHidden: 0, pillars: 0, route: 0 };
+      const roomAt = (cx, cy) => { const [mx, my] = toMap(cx, cy); return mx >= 0 && my >= 0 && mx < W && my < H ? S.roomMap[my * W + mx] : 0; };
+      for (let i = 0; i < N; i++) if (walk[i] && area[i] > 0) { const e = perRoom[roomAt(i % Wc, (i / Wc) | 0)]; if (e) { e.tiles++; if (cnt[i] / area[i] < 0.01) e.fullyHidden++; } }
+      for (const q of pillars) { const [ix, iy] = nearest(q.x, q.y), e = ix >= 0 ? perRoom[roomAt(ix, iy)] : null; if (e) e.pillars++; }
+      if (opts.route) for (const t of opts.route) { const e = perRoom[S.roomMap[t]]; if (e) e.route++; } }
     // ---------------------------------------------------------------- the route check (BFS with the climb limit over the heights; needs opts.route = tile indices of the DAC3 route)
     const bfs = (hh, wk, st) => { const seen = new Uint8Array(N), par = new Int32Array(N).fill(-1), q = [st[1] * Wc + st[0]]; seen[q[0]] = 1;
       for (let qi = 0; qi < q.length; qi++) { const c = q[qi], x = c % Wc, y = (c / Wc) | 0;
@@ -240,7 +250,7 @@
       return { seen, par, count: q.length }; };
     let routeStretch = null, pauta = null;
     if (opts.route && opts.route.length) {
-      const idx = []; opts.route.forEach((t, k) => { if (S.roomMap[t] === rid) idx.push(k); });
+      const idx = []; opts.route.forEach((t, k) => { if (RS.has(S.roomMap[t])) idx.push(k); });
       if (idx.length) { let end = 0; while (end + 1 < idx.length && idx[end + 1] === idx[end] + 1) end++;   // the first contiguous stretch of the route inside this room
         const seg = idx.slice(0, end + 1).map((k) => toC(opts.route[k] % W, (opts.route[k] / W) | 0)), st = seg[0], gl = seg[seg.length - 1];
         const stretches = idx.reduce((n, k, j) => n + (j === 0 || k !== idx[j - 1] + 1 ? 1 : 0), 0);
@@ -253,7 +263,7 @@
         const gi = gl[1] * Wc + gl[0]; let route = null; if (r25.seen[gi]) { route = []; for (let c = gi; c >= 0; c = r25.par[c]) route.push([c % Wc, (c / Wc) | 0]); route.reverse(); }
         pauta = { entry: st, exit: gl, entryMap: toMap(st[0], st[1]), exitMap: toMap(gl[0], gl[1]), reachable: !!r25.seen[gi], routeTiles: route ? route.length : null, route, reach25: r25.count, reachNative: rN.count, dacRegion: dacN,
           sameSetRegion: only25 === 0 && onlyDac === 0, sameSetNative: sameN, only25, onlyDac, unreached }; } }
-    return { room: rid, ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, wallTiles,
+    return { room: rid, ...(many ? { rooms, perRoom } : {}), ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, wallTiles,
       paint: { tid, face, area, OFF, Hp, Wp, ...(under ? { under } : {}), ...(sideH ? { sideH } : {}), ...(railM ? { rail: railM } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, ...(relief && opts.treads === true ? { treads: true, treadsN: typeof opts.treadsN === 'number' && Number.isFinite(opts.treadsN) ? Math.min(5, Math.max(1, Math.round(opts.treadsN))) : 3 } : {}), ...(rails ? { rails: true } : {}), ...(SLEN < 1 ? { stairLen: SLEN } : {}), hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}), ...(sub ? { LEAN_SUB } : {}), ...(rails ? { RAIL_W: RW } : {}) }, ...(talud ? { talud: true } : {}) };
   };
 })(window.EVO);
