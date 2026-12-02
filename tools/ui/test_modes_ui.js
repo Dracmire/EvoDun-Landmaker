@@ -168,7 +168,7 @@ const PNG = path.join(__dirname, '../../data/samples/skeleton_heightmap_256.png'
       return c0 !== c1;
     };
     /* NAMED EXEMPTION (V12, mode 7 ONLY, announced in the PR; the user's OK of 2026-12-02 02:31, "no toques los controles generales, solo los de este stage"): the five STAIR controls of Stage 5 (`s5Treads`, `s5TreadsN`, `s5Rails`, `s5RailW`, `s5StairLen`) act on the connectors of the hero's room. The default hero's room, 27, has 0 connectors (measured equal on the V8 commit and again on V11), so at the default example they change neither the canvas nor the info line and the picture rule cannot see them. What is checked here instead: with the hero in room 17 (chain chip 3: its scene has stairs that fit) the control changes the canvas; the control and the hero are then put back and the canvas is the one from before. Mode 3, every other control and every other mode are NOT exempt (mode 3's three known FAIL lines stay as they are). */
-    const STAIR5 = ['s5Treads', 's5TreadsN', 's5Rails', 's5RailW', 's5StairLen'];
+    const STAIR5 = ['s5Treads', 's5TreadsN', 's5Rails', 's5RailW', 's5StairLen', 's5StairFit'];   // V13: the stairs fitted to their levels act on the connectors of the hero's room too
     const stairExempt = (id) => async () => {
       const saved = await ev(() => ({ hero: { x: window.__evo.st.hero.x, y: window.__evo.st.hero.y }, idx: window.__evo.st.stageIdx }));
       const c00 = await csigE();
@@ -188,11 +188,21 @@ const PNG = path.join(__dirname, '../../data/samples/skeleton_heightmap_256.png'
       return nfit > 0 && c0 !== c1 && c2 === c00;
     };
     for (const sid of STAIR5) EXEMPT[sid] = stairExempt(sid);
+    /* NAMED EXEMPTION (V13, mode 7 ONLY): `s5Direct` ("Direct height") makes the terrace and sub-terrace heights of the shape act on the 2.5D scene with ONE scale that equals the old normalisation at the default terH 4, so at the default example toggling it changes nothing BY DESIGN (the picture and the info line are the same). What is checked here instead: toggled at terH 4 the canvas is identical; with the height unit raised (`tilesPerH` 3, terH 6) the toggle changes the canvas; the control and the unit are then put back and the canvas is the one from before. */
+    EXEMPT.s5Direct = async () => {
+      const c00 = await csigE();
+      const tog = async () => { await ev(() => document.querySelector('#t-s5Direct').click()); await a.idle(); await page.waitForTimeout(300); };
+      const setTph = async (v) => { await ev((v) => { const i = document.querySelector('#s-tilesPerH'), f = (t) => i.dispatchEvent(new Event(t, { bubbles: true })); i.value = String(v); f('input'); f('change'); }, v); await a.idle(); await page.waitForTimeout(400); };
+      await tog(); const cSame = await csigE(); await tog();
+      await setTph(3); const cA = await csigE(); await tog(); const cB = await csigE(); await tog(); await setTph(2); const c2 = await csigE();
+      return cSame === c00 && cA !== cB && c2 === c00;
+    };
     const EXEMPT_WHY = { vScale: 'mode 7 opens at Cam 9 (orthographic), where the perspective height scale does nothing; at Cam 6 moving it changes the canvas', stageUnits: "switching it changes the plan's terrain controls (terH enters / leaves)", exag: 'with Planes by room on, moving it 1.00 -> 1.50 changes the canvas (nothing above the ground to exaggerate at the default example)' };
     for (const sid of STAIR5) EXEMPT_WHY[sid] = "the default hero's room (27) has 0 connectors; with the hero in room 17 it changes the canvas, and control and hero go back to the same picture";
+    EXEMPT_WHY.s5Direct = 'at the default terH 4 the direct height is the old scale on purpose (identical picture); with tilesPerH 3 (terH 6) the toggle changes the canvas';
     const exempt = [];
     for (const id of m.main) {
-      if (STAGE_IDS.includes(m.id) && EXEMPT[id] && (id !== 'vScale' || m.id === 'stage5') && (!STAIR5.includes(id) || m.id === 'stage5') && !startDisabled[id]) { ok(`${tag}: ${id} is exempt from the picture rule: ${EXEMPT_WHY[id]}`, await EXEMPT[id]()); exempt.push(id); continue; }
+      if (STAGE_IDS.includes(m.id) && EXEMPT[id] && (id !== 'vScale' || m.id === 'stage5') && (!STAIR5.includes(id) || m.id === 'stage5') && (id !== 's5Direct' || m.id === 'stage5') && !startDisabled[id]) { ok(`${tag}: ${id} is exempt from the picture rule: ${EXEMPT_WHY[id]}`, await EXEMPT[id]()); exempt.push(id); continue; }
       if (STAGE_IDS.includes(m.id) && id === 'stageWindow' && !startDisabled[id] && !(await ev(() => document.querySelectorAll('#stageWindow .wrow').length > 1))) { ok(`${tag}: stageWindow (M2c) has no list at the default example: exempt from the picture rule`, true); exempt.push(id); continue; } // M2c commit 1: the list is of zones (PNG, Forest); the rooms of DAC come with commit 2
       if (startDisabled[id]) { skipped.push(id); continue; }
       if (m.id === 'rooms' && (id === 'pocketFraming' || id === 'pocketHeight')) await PREP.rooms(); // the Pocket sliders change nothing until a Diorama room is chosen (with Framing by room type on, Whole map has no pocket drawn): choose room 31 first, as for the Pocket switch
