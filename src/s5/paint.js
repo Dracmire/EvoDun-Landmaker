@@ -75,6 +75,7 @@
         let R = r[0] * k, G = r[1] * k, B = r[2] * k;
         if (relief && (c === 1 || c === 2)) { const m = 1 + RELIEF.TERR * (ter[i] - 2), r2 = PAL[2][0]; R = Math.min(r2[0] * k * m, 255); G = Math.min(r2[1] * k * m, 255); B = Math.min(r2[2] * k * m, 255); }   // V6: one tone step per terrace
         else if (c === 2 && ter[i] >= 3) { const m = 1 + TERRACE_STEP * (ter[i] - 2); R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }
+        if (sc.plates && (c === 1 || c === 2)) { const m = sc.subTone[i]; R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }   // V13 L3: the tone of the sub-level
         if (rtc && rtK > 0 && (c === 1 || c === 2) && rtc[i] > 0) { let m = rtM.get(rtc[i]); if (!m) { m = tintMul(rtc[i], rtK); rtM.set(rtc[i], m); } R = Math.min(R * m[0], 255); G = Math.min(G * m[1], 255); B = Math.min(B * m[2], 255); }   // V12: the tint of the room (floor top only)
         rgb[p * 3] = R; rgb[p * 3 + 1] = G; rgb[p * 3 + 2] = B;
         Z[p] = -(y + 0.5) * ps * COS71 - hh * SIN71 * zg;
@@ -91,7 +92,24 @@
         Z[p] = -(y + 1) * ps * COS71 - wh * SIN71 * zg;
       }
     }
-    return { Wp, Hp, OFF, rgb, Z, face, cls, tid, ht, painted, faceTop, faceFront, ...(faceSide ? { faceSide } : {}), sloped, g: gsl };
+    // V13 PLATES (the scene was built with opts.plates; off = the V11 frame byte for byte): L2 the rim and the lip, L1 the shadow, on FLOOR TOP pixels only (the id buffer, the faces, the classes and the heights never change). Every decision reads the id buffer;
+    // the colours come from a snapshot, so the order of the pixels does not matter. A "higher plate" pixel = a top or front pixel of a floor tile (class 1 / 2) at least MIN_DROP cells above the tile of the pixel being decided.
+    let plate = null, plateSh = null;
+    if (sc.plates) { const PL = sc.plates, R = PL.RIM, SH = PL.SHADOW, MIN = PL.MIN_DROP; plate = new Uint8Array(n); const rgb0 = Float32Array.from(rgb), Z0 = Float32Array.from(Z), src = new Int32Array(n).fill(-1), sh = new Float32Array(n); plateSh = sh;
+      const flr = (q) => { const f = face[q], c = cls[q]; return (f === 1 || f === 2) && (c === 1 || c === 2); };
+      for (let r = 0; r < Hp; r++) for (let c = 0; c < Wp; c++) { const p = r * Wp + c; if (face[p] !== 1 || !(cls[p] === 1 || cls[p] === 2)) continue; const h = HT[tid[p]];
+        if (c > 0) { const q = p - 1; if (face[q] === 1 && (cls[q] === 1 || cls[q] === 2) && HT[tid[q]] <= h - MIN + 1e-9) { plate[p] = 3; continue; } }   // the lip: the left-most column of a plate that stands above the floor at its left
+        let hit = 0; for (let d = 1; d <= R + SH && c + d < Wp; d++) { const q = p + d; if (!flr(q)) break; if (HT[tid[q]] >= h + MIN - 1e-9) { hit = d; src[p] = q; break; } }
+        if (hit && hit <= R) { plate[p] = 1; continue; }
+        let sa = 0, sb = 0; if (hit) sa = PL.SHADOW_K * (1 - (hit - R - 1) / SH);   // beside the rim: the shadow fades with the distance
+        for (let k = 1; k <= SH && r - k >= 0; k++) { const q = p - k * Wp; if (face[q] === 1 && flr(q) && HT[tid[q]] < h + MIN - 1e-9) continue; if (face[q] === 2 && flr(q) && HT[tid[q]] >= h + MIN - 1e-9) sb = PL.SHADOW_K * (1 - (k - 1) / SH); break; }   // under a front face
+        const s = Math.min(PL.SHADOW_CAP, sa + sb);   // the two shadows ADD where both reach (an inside corner: the foot of one plate against the side of another), up to SHADOW_CAP
+        if (s > 0) { plate[p] = 2; sh[p] = s; } }
+      for (let p = 0; p < n; p++) { const k = plate[p]; if (!k) continue;
+        if (k === 1) { const q = src[p]; for (let j = 0; j < 3; j++) rgb[p * 3 + j] = rgb0[q * 3 + j] * PL.RIM_K; Z[p] = Z0[q]; }
+        else if (k === 3) { for (let j = 0; j < 3; j++) rgb[p * 3 + j] = Math.min(rgb0[p * 3 + j] * (1 + PL.LIP), 255); }
+        else { const m = 1 - sh[p]; for (let j = 0; j < 3; j++) rgb[p * 3 + j] = rgb0[p * 3 + j] * m; } } }
+    return { Wp, Hp, OFF, rgb, Z, face, cls, tid, ht, painted, faceTop, faceFront, ...(faceSide ? { faceSide } : {}), sloped, g: gsl, ...(plate ? { plate, shade: plateSh } : {}) };
   };
 
   /* The trim box of the mock (`trim`, pad 10): [row0, row1, col0, col1] around the painted pixels; row1 and col1 are not clamped (the mock slices past the end). */

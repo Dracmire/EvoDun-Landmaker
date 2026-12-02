@@ -75,5 +75,10 @@ for (const g of [{ roomTint: false }, { roomTint: true }, { roomTintK: 0 }, { ro
   ok(`stage5 ${JSON.stringify(g)}: roomTint / roomTintK are optional and survive a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
 for (const bad of ['yes', 1, 0, null, []]) { const m = err({ stage5: { roomTint: bad } }); ok(`stage5 roomTint = ${JSON.stringify(bad)} is rejected naming stage5.roomTint`, /viewer\.stage5\.roomTint/.test(m), m); }
 for (const bad of [-0.1, 1.1, 2, '0.4', null, true, [], NaN]) { const m = err({ stage5: { roomTintK: bad } }); ok(`stage5 roomTintK = ${JSON.stringify(bad)} is rejected naming stage5.roomTintK`, /viewer\.stage5\.roomTintK/.test(m), m); }
+// V13 PLATES / STAIR FIT / DIRECT HEIGHT (booleans written only when off; three sliders written only when not their default)
+for (const g of [{ plates: false }, { plates: true }, { plateRim: 0 }, { plateRim: 8 }, { plateTone: 0.15 }, { plateShadow: 0.5 }, { plates: false, plateRim: 3, plateTone: 0.05, plateShadow: 0.2 }, { stairFit: false }, { direct: false }, { stairFit: false, direct: false, plates: false }])
+  ok(`stage5 ${JSON.stringify(g)}: the V13 keys are optional and survive a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
+for (const [k, vals] of [['plates', ['yes', 1, 0, null, []]], ['stairFit', ['yes', 1, 0, null, []]], ['direct', ['yes', 1, 0, null, []]], ['plateRim', [-1, 9, 2.5, '5', null, true]], ['plateTone', [-0.01, 0.16, '0.08', null, true]], ['plateShadow', [-0.1, 0.51, '0.4', null, true]]])
+  for (const bad of vals) { const m = err({ stage5: { [k]: bad } }); ok(`stage5 ${k} = ${JSON.stringify(bad)} is rejected naming stage5.${k}`, new RegExp('viewer\\.stage5\\.' + k).test(m), m); }
 for (const bad of [3, 'on', true, [], null]) { const m = err({ stage5: bad }); ok(`stage5 = ${JSON.stringify(bad)} is rejected (it must be an object)`, /viewer\.stage5/.test(m), m); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

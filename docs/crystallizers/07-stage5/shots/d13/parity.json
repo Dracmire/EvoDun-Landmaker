@@ -1,0 +1,85 @@
+{
+ "px_per_tile": 16,
+ "rooms": {
+  "5": {
+   "s5": {
+    "w": 419,
+    "h": 335,
+    "walkable": 160,
+    "terrace_jump_px": 46.5
+   },
+   "dac3": {
+    "w": 448,
+    "h": 267,
+    "walkable": 160,
+    "px_per_tile": 16,
+    "terrace_jump_px": 20.8,
+    "clipped": false
+   }
+  },
+  "6": {
+   "s5": {
+    "w": 947,
+    "h": 849,
+    "walkable": 913,
+    "terrace_jump_px": 46.5
+   },
+   "dac3": {
+    "w": 976,
+    "h": 803,
+    "walkable": 913,
+    "px_per_tile": 16,
+    "terrace_jump_px": 20.8,
+    "clipped": false
+   }
+  },
+  "17": {
+   "s5": {
+    "w": 387,
+    "h": 476,
+    "walkable": 319,
+    "terrace_jump_px": 46.5
+   },
+   "dac3": {
+    "w": 400,
+    "h": 420,
+    "walkable": 319,
+    "px_per_tile": 16,
+    "terrace_jump_px": 20.8,
+    "clipped": false
+   }
+  },
+  "20": {
+   "s5": {
+    "w": 499,
+    "h": 659,
+    "walkable": 387,
+    "terrace_jump_px": 46.5
+   },
+   "dac3": {
+    "w": 528,
+    "h": 601,
+    "walkable": 386,
+    "px_per_tile": 16,
+    "terrace_jump_px": 20.8,
+    "clipped": false
+   }
+  },
+  "27": {
+   "s5": {
+    "w": 483,
+    "h": 582,
+    "walkable": 326,
+    "terrace_jump_px": 46.5
+   },
+   "dac3": {
+    "w": 512,
+    "h": 495,
+    "walkable": 326,
+    "px_per_tile": 16,
+    "terrace_jump_px": 20.8,
+    "clipped": false
+   }
+  }
+ }
+}
