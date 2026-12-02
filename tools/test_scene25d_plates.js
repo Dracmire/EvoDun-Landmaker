@@ -1,4 +1,4 @@
-/* STAGE 5 (mode 7), V12 PLATES (D13 follow-up, [U] 2026-12-02 14:57 "capas"): the sub-terraces of the floor as stacked plates. OPT-IN at module level (opts.plates of E.s5.scene.build; absent / false = the V11 frame byte for byte).
+/* STAGE 5 (mode 7), V13 PLATES (D13 follow-up, [U] 2026-12-02 14:57 "capas"): the sub-terraces of the floor as stacked plates. OPT-IN at module level (opts.plates of E.s5.scene.build; absent / false = the V11 frame byte for byte).
    The pass (src/s5/paint.js, after the tile painter) works on the id buffer and the per-pixel arrays, so the grid, the heights, the walking, the route and the visibility never change; it only recolours FLOOR TOP pixels:
      L3 tone   : each sub-level of a terrace gets its own tone (DAC3's lift, +-TONE per level around the middle one)
      L2 rim    : the band RIM px to the LEFT of a higher floor plate, in the plate's own tone x RIM_K (the second visible side of every plate, also where the geometry shows none)

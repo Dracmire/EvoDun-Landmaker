@@ -1,4 +1,4 @@
-/* STAGE 5 (mode 7), V12: the layered floor ("Plates" + its three sliders), the stairs fitted to their levels and the direct height in the viewer (src/ui.js, src/controls.js, src/modes.js, src/fields.js; Stage 5 ONLY).
+/* STAGE 5 (mode 7), V13: the layered floor ("Plates" + its three sliders), the stairs fitted to their levels and the direct height in the viewer (src/ui.js, src/controls.js, src/modes.js, src/fields.js; Stage 5 ONLY).
    (1) the defaults of mode 7: plates, fitted stairs and direct height ON, the sliders at 5 / 0.08 / 0.4, the stair length 0.75, the scene carries them, the manifest has no stage5 key;
    (2) every control changes the canvas (plates, rim, tone, shadow, stair fit), EXCEPT direct height at the default terH, which must leave it IDENTICAL; with plates on the lean of the floor steps is off, with plates off it is back;
    (3) the height control of the mode (`tilesPerH` sets terH = 2 x tilesPerH): with direct height the terrace of the scene grows with it (x1.5 at tilesPerH 3), without it the scene does not move;
@@ -47,7 +47,7 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   await setCheck('#t-s5Plates', false); b = await vb(); ok('plates off alone writes { plates: false }', JSON.stringify(b.stage5) === '{"plates":false}', b.stage5); await defaults();
   await setSlider('#s-s5PlateRim', 3); await setSlider('#s-s5PlateTone', 0.05); await setSlider('#s-s5PlateShadow', 0.2); await setCheck('#t-s5StairFit', false); await setCheck('#t-s5Direct', false);
   const vbA = await vb(), hA = await hashCanvas();
-  ok('every V12 control off the default writes only its own key', JSON.stringify(vbA.stage5) === '{"stairFit":false,"direct":false,"plateRim":3,"plateTone":0.05,"plateShadow":0.2}' || ['plateRim', 'plateTone', 'plateShadow', 'stairFit', 'direct'].every((k) => k in vbA.stage5) && Object.keys(vbA.stage5).length === 5, vbA.stage5);
+  ok('every V13 control off the default writes only its own key', JSON.stringify(vbA.stage5) === '{"stairFit":false,"direct":false,"plateRim":3,"plateTone":0.05,"plateShadow":0.2}' || ['plateRim', 'plateTone', 'plateShadow', 'stairFit', 'direct'].every((k) => k in vbA.stage5) && Object.keys(vbA.stage5).length === 5, vbA.stage5);
   await defaults(); await ev((v) => { window.__evo.applyViewerBlock(v); window.__evo.redraw(); }, vbA); await idle(); await idle(); await idle();
   c = await ctl(); const hB2 = await hashCanvas();
   ok('applying the block sets the controls (rim 3, tone 0.05, shadow 0.2, fit off, direct off) and the pixels are the same', !c.sf && !c.dh && c.pl && c.rim === 3 && c.tone === 0.05 && c.sh === 0.2 && hB2 === hA, { c, hA, hB2 });

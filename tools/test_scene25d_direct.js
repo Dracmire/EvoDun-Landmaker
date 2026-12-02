@@ -1,4 +1,4 @@
-/* STAGE 5 (mode 7), V12 DIRECT HEIGHT ([U] 2026-12-02 15:31, "la conversion de eso a 2.5 es directa, no?"; opts.direct of E.s5.scene.build, absent = the V11 build byte for byte).
+/* STAGE 5 (mode 7), V13 DIRECT HEIGHT ([U] 2026-12-02 15:31, "la conversion de eso a 2.5 es directa, no?"; opts.direct of E.s5.scene.build, absent = the V11 build byte for byte).
    Until now the scene rescaled every height by TER_JUMP / terH, so a terrace was ALWAYS 5.81 cells tall whatever P.terH was (and P.subH changed nothing the eye could see). With opts.direct the scale is ONE constant, HYP.K_DIRECT = 5.81 / 4 cells per DAC height unit
    (the mock's terH 4), so terH and subH of the shape act as they do in DAC; at terH 4 the frame is the V11 one byte for byte. The size of the stairs stays the V11 constant here (opts.stairFit is the next step), so the walkable topology does not depend on terH.
      node tools/test_scene25d_direct.js */

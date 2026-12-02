@@ -68,7 +68,7 @@
         let R = r[0] * k, G = r[1] * k, B = r[2] * k;
         if (relief && (c === 1 || c === 2)) { const m = 1 + RELIEF.TERR * (ter[i] - 2), r2 = PAL[2][0]; R = Math.min(r2[0] * k * m, 255); G = Math.min(r2[1] * k * m, 255); B = Math.min(r2[2] * k * m, 255); }   // V6: one tone step per terrace
         else if (c === 2 && ter[i] >= 3) { const m = 1 + TERRACE_STEP * (ter[i] - 2); R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }
-        if (sc.plates && (c === 1 || c === 2)) { const m = sc.subTone[i]; R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }   // V12 L3: the tone of the sub-level
+        if (sc.plates && (c === 1 || c === 2)) { const m = sc.subTone[i]; R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }   // V13 L3: the tone of the sub-level
         rgb[p * 3] = R; rgb[p * 3 + 1] = G; rgb[p * 3 + 2] = B;
         Z[p] = -(y + 0.5) * ps * COS71 - hh * SIN71 * zg;
       } else if (f === 3) {   // TALUD: the leaning side of a wall (README 1.8): the front tone, darker (it catches less light); Z of the middle of the slope (a patch the depth pass reads as one tilted face)
@@ -84,7 +84,7 @@
         Z[p] = -(y + 1) * ps * COS71 - wh * SIN71 * zg;
       }
     }
-    // V12 PLATES (the scene was built with opts.plates; off = the V11 frame byte for byte): L2 the rim and the lip, L1 the shadow, on FLOOR TOP pixels only (the id buffer, the faces, the classes and the heights never change). Every decision reads the id buffer;
+    // V13 PLATES (the scene was built with opts.plates; off = the V11 frame byte for byte): L2 the rim and the lip, L1 the shadow, on FLOOR TOP pixels only (the id buffer, the faces, the classes and the heights never change). Every decision reads the id buffer;
     // the colours come from a snapshot, so the order of the pixels does not matter. A "higher plate" pixel = a top or front pixel of a floor tile (class 1 / 2) at least MIN_DROP cells above the tile of the pixel being decided.
     let plate = null, plateSh = null;
     if (sc.plates) { const PL = sc.plates, R = PL.RIM, SH = PL.SHADOW, MIN = PL.MIN_DROP; plate = new Uint8Array(n); const rgb0 = Float32Array.from(rgb), Z0 = Float32Array.from(Z), src = new Int32Array(n).fill(-1), sh = new Float32Array(n); plateSh = sh;

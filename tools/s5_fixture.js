@@ -9,7 +9,7 @@ const IDS = [27, 20, 17, 6, 5];
 exports.IDS = IDS;
 exports.GOLD = path.join(ROOT, 'docs/crystallizers/07-stage5/mock/golden');
 exports.ROOT = ROOT;
-exports.setup = async function (extra, popts) {   // popts (optional, V12): { terH, subH } of the shape; absent = the mock's terH 4 and subH 0.22 terH, byte for byte what every earlier test builds
+exports.setup = async function (extra, popts) {   // popts (optional, V13): { terH, subH } of the shape; absent = the mock's terH 4 and subH 0.22 terH, byte for byte what every earlier test builds
   global.window = global;
   const load = (f) => vm.runInThisContext(fs.readFileSync(path.join(ROOT, `src/${f}.js`), 'utf8'), { filename: `src/${f}.js` });
   for (const f of ['png', 'fields', 'shape', 'tech', 'rooms', 'roomtypes', 's3/ns', 's3/shape', 's3/rooms', 's3/roomtypes', 's3/pocket', 'stage', 'orient', 's5/ns', 's5/scene', ...(extra || [])]) load(f);

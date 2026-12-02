@@ -1,12 +1,12 @@
-/* STAGE 5 (mode 7), V12: sheets of the flat 2.5D frame, the page's default (V11) on the LEFT and the same scene with the V12 options on the RIGHT, no browser needed (the scene and the painter run in Node).
+/* STAGE 5 (mode 7), V13: sheets of the flat 2.5D frame, the page's default (V11) on the LEFT and the same scene with the V13 options on the RIGHT, no browser needed (the scene and the painter run in Node).
    Default right side = opts.plates (the floor-step lean of V7.2 is switched off there: the rim replaces it). RIGHT='{"stairFit":true,"direct":true}' replaces that: the right side is the page options + that JSON (and PLATES is ignored unless RIGHT has "plates").
    FOCUS=<stair k> centres the detail window on that DAC stair instead of on the densest rim.
    Per room: sheet_room<id>.png = both frames at 1x side by side, detail_room<id>.png = both at 3x on the window with the most rim pixels. Extra variants with TONE / RIM / SHADOW / LIP / MIN_DROP from the environment: PLATES='{"RIM":4,"SHADOW":6}'.
-     NODE_PATH=$(npm root -g) node tools/s5_plates_sheet.js [--rooms 17,20,6] [--out docs/crystallizers/07-stage5/shots/v12] [--scale 3] */
+     NODE_PATH=$(npm root -g) node tools/s5_plates_sheet.js [--rooms 17,20,6] [--out docs/crystallizers/07-stage5/shots/v13] [--scale 3] */
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const fx = require('./s5_fixture.js');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
-const ROOMS = arg('rooms', '17,20,6').split(',').map((v) => (v === 'union' ? 'union' : +v)), OUT = path.resolve(arg('out', path.join(__dirname, '../docs/crystallizers/07-stage5/shots/v12'))), SCALE = +arg('scale', 3);
+const ROOMS = arg('rooms', '17,20,6').split(',').map((v) => (v === 'union' ? 'union' : +v)), OUT = path.resolve(arg('out', path.join(__dirname, '../docs/crystallizers/07-stage5/shots/v13'))), SCALE = +arg('scale', 3);
 const EXTRA = process.env.PLATES ? JSON.parse(process.env.PLATES) : true, RIGHT = process.env.RIGHT ? JSON.parse(process.env.RIGHT) : null, FOCUS = process.env.FOCUS ? +process.env.FOCUS : null;
 const crcT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 const crc = (b) => { let c = 0xffffffff; for (const x of b) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
