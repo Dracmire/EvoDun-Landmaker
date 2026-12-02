@@ -320,6 +320,12 @@
         if (g.railW !== undefined && !(typeof g.railW === 'number' && Number.isInteger(g.railW) && g.railW >= 2 && g.railW <= 5)) bad('railW (a whole number from 2 to 5: the width in px of the top strip of the stair rails)');
         if (g.treadsN !== undefined && !(typeof g.treadsN === 'number' && Number.isInteger(g.treadsN) && g.treadsN >= 1 && g.treadsN <= 5)) bad('treadsN (a whole number from 1 to 5: the treads per tile row of a stair)');
         if (g.taludSubK !== undefined && !(typeof g.taludSubK === 'number' && g.taludSubK >= 0 && g.taludSubK <= 2)) bad('taludSubK (a number from 0 to 2: the lean of the floor steps, in the talud unit)');
+        if (g.plates !== undefined && typeof g.plates !== 'boolean') bad('plates (true or false: the floor as stacked layers: tone per sub-level, a side on every higher plate, shadows)');
+        if (g.plateRim !== undefined && !(typeof g.plateRim === 'number' && Number.isInteger(g.plateRim) && g.plateRim >= 0 && g.plateRim <= 8)) bad('plateRim (a whole number from 0 to 8: the px of the side band of a plate)');
+        if (g.plateTone !== undefined && !(typeof g.plateTone === 'number' && g.plateTone >= 0 && g.plateTone <= 0.15)) bad('plateTone (a number from 0 to 0.15: the tone lift per sub-level)');
+        if (g.plateShadow !== undefined && !(typeof g.plateShadow === 'number' && g.plateShadow >= 0 && g.plateShadow <= 0.5)) bad('plateShadow (a number from 0 to 0.5: the strength of the shadow at the foot of a plate)');
+        if (g.stairFit !== undefined && typeof g.stairFit !== 'boolean') bad('stairFit (true or false: the stairs fitted to their two levels and to their landings)');
+        if (g.direct !== undefined && typeof g.direct !== 'boolean') bad('direct (true or false: the terrace and sub-terrace heights of the shape act directly on the 2.5D scene)');
       }
       if (v.sliced !== undefined && typeof v.sliced !== 'boolean') throw new Error('Manifest: viewer.sliced must be true or false (absent = false).');
       if (v.dioProto !== undefined && !E.VIEWER_PROTOS.includes(v.dioProto)) throw new Error('Manifest: viewer.dioProto must be one of ' + E.VIEWER_PROTOS.join(', ') + ' (absent = none).');
