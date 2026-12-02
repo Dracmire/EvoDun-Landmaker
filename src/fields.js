@@ -310,6 +310,7 @@
         if (g.taludWall !== undefined && !(typeof g.taludWall === 'number' && g.taludWall >= 0 && g.taludWall <= 2)) bad('taludWall (a number from 0 to 2: the lean of the walls, in the talud unit)');
         if (g.taludSub !== undefined && typeof g.taludSub !== 'boolean') bad('taludSub (true or false: the lean of the floor steps, sub-terrace and terrace sides)');
         if (g.union !== undefined && typeof g.union !== 'boolean') bad('union (true or false: the rooms of the window as ONE scene in Cam 9)');
+        if (g.flow !== undefined && typeof g.flow !== 'boolean') bad('flow (true or false: the roles, progress points and door marks of the route)');
         if (g.treads !== undefined && typeof g.treads !== 'boolean') bad('treads (true or false: the flight of steps tinted on every stair slope)');
         if (g.rails !== undefined && typeof g.rails !== 'boolean') bad('rails (true or false: the low rails on both flanks of every stair)');
         if (g.stairLen !== undefined && !(typeof g.stairLen === 'number' && g.stairLen >= 0.25 && g.stairLen <= 1)) bad('stairLen (a number from 0.25 to 1: the length of the expanded stairs over the DAC one)');
