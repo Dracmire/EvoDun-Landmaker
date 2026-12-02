@@ -70,5 +70,10 @@ for (const bad of ['yes', 1, 0, null, []]) { const m = err({ stage5: { flow: bad
 for (const g of [{ baseFx: 0 }, { baseFx: 0.3 }, { baseFx: 1 }, { baseFx: 0.55, depth: true }, { baseFx: 0.5, halo: 0.9, depth: true }])
   ok(`stage5 ${JSON.stringify(g)}: baseFx is optional and survives a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
 for (const bad of [-0.1, 1.1, 2, '0.5', null, true, [], NaN]) { const m = err({ stage5: { baseFx: bad } }); ok(`stage5 baseFx = ${JSON.stringify(bad)} is rejected naming stage5.baseFx`, /viewer\.stage5\.baseFx/.test(m), m); }
+// V12 ROOM TINT (boolean written only when off; strength 0-1 written only when not 0.4)
+for (const g of [{ roomTint: false }, { roomTint: true }, { roomTintK: 0 }, { roomTintK: 0.4 }, { roomTintK: 1 }, { roomTint: false, roomTintK: 0.7 }, { roomTintK: 0.2, depth: true, baseFx: 0.5 }])
+  ok(`stage5 ${JSON.stringify(g)}: roomTint / roomTintK are optional and survive a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
+for (const bad of ['yes', 1, 0, null, []]) { const m = err({ stage5: { roomTint: bad } }); ok(`stage5 roomTint = ${JSON.stringify(bad)} is rejected naming stage5.roomTint`, /viewer\.stage5\.roomTint/.test(m), m); }
+for (const bad of [-0.1, 1.1, 2, '0.4', null, true, [], NaN]) { const m = err({ stage5: { roomTintK: bad } }); ok(`stage5 roomTintK = ${JSON.stringify(bad)} is rejected naming stage5.roomTintK`, /viewer\.stage5\.roomTintK/.test(m), m); }
 for (const bad of [3, 'on', true, [], null]) { const m = err({ stage5: bad }); ok(`stage5 = ${JSON.stringify(bad)} is rejected (it must be an object)`, /viewer\.stage5/.test(m), m); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
