@@ -27,6 +27,12 @@
   /* TALUD (the scene was built with opts.talud, README 1.8; off = the mock byte for byte): PROV, the tone of the leaning side of a wall = its front tone x LATERAL (the side catches less light than the front). */
   const TALUD = PNT.TALUD = { LATERAL: 0.70 };
   const cache = new WeakMap(); // scene -> { flat, frame, cv } (the scene object is the key: a new scene is a new entry)
+  /* V12 ROOM TINT (the scene was built with opts.roomTint, README 1.13; off = V11 byte for byte): the TOP of the floor tiles (class 1 / 2) is multiplied by a colour that keeps the luminance, from the hue of the room the tile belongs to (the DAC room
+     hue, id * 137.508 mod 360: the colour of the room chips and of the terrain tint). PROV: K = the strength (0 = none, 1 = the whole hue), SAT / LIG = the saturation and lightness of the hue colour. Only the floor top: walls, pillars, stairs, doorways and the fronts of the steps
+     keep their palette, and ids, faces, Z and `ht` never change, so the depth pass (it reads this colour) and the walking do not change. */
+  const ROOMTINT = PNT.ROOMTINT = { K: 0.4, SAT: 0.5, LIG: 0.55 };
+  const hueRgb = (h, sat, lig) => { const c = (1 - Math.abs(2 * lig - 1)) * sat, hp = h / 60, x = c * (1 - Math.abs(hp % 2 - 1)), m = lig - c / 2, q = hp < 1 ? [c, x, 0] : hp < 2 ? [x, c, 0] : hp < 3 ? [0, c, x] : hp < 4 ? [0, x, c] : hp < 5 ? [x, 0, c] : [c, 0, x]; return [q[0] + m, q[1] + m, q[2] + m]; };
+  const tintMul = PNT.tintMul = (id, K) => { const c = hueRgb((id * 137.508) % 360, ROOMTINT.SAT, ROOMTINT.LIG), l = 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]; return [1 + K * (c[0] / l - 1), 1 + K * (c[1] / l - 1), 1 + K * (c[2] / l - 1)]; };   // the multiplier of a room: the hue colour over its own luma, so the luminance is kept
 
   /* The flat paint of a scene: float colour (R, G, B per pixel), Z, the face (0 none / 1 top / 2 front), the class and the tile of every pixel of the buffer. */
   PNT.flat = function (sc) {
@@ -35,6 +41,7 @@
     let painted = 0, faceTop = 0, faceFront = 0, faceSide = 0;
     const zg = sc.zGain || 1;   // V6: the gain on the height term of Z (1 = the mock)
     const und = sc.paint.under || null;
+    const rtc = sc.roomTint === true && sc.roomC ? sc.roomC : null, rtK = sc.roomTintK !== undefined ? sc.roomTintK : ROOMTINT.K, rtM = new Map();   // V12: the room of every cell and the strength (only in a scene built with opts.roomTint)
     const rl = sc.paint.rail || null;   // V7.3b: the pixels of the stair rails (1 top, 2 end face, 3 lateral; only in a scene built with opts.rails)   // V7.1: the pixels of the wall drawn under a pillar (only in a scene built with opts.taludOverlap)
     // V6: the tiles of a stair that DROP onto the next tile (their top and their front are ONE sloped surface), with the first / last row of their stair
     const relief = sc.relief === true, treads = relief && sc.treads === true, N = Wc * Hc, rr0 = relief ? new Int32Array(N).fill(-1) : null, rr1 = relief ? new Int32Array(N) : null, sloped = relief ? new Uint8Array(n) : null, gsl = relief ? new Float32Array(n) : null;
@@ -69,6 +76,7 @@
         if (relief && (c === 1 || c === 2)) { const m = 1 + RELIEF.TERR * (ter[i] - 2), r2 = PAL[2][0]; R = Math.min(r2[0] * k * m, 255); G = Math.min(r2[1] * k * m, 255); B = Math.min(r2[2] * k * m, 255); }   // V6: one tone step per terrace
         else if (c === 2 && ter[i] >= 3) { const m = 1 + TERRACE_STEP * (ter[i] - 2); R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }
         if (sc.plates && (c === 1 || c === 2)) { const m = sc.subTone[i]; R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }   // V13 L3: the tone of the sub-level
+        if (rtc && rtK > 0 && (c === 1 || c === 2) && rtc[i] > 0) { let m = rtM.get(rtc[i]); if (!m) { m = tintMul(rtc[i], rtK); rtM.set(rtc[i], m); } R = Math.min(R * m[0], 255); G = Math.min(G * m[1], 255); B = Math.min(B * m[2], 255); }   // V12: the tint of the room (floor top only)
         rgb[p * 3] = R; rgb[p * 3 + 1] = G; rgb[p * 3 + 2] = B;
         Z[p] = -(y + 0.5) * ps * COS71 - hh * SIN71 * zg;
       } else if (f === 3) {   // TALUD: the leaning side of a wall (README 1.8): the front tone, darker (it catches less light); Z of the middle of the slope (a patch the depth pass reads as one tilted face)
