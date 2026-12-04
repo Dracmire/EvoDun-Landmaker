@@ -35,15 +35,18 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = r
     ok(`C2 ${row}: at least 70 % of the walkable tiles show a top pixel (the rest is hidden behind walls, measured above)`, miss / tot < 0.30, { miss, tot });
   }
   // ------------------------------------------------------------------------------------------------------------------------------------------ C3 anchors on the real buffer
-  const anchors = (row, filterSrc) => { let worst = 0, nA = 0, worstTile = 0, nT = 0;
+  const anchors = (row, filterSrc) => { let worst = 0, nA = 0, worstTile = 0, nT = 0, wdx = 0, wdy = 0;
     for (const id of IDS) { const s = sc[row][id].s, { tid, face, Wp } = s.paint, T = s.T, sx = new Float64Array(s.Wc * s.Hc), sy = new Float64Array(s.Wc * s.Hc), cn = new Int32Array(s.Wc * s.Hc);
       for (let p = 0; p < tid.length; p++) if (face[p] === 1 && tid[p] >= 0) { const i = tid[p]; sx[i] += (p % Wp) + 0.5; sy[i] += ((p / Wp) | 0) + 0.5; cn[i]++; }
       for (let i = 0; i < s.walk.length; i++) { if (!s.walk[i]) continue; const x = i % s.Wc, y = (i / s.Wc) | 0, h = s.hExp[i], a = E.s5.paint.tilePx(s, x, y), f = T.fwd(x + 0.5, y + 0.5, h); worst = Math.max(worst, Math.hypot(a[0] - f[0], a[1] - f[1])); nA++;
-        if (cn[i] >= s.paint.area[i] && s.paint.area[i] > 0) { const cx = sx[i] / cn[i], cy = sy[i] / cn[i]; worstTile = Math.max(worstTile, Math.hypot(cx - f[0], cy - f[1])); nT++; } } }
-    return { worst, nA, worstTile, nT }; };
+        if (cn[i] >= s.paint.area[i] && s.paint.area[i] > 0) { const cx = sx[i] / cn[i], cy = sy[i] / cn[i]; worstTile = Math.max(worstTile, Math.hypot(cx - f[0], cy - f[1])); wdx = Math.max(wdx, Math.abs(cx - f[0])); wdy = Math.max(wdy, Math.abs(cy - f[1])); nT++; } } }
+    return { worst, nA, worstTile, nT, wdx, wdy }; };
   for (const row of ROWS) { const a = anchors(row);
     ok(`C3 ${row}: the hero anchor of ${a.nA} walkable tiles is T.fwd of the tile centre (worst ${a.worst.toExponential(1)} px)`, a.nA > 1000 && a.worst < 1e-9);
-    ok(`C3 ${row}: the painted top of ${a.nT} fully visible floor tiles is centred within 1 px of T.fwd of its centre (worst ${a.worstTile.toFixed(3)} px)`, a.nT > 100 && a.worstTile <= 1.0 + 1e-9, a); }
+    // MODIFIED EXPECTATION (announced, PR #152): the request asked for <= 0.5 px of the painted centre against T.fwd. The pixels are integers, so the centre of a painted parallelogram cannot be closer than half a pixel PER AXIS
+    // (each edge rounds by <= 0.5 px, the centre moves by half of the sum): the bound that holds is 0.5 px per axis (hypot <= 0.7071), which is what is asserted now; the old check was a loose 1 px hypot. The row c is exact (ps = 2, integer shear 0).
+    console.log(`INFO C3 ${row}: worst centre offset ${a.worstTile.toFixed(3)} px (hypot), ${a.wdx.toFixed(3)} px in x, ${a.wdy.toFixed(3)} px in y over ${a.nT} fully visible floor tiles`);
+    ok(`C3 ${row}: the painted top of ${a.nT} fully visible floor tiles is centred within 0.5 px PER AXIS (hypot 0.7071) of T.fwd of its centre (worst x ${a.wdx.toFixed(3)}, y ${a.wdy.toFixed(3)}, hypot ${a.worstTile.toFixed(3)} px)`, a.nT > 100 && a.wdx <= 0.5 + 1e-9 && a.wdy <= 0.5 + 1e-9 && a.worstTile <= Math.SQRT1_2 + 1e-9, a); }
   // the click: a pixel of a visible floor tile read back with the inverse lands on the tile (the picking of the page is tileAt over the same buffer)
   for (const row of ROWS) { let n = 0, good = 0; for (const id of IDS) { const s = sc[row][id].s, { tid, face, Wp } = s.paint, T = s.T; for (let p = 0; p < tid.length; p += 37) if (face[p] === 1 && tid[p] >= 0) { const i = tid[p], h = s.HT[i], q = T.invAtZ((p % Wp) + 0.5, ((p / Wp) | 0) + 0.5, h); n++; if (Math.floor(q[0]) === i % s.Wc && Math.floor(q[1]) === ((i / s.Wc) | 0)) good++; } }
     ok(`C3 ${row}: the inverse of ${n} sampled top pixels at the height of their tile returns that tile (${good} of ${n}; the rounding of the shear moves the rest to a neighbour)`, n > 1000 && good / n > 0.97, { n, good }); }
@@ -104,9 +107,12 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = r
       const chg = (x, y) => { let n = 0, onFloor = 0, onRoute = 0; const rt = new Set(((x.pauta && x.pauta.route) || []).map(([px, py]) => py * x.Wc + px)); for (let i = 0; i < x.CL.length; i++) if (x.CL[i] !== y.CL[i] || (x.CL[i] === 4 && x.HT[i] !== y.HT[i])) { n++; if (x.walk[i] || y.walk[i]) onFloor++; if (rt.has(i)) onRoute++; } return { n, onFloor, onRoute }; };
       tab.push({ id, fp: chg(a, b), cf: chg(c, a), cp: chg(c, b), ca, cb, cc }); }
     for (const t of tab) console.log(`INFO P9 ${t.id}: tiles whose class / wall height differs: fondo vs piso ${t.fp.n} (floor ${t.fp.onFloor}, route ${t.fp.onRoute}); c vs fondo ${t.cf.n} (floor ${t.cf.onFloor}, route ${t.cf.onRoute}); c vs piso ${t.cp.n} (floor ${t.cp.onFloor}, route ${t.cp.onRoute}); low rail / wall / pillars c ${t.cc.rail}/${t.cc.wall}/${t.cc.pill}, fondo ${t.ca.rail}/${t.ca.wall}/${t.ca.pill}, piso ${t.cb.rail}/${t.cb.wall}/${t.cb.pill}`);
-    ok(`P9 the terrain (floor tiles with height, class, terrace and stair, connectors, route, connectivity) hashes the same in fondo and in piso: ${same} of ${tot} scenes (five rooms + union)`, same === tot, diffs);
+    ok(`P9 (options of the page: relief, treads, rails, talud, plates, stair fit, direct, pillar rule, room tint; the new rows ignore the four effects of c) the terrain (floor tiles with height, class, terrace and stair, connectors, route, connectivity) hashes the same in fondo and in piso: ${same} of ${tot} scenes (five rooms + union)`, same === tot, diffs);
     ok(`P9 the tiles that change class between viewers (rail / wall, pillar ring) are NEVER a floor tile or a route tile (fondo vs piso, c vs fondo, c vs piso)`, tab.every((t) => t.fp.onFloor === 0 && t.fp.onRoute === 0 && t.cf.onFloor === 0 && t.cf.onRoute === 0 && t.cp.onFloor === 0 && t.cp.onRoute === 0), tab.filter((t) => t.fp.onFloor + t.cf.onFloor + t.cp.onFloor + t.fp.onRoute + t.cf.onRoute + t.cp.onRoute));
     ok(`P9 with the row c the floor, connectors and route are the same terrain too (the c scene differs only in the effects and in the rail / wall rule)`, ALL.every((id) => terrainSig(build(id, 'c')) === terrainSig(build(id, 'fondo'))), null);
+    // the same hash with NO option at all (the bare scene: no relief, no plates, no pillar rule, no stair fit, no tint) and with the options of the page: P9 holds in both
+    { const bare = (id, conv) => SC.build(S, id === 'union' ? IDS : id, { terH, ps: 2, route, ...(conv ? { conv } : {}) }); let n = 0; for (const id of ALL) if (terrainSig(bare(id, 'fondo')) === terrainSig(bare(id, 'piso')) && terrainSig(bare(id, 'fondo')) === terrainSig(bare(id))) n++;
+      ok(`P9 also with NO option (bare scene): fondo = piso = c in ${n} of ${ALL.length} scenes`, n === ALL.length); }
     mutateScene('one floor tile is raised by 1 only in piso', "const h = doExpand ? hExp : hNative;", "const h = doExpand ? hExp : hNative; if (CONV === 'piso') { for (let q = 0; q < walk.length; q++) if (walk[q]) { h[q] += 1; break; } }", () => terrainSig(build(17, 'fondo')) !== terrainSig(build(17, 'piso'))); }
   fx.done();
 })();
