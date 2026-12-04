@@ -3,7 +3,7 @@
      node tools/scene25d_shot.js <outDir> [roomIds...]        (default 27 20 17 6 5, PS 2; the PNG are written with zlib, no dependencies) */
 const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = require('zlib');
 global.window = global;
-for (const f of ['png', 'fields', 'shape', 'tech', 'rooms', 'roomtypes', 's3/ns', 's3/shape', 's3/rooms', 's3/roomtypes', 's3/pocket', 'stage', 'orient', 's5/ns', 's5/scene']) vm.runInThisContext(fs.readFileSync(path.join(__dirname, `../src/${f}.js`), 'utf8'));
+for (const f of ['png', 'fields', 'shape', 'tech', 'rooms', 'roomtypes', 's3/ns', 's3/shape', 's3/rooms', 's3/roomtypes', 's3/pocket', 'stage', 'orient', 's5/ns', 's5/xform', 's5/scene']) vm.runInThisContext(fs.readFileSync(path.join(__dirname, `../src/${f}.js`), 'utf8'));
 const E = window.EVO;
 const PAL = { 1: [150, 136, 112], 2: [172, 158, 130], 3: [226, 196, 120], 4: [66, 60, 76], 5: [150, 120, 190], 6: [255, 236, 190] }, BG = [26, 22, 38];
 function png(w, h, rgb) { const raw = Buffer.alloc((w * 3 + 1) * h); for (let y = 0; y < h; y++) { raw[y * (w * 3 + 1)] = 0; rgb.copy(raw, y * (w * 3 + 1) + 1, y * w * 3, (y + 1) * w * 3); }

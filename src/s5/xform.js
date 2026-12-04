@@ -51,15 +51,33 @@
     const Mi = [[(M[1][1] * M[2][2] - M[1][2] * M[2][1]) / det, (M[0][2] * M[2][1] - M[0][1] * M[2][2]) / det, (M[0][1] * M[1][2] - M[0][2] * M[1][1]) / det],
       [(M[1][2] * M[2][0] - M[1][0] * M[2][2]) / det, (M[0][0] * M[2][2] - M[0][2] * M[2][0]) / det, (M[0][2] * M[1][0] - M[0][0] * M[1][2]) / det],
       [(M[1][0] * M[2][1] - M[1][1] * M[2][0]) / det, (M[0][1] * M[2][0] - M[0][0] * M[2][1]) / det, (M[0][0] * M[1][1] - M[0][1] * M[1][0]) / det]];
-    const T = { id, row: R, ps, ox, oy, zGain, d, legacyW: legacy, mirror: opts.mirror === true, det, M, uX, uY, uZ, vX, vY, vZ };
+    const T = { id, row: R, ps, ox, oy, zGain, opts: { ps, ox, oy, zGain, mirror: opts.mirror === true, wGrad: opts.wGrad }, d, legacyW: legacy, mirror: opts.mirror === true, det, M, uX, uY, uZ, vX, vY, vZ };
     T.u = U; T.v = V; T.w = W;
     T.fwd = (x, y, z) => [U(x, y, z), V(x, y, z), W(x, y, z)];
     T.inv = (u, v, w) => { const a = u - ox, b = v - oy; return [Mi[0][0] * a + Mi[0][1] * b + Mi[0][2] * w, Mi[1][0] * a + Mi[1][1] * b + Mi[1][2] * w, Mi[2][0] * a + Mi[2][1] * b + Mi[2][2] * w]; };
-    // a pixel and a known height -> (x, y) of the world (the 2 x 2 system of u, v)
-    const d2 = uX * vY - uY * vX;
-    T.invAtZ = (u, v, z) => { const a = u - ox - uZ * z, b = v - oy - vZ * z; return [(vY * a - uY * b) / d2, (uX * b - vX * a) / d2]; };
+    /* the inverses with a known height. When the plan axes do not shear into each other (uY = vX = 0: the row c) the 2 x 2 system is diagonal and is written the way paint.js / depth.js wrote it by hand (a division by DYT, no determinant), so the row c stays byte for byte;
+       the rows fondo / piso solve the full 2 x 2 system. */
+    const diag = uY === 0 && vX === 0, d2 = uX * vY - uY * vX;
+    // a pixel and a known height -> (x, y) of the world
+    T.invAtZ = (u, v, z) => { const a = u - ox - uZ * z, b = v - oy - vZ * z; return diag ? [a / uX, b / vY] : [(vY * a - uY * b) / d2, (uX * b - vX * a) / d2]; };
+    // a pixel row and a known height -> the y of the plan (row c: depth.js `((r - OFF + CELL h) / DYT)`)
+    T.yAtRowZ = (v, z, u) => diag ? ((v - oy) - vZ * z) / vY : T.invAtZ(u, v, z)[1];
+    // a pixel row and a known (x, y) of the plan -> the height (row c: paint.js `(DYT (y + 1) - (row - OFF)) / CELL`); for a sheared row the u of the pixel decides x, so this is only for the rows with vX = 0
+    T.zAtV = (v, y) => (vY * y - (v - oy)) / -vZ;
     // a pixel and a plane z = z0 + k (y - y0) (a sloped surface along y: the ramps): -> [x, y, z]
-    T.invAtPlane = (u, v, z0, k, y0) => { const c0 = z0 - k * y0, uy = uY + uZ * k, vy = vY + vZ * k, a = u - ox - uZ * c0, b = v - oy - vZ * c0, dd = uX * vy - uy * vX, x = (vy * a - uy * b) / dd, y = (uX * b - vX * a) / dd; return [x, y, c0 + k * y]; };
+    T.yOnPlane = (v, z0, k, y0) => (((v - oy) - vZ * z0) + (vZ * k) * y0) / (vY + vZ * k);   // the y of a pixel row on the plane (row c, paint.js `((row - OFF) + CELL h0 - CELL d y0) / (DYT - CELL d)`)
+    T.invAtPlane = (u, v, z0, k, y0) => {
+      if (diag && uZ === 0) { const y = T.yOnPlane(v, z0, k, y0); return [(u - ox) / uX, y, z0 + k * (y - y0)]; }   // row c: paint.js `((row - OFF) + CELL h0 - CELL d y0) / (DYT - CELL d)`
+      const c0 = z0 - k * y0, uy = uY + uZ * k, vy = vY + vZ * k, a = u - ox - uZ * c0, b = v - oy - vZ * c0, dd = uX * vy - uy * vX, x = (vy * a - uy * b) / dd, y = (uX * b - vX * a) / dd; return [x, y, c0 + k * y]; };
+    // the point of the buffer where the CENTRE of the top face of tile (x, y) at height z falls (the hero's feet; depth.js `toPx`, paint.js `tilePx`: x CT + CT / 2, DYT (y + 0.5) - CELL h + OFF)
+    T.ctr = (x, y, z) => [(uX * x + uX / 2) + (uY !== 0 ? uY * (y + 0.5) : 0) + (uZ !== 0 ? uZ * z : 0) + ox, ((vX !== 0 ? vX * (x + 0.5) : 0) + vY * (y + 0.5)) + vZ * z + oy];
+    // the unit step of the "look" of a wall rule: tile k of the way along the plan projection of the camera ray, towards the far side: [dx, dy] (the row c: (0, -k))
+    const dm = Math.max(Math.abs(d[0]), Math.abs(d[1])) || 1;
+    T.far = (k) => [-Math.round(k * d[0] / dm) || 0, -Math.round(k * d[1] / dm) || 0];
+    // is the tile (bx, by) farther from the camera than (ax, ay)?  (the plan part of the depth: n . d < 0)
+    T.farther = (bx, by, ax, ay) => (bx - ax) * d[0] + (by - ay) * d[1] < -1e-9;
+    // the buffer of a scene: the screen offset OFF that keeps the tallest column (hmax cells) and the hero's head inside, and the size in px of the painter's buffer. The row c: OFF = trunc(heroCells CELL + CELL hmax + 16), Hp = trunc(ceil(DYT Hc) + OFF + 40), Wp = trunc(Wc CT) (scene.js of V1-V13)
+    T.frame = (Wc, Hc, hmax, heroCells) => { const OFF = Math.trunc(heroCells * CELL + CELL * hmax + 16); return { OFF, Hp: Math.trunc(Math.ceil(vY * Hc) + OFF + 40), Wp: Math.trunc(Wc * uX) }; };
     T.d = d;
     T.vis = (nx, ny) => nx * d[0] + ny * d[1] > 1e-9;               // a vertical face whose outward normal is (nx, ny) (horizontal, in the plan) is seen from the camera
     T.visTop = d[2] > 1e-9;
@@ -69,6 +87,9 @@
     T.yaw = (k) => X.yaw(k);
     return T;
   };
+
+  /* The same conversion with another gain on the height term of w (the ZH of the row c: the scene reports it as `sc.zGain`, and a reader that is handed a scene with another zGain converts with that one). Returns T itself when the gain is the same. */
+  X.regain = function (T, g) { return T.zGain === g ? T : X.make(T.id, Object.assign({}, T.opts, { zGain: g })); };
 
   /* YAW of the view frame: a turn of k * 90 deg of the map. `box` = { x0, x1, y0, y1 } (inclusive, the crop of the scene in map tiles). k = 2 is today's frame (x = x1 - cx, y = y1 - cy). Returns the size of the cropped frame and both maps. Pure. */
   X.yaw = function (k, box) {

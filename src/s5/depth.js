@@ -23,7 +23,7 @@
     BACK: [255, 236, 190], FOG: [186, 196, 214],
     BG: [26, 22, 38]
   };
-  const SIN71 = Math.sin(71 * Math.PI / 180), COS71 = Math.cos(71 * Math.PI / 180), fr = Math.fround;
+  const fr = Math.fround;
   const ID_OF_CLASS = [0, 1, 2, 3, 5, 8, 6];          // the mock's idmap: class 1..6 -> id 1 floor, 2 high floor, 3 stair, 5 wall, 8 pillar, 6 doorway; 7 = hero
   const rhe = (v) => { const r = Math.round(v); return (Math.abs(v % 1) === 0.5 && (r & 1)) ? r - 1 : r; };   // round half to even (numpy rint, Python round)
   const f16 = (v) => { if (v === 0) return 0; const a = Math.abs(v), e = Math.floor(Math.log2(a)), q = Math.pow(2, e - 10), r = rhe(a / q) * q; return v < 0 ? -r : r; };   // numpy float16 of a value in the normal range
@@ -32,12 +32,12 @@
   /* ------------------------------------------------------------------------------------------------------------------------------------------------------------ the A1 input */
   DEP.input = function (sc, fl, opts) {
     opts = opts || {};
-    const { Wp, Hp, OFF } = fl, { Wc, HT, hExp } = sc, ps = sc.ps, CELL = E.scene.HYP.CELL, { DYT, CT } = sc.hyp, n = Wp * Hp, face = fl.face, cls = fl.cls, tid = fl.tid;
+    const { Wp, Hp, OFF } = fl, { Wc, HT, hExp } = sc, ps = sc.ps, T = E.xform.regain(sc.T, sc.zGain || 1), n = Wp * Hp, face = fl.face, cls = fl.cls, tid = fl.tid;
     // Z continuous across a top face (gen25d_a1.py: zrow), the fronts as the flat paint has them
     const Z = new Float32Array(fl.Z);
     const zg = sc.zGain || 1, slp = fl.sloped;   // V6 relief: the pixels of a stair slope keep the Z of the paint (already continuous) and get the normal of the slope below
     const und = sc.paint.under || null;   // V7.1: the top of the wall under a pillar is at the height of that wall
-    for (let p = 0; p < n; p++) if (face[p] === 1 && !(slp && slp[p])) { const h = und && und[p] ? sc.WTOP[tid[p]] : HT[tid[p]], r = (p / Wp) | 0; Z[p] = -(((r - OFF + CELL * h) / DYT) * ps) * COS71 - h * SIN71 * zg; }
+    for (let p = 0; p < n; p++) if (face[p] === 1 && !(slp && slp[p])) { const h = und && und[p] ? sc.WTOP[tid[p]] : HT[tid[p]], r = (p / Wp) | 0; Z[p] = -T.w(0, T.yAtRowZ(r, h), h); }
     let zmin = Infinity; for (let p = 0; p < n; p++) if (face[p] && Z[p] < zmin) zmin = Z[p];
     const prof = new Float32Array(n).fill(NaN), ids = new Uint8Array(n), nrm = new Float32Array(n * 3), rgb = new Float32Array(n * 3), htp = fl.ht ? new Uint8Array(n).fill(255) : null;   // V11: the height above the foot of each pixel's wall / pillar face (255 = the top)
     for (let p = 0; p < n; p++) {
@@ -46,8 +46,8 @@
       else { rgb[p * 3] = HYP.BG[0]; rgb[p * 3 + 1] = HYP.BG[1]; rgb[p * 3 + 2] = HYP.BG[2]; }
     }
     // the hero billboard: feet at the centre of the route tile where it is most visible (ties: the first tile of the route)
-    const toPx = (x, y, h) => [x * CT + CT / 2, DYT * (y + 0.5) - CELL * h + OFF];
-    const place = (tx, ty, draw) => { const h = hExp[ty * Wc + tx], hf = toPx(tx, ty, h), zf = -(ty + 0.5) * ps * COS71 - h * SIN71 * zg - zmin + HYP.Z_NEAR;
+    const toPx = (x, y, h) => T.ctr(x, y, h);
+    const place = (tx, ty, draw) => { const h = hExp[ty * Wc + tx], hf = toPx(tx, ty, h), zf = -T.w(0, ty + 0.5, h) - zmin + HYP.Z_NEAR;
       const x0 = rhe(hf[0] - HYP.HERO_W / 2), x1 = rhe(hf[0] + HYP.HERO_W / 2), y0 = rhe(hf[1] - HYP.HERO_H), y1 = rhe(hf[1]); let cnt = 0;
       for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (y >= 0 && y < Hp && x >= 0 && x < Wp) { const p = y * Wp + x;
         if (Number.isNaN(prof[p]) || zf < prof[p]) { cnt++; if (draw) { const edge = y === y0 || y === y1 - 1 || x === x0 || x === x1 - 1, c = edge ? HYP.HERO_EDGE : (y >= y0 + HYP.HERO_HEAD_ROWS ? HYP.HERO_BODY : HYP.HERO_HEAD);

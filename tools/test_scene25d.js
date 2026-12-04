@@ -13,7 +13,7 @@ for (const f of ['png', 'fields', 'shape', 'tech', 'rooms', 'roomtypes', 's3/ns'
 const E = window.EVO; let pass = 0, fail = 0;
 const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + name); } else { fail++; console.log('FAIL ' + name, extra === undefined ? '' : JSON.stringify(extra).slice(0, 600)); } };
 const keysBefore = Object.keys(E).sort();
-for (const f of ['s5/ns', 's5/scene']) load(f);
+for (const f of ['s5/ns', 's5/xform', 's5/scene']) load(f);
 const GOLD = path.join(ROOT, 'docs/crystallizers/07-stage5/mock/golden');
 const IDS = [27, 20, 17, 6, 5];
 const num = (a) => a.map(Number);

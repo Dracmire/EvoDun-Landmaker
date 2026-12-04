@@ -64,7 +64,7 @@ function checks(X, HYP) {
 }
 
 (async () => {
-  const f = await fx.setup(['s5/xform']), { E, S, terH, IDS, route, ok } = f, SC = E.s5.scene, X = E.s5.xform;
+  const f = await fx.setup([]), { E, S, terH, IDS, route, ok } = f, SC = E.s5.scene, X = E.s5.xform;
   const same = (a, b) => Math.abs(a - b) < 1e-9;
   ok('the module exists and exposes the three rows', X && X.IDS.join() === 'c,fondo,piso' && X.ANGLE === 71);
   ok('CELL of the module = HYP.CELL of the scene; ANGLE = HYP.PITCH (until X2 removes the second copy)', X.CELL === SC.HYP.CELL && X.ANGLE === SC.HYP.PITCH, [X.CELL, SC.HYP.CELL, X.ANGLE, SC.HYP.PITCH]);

@@ -10223,15 +10223,33 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     const Mi = [[(M[1][1] * M[2][2] - M[1][2] * M[2][1]) / det, (M[0][2] * M[2][1] - M[0][1] * M[2][2]) / det, (M[0][1] * M[1][2] - M[0][2] * M[1][1]) / det],
       [(M[1][2] * M[2][0] - M[1][0] * M[2][2]) / det, (M[0][0] * M[2][2] - M[0][2] * M[2][0]) / det, (M[0][2] * M[1][0] - M[0][0] * M[1][2]) / det],
       [(M[1][0] * M[2][1] - M[1][1] * M[2][0]) / det, (M[0][1] * M[2][0] - M[0][0] * M[2][1]) / det, (M[0][0] * M[1][1] - M[0][1] * M[1][0]) / det]];
-    const T = { id, row: R, ps, ox, oy, zGain, d, legacyW: legacy, mirror: opts.mirror === true, det, M, uX, uY, uZ, vX, vY, vZ };
+    const T = { id, row: R, ps, ox, oy, zGain, opts: { ps, ox, oy, zGain, mirror: opts.mirror === true, wGrad: opts.wGrad }, d, legacyW: legacy, mirror: opts.mirror === true, det, M, uX, uY, uZ, vX, vY, vZ };
     T.u = U; T.v = V; T.w = W;
     T.fwd = (x, y, z) => [U(x, y, z), V(x, y, z), W(x, y, z)];
     T.inv = (u, v, w) => { const a = u - ox, b = v - oy; return [Mi[0][0] * a + Mi[0][1] * b + Mi[0][2] * w, Mi[1][0] * a + Mi[1][1] * b + Mi[1][2] * w, Mi[2][0] * a + Mi[2][1] * b + Mi[2][2] * w]; };
-    // a pixel and a known height -> (x, y) of the world (the 2 x 2 system of u, v)
-    const d2 = uX * vY - uY * vX;
-    T.invAtZ = (u, v, z) => { const a = u - ox - uZ * z, b = v - oy - vZ * z; return [(vY * a - uY * b) / d2, (uX * b - vX * a) / d2]; };
+    /* the inverses with a known height. When the plan axes do not shear into each other (uY = vX = 0: the row c) the 2 x 2 system is diagonal and is written the way paint.js / depth.js wrote it by hand (a division by DYT, no determinant), so the row c stays byte for byte;
+       the rows fondo / piso solve the full 2 x 2 system. */
+    const diag = uY === 0 && vX === 0, d2 = uX * vY - uY * vX;
+    // a pixel and a known height -> (x, y) of the world
+    T.invAtZ = (u, v, z) => { const a = u - ox - uZ * z, b = v - oy - vZ * z; return diag ? [a / uX, b / vY] : [(vY * a - uY * b) / d2, (uX * b - vX * a) / d2]; };
+    // a pixel row and a known height -> the y of the plan (row c: depth.js `((r - OFF + CELL h) / DYT)`)
+    T.yAtRowZ = (v, z, u) => diag ? ((v - oy) - vZ * z) / vY : T.invAtZ(u, v, z)[1];
+    // a pixel row and a known (x, y) of the plan -> the height (row c: paint.js `(DYT (y + 1) - (row - OFF)) / CELL`); for a sheared row the u of the pixel decides x, so this is only for the rows with vX = 0
+    T.zAtV = (v, y) => (vY * y - (v - oy)) / -vZ;
     // a pixel and a plane z = z0 + k (y - y0) (a sloped surface along y: the ramps): -> [x, y, z]
-    T.invAtPlane = (u, v, z0, k, y0) => { const c0 = z0 - k * y0, uy = uY + uZ * k, vy = vY + vZ * k, a = u - ox - uZ * c0, b = v - oy - vZ * c0, dd = uX * vy - uy * vX, x = (vy * a - uy * b) / dd, y = (uX * b - vX * a) / dd; return [x, y, c0 + k * y]; };
+    T.yOnPlane = (v, z0, k, y0) => (((v - oy) - vZ * z0) + (vZ * k) * y0) / (vY + vZ * k);   // the y of a pixel row on the plane (row c, paint.js `((row - OFF) + CELL h0 - CELL d y0) / (DYT - CELL d)`)
+    T.invAtPlane = (u, v, z0, k, y0) => {
+      if (diag && uZ === 0) { const y = T.yOnPlane(v, z0, k, y0); return [(u - ox) / uX, y, z0 + k * (y - y0)]; }   // row c: paint.js `((row - OFF) + CELL h0 - CELL d y0) / (DYT - CELL d)`
+      const c0 = z0 - k * y0, uy = uY + uZ * k, vy = vY + vZ * k, a = u - ox - uZ * c0, b = v - oy - vZ * c0, dd = uX * vy - uy * vX, x = (vy * a - uy * b) / dd, y = (uX * b - vX * a) / dd; return [x, y, c0 + k * y]; };
+    // the point of the buffer where the CENTRE of the top face of tile (x, y) at height z falls (the hero's feet; depth.js `toPx`, paint.js `tilePx`: x CT + CT / 2, DYT (y + 0.5) - CELL h + OFF)
+    T.ctr = (x, y, z) => [(uX * x + uX / 2) + (uY !== 0 ? uY * (y + 0.5) : 0) + (uZ !== 0 ? uZ * z : 0) + ox, ((vX !== 0 ? vX * (x + 0.5) : 0) + vY * (y + 0.5)) + vZ * z + oy];
+    // the unit step of the "look" of a wall rule: tile k of the way along the plan projection of the camera ray, towards the far side: [dx, dy] (the row c: (0, -k))
+    const dm = Math.max(Math.abs(d[0]), Math.abs(d[1])) || 1;
+    T.far = (k) => [-Math.round(k * d[0] / dm) || 0, -Math.round(k * d[1] / dm) || 0];
+    // is the tile (bx, by) farther from the camera than (ax, ay)?  (the plan part of the depth: n . d < 0)
+    T.farther = (bx, by, ax, ay) => (bx - ax) * d[0] + (by - ay) * d[1] < -1e-9;
+    // the buffer of a scene: the screen offset OFF that keeps the tallest column (hmax cells) and the hero's head inside, and the size in px of the painter's buffer. The row c: OFF = trunc(heroCells CELL + CELL hmax + 16), Hp = trunc(ceil(DYT Hc) + OFF + 40), Wp = trunc(Wc CT) (scene.js of V1-V13)
+    T.frame = (Wc, Hc, hmax, heroCells) => { const OFF = Math.trunc(heroCells * CELL + CELL * hmax + 16); return { OFF, Hp: Math.trunc(Math.ceil(vY * Hc) + OFF + 40), Wp: Math.trunc(Wc * uX) }; };
     T.d = d;
     T.vis = (nx, ny) => nx * d[0] + ny * d[1] > 1e-9;               // a vertical face whose outward normal is (nx, ny) (horizontal, in the plan) is seen from the camera
     T.visTop = d[2] > 1e-9;
@@ -10241,6 +10259,9 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     T.yaw = (k) => X.yaw(k);
     return T;
   };
+
+  /* The same conversion with another gain on the height term of w (the ZH of the row c: the scene reports it as `sc.zGain`, and a reader that is handed a scene with another zGain converts with that one). Returns T itself when the gain is the same. */
+  X.regain = function (T, g) { return T.zGain === g ? T : X.make(T.id, Object.assign({}, T.opts, { zGain: g })); };
 
   /* YAW of the view frame: a turn of k * 90 deg of the map. `box` = { x0, x1, y0, y1 } (inclusive, the crop of the scene in map tiles). k = 2 is today's frame (x = x1 - cx, y = y1 - cy). Returns the size of the cropped frame and both maps. Pure. */
   X.yaw = function (k, box) {
@@ -10261,12 +10282,12 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
    CONSTANTS (`SC.HYP`): every number is a PROVISIONAL hypothesis of the mock (the SNES numbers of A1052 / A1060 and the calibrations of [R]); one named constant each, change here and nowhere else. `ps` = cells of 8 px per DAC tile (2 = one DAC tile is one 16 px SNES tile, the default).
    TIE RULE: the wall base height and the pillar base come from the nearest walkable tile; on a tie of distance the tile with the smallest x, then the smallest y (this reproduces scipy's feature transform on the 10 masks of the golden: 0 exceptions in 235 ties; any nearest tile is equally valid for the look). */
 (function (E0) {
-  const E = E0.s5; if (!E) throw new Error('src/s5/scene.js must be loaded after src/s5/ns.js');
+  const E = E0.s5; if (!E || !E.xform) throw new Error('src/s5/scene.js must be loaded after src/s5/ns.js and src/s5/xform.js');
   const SC = E.scene = {};
   const HYP = SC.HYP = {
     PS: 2,                                            // plan scale: cells of 8 px per DAC tile
-    CELL: 8,                                          // px per cell (SNES)
-    PITCH: 71,                                        // deg: the planimetric view of the mock (Cam 9 will use it)
+    CELL: E.xform.CELL,                               // px per cell (one number, src/s5/xform.js)
+    PITCH: E.xform.ANGLE,                             // deg: the view angle lives in src/s5/xform.js (the ONLY place it is written; V14)
     HERO_CELLS: 4,                                    // 32 px
     WALL_H: 5.81,                                     // cells, A1052 (47 px)
     PILLAR_H: 7.77,                                   // cells, A1052 (62 px)
@@ -10334,8 +10355,9 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     const PLO = opts.plates && typeof opts.plates === 'object' ? opts.plates : {};
     const plates = opts.plates ? (() => { const o = { ...SC.PLATES }; for (const k of Object.keys(o)) if (typeof PLO[k] === 'number' && Number.isFinite(PLO[k]) && PLO[k] >= 0) o[k] = PLO[k]; o.RIM = Math.round(o.RIM); o.SHADOW = Math.round(o.SHADOW); return o; })() : null;   // V13: the layered floor (opt-in at module level: absent = the V11 build byte for byte); a non-number is ignored
     const W = S.W, H = S.H, levelH = S.levelH, NL = levelH.length;
-    const CELL = HYP.CELL, SIN = Math.sin(HYP.PITCH * Math.PI / 180);
-    const DYT = CELL * SIN * ps, CT = CELL * ps;
+    // V14 (README 1.15): ONE conversion T of the 2.5D pass. T0 = the geometry one (orientation, px per tile); TP (built once OFF is known, below) = the one that places and reads back pixels. opts.conv absent = 'c' = Stage 5 as it was, byte for byte
+    const CONV = opts.conv == null ? 'c' : opts.conv, T0 = E.xform.make(CONV, { ps }), YAW = opts.yaw == null ? 2 : opts.yaw;
+    const CELL = HYP.CELL, DYT = T0.vY, CT = T0.uX;
     const PT = Math.max(1, pyRound(HYP.PILLAR_CELLS / ps)), WALL_T = Math.max(1, Math.ceil(HYP.WALL_T_CELLS / ps));
     // V13 DIRECT HEIGHT (README 1.14, [U] 2026-12-02: "la conversion de eso a 2.5 es directa"; opts.direct, absent = the V11 build byte for byte): ONE scale, K_DIRECT cells per DAC height unit, so P.terH and P.subH of the shape act on the scene as they do in DAC.
     // Without it every height is rescaled by TER_JUMP / terH and a terrace is always 5.81 cells, whatever terH is. opts.subH (P.subH of the shape) sets the climb limit in cells; absent = the DAC rule 0.22 terH.
@@ -10346,15 +10368,15 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     let xmin = 1e9, xmax = -1, ymin = 1e9, ymax = -1;
     for (let i = 0; i < W * H; i++) if (RS.has(S.roomMap[i])) { const x = i % W, y = (i / W) | 0; if (x < xmin) xmin = x; if (x > xmax) xmax = x; if (y < ymin) ymin = y; if (y > ymax) ymax = y; }
     if (xmax < 0) throw new Error(`E.s5.scene.build: room ${many ? rooms.join(',') : rid} has no tile in this shape`);
-    const M = HYP.MARGIN, x0 = xmin - M, x1 = xmax + M, y0 = ymin - M, y1 = ymax + M, Wc = x1 - x0 + 1, Hc = y1 - y0 + 1, N = Wc * Hc;
-    const crop = (a, fill, T) => { const o = new T(N); for (let cy = 0; cy < Hc; cy++) for (let cx = 0; cx < Wc; cx++) { const x = x1 - cx, y = y1 - cy; o[cy * Wc + cx] = (x >= 0 && x < W && y >= 0 && y < H) ? +a[y * W + x] : fill; } return o; };
+    const M = HYP.MARGIN, x0 = xmin - M, x1 = xmax + M, y0 = ymin - M, y1 = ymax + M;
+    const FR = E.xform.yaw(YAW, { x0, x1, y0, y1 }), Wc = FR.Wc, Hc = FR.Hc, N = Wc * Hc, toMap = FR.toMap, toC = FR.toC;   // the frame of the view: yaw 2 (180 deg) = today's x = x1 - cx, y = y1 - cy
+    const crop = (a, fill, T) => { const o = new T(N); for (let cy = 0; cy < Hc; cy++) for (let cx = 0; cx < Wc; cx++) { const [x, y] = toMap(cx, cy); o[cy * Wc + cx] = (x >= 0 && x < W && y >= 0 && y < H) ? +a[y * W + x] : fill; } return o; };
     const none = new Uint8Array(W * H); // a shape without the rooms layer has no nowalk / region: nothing is non-walkable, one region
     const fineC = crop(S.fine, 0, Int32Array), blockC = crop(S.block, 1, Uint8Array), voidC = crop(S.void || none, 0, Uint8Array), nowC = crop(S.nowalk || none, 1, Uint8Array), rmC = crop(S.roomMap, 0, Int32Array), regC = crop(S.region || none, -1, Int32Array);
-    const toMap = (cx, cy) => [x1 - cx, y1 - cy], toC = (x, y) => [x1 - x, y1 - y];
     const stairOf = new Map();
     S.stairs.forEach((s, k) => { for (const t of s.bottom) stairOf.set(t, k); for (const t of s.top) stairOf.set(t, k); for (const st of (s.steps || [])) for (const t of st.tiles) stairOf.set(t, k); });
     const stairC = new Int32Array(N).fill(-1);
-    for (const [t, k] of stairOf) { const yy = (t / W) | 0, xx = t % W; if (yy >= y0 && yy <= y1 && xx >= x0 && xx <= x1) stairC[(y1 - yy) * Wc + (x1 - xx)] = k; }
+    for (const [t, k] of stairOf) { const yy = (t / W) | 0, xx = t % W; if (yy >= y0 && yy <= y1 && xx >= x0 && xx <= x1) { const [qx, qy] = toC(xx, yy); stairC[qy * Wc + qx] = k; } }
     const mine = new Uint8Array(N), walkN = new Uint8Array(N), otherWalk = new Uint8Array(N);
     for (let i = 0; i < N; i++) { const free = !blockC[i] && !nowC[i] && !voidC[i]; mine[i] = RS.has(rmC[i]) ? 1 : 0; walkN[i] = mine[i] && free ? 1 : 0; otherWalk[i] = !RS.has(rmC[i]) && rmC[i] !== 0 && free ? 1 : 0; }
     // terraces from levelH: the global terrace of a level, and the bridge / stair levels
@@ -10405,7 +10427,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
           else { c0 = cols[bs]; c1 = cols[be]; drop = dd; fitInfo.cols = [c0, c1]; fitInfo.dropped = dd.length; } } }
       const footprint = []; for (let y = rHigh; y < rHigh + run; y++) for (let x = c0; x <= c1; x++) footprint.push([x, y]);
       const okFp = footprint.every(([x, y]) => inb(x, y) && walkN[y * Wc + x]);
-      const bad = footprint.filter(([x, y]) => !(inb(x, y) && walkN[y * Wc + x])).map(([x, y]) => [x1 - x, y1 - y, !inb(x, y) ? 'out' : blockC[y * Wc + x] ? 'block' : nowC[y * Wc + x] ? 'nowalk' : voidC[y * Wc + x] ? 'void' : !RS.has(rmC[y * Wc + x]) ? 'other room' : '?']);
+      const bad = footprint.filter(([x, y]) => !(inb(x, y) && walkN[y * Wc + x])).map(([x, y]) => [...toMap(x, y), !inb(x, y) ? 'out' : blockC[y * Wc + x] ? 'block' : nowC[y * Wc + x] ? 'nowalk' : voidC[y * Wc + x] ? 'void' : !RS.has(rmC[y * Wc + x]) ? 'other room' : '?']);
       const lowb = Math.trunc(Math.floor(Math.min(...s.bottom.map((i) => levelH[S.fine[i]])) / terH + 1e-6) * terH), highb = Math.trunc(Math.floor(Math.max(...s.top.map((i) => levelH[S.fine[i]])) / terH + 1e-6) * terH);
       const rLong = Math.max(rHigh + runL - 1, rows[rows.length - 1]), cut = [];   // V7.6: the rows of the long stair, and the native bottom rows of the DAC stair beyond it, that the short stair gives back to the floor below
       for (let y = rHigh + run; y <= rLong; y++) for (let x = c0; x <= c1; x++) if (inb(x, y) && walkN[y * Wc + x] && (y <= rHigh + runL - 1 || stairC[y * Wc + x] === k)) cut.push([x, y]);
@@ -10440,7 +10462,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
         let near = false; for (let yy = Math.max(0, y - WALL_T); yy <= Math.min(Hc - 1, y + WALL_T) && !near; yy++) for (let xx = Math.max(0, x - WALL_T); xx <= Math.min(Wc - 1, x + WALL_T); xx++) if (walk[yy * Wc + xx]) { near = true; break; }
         if (near || dropSet.has(i)) ring[i] = 1; }
       for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x; if (!ring[i]) continue; const [ix, iy] = dropSet.has(i) ? (nearest(x, y, 6) || nearest(x, y, 12) || [x, y]) : nearest(x, y), b = h[iy * Wc + ix];
-        let south = iy < y; if (!south) for (let yy = Math.max(0, y - HYP.RAIL_LOOK_ROWS); yy < y; yy++) if (walk[yy * Wc + x]) { south = true; break; }
+        let south = T0.farther(ix, iy, x, y); if (!south) for (let k = 1; k <= HYP.RAIL_LOOK_ROWS; k++) { const [dx, dy] = T0.far(k), xx = x + dx, yy = y + dy; if (inb(xx, yy) && walk[yy * Wc + xx]) { south = true; break; } }   // V14: a rail (low) when the floor is FARTHER from the camera than the wall (n . d), looking along the camera ray in the plan (row c: the rows above, in the same column)
         HT[i] = b + (south ? HYP.RAIL_H : HYP.WALL_H); CL[i] = 4; BASE[i] = b; if (WTOP) WTOP[i] = HT[i]; }
       for (const g of gates) for (const [gx, gy] of g.tiles) for (const p of pairsAt.get(gy * Wc + gx)) { const [ox, oy] = p.b;
         for (let t = 0; t < HYP.DOOR_TILES; t++) { const px = ox + (ox - p.a[0]) * t, py = oy + (oy - p.a[1]) * t; if (inb(px, py) && !walk[py * Wc + px]) { const j = py * Wc + px; HT[j] = h[gy * Wc + gx]; CL[j] = 6; BASE[j] = h[gy * Wc + gx]; } } }
@@ -10474,9 +10496,10 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     }
     let wallTiles = 0, hmax = -Infinity; for (let i = 0; i < N; i++) { if (CL[i] === 4) wallTiles++; if (!Number.isNaN(HT[i]) && HT[i] > hmax) hmax = HT[i]; }
     // ---------------------------------------------------------------- the tile painter, id buffer only (back to front: rows from the far side, columns left to right; top face, then the front face under it)
-    const OFF = Math.trunc(HYP.HERO_CELLS * CELL + 8 * hmax + 16), Hp = Math.trunc(Math.ceil(DYT * Hc) + OFF + 40), Wp = Math.trunc(Wc * CT);
+    const { OFF, Hp, Wp } = T0.frame(Wc, Hc, hmax, HYP.HERO_CELLS);
     const tid = new Int32Array(Hp * Wp).fill(-1), face = new Uint8Array(Hp * Wp), area = new Int32Array(N);
-    const rowOf = (y, hh) => DYT * y - CELL * hh + OFF;
+    const TP = E.xform.make(CONV, { ps, oy: OFF, zGain: relief ? SC.RELIEF.ZH : 1 });   // the conversion of the pixels of this scene (the OFF of the buffer is its screen offset)
+    const rowOf = (y, hh) => TP.v(0, y, hh), colOf = (x) => pyRound(TP.u(x, 0, 0));
     const sideH = sub ? new Float32Array(Hp * Wp).fill(NaN) : null; let shv = NaN;   // V7.2: sideH[p] = the height of the middle of the slope on the pixels of the lateral face of a floor step (NaN elsewhere: the paint reads it for the Z)
     const under = overlap ? new Uint8Array(Hp * Wp) : null; let uf = 0;   // V7.1: under[p] = 1 on the pixels of the wall drawn under a pillar (the paint colours them as wall); uf is the flag fillRect stamps
     const railM = rails ? new Uint8Array(Hp * Wp) : null; let rv = 0;   // V7.3b: railM[p] = 1 on the top strip of a stair rail, 2 on its end face, 3 on its lateral face (rv is the value fillRect stamps; every other tile paint resets it)
@@ -10487,7 +10510,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     // V7.2: the height of the floor tile at the side dx (-1 left, +1 right) of tile i when tile i is a floor tile standing at least SUB_MIN_DROP cells above it, else NaN (class 3 connectors, walls, doorways and the edge of the scene never lean)
     const floorStep = (i, x, dx) => { if (!sub || (CL[i] !== 1 && CL[i] !== 2) || x + dx < 0 || x + dx >= Wc) return NaN; const j = i + dx; if ((CL[j] !== 1 && CL[j] !== 2) || Number.isNaN(HT[j])) return NaN; return HT[i] - HT[j] >= SC.TALUD.SUB_MIN_DROP ? HT[j] : NaN; };
     // V7.1 THE WALL UNDER A PILLAR: the wall / rail the pillar replaced, full tile width, at its own height, with the same lean rule as any wall tile; drawn BEFORE the pillar, which then stands on it (the shaft is narrower than the tile, so without it the floor behind shows through)
-    const wallUnder = (i, x, y) => { const wh = WTOP[i], sx0 = pyRound(x * CT), sx1 = pyRound((x + 1) * CT), r0 = pyRound(rowOf(y, wh)), r1 = pyRound(rowOf(y + 1, wh));
+    const wallUnder = (i, x, y) => { const wh = WTOP[i], sx0 = colOf(x), sx1 = colOf(x + 1), r0 = pyRound(rowOf(y, wh)), r1 = pyRound(rowOf(y + 1, wh));
       let hs = y + 1 < Hc ? HT[i + Wc] : NaN; if (Number.isNaN(hs)) hs = BASE[i];
       const insL = LEAN > 0 && sx1 - sx0 > 2 * LEAN + 1 && (x === 0 || !solid(i - 1)) ? LEAN : 0, insR = LEAN > 0 && sx1 - sx0 > 2 * LEAN + 1 && (x === Wc - 1 || !solid(i + 1)) ? LEAN : 0, hasFront = hs < wh - 1e-6, hf = hasFront ? hs : BASE[i], rF = hasFront ? pyRound(rowOf(y + 1, hs)) : r1;
       fillRect(r0, r1, sx0 + insL, sx1 - insR, i, 1); if (rF > r1) fillRect(r1, rF, sx0 + insL, sx1 - insR, i, 2);
@@ -10506,7 +10529,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
       if (right) draw(sx1 - W, sx1, sx1 - W - LP, sx1 - W); };
     for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x, hh = HT[i]; if (Number.isNaN(hh)) continue; const c = CL[i];
       if (overlap && c === 5) { uf = 1; wallUnder(i, x, y); uf = 0; }
-      const sx0 = pyRound(x * CT), sx1 = pyRound((x + 1) * CT), r0 = pyRound(rowOf(y, hh)), r1 = pyRound(rowOf(y + 1, hh));
+      const sx0 = colOf(x), sx1 = colOf(x + 1), r0 = pyRound(rowOf(y, hh)), r1 = pyRound(rowOf(y + 1, hh));
       let hs = y + 1 < Hc ? HT[i + Wc] : NaN;
       if (Number.isNaN(hs)) { const drop = c === 4 ? HYP.WALL_H : (c === 5 ? HYP.PILLAR_H : 2.0); hs = c !== 5 ? hh - drop : (!Number.isNaN(BASE[i]) ? BASE[i] : hh - HYP.PILLAR_H); if (c === 4) hs = BASE[i]; }
       const insL = talud && c === 4 && sx1 - sx0 > 2 * LEAN + 1 && (x === 0 || !solid(i - 1)) ? LEAN : 0, insR = talud && c === 4 && sx1 - sx0 > 2 * LEAN + 1 && (x === Wc - 1 || !solid(i + 1)) ? LEAN : 0;
@@ -10530,7 +10553,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
       fillRect(r0, r1, sx0, sx1, i, 1); area[i] = (r1 - r0) * (sx1 - sx0);
       if (hs < hh - 1e-6) { const rF = pyRound(rowOf(y + 1, hs)), q = talud && c === 5 ? pil.get(i) : null;
         if (!q) fillRect(r1, rF, sx0, sx1, i, 2);
-        else { const pc0 = pyRound(q.x * CT), pc1 = pyRound((q.x + PT) * CT), mid = (pc0 + pc1) / 2, hw = (pc1 - pc0) / 2;   // PILLAR WITH TALUD: the cap keeps its width, the shaft narrows to PILLAR_BASE of it over the top PILLAR_FLARE of its height (quadratic: a capital) and is straight below
+        else { const pc0 = colOf(q.x), pc1 = colOf(q.x + PT), mid = (pc0 + pc1) / 2, hw = (pc1 - pc0) / 2;   // PILLAR WITH TALUD: the cap keeps its width, the shaft narrows to PILLAR_BASE of it over the top PILLAR_FLARE of its height (quadratic: a capital) and is straight below
           for (let r = r1; r < rF; r++) { const u = (r - r1 + 0.5) / (HYP.CELL * HYP.PILLAR_H), w = hw * (PBASE + (1 - PBASE) * Math.max(0, 1 - u / SC.TALUD.PILLAR_FLARE) ** 2); fillRect(r, r + 1, Math.max(sx0, Math.round(mid - w)), Math.min(sx1, Math.round(mid + w)), i, 2); } } }
       if (railM && dropT[i]) paintRail(i, x, y, hh, hs, sx0, sx1); }   // V7.3b: the rail of a stair tile on its outer columns, over the tile and what was painted before it
     // ---------------------------------------------------------------- floor visibility: the share of each walkable tile's area that keeps its top face in the final buffer
@@ -10565,7 +10588,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
         pauta = { entry: st, exit: gl, entryMap: toMap(st[0], st[1]), exitMap: toMap(gl[0], gl[1]), reachable: !!r25.seen[gi], routeTiles: route ? route.length : null, route, reach25: r25.count, reachNative: rN.count, dacRegion: dacN,
           sameSetRegion: only25 === 0 && onlyDac === 0, sameSetNative: sameN, only25, onlyDac, unreached }; } }
     return { room: rid, ...(many ? { rooms, perRoom } : {}), ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, ...(pillarRule ? { pillarRule } : {}), wallTiles,
-      paint: { tid, face, area, OFF, Hp, Wp, ...(under ? { under } : {}), ...(sideH ? { sideH } : {}), ...(railM ? { rail: railM } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, ...(relief && opts.treads === true ? { treads: true, treadsN: typeof opts.treadsN === 'number' && Number.isFinite(opts.treadsN) ? Math.min(5, Math.max(1, Math.round(opts.treadsN))) : 3 } : {}), ...(rails ? { rails: true } : {}), ...(SLEN < 1 ? { stairLen: SLEN } : {}), hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}), ...(sub ? { LEAN_SUB } : {}), ...(rails ? { RAIL_W: RW } : {}) }, ...(talud ? { talud: true } : {}), ...(roomTint ? { roomTint: true, roomC: rmC, ...(typeof opts.roomTintK === 'number' && Number.isFinite(opts.roomTintK) ? { roomTintK: Math.min(1, Math.max(0, opts.roomTintK)) } : {}) } : {}), ...(plates ? { plates, subTone } : {}) };
+      T: TP, conv: CONV, yaw: YAW, paint: { tid, face, area, OFF, Hp, Wp, ...(under ? { under } : {}), ...(sideH ? { sideH } : {}), ...(railM ? { rail: railM } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, ...(relief && opts.treads === true ? { treads: true, treadsN: typeof opts.treadsN === 'number' && Number.isFinite(opts.treadsN) ? Math.min(5, Math.max(1, Math.round(opts.treadsN))) : 3 } : {}), ...(rails ? { rails: true } : {}), ...(SLEN < 1 ? { stairLen: SLEN } : {}), hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}), ...(sub ? { LEAN_SUB } : {}), ...(rails ? { RAIL_W: RW } : {}) }, ...(talud ? { talud: true } : {}), ...(roomTint ? { roomTint: true, roomC: rmC, ...(typeof opts.roomTintK === 'number' && Number.isFinite(opts.roomTintK) ? { roomTintK: Math.min(1, Math.max(0, opts.roomTintK)) } : {}) } : {}), ...(plates ? { plates, subTone } : {}) };
   };
 })(window.EVO);
 
@@ -10699,7 +10722,6 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
   };
   const BG = PNT.BG = [26, 22, 38];          // the background of the mock (BGC)
   const CHECKER = [0.94, 0.06], TERRACE_STEP = 0.06, FRONT_TOP = 0.92, FRONT_FOOT = 0.30, PAD = 10;
-  const SIN71 = Math.sin(71 * Math.PI / 180), COS71 = Math.cos(71 * Math.PI / 180);
   /* V6 RELIEF (the scene was built with opts.relief, README 1.7; off = the mock byte for byte): the connector is ONE sloped surface. PROV: GRAD = the tone spread from the high end (+GRAD/2) to the low end (-GRAD/2) of the slope,
      BAND = the amplitude of the light / dark tread of every tile row (the rows are the same in every column, so the bands line up across the stair). */
   const RELIEF = PNT.RELIEF = { GRAD: 0.20, BAND: 0.05, TERR: 0.15 };   // TERR (PROV): the tone step per terrace of the floors, from ONE palette (PAL[2]) x (1 + TERR (ter - 2)): the mock gave 15 % between terrace 1 and 2 (two palettes) but only 6 % from the third one, so two high floors read as one height
@@ -10718,7 +10740,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
 
   /* The flat paint of a scene: float colour (R, G, B per pixel), Z, the face (0 none / 1 top / 2 front), the class and the tile of every pixel of the buffer. */
   PNT.flat = function (sc) {
-    const { tid, face, OFF, Hp, Wp } = sc.paint, { Wc, Hc, HT, CL, BASE, ter, ps } = sc, { DYT } = sc.hyp, H = E.scene.HYP, CELL = H.CELL, n = Hp * Wp;
+    const { tid, face, OFF, Hp, Wp } = sc.paint, { Wc, Hc, HT, CL, BASE, ter, ps } = sc, H = E.scene.HYP, T = E.xform.regain(sc.T, sc.zGain || 1), n = Hp * Wp;   // V14: T = the ONE conversion of the scene (E.s5.xform), every Z and every pixel -> world read-back goes through it
     const rgb = new Float32Array(n * 3), Z = new Float32Array(n).fill(Infinity), cls = new Uint8Array(n), ht = new Uint8Array(n).fill(255);   // V11: ht = the height above the foot of the wall / pillar face of each pixel, 255 = the top (T = 1) ... 0 = the foot; tops, floors, stairs, rails = 255
     let painted = 0, faceTop = 0, faceFront = 0, faceSide = 0;
     const zg = sc.zGain || 1;   // V6: the gain on the height term of Z (1 = the mock)
@@ -10739,18 +10761,18 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
       const pal = PAL[c]; cls[p] = c; painted++;
       if (rl && rl[p]) {   // V7.3b: a pixel of a stair rail = a low WALL (class 4, wall palette) RAIL_H cells above the slope: the top follows the slope, the end face closes it at the landing, the lateral is the talud face
         cls[p] = 4; const k = rl[p], RH = H.RAIL_H, row = (p / Wp) | 0, hs = HT[i + Wc], d = hs - hh, w = PAL[4];
-        if (k === 2) { const wh = (DYT * (y + 1) - (row - OFF)) / CELL, t = Math.max(0, Math.min(1, (hs + RH - wh) / RH)), kk = FRONT_TOP - FRONT_FOOT * t;
-          rgb[p * 3] = w[1][0] * kk; rgb[p * 3 + 1] = w[1][1] * kk; rgb[p * 3 + 2] = w[1][2] * kk; Z[p] = -(y + 1) * ps * COS71 - wh * SIN71 * zg; faceFront++; continue; }
-        const yw = ((row - OFF) + CELL * (hh + RH) - CELL * d * y) / (DYT - CELL * d), hw = hh + d * (yw - y) + RH;
-        if (k === 1) { rgb[p * 3] = w[0][0]; rgb[p * 3 + 1] = w[0][1]; rgb[p * 3 + 2] = w[0][2]; Z[p] = -yw * ps * COS71 - hw * SIN71 * zg; faceTop++; continue; }
-        rgb[p * 3] = w[1][0] * TALUD.LATERAL; rgb[p * 3 + 1] = w[1][1] * TALUD.LATERAL; rgb[p * 3 + 2] = w[1][2] * TALUD.LATERAL; Z[p] = -yw * ps * COS71 - (hw - RH / 2) * SIN71 * zg; faceSide++; continue; }
+        if (k === 2) { const wh = T.zAtV(row, y + 1), t = Math.max(0, Math.min(1, (hs + RH - wh) / RH)), kk = FRONT_TOP - FRONT_FOOT * t;
+          rgb[p * 3] = w[1][0] * kk; rgb[p * 3 + 1] = w[1][1] * kk; rgb[p * 3 + 2] = w[1][2] * kk; Z[p] = -T.w(0, y + 1, wh); faceFront++; continue; }
+        const yw = T.yOnPlane(row, hh + RH, d, y), hw = hh + d * (yw - y) + RH;
+        if (k === 1) { rgb[p * 3] = w[0][0]; rgb[p * 3 + 1] = w[0][1]; rgb[p * 3 + 2] = w[0][2]; Z[p] = -T.w(0, yw, hw); faceTop++; continue; }
+        rgb[p * 3] = w[1][0] * TALUD.LATERAL; rgb[p * 3 + 1] = w[1][1] * TALUD.LATERAL; rgb[p * 3 + 2] = w[1][2] * TALUD.LATERAL; Z[p] = -T.w(0, yw, hw - RH / 2); faceSide++; continue; }
       if (relief && rr0[i] >= 0) {   // V6: a point of the sloped surface of the stair; its screen row fixes where along the tile it is (row = DYT yw - CELL h + OFF with h linear in yw)
         if (f === 1) faceTop++; else faceFront++;
-        const row = (p / Wp) | 0, hs = HT[i + Wc], d = hs - hh, yw = ((row - OFF) + CELL * hh - CELL * d * y) / (DYT - CELL * d), hw = hh + d * (yw - y);   // NOT clamped to the tile: the edges of the tiles are rounded to whole rows, and the whole stair is ONE line, so a pixel one row past its tile still lies on it
+        const row = (p / Wp) | 0, hs = HT[i + Wc], d = hs - hh, yw = T.yOnPlane(row, hh, d, y), hw = hh + d * (yw - y);   // NOT clamped to the tile: the edges of the tiles are rounded to whole rows, and the whole stair is ONE line, so a pixel one row past its tile still lies on it
         let k = (1 + RELIEF.GRAD * (0.5 - Math.max(0, Math.min(1, (yw - rr0[i]) / (rr1[i] + 1 - rr0[i]))))) * (1 + RELIEF.BAND * (((y - rr0[i]) & 1) ? -1 : 1)); const r = pal[0];
         if (treads) { const u = (yw - rr0[i]) * (sc.treadsN || TREAD.PER_TILE), f = u - Math.floor(u); if (f >= 1 - TREAD.RISER_W) k *= 1 - TREAD.RISER; else if (f >= 1 - TREAD.RISER_W - TREAD.LIP_W) k *= 1 + TREAD.LIP; }   // V7.3
         rgb[p * 3] = Math.min(r[0] * k, 255); rgb[p * 3 + 1] = Math.min(r[1] * k, 255); rgb[p * 3 + 2] = Math.min(r[2] * k, 255);
-        Z[p] = -yw * ps * COS71 - hw * SIN71 * zg; sloped[p] = 1; gsl[p] = -d / ps; continue; }
+        Z[p] = -T.w(0, yw, hw); sloped[p] = 1; gsl[p] = -d / ps; continue; }
       if (f === 1) {
         faceTop++; let k = 1; const r = pal[0];
         if (c === 1 || c === 2 || c === 3) k = CHECKER[0] + CHECKER[1] * ((x + y) % 2);
@@ -10760,18 +10782,18 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
         if (sc.plates && (c === 1 || c === 2)) { const m = sc.subTone[i]; R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }   // V13 L3: the tone of the sub-level
         if (rtc && rtK > 0 && (c === 1 || c === 2) && rtc[i] > 0) { let m = rtM.get(rtc[i]); if (!m) { m = tintMul(rtc[i], rtK); rtM.set(rtc[i], m); } R = Math.min(R * m[0], 255); G = Math.min(G * m[1], 255); B = Math.min(B * m[2], 255); }   // V12: the tint of the room (floor top only)
         rgb[p * 3] = R; rgb[p * 3 + 1] = G; rgb[p * 3 + 2] = B;
-        Z[p] = -(y + 0.5) * ps * COS71 - hh * SIN71 * zg;
+        Z[p] = -T.w(0, y + 0.5, hh);
       } else if (f === 3) {   // TALUD: the leaning side of a wall (README 1.8): the front tone, darker (it catches less light); Z of the middle of the slope (a patch the depth pass reads as one tilted face)
         faceSide++; const r = pal[1], k = TALUD.LATERAL;
         rgb[p * 3] = r[0] * k; rgb[p * 3 + 1] = r[1] * k; rgb[p * 3 + 2] = r[2] * k;
         const sh = sc.paint.sideH && Number.isFinite(sc.paint.sideH[p]) ? sc.paint.sideH[p] : (hh + BASE[i]) / 2;   // V7.2: the side of a floor step has its own middle height (the lower tile's top and its own); a wall side keeps the base
-        Z[p] = -(y + 0.5) * ps * COS71 - sh * SIN71 * zg;
-        if ((c === 4 || c === 5) && !Number.isNaN(BASE[i]) && hh - BASE[i] > 1e-6) { const row = (p / Wp) | 0, wh = (DYT * (y + 1) - (row - OFF)) / CELL; ht[p] = Math.round(255 * Math.max(0, Math.min(1, (wh - BASE[i]) / (hh - BASE[i])))); }   // V11: the lean of a wall / pillar: the same rows-to-height as its front
+        Z[p] = -T.w(0, y + 0.5, sh);
+        if ((c === 4 || c === 5) && !Number.isNaN(BASE[i]) && hh - BASE[i] > 1e-6) { const row = (p / Wp) | 0, wh = T.zAtV(row, y + 1); ht[p] = Math.round(255 * Math.max(0, Math.min(1, (wh - BASE[i]) / (hh - BASE[i])))); }   // V11: the lean of a wall / pillar: the same rows-to-height as its front
       } else {
-        faceFront++; const row = (p / Wp) | 0, hs = below(x, y, i, c, hh), wh = (DYT * (y + 1) - (row - OFF)) / CELL;      // world height at this row
+        faceFront++; const row = (p / Wp) | 0, hs = below(x, y, i, c, hh), wh = T.zAtV(row, y + 1);      // world height at this row
         const t = Math.max(0, Math.min(1, (hh - wh) / Math.max(hh - hs, 1e-6))), k = FRONT_TOP - FRONT_FOOT * t, r = pal[1]; ht[p] = Math.round(255 * (1 - t));
         rgb[p * 3] = r[0] * k; rgb[p * 3 + 1] = r[1] * k; rgb[p * 3 + 2] = r[2] * k;
-        Z[p] = -(y + 1) * ps * COS71 - wh * SIN71 * zg;
+        Z[p] = -T.w(0, y + 1, wh);
       }
     }
     // V13 PLATES (the scene was built with opts.plates; off = the V11 frame byte for byte): L2 the rim and the lip, L1 the shadow, on FLOOR TOP pixels only (the id buffer, the faces, the classes and the heights never change). Every decision reads the id buffer;
@@ -10861,7 +10883,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
   const HERO = PNT.HERO = { W: 12, H: 32, EDGE: [30, 20, 10], BODY: [255, 214, 74], HEAD: [236, 190, 150], HEAD_ROWS: 9 };   // the hero billboard (the same sprite as E.s5.depth.HYP: the depth pass has it in its input)
   const GUIDE = PNT.GUIDE = { ROUTE: '#ffecbe', ROUTE_EDGE: 'rgba(20,14,30,0.85)', HIDDEN_ALPHA: 0.5, MARK_R: 4.5, LINE: 1.6 };   // PROV: the colour of the doorway class (PAL 6), a dark edge for contrast
   /* The point of the painter's buffer where a tile's top face has its centre (the hero's feet): the formula of the mock's `toPx` (x * CT + CT / 2, DYT * (y + 0.5) - CELL * h + OFF). */
-  PNT.tilePx = function (sc, cx, cy) { const { CT, DYT } = sc.hyp, CELL = E.scene.HYP.CELL; return [cx * CT + CT / 2, DYT * (cy + 0.5) - CELL * sc.hExp[cy * sc.Wc + cx] + sc.paint.OFF]; };
+  PNT.tilePx = function (sc, cx, cy) { return sc.T.ctr(cx, cy, sc.hExp[cy * sc.Wc + cx]); };
   /* The tile (scene cell) under a point of the painter's buffer, or null (the id buffer of the scene: which tile owns each pixel, tops and fronts). */
   PNT.tileAt = function (sc, bx, by) { const { tid, face, Hp, Wp } = sc.paint, x = Math.floor(bx), y = Math.floor(by); if (x < 0 || y < 0 || x >= Wp || y >= Hp) return null; const p = y * Wp + x; if (!face[p]) return null; const i = tid[p]; return [i % sc.Wc, (i / sc.Wc) | 0]; };
   const visibleTop = (sc, cx, cy) => { const [bx, by] = PNT.tilePx(sc, cx, cy), { tid, face, Hp, Wp } = sc.paint, x = Math.round(bx), y = Math.round(by); if (x < 0 || y < 0 || x >= Wp || y >= Hp) return false; const p = y * Wp + x; return face[p] === 1 && tid[p] === cy * sc.Wc + cx; };
@@ -10931,7 +10953,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     BACK: [255, 236, 190], FOG: [186, 196, 214],
     BG: [26, 22, 38]
   };
-  const SIN71 = Math.sin(71 * Math.PI / 180), COS71 = Math.cos(71 * Math.PI / 180), fr = Math.fround;
+  const fr = Math.fround;
   const ID_OF_CLASS = [0, 1, 2, 3, 5, 8, 6];          // the mock's idmap: class 1..6 -> id 1 floor, 2 high floor, 3 stair, 5 wall, 8 pillar, 6 doorway; 7 = hero
   const rhe = (v) => { const r = Math.round(v); return (Math.abs(v % 1) === 0.5 && (r & 1)) ? r - 1 : r; };   // round half to even (numpy rint, Python round)
   const f16 = (v) => { if (v === 0) return 0; const a = Math.abs(v), e = Math.floor(Math.log2(a)), q = Math.pow(2, e - 10), r = rhe(a / q) * q; return v < 0 ? -r : r; };   // numpy float16 of a value in the normal range
@@ -10940,12 +10962,12 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
   /* ------------------------------------------------------------------------------------------------------------------------------------------------------------ the A1 input */
   DEP.input = function (sc, fl, opts) {
     opts = opts || {};
-    const { Wp, Hp, OFF } = fl, { Wc, HT, hExp } = sc, ps = sc.ps, CELL = E.scene.HYP.CELL, { DYT, CT } = sc.hyp, n = Wp * Hp, face = fl.face, cls = fl.cls, tid = fl.tid;
+    const { Wp, Hp, OFF } = fl, { Wc, HT, hExp } = sc, ps = sc.ps, T = E.xform.regain(sc.T, sc.zGain || 1), n = Wp * Hp, face = fl.face, cls = fl.cls, tid = fl.tid;
     // Z continuous across a top face (gen25d_a1.py: zrow), the fronts as the flat paint has them
     const Z = new Float32Array(fl.Z);
     const zg = sc.zGain || 1, slp = fl.sloped;   // V6 relief: the pixels of a stair slope keep the Z of the paint (already continuous) and get the normal of the slope below
     const und = sc.paint.under || null;   // V7.1: the top of the wall under a pillar is at the height of that wall
-    for (let p = 0; p < n; p++) if (face[p] === 1 && !(slp && slp[p])) { const h = und && und[p] ? sc.WTOP[tid[p]] : HT[tid[p]], r = (p / Wp) | 0; Z[p] = -(((r - OFF + CELL * h) / DYT) * ps) * COS71 - h * SIN71 * zg; }
+    for (let p = 0; p < n; p++) if (face[p] === 1 && !(slp && slp[p])) { const h = und && und[p] ? sc.WTOP[tid[p]] : HT[tid[p]], r = (p / Wp) | 0; Z[p] = -T.w(0, T.yAtRowZ(r, h), h); }
     let zmin = Infinity; for (let p = 0; p < n; p++) if (face[p] && Z[p] < zmin) zmin = Z[p];
     const prof = new Float32Array(n).fill(NaN), ids = new Uint8Array(n), nrm = new Float32Array(n * 3), rgb = new Float32Array(n * 3), htp = fl.ht ? new Uint8Array(n).fill(255) : null;   // V11: the height above the foot of each pixel's wall / pillar face (255 = the top)
     for (let p = 0; p < n; p++) {
@@ -10954,8 +10976,8 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
       else { rgb[p * 3] = HYP.BG[0]; rgb[p * 3 + 1] = HYP.BG[1]; rgb[p * 3 + 2] = HYP.BG[2]; }
     }
     // the hero billboard: feet at the centre of the route tile where it is most visible (ties: the first tile of the route)
-    const toPx = (x, y, h) => [x * CT + CT / 2, DYT * (y + 0.5) - CELL * h + OFF];
-    const place = (tx, ty, draw) => { const h = hExp[ty * Wc + tx], hf = toPx(tx, ty, h), zf = -(ty + 0.5) * ps * COS71 - h * SIN71 * zg - zmin + HYP.Z_NEAR;
+    const toPx = (x, y, h) => T.ctr(x, y, h);
+    const place = (tx, ty, draw) => { const h = hExp[ty * Wc + tx], hf = toPx(tx, ty, h), zf = -T.w(0, ty + 0.5, h) - zmin + HYP.Z_NEAR;
       const x0 = rhe(hf[0] - HYP.HERO_W / 2), x1 = rhe(hf[0] + HYP.HERO_W / 2), y0 = rhe(hf[1] - HYP.HERO_H), y1 = rhe(hf[1]); let cnt = 0;
       for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (y >= 0 && y < Hp && x >= 0 && x < Wp) { const p = y * Wp + x;
         if (Number.isNaN(prof[p]) || zf < prof[p]) { cnt++; if (draw) { const edge = y === y0 || y === y1 - 1 || x === x0 || x === x1 - 1, c = edge ? HYP.HERO_EDGE : (y >= y0 + HYP.HERO_HEAD_ROWS ? HYP.HERO_BODY : HYP.HERO_HEAD);
