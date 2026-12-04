@@ -12,7 +12,7 @@ exports.ROOT = ROOT;
 exports.setup = async function (extra, popts) {   // popts (optional, V13): { terH, subH } of the shape; absent = the mock's terH 4 and subH 0.22 terH, byte for byte what every earlier test builds
   global.window = global;
   const load = (f) => vm.runInThisContext(fs.readFileSync(path.join(ROOT, `src/${f}.js`), 'utf8'), { filename: `src/${f}.js` });
-  for (const f of ['png', 'fields', 'shape', 'tech', 'rooms', 'roomtypes', 's3/ns', 's3/shape', 's3/rooms', 's3/roomtypes', 's3/pocket', 'stage', 'orient', 's5/ns', 's5/scene', ...(extra || [])]) load(f);
+  for (const f of ['png', 'fields', 'shape', 'tech', 'rooms', 'roomtypes', 's3/ns', 's3/shape', 's3/rooms', 's3/roomtypes', 's3/pocket', 'stage', 'orient', 's5/ns', 's5/xform', 's5/scene', ...(extra || [])]) load(f);
   const E = window.EVO; let pass = 0, fail = 0;
   const ok = (name, cond, extra2) => { if (cond) { pass++; console.log('PASS ' + name); } else { fail++; console.log('FAIL ' + name, extra2 === undefined ? '' : JSON.stringify(extra2).slice(0, 600)); } };
   const { mk } = await require('./real_pack.js').load(E), RT = require('./room_types_table.js');
