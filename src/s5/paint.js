@@ -35,7 +35,7 @@
 
   /* The flat paint of a scene: float colour (R, G, B per pixel), Z, the face (0 none / 1 top / 2 front), the class and the tile of every pixel of the buffer. */
   PNT.flat = function (sc) {
-    const { tid, face, OFF, Hp, Wp } = sc.paint, { Wc, Hc, HT, CL, BASE, ter, ps } = sc, H = E.scene.HYP, T = E.xform.regain(sc.T, sc.zGain || 1), n = Hp * Wp;   // V14: T = the ONE conversion of the scene (E.s5.xform), every Z and every pixel -> world read-back goes through it
+    const { tid, face, OFF, Hp, Wp } = sc.paint, { Wc, Hc, HT, CL, BASE, ter, ps } = sc, H = E.scene.HYP, T = E.xform.regain(sc.T, sc.zGain || 1), n = Hp * Wp, NEW = sc.conv !== undefined && sc.conv !== 'c';   // NEW: a scene of the rows fondo / piso (the faces south AND east, a pixel -> world read-back that uses its column too)   // V14: T = the ONE conversion of the scene (E.s5.xform), every Z and every pixel -> world read-back goes through it
     const rgb = new Float32Array(n * 3), Z = new Float32Array(n).fill(Infinity), cls = new Uint8Array(n), ht = new Uint8Array(n).fill(255);   // V11: ht = the height above the foot of the wall / pillar face of each pixel, 255 = the top (T = 1) ... 0 = the foot; tops, floors, stairs, rails = 255
     let painted = 0, faceTop = 0, faceFront = 0, faceSide = 0;
     const zg = sc.zGain || 1;   // V6: the gain on the height term of Z (1 = the mock)
@@ -50,6 +50,10 @@
     const below = (x, y, i, c, hh) => { let hs = y + 1 < Hc ? HT[i + Wc] : NaN;
       if (Number.isNaN(hs)) { const drop = c === 4 ? H.WALL_H : (c === 5 ? H.PILLAR_H : 2.0); hs = c !== 5 ? hh - drop : (!Number.isNaN(BASE[i]) ? BASE[i] : hh - H.PILLAR_H); if (c === 4) hs = BASE[i]; }
       return hs; };
+    const WEST = sc.sideDir === -1, belowE = (x, i, c, hh) => { let he = WEST ? (x > 0 ? HT[i - 1] : NaN) : (x + 1 < Wc ? HT[i + 1] : NaN);   // WEST: the lateral face the camera sees is the west one (the mirror hook of the test)
+      // the same rule on the east side (V14 X3: the east face of a column exists in the rows fondo / piso)
+      if (Number.isNaN(he)) { const drop = c === 4 ? H.WALL_H : (c === 5 ? H.PILLAR_H : 2.0); he = c !== 5 ? hh - drop : (!Number.isNaN(BASE[i]) ? BASE[i] : hh - H.PILLAR_H); if (c === 4) he = BASE[i]; }
+      return he; };
     for (let p = 0; p < n; p++) {
       const f = face[p]; if (!f) continue; const i = tid[p], x = i % Wc, y = (i / Wc) | 0; let c = CL[i], hh = HT[i];
       if (und && und[p]) { c = 4; hh = sc.WTOP[i]; }   // V7.1: a pixel of the wall under a pillar is wall (class 4) at the height of that wall
@@ -61,13 +65,17 @@
         const yw = T.yOnPlane(row, hh + RH, d, y), hw = hh + d * (yw - y) + RH;
         if (k === 1) { rgb[p * 3] = w[0][0]; rgb[p * 3 + 1] = w[0][1]; rgb[p * 3 + 2] = w[0][2]; Z[p] = -T.w(0, yw, hw); faceTop++; continue; }
         rgb[p * 3] = w[1][0] * TALUD.LATERAL; rgb[p * 3 + 1] = w[1][1] * TALUD.LATERAL; rgb[p * 3 + 2] = w[1][2] * TALUD.LATERAL; Z[p] = -T.w(0, yw, hw - RH / 2); faceSide++; continue; }
+      const pu = (p % Wp) + 0.5, pv = ((p / Wp) | 0) + 0.5;
+      if (NEW && f === 3) {   // V14 X3: the EAST face of a column (row fondo / piso): the plane x + 1, the height from the pixel, the front tone darkened by the lateral factor (PROV: the same LATERAL the talud side uses)
+        faceSide++; const xp = WEST ? x : x + 1, q = T.invAtX(pu, pv, xp), zc = q[1], he = belowE(x, i, c, hh), t = Math.max(0, Math.min(1, (hh - zc) / Math.max(hh - he, 1e-6))), k = (FRONT_TOP - FRONT_FOOT * t) * TALUD.LATERAL, r = pal[1]; ht[p] = Math.round(255 * (1 - t));
+        rgb[p * 3] = r[0] * k; rgb[p * 3 + 1] = r[1] * k; rgb[p * 3 + 2] = r[2] * k; Z[p] = -T.w(xp, q[0], zc); continue; }
       if (relief && rr0[i] >= 0) {   // V6: a point of the sloped surface of the stair; its screen row fixes where along the tile it is (row = DYT yw - CELL h + OFF with h linear in yw)
         if (f === 1) faceTop++; else faceFront++;
-        const row = (p / Wp) | 0, hs = HT[i + Wc], d = hs - hh, yw = T.yOnPlane(row, hh, d, y), hw = hh + d * (yw - y);   // NOT clamped to the tile: the edges of the tiles are rounded to whole rows, and the whole stair is ONE line, so a pixel one row past its tile still lies on it
+        const row = (p / Wp) | 0, hs = HT[i + Wc], d = hs - hh, qp = NEW ? T.invAtPlane(pu, pv, hh, d, y) : null, yw = NEW ? qp[1] : T.yOnPlane(row, hh, d, y), hw = hh + d * (yw - y);   // NOT clamped to the tile: the edges of the tiles are rounded to whole rows, and the whole stair is ONE line, so a pixel one row past its tile still lies on it
         let k = (1 + RELIEF.GRAD * (0.5 - Math.max(0, Math.min(1, (yw - rr0[i]) / (rr1[i] + 1 - rr0[i]))))) * (1 + RELIEF.BAND * (((y - rr0[i]) & 1) ? -1 : 1)); const r = pal[0];
         if (treads) { const u = (yw - rr0[i]) * (sc.treadsN || TREAD.PER_TILE), f = u - Math.floor(u); if (f >= 1 - TREAD.RISER_W) k *= 1 - TREAD.RISER; else if (f >= 1 - TREAD.RISER_W - TREAD.LIP_W) k *= 1 + TREAD.LIP; }   // V7.3
         rgb[p * 3] = Math.min(r[0] * k, 255); rgb[p * 3 + 1] = Math.min(r[1] * k, 255); rgb[p * 3 + 2] = Math.min(r[2] * k, 255);
-        Z[p] = -T.w(0, yw, hw); sloped[p] = 1; gsl[p] = -d / ps; continue; }
+        Z[p] = -T.w(NEW ? qp[0] : 0, yw, hw); sloped[p] = 1; gsl[p] = -d / ps; continue; }
       if (f === 1) {
         faceTop++; let k = 1; const r = pal[0];
         if (c === 1 || c === 2 || c === 3) k = CHECKER[0] + CHECKER[1] * ((x + y) % 2);
@@ -77,7 +85,7 @@
         if (sc.plates && (c === 1 || c === 2)) { const m = sc.subTone[i]; R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }   // V13 L3: the tone of the sub-level
         if (rtc && rtK > 0 && (c === 1 || c === 2) && rtc[i] > 0) { let m = rtM.get(rtc[i]); if (!m) { m = tintMul(rtc[i], rtK); rtM.set(rtc[i], m); } R = Math.min(R * m[0], 255); G = Math.min(G * m[1], 255); B = Math.min(B * m[2], 255); }   // V12: the tint of the room (floor top only)
         rgb[p * 3] = R; rgb[p * 3 + 1] = G; rgb[p * 3 + 2] = B;
-        Z[p] = -T.w(0, y + 0.5, hh);
+        if (NEW) { const q = T.invAtZ(pu, pv, hh); Z[p] = -T.w(q[0], q[1], hh); } else Z[p] = -T.w(0, y + 0.5, hh);
       } else if (f === 3) {   // TALUD: the leaning side of a wall (README 1.8): the front tone, darker (it catches less light); Z of the middle of the slope (a patch the depth pass reads as one tilted face)
         faceSide++; const r = pal[1], k = TALUD.LATERAL;
         rgb[p * 3] = r[0] * k; rgb[p * 3 + 1] = r[1] * k; rgb[p * 3 + 2] = r[2] * k;
@@ -88,7 +96,7 @@
         faceFront++; const row = (p / Wp) | 0, hs = below(x, y, i, c, hh), wh = T.zAtV(row, y + 1);      // world height at this row
         const t = Math.max(0, Math.min(1, (hh - wh) / Math.max(hh - hs, 1e-6))), k = FRONT_TOP - FRONT_FOOT * t, r = pal[1]; ht[p] = Math.round(255 * (1 - t));
         rgb[p * 3] = r[0] * k; rgb[p * 3 + 1] = r[1] * k; rgb[p * 3 + 2] = r[2] * k;
-        Z[p] = -T.w(0, y + 1, wh);
+        Z[p] = -T.w(NEW ? T.invAtY(pu, pv, y + 1)[0] : 0, y + 1, wh);
       }
     }
     // V13 PLATES (the scene was built with opts.plates; off = the V11 frame byte for byte): L2 the rim and the lip, L1 the shadow, on FLOOR TOP pixels only (the id buffer, the faces, the classes and the heights never change). Every decision reads the id buffer;

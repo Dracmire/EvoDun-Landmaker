@@ -69,6 +69,11 @@
     T.invAtPlane = (u, v, z0, k, y0) => {
       if (diag && uZ === 0) { const y = T.yOnPlane(v, z0, k, y0); return [(u - ox) / uX, y, z0 + k * (y - y0)]; }   // row c: paint.js `((row - OFF) + CELL h0 - CELL d y0) / (DYT - CELL d)`
       const c0 = z0 - k * y0, uy = uY + uZ * k, vy = vY + vZ * k, a = u - ox - uZ * c0, b = v - oy - vZ * c0, dd = uX * vy - uy * vX, x = (vy * a - uy * b) / dd, y = (uX * b - vX * a) / dd; return [x, y, c0 + k * y]; };
+    // a pixel and a known vertical plane x = x0 (the east face of a column) -> [y, z]; or y = y0 (the south face) -> [x, z]. Singular when that face has no area (the row c has no east face: do not call it there)
+    T.invAtX = (u, v, x0) => { const a = u - ox - uX * x0, b = v - oy - vX * x0, dd = uY * vZ - uZ * vY; return [(a * vZ - uZ * b) / dd, (uY * b - vY * a) / dd]; };
+    T.invAtY = (u, v, y0) => { const a = u - ox - uY * y0, b = v - oy - vY * y0, dd = uX * vZ - uZ * vX; return [(a * vZ - uZ * b) / dd, (uX * b - vX * a) / dd]; };
+    // w of a TOP pixel (u, v) at height z: the row c keeps the depth.js form (y from the row alone, the integer row); the other rows invert at the centre of the pixel
+    T.topW = (c, r, z) => { if (diag && legacy) return W(0, T.yAtRowZ(r, z), z); const q = T.invAtZ(c + 0.5, r + 0.5, z); return W(q[0], q[1], z); };
     // the point of the buffer where the CENTRE of the top face of tile (x, y) at height z falls (the hero's feet; depth.js `toPx`, paint.js `tilePx`: x CT + CT / 2, DYT (y + 0.5) - CELL h + OFF)
     T.ctr = (x, y, z) => [(uX * x + uX / 2) + (uY !== 0 ? uY * (y + 0.5) : 0) + (uZ !== 0 ? uZ * z : 0) + ox, ((vX !== 0 ? vX * (x + 0.5) : 0) + vY * (y + 0.5)) + vZ * z + oy];
     // the unit step of the "look" of a wall rule: tile k of the way along the plan projection of the camera ray, towards the far side: [dx, dy] (the row c: (0, -k))
@@ -77,7 +82,11 @@
     // is the tile (bx, by) farther from the camera than (ax, ay)?  (the plan part of the depth: n . d < 0)
     T.farther = (bx, by, ax, ay) => (bx - ax) * d[0] + (by - ay) * d[1] < -1e-9;
     // the buffer of a scene: the screen offset OFF that keeps the tallest column (hmax cells) and the hero's head inside, and the size in px of the painter's buffer. The row c: OFF = trunc(heroCells CELL + CELL hmax + 16), Hp = trunc(ceil(DYT Hc) + OFF + 40), Wp = trunc(Wc CT) (scene.js of V1-V13)
-    T.frame = (Wc, Hc, hmax, heroCells) => { const OFF = Math.trunc(heroCells * CELL + CELL * hmax + 16); return { OFF, Hp: Math.trunc(Math.ceil(vY * Hc) + OFF + 40), Wp: Math.trunc(Wc * uX) }; };
+    // The rows whose plan axes shear (fondo: y leans left, piso: z leans left) push the picture to the left of x = 0: OX is the offset that keeps every point at u >= 0, Wp grows with it. The row c has none (OX = 0, today's frame)
+    T.frame = (Wc, Hc, hmax, heroCells, hmin) => { const OFF = Math.trunc(heroCells * CELL + CELL * hmax + 16), lo = Math.min(0, hmin === undefined ? 0 : hmin);
+      if (id === 'c') return { OFF, OX: 0, Hp: Math.trunc(Math.ceil(vY * Hc) + OFF + 40), Wp: Math.trunc(Wc * uX) };
+      const left = Math.min(0, uY) * Hc + Math.min(0, uZ) * hmax + Math.max(0, uZ) * lo, right = Math.max(0, uY) * Hc + Math.max(0, uZ) * hmax + Math.min(0, uZ) * lo, OX = Math.ceil(-left) + 2;
+      return { OFF, OX, Hp: Math.trunc(Math.ceil(vY * Hc) + OFF + 40), Wp: Math.trunc(Wc * uX + right - left) + 6 }; };
     T.d = d;
     T.vis = (nx, ny) => nx * d[0] + ny * d[1] > 1e-9;               // a vertical face whose outward normal is (nx, ny) (horizontal, in the plan) is seen from the camera
     T.visTop = d[2] > 1e-9;

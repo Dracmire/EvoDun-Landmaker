@@ -52,6 +52,15 @@
   SC.PLATES = { RIM: 3, SHADOW: 4, SHADOW_K: 0.30, SHADOW_CAP: 0.70, RIM_K: 0.70, LIP: 0.10, TONE: 0.05, MIN_DROP: 0.5 };
   const NB = [[1, 0], [-1, 0], [0, 1], [0, -1]];
   const pyRound = (x) => { const f = Math.floor(x), d = x - f; return d < 0.5 ? f : d > 0.5 ? f + 1 : (f % 2 === 0 ? f : f + 1); }; // half to even, like Python / numpy (the mock)
+  /* V14 X3: the fill rule of the polygon painter (pure, exposed for the test): calls put(r, c) for every pixel of the polygon `pts` (px, [u, v] pairs) inside a Hp x Wp buffer; returns the count. See the comment at the polygon painter of the build. */
+  SC.polyRows = (pts, Hp, Wp, put) => { let vmin = Infinity, vmax = -Infinity; for (const q of pts) { if (q[1] < vmin) vmin = q[1]; if (q[1] > vmax) vmax = q[1]; }
+    const r0 = Math.max(0, pyRound(vmin)), r1 = Math.min(Hp, pyRound(vmax)); let cnt = 0, np = pts.length;
+    for (let r = r0; r < r1; r++) { const yc = Math.min(Math.max(r + 0.5, vmin), vmax - 1e-9); let xl = Infinity, xr = -Infinity;
+      for (let k = 0; k < np; k++) { let a = pts[k], b = pts[(k + 1) % np]; if (a[1] === b[1]) continue; if (a[1] > b[1] || (a[1] === b[1] && a[0] > b[0])) { const t = a; a = b; b = t; }
+        if (yc >= a[1] && yc < b[1]) { const x = a[0] + (b[0] - a[0]) * (yc - a[1]) / (b[1] - a[1]); if (x < xl) xl = x; if (x > xr) xr = x; } }
+      if (xl > xr) continue; const c0 = Math.max(0, pyRound(xl)), c1 = Math.min(Wp, pyRound(xr));
+      for (let c = c0; c < c1; c++) { put(r, c); cnt++; } }
+    return cnt; };
   const connW = (D) => 2 + pyRound(D / 2);             // w(D): calibration of [R] (hypothesis)
   const connRun = (D) => pyRound(D + 1);               // run(D)
   SC.connW = connW; SC.connRun = connRun;
@@ -62,9 +71,12 @@
     const many = Array.isArray(room); if (many && !room.length) throw new Error('E.s5.scene.build: an empty list of rooms');
     const rooms = many ? room.slice() : [room], RS = new Set(rooms), rid = rooms[0];
     const ps = opts.ps == null ? HYP.PS : opts.ps, terH = opts.terH;
+    // V14 (README 1.15): ONE conversion T of the 2.5D pass. T0 = the geometry one (orientation, px per tile); TP (built once OFF is known, below) = the one that places and reads back pixels. opts.conv absent = 'c' = Stage 5 as it was, byte for byte
+    const CONV = opts.conv == null ? 'c' : opts.conv, T0 = E.xform.make(CONV, { ps, mirror: opts.convMirror === true }), YAW = opts.yaw == null ? 2 : opts.yaw;
+    const NEWROW = CONV !== 'c';   // fondo / piso: the screen-axis effects (talud, plates, stair rails and treads) are OFF there (they are written for the row c: README 1.15 lists each one with its reason); the geometry and the colour passes work in every row
     if (!(terH > 0)) throw new Error('E.s5.scene.build: opts.terH (P.terH of the shape) is required');
     const doExpand = opts.expand !== false, doWalls = opts.walls !== false, doPillars = doWalls && opts.pillars !== false;
-    const talud = opts.talud === true;             // TALUD: the talud option (README 1.8); absent / false = the mock byte for byte
+    const talud = opts.talud === true && !NEWROW;             // TALUD: the talud option (README 1.8); absent / false = the mock byte for byte
     const PBASE = typeof opts.taludPillar === 'number' && Number.isFinite(opts.taludPillar) ? Math.min(1, Math.max(SC.TALUD.PILLAR_BASE_MIN, opts.taludPillar)) : SC.TALUD.PILLAR_BASE;   // the width of the talud pillar shaft over its cap (the page's slider); a non-number is ignored
     const WALLK = typeof opts.taludWall === 'number' && Number.isFinite(opts.taludWall) ? Math.min(2, Math.max(0, opts.taludWall)) : SC.TALUD.WALL;   // the lean of the walls in the talud unit (the page's "Talud: walls" slider, 0 .. 2); a non-number is ignored
     const LEAN = talud && WALLK > 0 ? Math.max(1, Math.round(WALLK * SC.TALUD.UNIT_CELLS * HYP.CELL)) : 0;   // px of inset of a leaning wall top, per lateral side (0 = plain boxes)
@@ -75,12 +87,10 @@
     const pRule = doWalls && doPillars && opts.pillarRule === true, PGAP = typeof opts.pillarGap === 'number' && Number.isFinite(opts.pillarGap) ? Math.min(32, Math.max(0, opts.pillarGap)) : HYP.PILLAR_GAP_CELLS;   // V10: thin the pillars of the mock's rule (opt-in at module level: absent = the V9 build byte for byte)
     const relief = opts.relief === true;           // V6: the relief option (README 1.7); absent / false = the mock byte for byte
     const roomTint = opts.roomTint === true;       // V12: the room tint option (README 1.13): the scene hands the painter the room of every cell (a colour pass, no geometry); absent / false = the V11 build byte for byte
-    const rails = relief && opts.rails === true;   // V7.3b: the stair rails (opt-in at module level, they need the relief: absent = the V7.3a build byte for byte)
+    const rails = relief && opts.rails === true && !NEWROW;   // V7.3b: the stair rails (opt-in at module level, they need the relief: absent = the V7.3a build byte for byte)
     const PLO = opts.plates && typeof opts.plates === 'object' ? opts.plates : {};
-    const plates = opts.plates ? (() => { const o = { ...SC.PLATES }; for (const k of Object.keys(o)) if (typeof PLO[k] === 'number' && Number.isFinite(PLO[k]) && PLO[k] >= 0) o[k] = PLO[k]; o.RIM = Math.round(o.RIM); o.SHADOW = Math.round(o.SHADOW); return o; })() : null;   // V13: the layered floor (opt-in at module level: absent = the V11 build byte for byte); a non-number is ignored
+    const plates = opts.plates && !NEWROW ? (() => { const o = { ...SC.PLATES }; for (const k of Object.keys(o)) if (typeof PLO[k] === 'number' && Number.isFinite(PLO[k]) && PLO[k] >= 0) o[k] = PLO[k]; o.RIM = Math.round(o.RIM); o.SHADOW = Math.round(o.SHADOW); return o; })() : null;   // V13: the layered floor (opt-in at module level: absent = the V11 build byte for byte); a non-number is ignored
     const W = S.W, H = S.H, levelH = S.levelH, NL = levelH.length;
-    // V14 (README 1.15): ONE conversion T of the 2.5D pass. T0 = the geometry one (orientation, px per tile); TP (built once OFF is known, below) = the one that places and reads back pixels. opts.conv absent = 'c' = Stage 5 as it was, byte for byte
-    const CONV = opts.conv == null ? 'c' : opts.conv, T0 = E.xform.make(CONV, { ps }), YAW = opts.yaw == null ? 2 : opts.yaw;
     const CELL = HYP.CELL, DYT = T0.vY, CT = T0.uX;
     const PT = Math.max(1, pyRound(HYP.PILLAR_CELLS / ps)), WALL_T = Math.max(1, Math.ceil(HYP.WALL_T_CELLS / ps));
     // V13 DIRECT HEIGHT (README 1.14, [U] 2026-12-02: "la conversion de eso a 2.5 es directa"; opts.direct, absent = the V11 build byte for byte): ONE scale, K_DIRECT cells per DAC height unit, so P.terH and P.subH of the shape act on the scene as they do in DAC.
@@ -218,16 +228,19 @@
       }
       for (const q of pillars) for (let dx = 0; dx < PT; dx++) for (let dy = 0; dy < PT; dy++) { const x = q.x + dx, y = q.y + dy; if (inb(x, y) && CL[y * Wc + x] === 4) { if (WTOP) WTOP[y * Wc + x] = Math.min(WTOP[y * Wc + x], q.base + HYP.PILLAR_H); HT[y * Wc + x] = q.base + HYP.PILLAR_H; CL[y * Wc + x] = 5; } }
     }
-    let wallTiles = 0, hmax = -Infinity; for (let i = 0; i < N; i++) { if (CL[i] === 4) wallTiles++; if (!Number.isNaN(HT[i]) && HT[i] > hmax) hmax = HT[i]; }
+    let wallTiles = 0, hmax = -Infinity, hmin = Infinity; for (let i = 0; i < N; i++) { if (CL[i] === 4) wallTiles++; if (!Number.isNaN(HT[i])) { if (HT[i] > hmax) hmax = HT[i]; if (HT[i] < hmin) hmin = HT[i]; } if (!Number.isNaN(BASE[i]) && BASE[i] < hmin) hmin = BASE[i]; }
     // ---------------------------------------------------------------- the tile painter, id buffer only (back to front: rows from the far side, columns left to right; top face, then the front face under it)
-    const { OFF, Hp, Wp } = T0.frame(Wc, Hc, hmax, HYP.HERO_CELLS);
+    const { OFF, OX, Hp, Wp } = T0.frame(Wc, Hc, hmax, HYP.HERO_CELLS, hmin - HYP.WALL_H - 2);
     const tid = new Int32Array(Hp * Wp).fill(-1), face = new Uint8Array(Hp * Wp), area = new Int32Array(N);
-    const TP = E.xform.make(CONV, { ps, oy: OFF, zGain: relief ? SC.RELIEF.ZH : 1 });   // the conversion of the pixels of this scene (the OFF of the buffer is its screen offset)
+    const TP = E.xform.make(CONV, { ps, ox: OX, oy: OFF, zGain: relief ? SC.RELIEF.ZH : 1, mirror: opts.convMirror === true, ...(opts.convWGrad === 'c' ? { wGrad: 'c' } : {}) });   // convMirror / convWGrad: test hooks, no UI (the lean of the row flipped; the depth of the row c on a new row, for the sheet of the depth pass)   // the conversion of the pixels of this scene (the OFF of the buffer is its screen offset)
     const rowOf = (y, hh) => TP.v(0, y, hh), colOf = (x) => pyRound(TP.u(x, 0, 0));
     const sideH = sub ? new Float32Array(Hp * Wp).fill(NaN) : null; let shv = NaN;   // V7.2: sideH[p] = the height of the middle of the slope on the pixels of the lateral face of a floor step (NaN elsewhere: the paint reads it for the Z)
     const under = overlap ? new Uint8Array(Hp * Wp) : null; let uf = 0;   // V7.1: under[p] = 1 on the pixels of the wall drawn under a pillar (the paint colours them as wall); uf is the flag fillRect stamps
     const railM = rails ? new Uint8Array(Hp * Wp) : null; let rv = 0;   // V7.3b: railM[p] = 1 on the top strip of a stair rail, 2 on its end face, 3 on its lateral face (rv is the value fillRect stamps; every other tile paint resets it)
     const fillRect = (r0, r1, a, b, id, f) => { for (let r = Math.max(0, r0); r < Math.min(Hp, r1); r++) for (let c = Math.max(0, a); c < Math.min(Wp, b); c++) { tid[r * Wp + c] = id; face[r * Wp + c] = f; if (under) under[r * Wp + c] = uf; if (sideH) sideH[r * Wp + c] = shv; if (railM) railM[r * Wp + c] = rv; } };
+    /* V14 X3: the polygon painter of the rows fondo / piso (the row c keeps the rectangles above, byte for byte). ONE fill rule for every row: a polygon fills the pixel rows from pyRound(vmin) to pyRound(vmax) (the rule of fillRect), and in each row the columns from pyRound(xl) to
+       pyRound(xr) where xl, xr are the crossings of its edges with the CENTRE of the row (clamped inside the polygon for the first and last row); every edge is evaluated from its lower end, so two polygons that share an edge agree on it and leave no crack. On axis-aligned rectangles it is fillRect (checked). The rounding on the shear is PROV. Returns the pixels it wrote. */
+    const polyFill = (pts, id, f) => SC.polyRows(pts, Hp, Wp, (r, c) => { tid[r * Wp + c] = id; face[r * Wp + c] = f; });
     // TALUD (opts.talud, README 1.8; off = the mock byte for byte): the pillar of every tile (its taper spans the whole PT x PT footprint) and the lean of a wall tile on the lateral sides that touch no wall / pillar
     const pil = talud ? new Map() : null; if (talud) for (const q of pillars) for (let dy = 0; dy < PT; dy++) for (let dx = 0; dx < PT; dx++) pil.set((q.y + dy) * Wc + q.x + dx, q);
     const solid = (j) => CL[j] === 4 || CL[j] === 5;
@@ -251,7 +264,14 @@
       const draw = (c0, c1, l0, l1) => { rv = 1; fillRect(rt0, rt1, c0, c1, i, 1); if (south) { rv = 2; fillRect(rt1, rEnd, c0, c1, i, 2); } if (LP) { rv = 3; fillRect(rt0, south ? rEnd : rt1, l0, l1, i, 3); } rv = 0; };
       if (left) draw(sx0, sx0 + W, sx0 + W, sx0 + W + LP);
       if (right) draw(sx1 - W, sx1, sx1 - W - LP, sx1 - W); };
-    for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x, hh = HT[i]; if (Number.isNaN(hh)) continue; const c = CL[i];
+    if (NEWROW) {   // V14 X3: back to front along the camera (T0.order: from the far side towards it, on both axes), per tile the top and the faces that the camera sees: south (n = +y) and east (n = +x)
+      const edgeBelow = (i, hh, c, nb) => { let hs = nb; if (Number.isNaN(hs)) { const drop = c === 4 ? HYP.WALL_H : (c === 5 ? HYP.PILLAR_H : 2.0); hs = c !== 5 ? hh - drop : (!Number.isNaN(BASE[i]) ? BASE[i] : hh - HYP.PILLAR_H); if (c === 4) hs = BASE[i]; } return hs; };
+      const visS = T0.vis(0, 1), visE = T0.vis(1, 0) || T0.vis(-1, 0), WESTF = !T0.vis(1, 0) && T0.vis(-1, 0), P = (a, b, z) => { const q = TP.fwd(a, b, z); return [q[0], q[1]]; };
+      for (let yy = 0; yy < Hc; yy++) { const y = T0.order.y > 0 ? yy : Hc - 1 - yy; for (let xx = 0; xx < Wc; xx++) { const x = T0.order.x > 0 ? xx : Wc - 1 - xx, i = y * Wc + x, hh = HT[i]; if (Number.isNaN(hh)) continue; const c = CL[i];
+        area[i] = polyFill([P(x, y, hh), P(x + 1, y, hh), P(x + 1, y + 1, hh), P(x, y + 1, hh)], i, 1);
+        if (visS) { const hs = edgeBelow(i, hh, c, y + 1 < Hc ? HT[i + Wc] : NaN); if (hs < hh - 1e-6) polyFill([P(x, y + 1, hh), P(x + 1, y + 1, hh), P(x + 1, y + 1, hs), P(x, y + 1, hs)], i, 2); }
+        if (visE) { const xe = WESTF ? x : x + 1, he = edgeBelow(i, hh, c, WESTF ? (x > 0 ? HT[i - 1] : NaN) : (x + 1 < Wc ? HT[i + 1] : NaN)); if (he < hh - 1e-6) polyFill([P(xe, y, hh), P(xe, y + 1, hh), P(xe, y + 1, he), P(xe, y, he)], i, 3); } } } }
+    else for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x, hh = HT[i]; if (Number.isNaN(hh)) continue; const c = CL[i];
       if (overlap && c === 5) { uf = 1; wallUnder(i, x, y); uf = 0; }
       const sx0 = colOf(x), sx1 = colOf(x + 1), r0 = pyRound(rowOf(y, hh)), r1 = pyRound(rowOf(y + 1, hh));
       let hs = y + 1 < Hc ? HT[i + Wc] : NaN;
@@ -312,6 +332,6 @@
         pauta = { entry: st, exit: gl, entryMap: toMap(st[0], st[1]), exitMap: toMap(gl[0], gl[1]), reachable: !!r25.seen[gi], routeTiles: route ? route.length : null, route, reach25: r25.count, reachNative: rN.count, dacRegion: dacN,
           sameSetRegion: only25 === 0 && onlyDac === 0, sameSetNative: sameN, only25, onlyDac, unreached }; } }
     return { room: rid, ...(many ? { rooms, perRoom } : {}), ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, ...(pillarRule ? { pillarRule } : {}), wallTiles,
-      T: TP, conv: CONV, yaw: YAW, paint: { tid, face, area, OFF, Hp, Wp, ...(under ? { under } : {}), ...(sideH ? { sideH } : {}), ...(railM ? { rail: railM } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, ...(relief && opts.treads === true ? { treads: true, treadsN: typeof opts.treadsN === 'number' && Number.isFinite(opts.treadsN) ? Math.min(5, Math.max(1, Math.round(opts.treadsN))) : 3 } : {}), ...(rails ? { rails: true } : {}), ...(SLEN < 1 ? { stairLen: SLEN } : {}), hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}), ...(sub ? { LEAN_SUB } : {}), ...(rails ? { RAIL_W: RW } : {}) }, ...(talud ? { talud: true } : {}), ...(roomTint ? { roomTint: true, roomC: rmC, ...(typeof opts.roomTintK === 'number' && Number.isFinite(opts.roomTintK) ? { roomTintK: Math.min(1, Math.max(0, opts.roomTintK)) } : {}) } : {}), ...(plates ? { plates, subTone } : {}) };
+      T: TP, conv: CONV, yaw: YAW, ...(NEWROW && T0.vis(-1, 0) ? { sideDir: -1 } : {}), ...(NEWROW ? { effectsOff: ['talud', 'plates', 'rails', 'treads'] } : {}), paint: { tid, face, area, OFF, Hp, Wp, ...(under ? { under } : {}), ...(sideH ? { sideH } : {}), ...(railM ? { rail: railM } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, ...(relief && opts.treads === true && !NEWROW ? { treads: true, treadsN: typeof opts.treadsN === 'number' && Number.isFinite(opts.treadsN) ? Math.min(5, Math.max(1, Math.round(opts.treadsN))) : 3 } : {}), ...(rails ? { rails: true } : {}), ...(SLEN < 1 ? { stairLen: SLEN } : {}), hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}), ...(sub ? { LEAN_SUB } : {}), ...(rails ? { RAIL_W: RW } : {}) }, ...(talud ? { talud: true } : {}), ...(roomTint ? { roomTint: true, roomC: rmC, ...(typeof opts.roomTintK === 'number' && Number.isFinite(opts.roomTintK) ? { roomTintK: Math.min(1, Math.max(0, opts.roomTintK)) } : {}) } : {}), ...(plates ? { plates, subTone } : {}) };
   };
 })(window.EVO);
