@@ -304,6 +304,7 @@
         if (g.halo !== undefined && !(typeof g.halo === 'number' && g.halo >= 0 && g.halo <= 1)) bad('halo (a number from 0 to 1)');
         if (g.baseFx !== undefined && !(typeof g.baseFx === 'number' && g.baseFx >= 0 && g.baseFx <= 1)) bad('baseFx (a number from 0 to 1: the strength of the depth pass at the foot of the walls and pillars)');
         if (g.guide !== undefined && typeof g.guide !== 'boolean') bad('guide (true or false: the route, the marks and the hero over the scene)');
+        if (g.conv !== undefined && g.conv !== 'fondo' && g.conv !== 'piso') bad("conv ('fondo' or 'piso': the viewer of Cam 9)");
         if (g.relief !== undefined && typeof g.relief !== 'boolean') bad('relief (true or false: the stair slope, the tone and depth step per terrace and the wider parallax of Cam 9)');
         if (g.talud !== undefined && typeof g.talud !== 'boolean') bad('talud (true or false: the walls lean and the pillars flare in the 2.5D scene of Cam 9)');
         if (g.taludPillar !== undefined && !(typeof g.taludPillar === 'number' && g.taludPillar >= 0.3 && g.taludPillar <= 1)) bad('taludPillar (a number from 0.3 to 1: the shaft width of the talud pillars over their cap)');

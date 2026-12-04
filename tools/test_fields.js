@@ -236,6 +236,12 @@ const zoneImg = (extra) => rgba(W, H, (x, y) => {
       ok('manifest viewer block: dacShow survives a round trip', rt3.viewer.dacShow === 'diorama' && rt3.viewer.dacAuto === true, JSON.stringify(rt3.viewer));
       let msg = ''; try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { dacShow: 'water' } }); } catch (e) { msg = e.message; }
       ok('manifest viewer block: an invalid dacShow is rejected with a clear error', /viewer\.dacShow must be/.test(msg), msg);
+      // V14 X3: viewer.stage5.conv ('fondo' | 'piso'); anything else (the test row 'c' included) is rejected
+      for (const v of ['fondo', 'piso']) { let m3 = null; try { m3 = E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { mode: 'stage5', stage5: { conv: v } } }); } catch (e) { m3 = String(e.message); } ok(`manifest viewer.stage5.conv "${v}" is accepted`, m3 && typeof m3 === 'object' && m3.viewer.stage5.conv === v, m3); }
+      let msgc = ''; try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { stage5: { conv: 'cabinet' } } }); } catch (e) { msgc = e.message; }
+      ok('manifest viewer.stage5.conv: an unknown value is rejected with a clear error', /viewer\.stage5\.conv/.test(msgc), msgc);
+      let msgc2 = ''; try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { stage5: { conv: 'c' } } }); } catch (e) { msgc2 = e.message; }
+      ok('manifest viewer.stage5.conv: the test row "c" is not a value of the page', /viewer\.stage5\.conv/.test(msgc2), msgc2);
     }
   }
 }
