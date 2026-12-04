@@ -3,6 +3,7 @@
    every walkable tile is painted, the effects of the row c are reported off (`effectsOff`), the flat paint and the depth input are built; C3 P3 on the real buffer: the hero anchor is T.fwd of the tile centre and the painted top of a fully visible floor tile is centred on it (within 1 px, the rounding of
    the shear is PROV); C4 the polygon fill rule is fillRect on axis-aligned rectangles, leaves no crack and no overlap between neighbours that share an edge; C5 the painter order against a per-pixel z-buffer of the same polygons (measured, informative, and a loose bound);
    C6 the hook `convMirror` (test only) flips the lean: the painter order along x reverses, the camera sees the WEST face, and the scene, the paint and the depth input still build; C7 the pixels of every face (top / front / side) per row of room 17 are printed (informative).
+   C8 / P9 the terrain is the SAME in fondo and piso (hash of floor tiles with height, class, terrace, stairs, connectors, route and connectivity; the class changes of the ring are counted and never touch a floor or route tile).
    Each check has a named mutation that must turn it red. `node tools/test_scene25d_conv.js` (about 60 s). */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 (async () => {
@@ -89,5 +90,23 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = r
   mutateScene('the painter order ignores d (always x ascending)', 'const x = T0.order.x > 0 ? xx : Wc - 1 - xx', 'const x = xx', () => { const s = build(17, 'fondo', { convMirror: true, relief: false, talud: false, plates: false, rails: false, treads: false }), [n, d] = vsZ(s); return d > mirD; });
   // the anchor check turns red when the tile centre moves
   load('src/s5/xform.js', xsrc.replace('T.ctr = (x, y, z) => [(uX * x + uX / 2)', 'T.ctr = (x, y, z) => [(uX * x + uX / 2 + 3)')); { const s = build(17, 'fondo'), a = E.s5.paint.tilePx(s, 9, 9), f = s.T.fwd(9.5, 9.5, s.HT[9 * s.Wc + 9]); ok('MUTATION "tile centre moved 3 px" turns the anchor check red', Math.hypot(a[0] - f[0], a[1] - f[1]) > 1); } load('src/s5/xform.js', xsrc);
+  // ------------------------------------------------------------------------------------------------------------------------------------------ P9 the SAME terrain in both viewers (U, 2026-12-04: "two terrains that are really the same terrain with two viewers")
+  const terrainSig = (s) => { const fl = []; for (let i = 0; i < s.walk.length; i++) if (s.walk[i]) fl.push(i, s.hExp[i], s.CL[i], s.ter[i], s.stairC[i]);
+    const conn = (s.connectors || []).map((e) => [!!e.fits, e.footprint ? e.footprint.length : 0, e.drop ? e.drop.length : 0]), pa = s.pauta || {}, rt = pa.route || [];
+    return H(Float64Array.from(fl), JSON.stringify({ conn, route: rt, reach: [pa.reachable, pa.reach25, pa.reachNative, pa.dacRegion, pa.sameSetRegion, pa.only25, pa.onlyDac], rs: s.routeStretch ? [s.routeStretch.tiles, s.routeStretch.validConverted, s.routeStretch.validNative] : null, n: s.walkableTiles })); };
+  { const flat = { relief: false, treads: false, rails: false, talud: false, taludOverlap: false, taludSub: false, plates: false };
+    let same = 0, tot = 0; const diffs = [];
+    let cls = { rail: 0, wall: 0, pill: 0 }; const tab = [];
+    for (const id of ALL) { const a = build(id, 'fondo'), b = build(id, 'piso'), c = build(id, 'c'); tot++; if (terrainSig(a) === terrainSig(b)) same++; else diffs.push(id);
+      const cnt = (s) => { let rail = 0, wall = 0; for (let i = 0; i < s.CL.length; i++) if (s.CL[i] === 4) { const dh = s.HT[i] - s.BASE[i]; if (dh < (E.s5.scene.HYP.RAIL_H + E.s5.scene.HYP.WALL_H) / 2) rail++; else wall++; } return { rail, wall, pill: (s.pillars || []).length }; };
+      const ca = cnt(a), cb = cnt(b), cc = cnt(c);
+      // tiles whose CLASS differs between two scenes (ring, rail / wall, pillar): none of them may be a floor tile or a route tile
+      const chg = (x, y) => { let n = 0, onFloor = 0, onRoute = 0; const rt = new Set(((x.pauta && x.pauta.route) || []).map(([px, py]) => py * x.Wc + px)); for (let i = 0; i < x.CL.length; i++) if (x.CL[i] !== y.CL[i] || (x.CL[i] === 4 && x.HT[i] !== y.HT[i])) { n++; if (x.walk[i] || y.walk[i]) onFloor++; if (rt.has(i)) onRoute++; } return { n, onFloor, onRoute }; };
+      tab.push({ id, fp: chg(a, b), cf: chg(c, a), cp: chg(c, b), ca, cb, cc }); }
+    for (const t of tab) console.log(`INFO P9 ${t.id}: tiles whose class / wall height differs: fondo vs piso ${t.fp.n} (floor ${t.fp.onFloor}, route ${t.fp.onRoute}); c vs fondo ${t.cf.n} (floor ${t.cf.onFloor}, route ${t.cf.onRoute}); c vs piso ${t.cp.n} (floor ${t.cp.onFloor}, route ${t.cp.onRoute}); low rail / wall / pillars c ${t.cc.rail}/${t.cc.wall}/${t.cc.pill}, fondo ${t.ca.rail}/${t.ca.wall}/${t.ca.pill}, piso ${t.cb.rail}/${t.cb.wall}/${t.cb.pill}`);
+    ok(`P9 the terrain (floor tiles with height, class, terrace and stair, connectors, route, connectivity) hashes the same in fondo and in piso: ${same} of ${tot} scenes (five rooms + union)`, same === tot, diffs);
+    ok(`P9 the tiles that change class between viewers (rail / wall, pillar ring) are NEVER a floor tile or a route tile (fondo vs piso, c vs fondo, c vs piso)`, tab.every((t) => t.fp.onFloor === 0 && t.fp.onRoute === 0 && t.cf.onFloor === 0 && t.cf.onRoute === 0 && t.cp.onFloor === 0 && t.cp.onRoute === 0), tab.filter((t) => t.fp.onFloor + t.cf.onFloor + t.cp.onFloor + t.fp.onRoute + t.cf.onRoute + t.cp.onRoute));
+    ok(`P9 with the row c the floor, connectors and route are the same terrain too (the c scene differs only in the effects and in the rail / wall rule)`, ALL.every((id) => terrainSig(build(id, 'c')) === terrainSig(build(id, 'fondo'))), null);
+    mutateScene('one floor tile is raised by 1 only in piso', "const h = doExpand ? hExp : hNative;", "const h = doExpand ? hExp : hNative; if (CONV === 'piso') { for (let q = 0; q < walk.length; q++) if (walk[q]) { h[q] += 1; break; } }", () => terrainSig(build(17, 'fondo')) !== terrainSig(build(17, 'piso'))); }
   fx.done();
 })();

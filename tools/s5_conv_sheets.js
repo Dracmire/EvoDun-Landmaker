@@ -30,6 +30,10 @@ const fs = require('fs'), path = require('path'), zlib = require('zlib');
   // ---- measures
   console.log('MEASURE hidden floor (E.s5 scene.visibility: walkable tiles; mean visible share; below 50 %; fully hidden), row c | fondo | piso');
   for (const id of [...IDS, 'union']) console.log('  ' + (id === 'union' ? 'union' : 'room ' + id).padEnd(9) + ROWS.map((r) => { const v = build(id, r).visibility; return `${r}: ${v.tiles} tiles, mean ${(100 * v.mean).toFixed(1)} %, <50 % ${v.below50}, hidden ${v.fullyHidden} (${(100 * v.fullyHidden / v.tiles).toFixed(1)} %)`; }).join(' | '));
+  console.log('MEASURE ring tiles by class (low rail / wall / pillars) and tiles whose class or wall height differs from the row c, per row (floor and route tiles that change: must be 0):');
+  for (const id of [...IDS, 'union']) { const S0 = build(id, 'c'); console.log('  ' + (id === 'union' ? 'union' : 'room ' + id).padEnd(9) + ROWS.map((r) => { const s = build(id, r); let rail = 0, wall = 0, chg = 0, fl = 0; const rt = new Set(((s.pauta && s.pauta.route) || []).map(([x, y]) => y * s.Wc + x)); let rt0 = 0;
+    for (let i = 0; i < s.CL.length; i++) { if (s.CL[i] === 4) { if (s.HT[i] - s.BASE[i] < (E.s5.scene.HYP.RAIL_H + E.s5.scene.HYP.WALL_H) / 2) rail++; else wall++; } if (s.CL[i] !== S0.CL[i] || (s.CL[i] === 4 && s.HT[i] !== S0.HT[i])) { chg++; if (s.walk[i] || S0.walk[i]) fl++; if (rt.has(i)) rt0++; } }
+    return `${r}: rail ${rail} wall ${wall} pillars ${(s.pillars || []).length}, changed vs c ${chg} (floor ${fl}, route ${rt0})`; }).join(' | ')); }
   console.log('MEASURE pixels per face of room 17 (top / front / side):'); for (const r of ROWS) { const fl = PNT.flat(build(17, r)); console.log(`  ${r}: ${fl.faceTop} / ${fl.faceFront} / ${fl.faceSide || 0}`); }
   // ---- sheets 1, 2
   { const g = []; for (const id of IDS) g.push(ROWS.map((r) => half(room(id, r).c))); sheet(g, 'sheet1_rooms_c_fondo_piso.png'); }
