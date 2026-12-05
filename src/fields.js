@@ -301,7 +301,10 @@
         const g = v.stage5, bad = (k) => { throw new Error('Manifest: viewer.stage5.' + k + ' is not valid.'); };
         if (!g || typeof g !== 'object' || Array.isArray(g)) throw new Error('Manifest: viewer.stage5 must be an object.');
         if (g.depth !== undefined && typeof g.depth !== 'boolean') bad('depth (true or false: the depth pass of Cam 9)');
-        if (g.halo !== undefined && !(typeof g.halo === 'number' && g.halo >= 0 && g.halo <= 1)) bad('halo (a number from 0 to 1)');
+        if (g.terraceH !== undefined && !(typeof g.terraceH === 'number' && g.terraceH >= 1 && g.terraceH <= 4)) bad('terraceH (a number from 1 to 4: the height of a terrace in H)');
+        if (g.subFrac !== undefined && !(typeof g.subFrac === 'number' && g.subFrac >= 0.05 && g.subFrac <= 0.4)) bad('subFrac (a number from 0.05 to 0.4: a sub-terrace as a share of a terrace)');
+        if (g.exag !== undefined && !(typeof g.exag === 'number' && g.exag >= 1 && g.exag <= 3)) bad('exag (a number from 1 to 3: the vertical exaggeration of the scene)');
+        if (g.halo !== undefined && !(typeof g.halo === 'number' && g.halo >= -1 && g.halo <= 1)) bad('halo (a number from -1 to 1)');
         if (g.baseFx !== undefined && !(typeof g.baseFx === 'number' && g.baseFx >= 0 && g.baseFx <= 1)) bad('baseFx (a number from 0 to 1: the strength of the depth pass at the foot of the walls and pillars)');
         if (g.guide !== undefined && typeof g.guide !== 'boolean') bad('guide (true or false: the route, the marks and the hero over the scene)');
         if (g.conv !== undefined && g.conv !== 'fondo' && g.conv !== 'piso') bad("conv ('fondo' or 'piso': the viewer of Cam 9)");

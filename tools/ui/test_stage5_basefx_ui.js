@@ -47,6 +47,11 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   await ev(() => { window.__evo.applyViewerBlock({ mode: 'stage5', camera: 's5', stage5: { depth: true } }); window.__evo.redraw(); }); await idle(); await idle();
   const c2 = await ev(() => ({ val: +document.querySelector('#s-s5BaseFx').value, st: window.__evo.st.s5d.base })); ok('a block without baseFx opens at 1', c2.val === 1 && c2.st === 1, c2);
 
+  // V16 H4: the signed halo round trip: a block with halo -0.5 sets the slider, its readout and the state; a block without halo opens at 0.4; entering the mode again resets it
+  await ev(() => { window.__evo.applyViewerBlock({ mode: 'stage5', camera: 's5', stage5: { depth: true, halo: -0.5 } }); window.__evo.redraw(); }); await idle(); await idle();
+  const hz = await ev(() => ({ val: +document.querySelector('#s-s5Light').value, out: document.querySelector('#o-s5Light').textContent, st: window.__evo.st.s5d.light })); ok('H4 applying {halo: -0.5} sets the halo slider, its readout and the state', hz.val === -0.5 && hz.out === '-0.5' && hz.st === -0.5, hz);
+  await ev(() => { window.__evo.applyViewerBlock({ mode: 'stage5', camera: 's5', stage5: { depth: true } }); window.__evo.redraw(); }); await idle(); await idle();
+  const hz2 = await ev(() => ({ val: +document.querySelector('#s-s5Light').value, st: window.__evo.st.s5d.light })); ok('H4 a block without halo opens at 0.4', hz2.val === 0.4 && hz2.st === 0.4, hz2);
   // (4) entering the mode again resets it
   await setBase(0.5); await ev(() => window.__evo.setMode('terrain')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle();
   const c3 = await ev(() => ({ val: +document.querySelector('#s-s5BaseFx').value, st: window.__evo.st.s5d.base })); ok('entering mode 7 again resets the slider to 1', c3.val === 1 && c3.st === 1, c3);

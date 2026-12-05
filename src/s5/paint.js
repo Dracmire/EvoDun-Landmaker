@@ -142,6 +142,8 @@
         if (k === 1) { const q = src[p]; for (let j = 0; j < 3; j++) rgb[p * 3 + j] = rgb0[q * 3 + j] * PL.RIM_K; Z[p] = Z0[q]; }
         else if (k === 3) { for (let j = 0; j < 3; j++) rgb[p * 3 + j] = Math.min(rgb0[p * 3 + j] * (1 + PL.LIP), 255); }
         else { const m = 1 - sh[p]; for (let j = 0; j < 3; j++) rgb[p * 3 + j] = rgb0[p * 3 + j] * m; } } }
+    if (sc.paint.drD) { const dD = sc.paint.drD, dL = sc.paint.drL;   // V16 C: the wall dressing (strata, lip, foot, rocks) blended over the colour: a darkening toward the ink of the contract, a lightening toward the lip tone (the alphas of src/render.js dressWall / dressFoot)
+      for (let p = 0; p < n; p++) { const a = dD[p] / 255, l = dL[p] / 255; if (a) { rgb[p * 3] = rgb[p * 3] * (1 - a) + 14 * a; rgb[p * 3 + 1] = rgb[p * 3 + 1] * (1 - a) + 10 * a; rgb[p * 3 + 2] = rgb[p * 3 + 2] * (1 - a) + 22 * a; } if (l) { rgb[p * 3] = rgb[p * 3] * (1 - l) + 255 * l; rgb[p * 3 + 1] = rgb[p * 3 + 1] * (1 - l) + 250 * l; rgb[p * 3 + 2] = rgb[p * 3 + 2] * (1 - l) + 236 * l; } } }
     return { Wp, Hp, OFF, rgb, Z, face, cls, tid, ht, painted, faceTop, faceFront, ...(faceSide ? { faceSide } : {}), sloped, g: gsl, ...(plate ? { plate, shade: plateSh } : {}) };
   };
 
@@ -250,9 +252,9 @@
         if (m.kind === 'alt') { ctx.lineWidth = 3; ctx.stroke(); ctx.strokeStyle = `rgb(${c[0]},${c[1]},${c[2]})`; ctx.lineWidth = 1.6; ctx.stroke(); } else { ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; ctx.fill(); ctx.stroke(); } n++; }
       ctx.restore(); out.doors = n; }
     if (o.hero && !g.shift) { // the flat frame has no hero: the billboard of the depth input, on top
-      const [cx, cy] = o.hero, b = PNT.tilePx(sc, cx, cy), q = at(b[0], b[1]), w = HERO.W * g.s, h = HERO.H * g.s, x0 = q[0] - w / 2, y0 = q[1] - h, col = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
-      ctx.save(); ctx.fillStyle = col(HERO.EDGE); ctx.fillRect(x0, y0, w, h); ctx.fillStyle = col(HERO.HEAD); ctx.fillRect(x0 + g.s, y0 + g.s, w - 2 * g.s, HERO.HEAD_ROWS * g.s - g.s);
-      ctx.fillStyle = col(HERO.BODY); ctx.fillRect(x0 + g.s, y0 + HERO.HEAD_ROWS * g.s, w - 2 * g.s, h - HERO.HEAD_ROWS * g.s - g.s); ctx.restore(); out.hero = true; }
+      const [cx, cy] = o.hero, b = PNT.tilePx(sc, cx, cy), q = at(b[0], b[1]), hs = typeof o.heroScale === 'number' && o.heroScale > 0 ? o.heroScale : 1, hr = Math.round(HERO.HEAD_ROWS * hs), w = HERO.W * hs * g.s, h = HERO.H * hs * g.s, x0 = q[0] - w / 2, y0 = q[1] - h, col = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+      ctx.save(); ctx.fillStyle = col(HERO.EDGE); ctx.fillRect(x0, y0, w, h); ctx.fillStyle = col(HERO.HEAD); ctx.fillRect(x0 + g.s, y0 + g.s, w - 2 * g.s, hr * g.s - g.s);
+      ctx.fillStyle = col(HERO.BODY); ctx.fillRect(x0 + g.s, y0 + hr * g.s, w - 2 * g.s, h - hr * g.s - g.s); ctx.restore(); out.hero = true; }
     return out;
   };
 })(window.EVO);
