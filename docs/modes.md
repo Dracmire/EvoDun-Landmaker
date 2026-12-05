@@ -164,7 +164,7 @@ Banner: **2.5D crystallizer (Stage 5): in construction (V4: Cam 9, the depth pas
 | technique (default) | `box` |
 | techniques offered | `box`, `B` |
 | compare | no |
-| main controls | `stageTerraces`, `tilesPerH`, `heroFrac`, `vScale`, `stageUnits`, `s5TerH`, `s5SubF`, `s5Exag`, `stageReset`, `stageFollow`, `s5Depth`, `s5Light`, `s5BaseFx`, `s5Guide`, `s5Conv`, `s5Union`, `s5Flow`, `s5PillarRule`, `s5PillarGap`, `s5Plates`, `s5PlateRim`, `s5PlateTone`, `s5PlateShadow`, `s5StairFit`, `s5Direct`, `s5RoomTint`, `s5RoomTintK`, `s5Relief`, `s5Treads`, `s5TreadsN`, `s5Rails`, `s5RailW`, `s5StairLen`, `s5Talud`, `s5TaludOverlap`, `s5TaludWall`, `s5TaludSub`, `s5TaludSubK`, `s5TaludPillar`, `stageWindow`, `stagePrev`, `stageNext` |
+| main controls | `stageTerraces`, `tilesPerH`, `heroFrac`, `vScale`, `stageUnits`, `s5TerH`, `s5SubF`, `s5Exag`, `stageReset`, `stageFollow`, `s5Depth`, `s5Light`, `s5Still`, `s5BaseFx`, `s5Guide`, `s5Conv`, `s5Union`, `s5Flow`, `s5PillarRule`, `s5PillarGap`, `s5Plates`, `s5PlateRim`, `s5PlateTone`, `s5PlateShadow`, `s5StairFit`, `s5Direct`, `s5RoomTint`, `s5RoomTintK`, `s5Relief`, `s5Treads`, `s5TreadsN`, `s5Rails`, `s5RailW`, `s5StairLen`, `s5Talud`, `s5TaludOverlap`, `s5TaludWall`, `s5TaludSub`, `s5TaludSubK`, `s5TaludPillar`, `stageWindow`, `stagePrev`, `stageNext` |
 | advanced controls (folded) | `roomBorders`, `roomTint`, `nowalk` |
 | slice controls | - |
 | terrain controls | folded: `terraces`, `subs`, `terH`, `spread`, `stairW`, `stairStyle`, `rampDepth`, `smooth`, `radius`, `curvesPreset`, `wallPass`, `wallExtrude` |

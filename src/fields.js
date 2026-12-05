@@ -305,6 +305,7 @@
         if (g.subFrac !== undefined && !(typeof g.subFrac === 'number' && g.subFrac >= 0.05 && g.subFrac <= 0.4)) bad('subFrac (a number from 0.05 to 0.4: a sub-terrace as a share of a terrace)');
         if (g.exag !== undefined && !(typeof g.exag === 'number' && g.exag >= 1 && g.exag <= 3)) bad('exag (a number from 1 to 3: the vertical exaggeration of the scene)');
         if (g.halo !== undefined && !(typeof g.halo === 'number' && g.halo >= -1 && g.halo <= 1)) bad('halo (a number from -1 to 1)');
+        if (g.still !== undefined && typeof g.still !== 'boolean') bad('still (a boolean: false = the parallax of V3-V16, absent / true = the still scene of V17)');
         if (g.baseFx !== undefined && !(typeof g.baseFx === 'number' && g.baseFx >= 0 && g.baseFx <= 1)) bad('baseFx (a number from 0 to 1: the strength of the depth pass at the foot of the walls and pillars)');
         if (g.guide !== undefined && typeof g.guide !== 'boolean') bad('guide (true or false: the route, the marks and the hero over the scene)');
         if (g.conv !== undefined && g.conv !== 'fondo' && g.conv !== 'piso') bad("conv ('fondo' or 'piso': the viewer of Cam 9)");
