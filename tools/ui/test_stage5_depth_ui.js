@@ -70,6 +70,15 @@ ok('mode 7 at Cam 9 offers the switch (off, enabled) and shows the halo slider d
   ok(`the halo slider (0.9) recomputes the pose (-1, 0) (${tH} ms) and the holes are lit differently`, tH > 0 && sH.d.light === 0.9 && l09 !== l04, { tH, light: sH.d.light });
   await page.evaluate(() => { const i = document.querySelector('#s-s5Light'); i.value = '0.4'; i.dispatchEvent(new Event('change', { bubbles: true })); }); await idle(); await waitFrame([-1, 0], 20000);
   ok('halo back to 0.4: the pose (-1, 0) is the first picture again (cached by pose and halo)', (await hashCanvas()) === l04);
+  // (6b) V16 H4: the SIGNED halo: range -1 .. 1, -0.5 recomputes and shades, 0 is another picture and is written, 0.4 is not written, the manifest round trip
+  { const setH = async (v) => { await page.evaluate((v) => { const i = document.querySelector('#s-s5Light'); i.value = String(v); i.dispatchEvent(new Event('change', { bubbles: true })); }, v); await idle(); await waitFrame([-1, 0], 20000); };
+    const rng = await page.evaluate(() => { const i = document.querySelector('#s-s5Light'); return [+i.min, +i.max, +i.step]; }); ok('H4 the halo slider ranges -1 .. 1 in steps of 0.05', rng[0] === -1 && rng[1] === 1 && rng[2] === 0.05, rng);
+    await setH(-0.5); const hN = await hashCanvas(), sN = await sts(), bN = await page.evaluate(() => JSON.parse(JSON.stringify(window.__evo.viewerBlock())));
+    ok('H4 -0.5 recomputes the pose and gives a picture that is neither 0.4 nor 0.9', sN.d.light === -0.5 && hN !== l04 && hN !== l09, { light: sN.d.light });
+    ok('H4 the manifest writes halo -0.5', bN.stage5 && bN.stage5.halo === -0.5, bN.stage5);
+    await setH(0); const h0 = await hashCanvas(), b0 = await page.evaluate(() => JSON.parse(JSON.stringify(window.__evo.viewerBlock())));
+    ok('H4 halo 0 is another picture (no halo at all) and the manifest writes halo 0', h0 !== l04 && h0 !== hN && b0.stage5 && b0.stage5.halo === 0, b0.stage5);
+    await setH(0.4); const b4 = await page.evaluate(() => JSON.parse(JSON.stringify(window.__evo.viewerBlock()))); ok('H4 halo 0.4 writes no key and is the first picture again', !(b4.stage5 && 'halo' in b4.stage5) && (await hashCanvas()) === l04, b4.stage5); }
 
   // (7) zoom and pan do not recompute
   await page.mouse.move(bb.x + bb.width * 0.5, bb.y + bb.height * 0.8); await idle(); await waitFrame([0, 0], 5000);

@@ -21,6 +21,7 @@
     WARP_CACHE: 2,               // warped poses kept per room (a pose of room 6 is 33 MB of float planes; the finished frames are kept by the viewer, not here)
     JUMP_LN: 0.04, CREASE_DOT: 0.7,
     BACK: [255, 236, 190], FOG: [186, 196, 214],
+    SHAD: [22, 24, 34], HALO_REF: 0.4,   // V16 (PROV): the shadow of a NEGATIVE halo (a cold near-black, the mock's SHAD) and the halo at which the core of the halo is at full strength (the mock's 0.4: below it the core scales with |halo|)
     BG: [26, 22, 38]
   };
   const fr = Math.fround;
@@ -253,14 +254,19 @@
           for (let k = start[b0]; k < start[b1]; k++) { const i = order[k], y = (i / W) | 0, x = i - y * W, fy = (y + 0.5) / f - 0.5, fx = (x + 0.5) / f - 0.5, y0 = Math.max(0, Math.floor(fy)), y1 = Math.min(chh - 1, Math.floor(fy) + 1), x0 = Math.max(0, Math.floor(fx)), x1 = Math.min(cw - 1, Math.floor(fx) + 1), wy = Math.min(1, Math.max(0, fy - Math.floor(fy))), wx = Math.min(1, Math.max(0, fx - Math.floor(fx)));
             A[i] = (bl[y0 * cw + x0] * (1 - wx) + bl[y0 * cw + x1] * wx) * (1 - wy) + (bl[y1 * cw + x0] * (1 - wx) + bl[y1 * cw + x1] * wx) * wy; } } }
       for (let i = 0; i < n; i++) { const a = 1 - kw.ao * Math.min(1, Math.max(0, A[i])); P[0][i] *= a; P[1][i] *= a; P[2][i] *= a; } yield; mark('ao'); }
-    if (kw.light > 0) {                                                                   // the backlight of the wide holes
+    if (kw.light !== 0) {                                                                 // the halo of the wide holes, SIGNED (V16): > 0 the backlight of the mock, < 0 a shadow on the SAME mask and blurs; exactly 0 skips the block
       const opv = new Float32Array(n); for (let i = 0; i < n; i++) opv[i] = vm[i] ? 0 : op[i]; const Lm = new Float32Array(n), L1 = new Float32Array(n), r = 6, hw = []; for (let dy = -r; dy <= r; dy++) hw.push(rhe(r * Math.sqrt((r * r - dy * dy) / (r * r))));
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (!hv[i]) continue; let m = -Infinity;       // the 13 x 13 ellipse dilation of op, evaluated only where Lm is not zero
         for (let dy = -r; dy <= r; dy++) { const yy = y + dy; if (yy < 0 || yy >= H) continue; const q = hw[dy + r]; for (let xx = Math.max(0, x - q); xx <= Math.min(W - 1, x + q); xx++) if (opv[yy * W + xx] > m) m = opv[yy * W + xx]; }
         Lm[i] = Math.max(m, 0.1); }
       yield* gauss(Lm, L1, W, H, 0.8);
       const g1 = new Float32Array(n), g2 = new Float32Array(n); if (kw.fast) { yield* gaussFast(L1, g1, W, H, kw.bl[0], 4); yield* gaussFast(L1, g2, W, H, kw.bl[1], 4); } else { yield* gauss(L1, g1, W, H, kw.bl[0]); yield* gauss(L1, g2, W, H, kw.bl[1]); }
-      for (let i = 0; i < n; i++) { const g = 0.55 * g1[i] + 0.35 * g2[i], l = kw.core * L1[i]; for (let c = 0; c < 3; c++) P[c][i] = P[c][i] * (1 - l) + HYP.BACK[c] * l + g * HYP.BACK[c] * 0.8 * kw.light; } yield; mark('light'); }
+      const ah = Math.min(1, Math.abs(kw.light));                                         // |halo| (the slider is -1 .. 1; a pack outside it is clamped, no NaN)
+      if (kw.light > 0) { const kc = kw.core * Math.min(1, ah / HYP.HALO_REF);             // V16: the core of the backlight scales with the halo up to the mock's 0.4 (0.4 and above = the core of before), the bloom keeps its factor
+        for (let i = 0; i < n; i++) { const g = 0.55 * g1[i] + 0.35 * g2[i], l = kc * L1[i]; for (let c = 0; c < 3; c++) P[c][i] = P[c][i] * (1 - l) + HYP.BACK[c] * l + g * HYP.BACK[c] * 0.8 * kw.light; } }
+      else { const kc = kw.core * Math.min(1, ah / HYP.HALO_REF);                           // V16 negative: the shadow, out * (1 - l) + SHAD * l on the mask of the core, then the bloom darkens by g |halo| (clamped: never below 0)
+        for (let i = 0; i < n; i++) { const g = 0.55 * g1[i] + 0.35 * g2[i], l = kc * L1[i], dk = Math.max(0, 1 - Math.min(1, g * ah)); for (let c = 0; c < 3; c++) P[c][i] = Math.min(P[c][i], P[c][i] * (1 - l) + HYP.SHAD[c] * l) * dk; } }   // min: a shadow never LIGHTENS a pixel that is already darker than SHAD
+      yield; mark('light'); }
     const res = crop(P); mark('crop'); return res;
   };
 })(window.EVO);
