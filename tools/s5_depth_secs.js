@@ -1,0 +1,7 @@
+/* STAGE 5 (mode 7), V15 X4 round 2 (T2c): the depth-pass timing WITHOUT any effect option, so the same file runs in the X3 tree (0bb3ab5) and in the X4 tree: node tools/s5_depth_secs.js [runs]. Rooms 17 and 6, fondo and piso, exact | fast, median of the runs, effects not asked. */
+const N = +process.argv[2] || 3, med = (a) => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+(async () => { const fx = await require('./s5_fixture.js').setup(['s5/paint', 's5/depth']), { E, S, terH, route } = fx, D = E.s5.depth, PNT = E.s5.paint, KW = { light: 0.4, core: 0.55, bl: [8, 24], ao: 0.8, ao_s: 10, fog: 0.5, edges: true };
+  const O = { relief: true, stairFit: true, direct: true, pillarRule: true, roomTint: true, roomTintK: 0.4, talud: false, taludOverlap: false, taludSub: false, plates: false, rails: false, treads: false };
+  for (const id of [17, 6]) for (const row of ['fondo', 'piso']) { const r = {}; for (const fast of [false, true]) { const t = []; for (let k = 0; k < N; k++) { const s = E.s5.scene.build(S, id, { terH, ps: 2, route, ...O, conv: row }), fl = PNT.flat(s), t0 = process.hrtime.bigint(), inp = D.input(s, fl), rm = D.prepare(inp); D.fx(rm, 0, 0, fast ? { ...KW, fast: true } : KW); t.push(Number(process.hrtime.bigint() - t0) / 1e9); } r[fast ? 'fast' : 'exact'] = med(t).toFixed(2); }
+    console.log(`room ${id} ${row.padEnd(5)}: exact ${r.exact} s, fast ${r.fast} s`); }
+  process.exit(0); })();
