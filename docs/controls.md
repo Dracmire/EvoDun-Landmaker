@@ -203,7 +203,7 @@ Techniques: Box, A, B, C = the panels the control changes; a badge [A] / [B] / [
 | gradient | all | - | Shading gradient on cliffs. |
 | rampLines | all | set Stair / ramp width above 0 · set Style to 1 (ramp) | Cross lines on ramps: a steep ramp reads as a flight of steps. |
 | sliced | all | - | Time-sliced frame: the exact frame (the same picture, byte for byte) is drawn in the background a few milliseconds at a time, so the page never blocks; while it is pending you see the last picture moved by the camera, with the route and markers live, and a calculating message; any move cancels it and a new one starts about 0.1 s after the last input. One panel, orthographic and oblique cameras only, no art contract (Compare, Floors, Macroform, Cam 6 and the first draw of B / C keep the normal frame). On by default (the picture is the same with it on or off). |
-| dress | all | - | Wall dressing: strata, lip, foot and base rocks on cliffs of 0.5 terrace or more. The same pass in all techniques; not the same as Wall pass (C only). |
+| dress | all | use the viewer Fondo or Piso in Stage 5 (the control row c of Cam 9 has no wall dressing) | Wall dressing: strata, lip, foot and base rocks on cliffs of 0.5 terrace or more. The same pass in all techniques; not the same as Wall pass (C only). In Stage 5 (Cam 9, V16) the same elements are drawn in world units through the conversion of the viewer, on the faces that the viewer shows (never on stairs or ramps). |
 
 ## Overlays
 
