@@ -33,6 +33,15 @@ const SRC = (f) => fs.readFileSync(path.join(__dirname, '../src/s5/' + f), 'utf8
     ok('S2 halo -1 at (1, 0): something changes, and only on the top faces (face 1), never on the hero', da.length > 0 && da.every((i) => faceAt(i) === 1 && idAt(i) !== 7), { n: da.length });
     ok('S2 halo 0.7 at (1, 0): something changes, only on painted pixels, never on the hero', db.length > 0 && db.every((i) => faceAt(i) > 0 && idAt(i) !== 7), { n: db.length });
     console.log(`   room 17 fondo (1, 0): shadow ${da.length} px (${A.shadowPct.toFixed(2)} % of the frame in umbra), edge ${db.length} px (${B.rimPct.toFixed(2)} %)`); }
+  /* S1 / S2 on every scene of the fixed set: the five rooms + the union, fondo and piso (fast blurs, the page's KW) */
+  { const IDS = fx.IDS, bad = [], rows = []; for (const row of ['fondo', 'piso']) for (const id of [...IDS, 'union']) { const sc = SC.build(S, id === 'union' ? IDS : id, { terH, ps: 2, route, ...H.BASE, ...H.FXO, conv: row }), fl = PNT.flat(sc), rm = E.s5.depth.prepare(E.s5.depth.input(sc, fl, {})), b0 = E.s5.depth.fx(rm, 0, 0, kw0), z0 = b0.rgba, n0 = z0.length / 4, w0 = b0.w, o0 = b0.org, key = `${row}|${id}`;
+      if (md5(ST().baseFrame(rm, KW).rgba) !== md5(z0)) bad.push('S1 ' + key);
+      for (const p of [[1, 0], [-1, 0], [0, -1], [0, 1], [0.5, 0.5]]) if (md5(ST().layer(sc, fl, b0, rm, p, 0).rgba) !== md5(z0)) bad.push('S2 halo 0 ' + key + ' ' + p);
+      for (const [halo, pp] of [[-1, [1, 0]], [-1, [-1, 0]], [0.7, [1, 0]], [0.7, [0, -1]]]) { const f = ST().layer(sc, fl, b0, rm, pp, halo); let out = 0, hero = 0, cnt = 0;
+        for (let i = 0; i < n0; i++) { const o = i * 4; if (f.rgba[o] === z0[o] && f.rgba[o + 1] === z0[o + 1] && f.rgba[o + 2] === z0[o + 2]) continue; cnt++; const x = i % w0, y = (i - x) / w0, fc = fl.face[(y + o0[1]) * fl.Wp + x + o0[0]]; if (halo < 0 ? fc !== 1 : !fc) out++; if (rm.inp.ids[(y + CROP) * rm.inp.W + x + CROP] === 7) hero++; }
+        if (out || hero) bad.push(`S2 mask ${key} halo ${halo} ${pp}: ${out} outside, ${hero} hero`); }
+      rows.push(key); }
+    ok(`S1 / S2 on ${rows.length} scenes (five rooms + union, fondo and piso): the static layer = the A1 pass at pose 0, halo 0 identical at five poses, the pixels that change lie inside the layer mask (0 outside, 0 on the hero)`, bad.length === 0, bad.slice(0, 5)); }
   /* S3 */
   const HS = [-1, -0.5, -0.2, -0.05, 0, 0.05, 0.2, 0.4, 0.7, 1], POSE = [1, 0], RR = {}, mean = {}, mx = {};
   for (const h of HS) { RR[h] = lay(POSE, h); const a = RR[h].rgba; let s = 0, m = 0; for (let i = 0; i < n; i++) { const o = i * 4; let d = 0; for (let c = 0; c < 3; c++) d = Math.max(d, Math.abs(a[o + c] - z[o + c])); s += d; if (d > m) m = d; } mean[h] = s / n; mx[h] = m; }
