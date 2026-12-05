@@ -31,8 +31,8 @@
   DV.create = function (o) {
     o = o || {}; const onFrame = o.onFrame || (() => {}), sceneState = new WeakMap(); let job = null, timer = 0, want = null, disposed = false;
     // one state per scene AND hero tile (V4: the hero is part of the A1 input, so a hero on another tile is another input); the old state of a scene is dropped when its hero moves (a state holds up to 6 frames, 20 MB for the biggest room)
-    const stateOf = (sc, flat, hero) => { const hk = hero ? hero[0] + ',' + hero[1] : '', cur = sceneState.get(sc); let s = cur && cur.hk === hk ? cur : null;
-      if (!s) { const D = NS.depth, inp = D.input(sc, flat, hero ? { heroTile: hero } : null); s = { sc, hk, rm: D.prepare(inp), frames: new Map(), lastKey: '' }; sceneState.set(sc, s); }
+    const stateOf = (sc, flat, hero, hsc) => { const hk = (hero ? hero[0] + ',' + hero[1] : '') + (hsc && hsc !== 1 ? '|s' + hsc : ''), cur = sceneState.get(sc); let s = cur && cur.hk === hk ? cur : null;
+      if (!s) { const D = NS.depth, inp = D.input(sc, flat, hero || (hsc && hsc !== 1) ? Object.assign({}, hero ? { heroTile: hero } : null, hsc && hsc !== 1 ? { heroScale: hsc } : null) : null); s = { sc, hk, rm: D.prepare(inp), frames: new Map(), lastKey: '' }; sceneState.set(sc, s); }
       return s; };
     const fkey = (tx, ty, light, base) => poseKey(tx, ty) + '|' + light + (base < 1 ? '|b' + base : '');   // V11: base 1 keeps the key of before
     const kwOf = (light, base) => Object.assign({}, HYP.KW, { light }, base < 1 ? { base } : null);
@@ -54,7 +54,7 @@
     const kick = () => { if (!timer && !disposed) timer = setTimeout(step, 0); };
     return {
       request(sc, flat, tx, ty, light, hero, opts) {
-        const s = stateOf(sc, flat, hero); light = light === undefined ? HYP.LIGHT : light;
+        const s = stateOf(sc, flat, hero, opts && typeof opts.heroScale === 'number' ? opts.heroScale : 1); light = light === undefined ? HYP.LIGHT : light;
         const base = opts && typeof opts.base === 'number' && Number.isFinite(opts.base) ? Math.min(1, Math.max(0, opts.base)) : 1;   // V11: the strength of the effect at the foot of the walls (1 = as before)
         want = { state: s, tx, ty, light, base };
         if (job && (job.s !== s || job.light !== light || job.base !== base || (!(job.tx === tx && job.ty === ty) && !s.frames.has(fkey(tx, ty, light, base))))) job = null;   // a pass for a state that is gone, or a prefetch while the pose the pointer is on is not ready: the pointer first

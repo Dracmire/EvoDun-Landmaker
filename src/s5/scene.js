@@ -96,7 +96,8 @@
     const PT = Math.max(1, pyRound(HYP.PILLAR_CELLS / ps)), WALL_T = Math.max(1, Math.ceil(HYP.WALL_T_CELLS / ps));
     // V13 DIRECT HEIGHT (README 1.14, [U] 2026-12-02: "la conversion de eso a 2.5 es directa"; opts.direct, absent = the V11 build byte for byte): ONE scale, K_DIRECT cells per DAC height unit, so P.terH and P.subH of the shape act on the scene as they do in DAC.
     // Without it every height is rescaled by TER_JUMP / terH and a terrace is always 5.81 cells, whatever terH is. opts.subH (P.subH of the shape) sets the climb limit in cells; absent = the DAC rule 0.22 terH.
-    const direct = opts.direct === true, TJ = HYP.TER_JUMP, KSC = direct ? HYP.K_DIRECT : TJ / terH;
+    const direct = opts.direct === true, TJ = HYP.TER_JUMP, EXAG = direct && typeof opts.exag === 'number' && Number.isFinite(opts.exag) && opts.exag > 0 ? opts.exag : 1;   // V16: the vertical exaggeration of the scene (opts.exag, only with the direct height; 1 = the scene of before, byte for byte): every height of the world (terraces, sub-terraces, walls, the climb limit) is multiplied by it before T; tiles, connectors, route and connectivity do not change
+    const KSC = (direct ? HYP.K_DIRECT : TJ / terH) * EXAG;
     const SUBH = direct && typeof opts.subH === 'number' && Number.isFinite(opts.subH) && opts.subH > 0 ? opts.subH : HYP.SUB_FRAC * terH;
     const CLIMB = direct ? HYP.CLIMB_SUBS * SUBH * KSC : HYP.CLIMB_SUBS * HYP.SUB_FRAC * TJ;
     // ---------------------------------------------------------------- the crop of the room, turned 180 deg
@@ -149,7 +150,7 @@
       const cols = [...new Set(bt.map((i) => toC(i % W, (i / W) | 0)[0]))].sort((a, b) => a - b), rows = [...new Set(all.map((i) => toC(i % W, (i / W) | 0)[1]))].sort((a, b) => a - b);
       // V13 STAIR FIT (README 1.14, opts.stairFit; absent = the V11 build byte for byte): the length from the REAL jump between the levels the stair joins, the width from the native columns that have a landing above them (see below)
       const cidx = (t) => { const [qx, qy] = toC(t % W, (t / W) | 0); return qy * Wc + qx; };
-      const D = fit ? Math.max(1, s.top.reduce((a, t) => a + hfl[cidx(t)], 0) / s.top.length - s.bottom.reduce((a, t) => a + hfl[cidx(t)], 0) / s.bottom.length) : TJ, w = Math.ceil(connW(D) / ps); const runL = Math.ceil(connRun(D) / ps); let run = runL;
+      const D = fit ? Math.max(1, (s.top.reduce((a, t) => a + hfl[cidx(t)], 0) / s.top.length - s.bottom.reduce((a, t) => a + hfl[cidx(t)], 0) / s.bottom.length) / EXAG) : TJ,   /* V16: the stair is fitted to the jump of the scene BEFORE the exaggeration: a taller scene has the same footprints (a stretch, not another stair) */ w = Math.ceil(connW(D) / ps); const runL = Math.ceil(connRun(D) / ps); let run = runL;
       if (SLEN < 1) run = Math.max(1, Math.round(runL * SLEN));   // V7.6: the stair is cut at its LOW end (the first row stays), min 1 row; the profile below spreads the same drop over the fewer rows
       const rHigh = rows[0]; let c0, c1, drop = [], fitInfo = null;
       { const cx = pyRound(cols.reduce((a, b) => a + b, 0) / cols.length); c0 = cx - Math.floor(w / 2); c1 = c0 + w - 1; }   // the mock's window: w columns centred on the stair

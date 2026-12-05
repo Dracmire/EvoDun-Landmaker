@@ -48,10 +48,11 @@
     }
     // the hero billboard: feet at the centre of the route tile where it is most visible (ties: the first tile of the route)
     const toPx = (x, y, h) => T.ctr(x, y, h);
-    const place = (tx, ty, draw) => { const h = hExp[ty * Wc + tx], hf = toPx(tx, ty, h), zf = -T.w(tx + 0.5, ty + 0.5, h) - zmin + HYP.Z_NEAR;
-      const x0 = rhe(hf[0] - HYP.HERO_W / 2), x1 = rhe(hf[0] + HYP.HERO_W / 2), y0 = rhe(hf[1] - HYP.HERO_H), y1 = rhe(hf[1]); let cnt = 0;
+    const hs = typeof opts.heroScale === 'number' && Number.isFinite(opts.heroScale) && opts.heroScale > 0 ? opts.heroScale : 1, HW1 = HYP.HERO_W * hs, HH1 = HYP.HERO_H * hs, HR1 = Math.round(HYP.HERO_HEAD_ROWS * hs);   // V16: the hero is tilesPerH / 2 times the sprite of 12 x 32 px (1 = the sprite of before, byte for byte)
+    const place = (tx, ty, draw) => { const h = hExp[ty * Wc + tx], hf = toPx(tx, ty, h), zf = -T.w(tx + 0.5, ty + 0.5, h) - zmin + HYP.Z_NEAR, HW = draw ? HW1 : HYP.HERO_W, HH = draw ? HH1 : HYP.HERO_H, HR = draw ? HR1 : HYP.HERO_HEAD_ROWS;   // V16: the tile is chosen with the sprite of 12 x 32 (the most visible one), the sprite drawn there is the scaled one: the hero never changes tile with its size
+      const x0 = rhe(hf[0] - HW / 2), x1 = rhe(hf[0] + HW / 2), y0 = rhe(hf[1] - HH), y1 = rhe(hf[1]); let cnt = 0;
       for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (y >= 0 && y < Hp && x >= 0 && x < Wp) { const p = y * Wp + x;
-        if (Number.isNaN(prof[p]) || zf < prof[p]) { cnt++; if (draw) { const edge = y === y0 || y === y1 - 1 || x === x0 || x === x1 - 1, c = edge ? HYP.HERO_EDGE : (y >= y0 + HYP.HERO_HEAD_ROWS ? HYP.HERO_BODY : HYP.HERO_HEAD);
+        if (Number.isNaN(prof[p]) || zf < prof[p]) { cnt++; if (draw) { const edge = y === y0 || y === y1 - 1 || x === x0 || x === x1 - 1, c = edge ? HYP.HERO_EDGE : (y >= y0 + HR ? HYP.HERO_BODY : HYP.HERO_HEAD);
           rgb[p * 3] = c[0]; rgb[p * 3 + 1] = c[1]; rgb[p * 3 + 2] = c[2]; prof[p] = zf; ids[p] = 7; if (htp) htp[p] = 255; nrm[p * 3] = HERO_NRM[0]; nrm[p * 3 + 1] = HERO_NRM[1]; nrm[p * 3 + 2] = HERO_NRM[2]; } } }
       return { cnt, hf, zf }; };
     let seg = sc.routeStretch && sc.routeStretch.seg;

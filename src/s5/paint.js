@@ -250,9 +250,9 @@
         if (m.kind === 'alt') { ctx.lineWidth = 3; ctx.stroke(); ctx.strokeStyle = `rgb(${c[0]},${c[1]},${c[2]})`; ctx.lineWidth = 1.6; ctx.stroke(); } else { ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; ctx.fill(); ctx.stroke(); } n++; }
       ctx.restore(); out.doors = n; }
     if (o.hero && !g.shift) { // the flat frame has no hero: the billboard of the depth input, on top
-      const [cx, cy] = o.hero, b = PNT.tilePx(sc, cx, cy), q = at(b[0], b[1]), w = HERO.W * g.s, h = HERO.H * g.s, x0 = q[0] - w / 2, y0 = q[1] - h, col = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
-      ctx.save(); ctx.fillStyle = col(HERO.EDGE); ctx.fillRect(x0, y0, w, h); ctx.fillStyle = col(HERO.HEAD); ctx.fillRect(x0 + g.s, y0 + g.s, w - 2 * g.s, HERO.HEAD_ROWS * g.s - g.s);
-      ctx.fillStyle = col(HERO.BODY); ctx.fillRect(x0 + g.s, y0 + HERO.HEAD_ROWS * g.s, w - 2 * g.s, h - HERO.HEAD_ROWS * g.s - g.s); ctx.restore(); out.hero = true; }
+      const [cx, cy] = o.hero, b = PNT.tilePx(sc, cx, cy), q = at(b[0], b[1]), hs = typeof o.heroScale === 'number' && o.heroScale > 0 ? o.heroScale : 1, hr = Math.round(HERO.HEAD_ROWS * hs), w = HERO.W * hs * g.s, h = HERO.H * hs * g.s, x0 = q[0] - w / 2, y0 = q[1] - h, col = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+      ctx.save(); ctx.fillStyle = col(HERO.EDGE); ctx.fillRect(x0, y0, w, h); ctx.fillStyle = col(HERO.HEAD); ctx.fillRect(x0 + g.s, y0 + g.s, w - 2 * g.s, hr * g.s - g.s);
+      ctx.fillStyle = col(HERO.BODY); ctx.fillRect(x0 + g.s, y0 + hr * g.s, w - 2 * g.s, h - hr * g.s - g.s); ctx.restore(); out.hero = true; }
     return out;
   };
 })(window.EVO);
