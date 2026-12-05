@@ -25,19 +25,19 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = r
     let miss = 0, tot = 0, offBad = 0, dim = 0;
     for (const id of ALL) { const r = sc[row][id]; if (!r) continue; const { s, fl } = r, { tid, face, Wp, Hp } = s.paint, seen = new Uint8Array(s.Wc * s.Hc); for (let p = 0; p < tid.length; p++) if (face[p] === 1 && tid[p] >= 0) seen[tid[p]] = 1;
       for (let i = 0; i < s.walk.length; i++) if (s.walk[i]) { tot++; if (!seen[i]) miss++; }
-      if (!(Array.isArray(s.effectsOff) && ['talud', 'plates', 'rails', 'treads'].every((k) => s.effectsOff.includes(k)) && !s.talud && !s.plates && !s.rails && !s.treads)) offBad++;
+      if (!(Array.isArray(s.effectsOff) && s.effectsOff.length === 1 && s.effectsOff[0] === 'taludSub' && s.talud && s.plates && s.rails && s.treads && !s.hyp.LEAN_SUB)) offBad++;   // V15 X4 (MODIFIED EXPECTATION, announced): X3 expected the four effects off; X4 brings them back, only the floor-step lean (V7.2, replaced by the plates) stays off
       if (fl.Wp !== Wp || fl.Hp !== Hp || !(r.di.W > 0 && r.di.H > 0 && r.di.prof.length === r.di.W * r.di.H)) dim++; }
     // the walkable tiles hidden behind a wall (a vertical-ish projection hides some, like in the row c): measured against the row c
     const hiddenC = (() => { let m = 0, t = 0; for (const id of ALL) { const s = build(id), seen = new Uint8Array(s.Wc * s.Hc); for (let p = 0; p < s.paint.tid.length; p++) if (s.paint.face[p] === 1 && s.paint.tid[p] >= 0) seen[s.paint.tid[p]] = 1; for (let i = 0; i < s.walk.length; i++) if (s.walk[i]) { t++; if (!seen[i]) m++; } } return [m, t]; })();
     console.log(`INFO ${row}: walkable tiles with no top pixel ${miss} of ${tot} (${(100 * miss / tot).toFixed(1)} %), row c ${hiddenC[0]} of ${hiddenC[1]} (${(100 * hiddenC[0] / hiddenC[1]).toFixed(1)} %)`);
-    ok(`C2 ${row}: every scene reports the four effects off (talud, plates, rails, treads) and carries none of them`, offBad === 0);
+    ok(`C2 ${row}: every scene carries the four effects (talud, plates, rails, treads) and reports only the floor-step lean off (V15 X4)`, offBad === 0);
     ok(`C2 ${row}: flat paint has the buffer of the scene and the depth input its own consistent size`, dim === 0);
     ok(`C2 ${row}: at least 70 % of the walkable tiles show a top pixel (the rest is hidden behind walls, measured above)`, miss / tot < 0.30, { miss, tot });
   }
   // ------------------------------------------------------------------------------------------------------------------------------------------ C3 anchors on the real buffer
   const anchors = (row, filterSrc) => { let worst = 0, nA = 0, worstTile = 0, nT = 0, wdx = 0, wdy = 0;
     for (const id of IDS) { const s = sc[row][id].s, { tid, face, Wp } = s.paint, T = s.T, sx = new Float64Array(s.Wc * s.Hc), sy = new Float64Array(s.Wc * s.Hc), cn = new Int32Array(s.Wc * s.Hc);
-      for (let p = 0; p < tid.length; p++) if (face[p] === 1 && tid[p] >= 0) { const i = tid[p]; sx[i] += (p % Wp) + 0.5; sy[i] += ((p / Wp) | 0) + 0.5; cn[i]++; }
+      for (let p = 0; p < tid.length; p++) if (face[p] === 1 && tid[p] >= 0 && !(s.paint.rail && s.paint.rail[p]) && !(s.paint.under && s.paint.under[p])) { const i = tid[p]; sx[i] += (p % Wp) + 0.5;   /* V15 X4 (MODIFIED SETUP, announced): the top strip of a stair rail and the wall under a pillar are other objects, not the tile's own top (the visibility count excludes them too) */ sy[i] += ((p / Wp) | 0) + 0.5; cn[i]++; }
       for (let i = 0; i < s.walk.length; i++) { if (!s.walk[i]) continue; const x = i % s.Wc, y = (i / s.Wc) | 0, h = s.hExp[i], a = E.s5.paint.tilePx(s, x, y), f = T.fwd(x + 0.5, y + 0.5, h); worst = Math.max(worst, Math.hypot(a[0] - f[0], a[1] - f[1])); nA++;
         if (cn[i] >= s.paint.area[i] && s.paint.area[i] > 0) { const cx = sx[i] / cn[i], cy = sy[i] / cn[i]; worstTile = Math.max(worstTile, Math.hypot(cx - f[0], cy - f[1])); wdx = Math.max(wdx, Math.abs(cx - f[0])); wdy = Math.max(wdy, Math.abs(cy - f[1])); nT++; } } }
     return { worst, nA, worstTile, nT, wdx, wdy }; };
@@ -89,7 +89,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = r
   const mutateScene = (name, from, to, check) => { const src = ssrc.replace(from, to); if (src === ssrc) throw new Error('mutation did not apply: ' + name); load('src/s5/scene.js', src); let r; try { r = check(); } finally { load('src/s5/scene.js', ssrc); } ok(`MUTATION "${name}" turns its check red`, r); };
   const mirD = vsZ(build(17, 'fondo', { convMirror: true, relief: false, talud: false, plates: false, rails: false, treads: false }))[1];
   mutateScene('the fill rule loses a pixel at the right edge of every row', 'const c0 = Math.max(0, pyRound(xl)), c1 = Math.min(Wp, pyRound(xr));\n      for (let c = c0; c < c1; c++) { put(r, c); cnt++; } }', 'const c0 = Math.max(0, pyRound(xl)), c1 = Math.min(Wp, pyRound(xr) - 1);\n      for (let c = c0; c < c1; c++) { put(r, c); cnt++; } }', () => { let a = 0; E.s5.scene.polyRows([[2.2, 2.2], [9.7, 2.2], [9.7, 6.4], [2.2, 6.4]], 20, 20, () => a++); return a !== (Math.round(9.7) - Math.round(2.2)) * (Math.round(6.4) - Math.round(2.2)); });
-  mutateScene('the east face is never drawn', 'if (visE) { const xe', 'if (false) { const xe', () => { const s = build(17, 'fondo'); const fl = E.s5.paint.flat(s); return !(fl.faceSide > 0); });
+  mutateScene('the east face is never drawn', 'if (visE && he < wh - 1e-6)', 'if (false && he < wh - 1e-6)', () => { const s = build(17, 'fondo', { talud: false, plates: false, rails: false, treads: false }); const fl = E.s5.paint.flat(s); return !(fl.faceSide > 0); });
   mutateScene('the painter order ignores d (always x ascending)', 'const x = T0.order.x > 0 ? xx : Wc - 1 - xx', 'const x = xx', () => { const s = build(17, 'fondo', { convMirror: true, relief: false, talud: false, plates: false, rails: false, treads: false }), [n, d] = vsZ(s); return d > mirD; });
   // the anchor check turns red when the tile centre moves
   load('src/s5/xform.js', xsrc.replace('T.ctr = (x, y, z) => [(uX * x + uX / 2)', 'T.ctr = (x, y, z) => [(uX * x + uX / 2 + 3)')); { const s = build(17, 'fondo'), a = E.s5.paint.tilePx(s, 9, 9), f = s.T.fwd(9.5, 9.5, s.HT[9 * s.Wc + 9]); ok('MUTATION "tile centre moved 3 px" turns the anchor check red', Math.hypot(a[0] - f[0], a[1] - f[1]) > 1); } load('src/s5/xform.js', xsrc);

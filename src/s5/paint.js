@@ -54,12 +54,28 @@
       // the same rule on the east side (V14 X3: the east face of a column exists in the rows fondo / piso)
       if (Number.isNaN(he)) { const drop = c === 4 ? H.WALL_H : (c === 5 ? H.PILLAR_H : 2.0); he = c !== 5 ? hh - drop : (!Number.isNaN(BASE[i]) ? BASE[i] : hh - H.PILLAR_H); if (c === 4) he = BASE[i]; }
       return he; };
+    const tc = [0, 0, 0];
+    const topRGB = (i, x, y, c, o) => { const r = PAL[c][0]; let k = 1;   // the colour of the TOP of tile i (class c) before any pass over the pixels: the checker, the tone per terrace, the tone of the sub-level, the room tint
+      if (c === 1 || c === 2 || c === 3) k = CHECKER[0] + CHECKER[1] * ((x + y) % 2);
+      let R = r[0] * k, G = r[1] * k, B = r[2] * k;
+      if (relief && (c === 1 || c === 2)) { const m = 1 + RELIEF.TERR * (ter[i] - 2), r2 = PAL[2][0]; R = Math.min(r2[0] * k * m, 255); G = Math.min(r2[1] * k * m, 255); B = Math.min(r2[2] * k * m, 255); }   // V6: one tone step per terrace
+      else if (c === 2 && ter[i] >= 3) { const m = 1 + TERRACE_STEP * (ter[i] - 2); R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }
+      if (sc.plates && (c === 1 || c === 2)) { const m = sc.subTone[i]; R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }   // V13 L3: the tone of the sub-level
+      if (rtc && rtK > 0 && (c === 1 || c === 2) && rtc[i] > 0) { let m = rtM.get(rtc[i]); if (!m) { m = tintMul(rtc[i], rtK); rtM.set(rtc[i], m); } R = Math.min(R * m[0], 255); G = Math.min(G * m[1], 255); B = Math.min(B * m[2], 255); }   // V12: the tint of the room (floor top only)
+      o[0] = R; o[1] = G; o[2] = B; };
     for (let p = 0; p < n; p++) {
       const f = face[p]; if (!f) continue; const i = tid[p], x = i % Wc, y = (i / Wc) | 0; let c = CL[i], hh = HT[i];
       if (und && und[p]) { c = 4; hh = sc.WTOP[i]; }   // V7.1: a pixel of the wall under a pillar is wall (class 4) at the height of that wall
       const pal = PAL[c]; cls[p] = c; painted++;
       if (rl && rl[p]) {   // V7.3b: a pixel of a stair rail = a low WALL (class 4, wall palette) RAIL_H cells above the slope: the top follows the slope, the end face closes it at the landing, the lateral is the talud face
         cls[p] = 4; const k = rl[p], RH = H.RAIL_H, row = (p / Wp) | 0, hs = HT[i + Wc], d = hs - hh, w = PAL[4];
+        if (NEW) {   // V15 X4: the rails of the rows fondo / piso: every point is read back on ITS plane from the pixel (end face: y + 1; top: the slope RAIL_H higher; lateral: the vertical plane of the strip side, 3 = left strip, 4 = right strip)
+          const pu0 = (p % Wp) + 0.5, pv0 = row + 0.5;
+          if (k === 2) { const q = T.invAtY(pu0, pv0, y + 1), wh = q[1], t = Math.max(0, Math.min(1, (hs + RH - wh) / RH)), kk = FRONT_TOP - FRONT_FOOT * t;
+            rgb[p * 3] = w[1][0] * kk; rgb[p * 3 + 1] = w[1][1] * kk; rgb[p * 3 + 2] = w[1][2] * kk; Z[p] = -T.w(q[0], y + 1, wh); faceFront++; continue; }
+          if (k === 1) { const qp = T.invAtPlane(pu0, pv0, hh + RH, d, y); rgb[p * 3] = w[0][0]; rgb[p * 3 + 1] = w[0][1]; rgb[p * 3 + 2] = w[0][2]; Z[p] = -T.w(qp[0], qp[1], qp[2]); faceTop++; continue; }
+          const Wt = sc.hyp.RAIL_WT, xe = k === 3 ? (WEST ? x : x + Wt) : (WEST ? x + 1 - Wt : x + 1), q = T.invAtX(pu0, pv0, xe);
+          rgb[p * 3] = w[1][0] * TALUD.LATERAL; rgb[p * 3 + 1] = w[1][1] * TALUD.LATERAL; rgb[p * 3 + 2] = w[1][2] * TALUD.LATERAL; Z[p] = -T.w(xe, q[0], q[1]); faceSide++; continue; }
         if (k === 2) { const wh = T.zAtV(row, y + 1), t = Math.max(0, Math.min(1, (hs + RH - wh) / RH)), kk = FRONT_TOP - FRONT_FOOT * t;
           rgb[p * 3] = w[1][0] * kk; rgb[p * 3 + 1] = w[1][1] * kk; rgb[p * 3 + 2] = w[1][2] * kk; Z[p] = -T.w(0, y + 1, wh); faceFront++; continue; }
         const yw = T.yOnPlane(row, hh + RH, d, y), hw = hh + d * (yw - y) + RH;
@@ -77,13 +93,7 @@
         rgb[p * 3] = Math.min(r[0] * k, 255); rgb[p * 3 + 1] = Math.min(r[1] * k, 255); rgb[p * 3 + 2] = Math.min(r[2] * k, 255);
         Z[p] = -T.w(NEW ? qp[0] : 0, yw, hw); sloped[p] = 1; gsl[p] = -d / ps; continue; }
       if (f === 1) {
-        faceTop++; let k = 1; const r = pal[0];
-        if (c === 1 || c === 2 || c === 3) k = CHECKER[0] + CHECKER[1] * ((x + y) % 2);
-        let R = r[0] * k, G = r[1] * k, B = r[2] * k;
-        if (relief && (c === 1 || c === 2)) { const m = 1 + RELIEF.TERR * (ter[i] - 2), r2 = PAL[2][0]; R = Math.min(r2[0] * k * m, 255); G = Math.min(r2[1] * k * m, 255); B = Math.min(r2[2] * k * m, 255); }   // V6: one tone step per terrace
-        else if (c === 2 && ter[i] >= 3) { const m = 1 + TERRACE_STEP * (ter[i] - 2); R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }
-        if (sc.plates && (c === 1 || c === 2)) { const m = sc.subTone[i]; R = Math.min(R * m, 255); G = Math.min(G * m, 255); B = Math.min(B * m, 255); }   // V13 L3: the tone of the sub-level
-        if (rtc && rtK > 0 && (c === 1 || c === 2) && rtc[i] > 0) { let m = rtM.get(rtc[i]); if (!m) { m = tintMul(rtc[i], rtK); rtM.set(rtc[i], m); } R = Math.min(R * m[0], 255); G = Math.min(G * m[1], 255); B = Math.min(B * m[2], 255); }   // V12: the tint of the room (floor top only)
+        faceTop++; topRGB(i, x, y, c, tc); const R = tc[0], G = tc[1], B = tc[2];
         rgb[p * 3] = R; rgb[p * 3 + 1] = G; rgb[p * 3 + 2] = B;
         if (NEW) { const q = T.invAtZ(pu, pv, hh); Z[p] = -T.w(q[0], q[1], hh); } else Z[p] = -T.w(0, y + 0.5, hh);
       } else if (f === 3) {   // TALUD: the leaning side of a wall (README 1.8): the front tone, darker (it catches less light); Z of the middle of the slope (a patch the depth pass reads as one tilted face)
@@ -102,7 +112,23 @@
     // V13 PLATES (the scene was built with opts.plates; off = the V11 frame byte for byte): L2 the rim and the lip, L1 the shadow, on FLOOR TOP pixels only (the id buffer, the faces, the classes and the heights never change). Every decision reads the id buffer;
     // the colours come from a snapshot, so the order of the pixels does not matter. A "higher plate" pixel = a top or front pixel of a floor tile (class 1 / 2) at least MIN_DROP cells above the tile of the pixel being decided.
     let plate = null, plateSh = null;
-    if (sc.plates) { const PL = sc.plates, R = PL.RIM, SH = PL.SHADOW, MIN = PL.MIN_DROP; plate = new Uint8Array(n); const rgb0 = Float32Array.from(rgb), Z0 = Float32Array.from(Z), src = new Int32Array(n).fill(-1), sh = new Float32Array(n); plateSh = sh;
+    if (sc.plates && NEW) {   // V15 X4 PLATES IN WORLD (README 1.16): the same three effects, decided by TILE ADJACENCY and measured in tiles from the shared edge (the px of the sliders / 16 = tiles at PS 2); nothing reads the screen axes.
+      // For a floor-top pixel of tile i at the world point (wx, wy) (T.invAtZ of the pixel at the height of its tile): beside each floor neighbour j a HIGHER plate (HT[j] >= h + MIN_DROP) is a RIM when its face towards i looks AWAY from the camera (T.vis false: the step has no face on the screen),
+      // the band of RIM px next to the edge in the colour of the plate x RIM_K and the Z of the plate; a SHADOW starts at the edge when that face is seen (it is the foot of the drawn face) and right after the rim when it is not, SHADOW_K fading over SHADOW px, two shadows add up to SHADOW_CAP;
+      // and a LOWER neighbour makes the edge of the plate itself a LIP (x 1 + LIP, 1 px) on the sides whose face looks away. Lip first, then rim, then shadow (the order of the row c). Colours, Z and plate / shade marks only: the id buffer, the faces and the heights never change.
+      const PL = sc.plates, WP = sc.T.ps / (2 * sc.T.uX), RIMw = PL.RIM * WP, SHw = PL.SHADOW * WP, LIPw = WP, MIN = PL.MIN_DROP, fl = (j) => !Number.isNaN(HT[j]) && (CL[j] === 1 || CL[j] === 2), NB4 = [[1, 0], [-1, 0], [0, 1], [0, -1]], pc = [0, 0, 0];
+      plate = new Uint8Array(n); plateSh = new Float32Array(n);
+      for (let p = 0; p < n; p++) { if (face[p] !== 1 || !(cls[p] === 1 || cls[p] === 2)) continue; const i = tid[p], x = i % Wc, y = (i / Wc) | 0, h = HT[i], q = T.invAtZ((p % Wp) + 0.5, ((p / Wp) | 0) + 0.5, h), fx = q[0] - x, fy = q[1] - y;
+        let lip = false, rimD = Infinity, rimJ = -1, rimE = null, sh = 0;
+        for (const [dx, dy] of NB4) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= Wc || yy >= Hc) continue; const j = yy * Wc + xx; if (!fl(j)) continue;
+          const dd = Math.max(0, dx > 0 ? 1 - fx : dx < 0 ? fx : dy > 0 ? 1 - fy : fy), hj = HT[j];
+          if (hj <= h - MIN + 1e-9) { if (!T.vis(dx, dy) && dd <= LIPw) lip = true; }   // this tile is the plate, its face towards j looks away: the lip
+          else if (hj >= h + MIN - 1e-9) { if (!T.vis(-dx, -dy)) { if (dd <= RIMw) { if (dd < rimD) { rimD = dd; rimJ = j; rimE = [dx > 0 ? x + 1 : dx < 0 ? x : q[0], dy > 0 ? y + 1 : dy < 0 ? y : q[1]]; } } else if (dd <= RIMw + SHw) sh += PL.SHADOW_K * (1 - (dd - RIMw) / SHw); }
+            else if (dd <= SHw) sh += PL.SHADOW_K * (1 - dd / SHw); } }
+        if (lip) { plate[p] = 3; for (let c3 = 0; c3 < 3; c3++) rgb[p * 3 + c3] = Math.min(rgb[p * 3 + c3] * (1 + PL.LIP), 255); continue; }
+        if (rimJ >= 0) { plate[p] = 1; topRGB(rimJ, rimJ % Wc, (rimJ / Wc) | 0, CL[rimJ], pc); for (let c3 = 0; c3 < 3; c3++) rgb[p * 3 + c3] = pc[c3] * PL.RIM_K; Z[p] = -T.w(rimE[0], rimE[1], HT[rimJ]); continue; }
+        const s2 = Math.min(PL.SHADOW_CAP, sh); if (s2 > 0) { plate[p] = 2; plateSh[p] = s2; for (let c3 = 0; c3 < 3; c3++) rgb[p * 3 + c3] *= 1 - s2; } } }
+    else if (sc.plates) { const PL = sc.plates, R = PL.RIM, SH = PL.SHADOW, MIN = PL.MIN_DROP; plate = new Uint8Array(n); const rgb0 = Float32Array.from(rgb), Z0 = Float32Array.from(Z), src = new Int32Array(n).fill(-1), sh = new Float32Array(n); plateSh = sh;
       const flr = (q) => { const f = face[q], c = cls[q]; return (f === 1 || f === 2) && (c === 1 || c === 2); };
       for (let r = 0; r < Hp; r++) for (let c = 0; c < Wp; c++) { const p = r * Wp + c; if (face[p] !== 1 || !(cls[p] === 1 || cls[p] === 2)) continue; const h = HT[tid[p]];
         if (c > 0) { const q = p - 1; if (face[q] === 1 && (cls[q] === 1 || cls[q] === 2) && HT[tid[q]] <= h - MIN + 1e-9) { plate[p] = 3; continue; } }   // the lip: the left-most column of a plate that stands above the floor at its left
