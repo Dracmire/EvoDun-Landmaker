@@ -12,9 +12,9 @@ const gold = (fr) => { const h = crypto.createHash('md5'); h.update(Buffer.from(
 const luma = (a, o) => 0.299 * a[o] + 0.587 * a[o + 1] + 0.114 * a[o + 2];
 const SRC = (f) => fs.readFileSync(path.join(__dirname, '../src/s5/' + f), 'utf8');
 (async () => {
-  const fx = await require('./s5_fixture.js').setup(['s5/paint', 's5/depth', 's5/still', 's5/depthview']), { E, S, terH, route, ok } = fx, H = require('./s5_v16_hashes.js'), SC = E.s5.scene, PNT = E.s5.paint;
+  const fx = await require('./s5_fixture.js').setup(['s5/paint', 's5/depth', 's5/still', 's5/depthview']), { E, S, terH, route, ok } = fx, MODEL = (E.s5.still.HYP.MODEL = 'shadow'), H = require('./s5_v16_hashes.js'), SC = E.s5.scene, PNT = E.s5.paint;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const load = (file, patch) => { let s = SRC(file); if (patch) { if (!s.includes(patch[0])) throw new Error('mutation anchor missing: ' + patch[0].slice(0, 50)); s = s.replace(patch[0], patch[1]); } vm.runInThisContext(s, { filename: 'src/s5/' + file }); };
+  const load = (file, patch) => { let s = SRC(file); if (file === 'still.js') s = s.replace("MODEL: 'projection'", "MODEL: 'shadow'"); /* V17b: this suite reads the SHADOW / EDGE model of V17, a test flag now (HYP.MODEL) */ if (patch) { if (!s.includes(patch[0])) throw new Error('mutation anchor missing: ' + patch[0].slice(0, 50)); s = s.replace(patch[0], patch[1]); } vm.runInThisContext(s, { filename: 'src/s5/' + file }); };
   const reload = () => { load('depth.js'); load('still.js'); load('depthview.js'); };
   const build = (id) => { const sc = SC.build(S, id, { terH, ps: 2, route, ...H.BASE, ...H.FXO, conv: 'fondo' }), fl = PNT.flat(sc), inp = E.s5.depth.input(sc, fl, {}); return { sc, fl, inp, rm: E.s5.depth.prepare(inp) }; };
   const KW = H.KW, kw0 = { ...KW, light: 0 };
@@ -104,12 +104,13 @@ const SRC = (f) => fs.readFileSync(path.join(__dirname, '../src/s5/' + f), 'utf8
     ['b the sign inverted (a shadow lightens, an edge darkens)', 'still.js', ["const v2 = rgba[o4 + c] * (1 - a) + SH[c] * a; if (v2 < rgba[o4 + c]) rgba[o4 + c] = v2;", "rgba[o4 + c] = rgba[o4 + c] * (1 - a) + (255 - SH[c]) * a;"]],
     ['c v independent of the pose (a fixed tilt)', 'still.js', ["return [v0[0] + HYP.K * tx, v0[1] + HYP.K * HYP.KY * ty];", "return [v0[0] + HYP.K * 1, v0[1] + HYP.K * HYP.KY * 0];"]],
     ['d a face-2 receiver is treated as face 1 (a wall front gets the shadow of a floor)', 'still.js', ["if (face[bp] !== 1 || inp.ids[ip] === 7) continue;", "if (!face[bp] || inp.ids[ip] === 7) continue;"]],
-    ['e the pose layer stored under the key of the splat frames', 'depthview.js', ["let fr = s.lay.get(lk);", "let fr = s.frames.get(fkey(tx, ty, light, base));"], 'frames']
+    ['e the pose layer stored under the key of the splat frames', 'depthview.js', ["+ base; let fr = s.lay.get(lk);", "+ base; let fr = s.frames.get(fkey(tx, ty, light, base));"], 'frames']
   ];
   const results = [];
   for (const [name, file, patch, kind] of MUT) {
     let s = SRC(file); if (!s.includes(patch[0])) { ok('S7 mutation anchor present: ' + name, false); continue; }
-    if (kind === 'frames') s = s.replace(patch[0], patch[1]).replace("s.lay.set(lk, fr); while (s.lay.size > 8) s.lay.delete(s.lay.keys().next().value);", "s.frames.set(fkey(tx, ty, light, base), fr);"); else s = s.replace(patch[0], patch[1]);
+    if (kind === 'frames') { s = s.replace(patch[0], patch[1]); { const A = "s.lay.set(lk, fr); while (s.lay.size > 8) s.lay.delete(s.lay.keys().next().value);", i = s.lastIndexOf(A); s = s.slice(0, i) + "s.frames.set(fkey(tx, ty, light, base), fr);" + s.slice(i + A.length); } } else s = s.replace(patch[0], patch[1]);
+    if (file === 'still.js') s = s.replace("MODEL: 'projection'", "MODEL: 'shadow'");
     vm.runInThisContext(s, { filename: 'src/s5/' + file });
     let bad = []; try { bad = await hashSuite(); } catch (e) { bad = ['threw: ' + e.message]; }
     ok(`S7 mutation ${name}: the suite turns red (${bad.join(', ') || 'NOT DETECTED'})`, bad.length > 0); results.push([name, bad]);
