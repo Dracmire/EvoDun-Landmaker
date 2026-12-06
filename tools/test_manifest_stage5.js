@@ -85,5 +85,9 @@ for (const g of [{ projK: 0 }, { projK: 0.5 }, { projMode: 'tail' }, { projReach
   ok(`stage5 ${JSON.stringify(g)}: the V17b keys are optional and survive a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
 for (const [k, vals] of [['projK', [-0.1, 1.1, '0.5', null, true, [], NaN]], ['projMode', ['sideways', 'LEAN', 1, null, true, []]], ['projReach', [3, 41, '12', null, true, [], NaN]]])
   for (const bad of vals) { const m = err({ stage5: { [k]: bad } }); ok(`stage5 ${k} = ${JSON.stringify(bad)} is rejected naming stage5.${k}`, new RegExp('viewer\\.stage5\\.' + k).test(m), m); }
+// V17c DEPTH EFFECT ('shadows' written only for Projected shadows; 'parallax' is the default and may be read)
+for (const g of [{ effect: 'shadows' }, { effect: 'parallax' }, { effect: 'shadows', depth: true, halo: 0.3, projK: 0.5 }])
+  ok(`stage5 ${JSON.stringify(g)}: effect is optional and survives a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
+for (const bad of ['sideways', 'SHADOWS', true, 1, null, []]) { const m = err({ stage5: { effect: bad } }); ok(`stage5 effect = ${JSON.stringify(bad)} is rejected naming stage5.effect`, /viewer\.stage5\.effect/.test(m), m); }
 for (const bad of [3, 'on', true, [], null]) { const m = err({ stage5: bad }); ok(`stage5 = ${JSON.stringify(bad)} is rejected (it must be an object)`, /viewer\.stage5/.test(m), m); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

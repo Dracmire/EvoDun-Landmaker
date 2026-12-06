@@ -27,9 +27,9 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); await idle(); const vs = []; for (const id of IDS) vs.push(await vis(id)); ok(`mode "${m}" does not offer the projection controls`, vs.every((v) => !v || !v.shown), vs); }
   await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await goRoom(17);
   let vs = []; for (const id of IDS) vs.push(await vis(id)); ok('mode 7 at Cam 9 shows the three, disabled until the depth pass is on', vs.every((v) => v && v.shown && v.disabled), vs);
-  await setChk('#t-s5Depth', true); vs = []; for (const id of IDS) vs.push(await vis(id));
-  ok('with the depth pass on they are enabled, with the defaults 1, 12 and Lean', vs.every((v) => v && v.shown && !v.disabled) && +vs[0].value === 1 && +vs[1].value === 12 && vs[2].value === 'lean', vs);
-  await setChk('#t-s5Still', false); vs = []; for (const id of IDS) vs.push(await vis(id)); ok('with the still scene off they are disabled again (the projection needs the static layer)', vs.every((v) => v && v.disabled), vs); await setChk('#t-s5Still', true);
+  await setChk('#t-s5Depth', true); vs = []; for (const id of IDS) vs.push(await vis(id)); ok('with the depth pass on and Parallax they are still disabled', vs.every((v) => v && v.shown && v.disabled), vs); await setSel('#s5Effect', 'shadows'); vs = []; for (const id of IDS) vs.push(await vis(id));
+  ok('with Projected shadows they are enabled, with the defaults 1, 12 and Lean', vs.every((v) => v && v.shown && !v.disabled) && +vs[0].value === 1 && +vs[1].value === 12 && vs[2].value === 'lean', vs);
+  await setSel('#s5Effect', 'parallax'); vs = []; for (const id of IDS) vs.push(await vis(id)); ok('with Parallax (the default) they are disabled (the projection is the other effect)', vs.every((v) => v && v.disabled), vs); await setSel('#s5Effect', 'shadows');
 
   // (2) the picture
   await ev(() => { const i = document.querySelector('#s-s5Light'); i.value = '0'; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); }); await idle();

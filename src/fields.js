@@ -308,6 +308,7 @@
         if (g.projK !== undefined && !(typeof g.projK === 'number' && g.projK >= 0 && g.projK <= 1)) bad('projK (a number from 0 to 1: the share of the relief projection of the still scene)');
         if (g.projMode !== undefined && g.projMode !== 'lean' && g.projMode !== 'tail') bad("projMode ('lean' or 'tail')");
         if (g.projReach !== undefined && !(typeof g.projReach === 'number' && g.projReach >= 4 && g.projReach <= 40)) bad('projReach (a number from 4 to 40: tiles from the hero where the projection saturates)');
+        if (g.effect !== undefined && g.effect !== 'parallax' && g.effect !== 'shadows') bad('effect (\'parallax\' or \'shadows\': the depth effect; written only for \'shadows\')');
         if (g.still !== undefined && typeof g.still !== 'boolean') bad('still (a boolean: false = the parallax of V3-V16, absent / true = the still scene of V17)');
         if (g.baseFx !== undefined && !(typeof g.baseFx === 'number' && g.baseFx >= 0 && g.baseFx <= 1)) bad('baseFx (a number from 0 to 1: the strength of the depth pass at the foot of the walls and pillars)');
         if (g.guide !== undefined && typeof g.guide !== 'boolean') bad('guide (true or false: the route, the marks and the hero over the scene)');
