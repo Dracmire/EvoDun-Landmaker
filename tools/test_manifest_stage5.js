@@ -80,5 +80,10 @@ for (const g of [{ plates: false }, { plates: true }, { plateRim: 0 }, { plateRi
   ok(`stage5 ${JSON.stringify(g)}: the V13 keys are optional and survive a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
 for (const [k, vals] of [['plates', ['yes', 1, 0, null, []]], ['stairFit', ['yes', 1, 0, null, []]], ['direct', ['yes', 1, 0, null, []]], ['plateRim', [-1, 9, 2.5, '5', null, true]], ['plateTone', [-0.01, 0.16, '0.08', null, true]], ['plateShadow', [-0.1, 0.51, '0.4', null, true]]])
   for (const bad of vals) { const m = err({ stage5: { [k]: bad } }); ok(`stage5 ${k} = ${JSON.stringify(bad)} is rejected naming stage5.${k}`, new RegExp('viewer\\.stage5\\.' + k).test(m), m); }
+// V17b PROJECTION BY HEIGHT (strength 0-1, mode lean | tail, reach 4-40 tiles; each written only when not its default 1 / lean / 12)
+for (const g of [{ projK: 0 }, { projK: 0.5 }, { projMode: 'tail' }, { projReach: 4 }, { projReach: 40 }, { projK: 0.25, projMode: 'tail', projReach: 20 }, { projReach: 8, depth: true, still: false }])
+  ok(`stage5 ${JSON.stringify(g)}: the V17b keys are optional and survive a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
+for (const [k, vals] of [['projK', [-0.1, 1.1, '0.5', null, true, [], NaN]], ['projMode', ['sideways', 'LEAN', 1, null, true, []]], ['projReach', [3, 41, '12', null, true, [], NaN]]])
+  for (const bad of vals) { const m = err({ stage5: { [k]: bad } }); ok(`stage5 ${k} = ${JSON.stringify(bad)} is rejected naming stage5.${k}`, new RegExp('viewer\\.stage5\\.' + k).test(m), m); }
 for (const bad of [3, 'on', true, [], null]) { const m = err({ stage5: bad }); ok(`stage5 = ${JSON.stringify(bad)} is rejected (it must be an object)`, /viewer\.stage5/.test(m), m); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

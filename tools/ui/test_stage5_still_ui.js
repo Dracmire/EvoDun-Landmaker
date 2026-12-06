@@ -22,6 +22,7 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   const pose = async (tx, ty) => { await ev(([tx, ty]) => { window.__evo.st.s5d.pose = [tx, ty]; window.__evo.redraw(); }, [tx, ty]); await idle(); const t = await waitFor(([tx, ty]) => { const s = window.__evo.st.s5Stats; return s && s.depth && s.pose.join() === [tx, ty].join() && s.exact; }, [tx, ty]); await idle(); return t; };
   const shiftAt = () => ev(() => { const g = window.__evo.s5Geo(); if (!g) return null; if (!g.shift) return { none: true }; const bx = g.org[0] + 40, by = g.org[1] + 40; return g.shift(bx, by); });
 
+  await ev(() => { window.EVO.s5.still.HYP.MODEL = 'shadow'; });   // V17b: this script reads the shadow / edge model of V17, a test flag now; the projection has its own script (test_stage5_proj_ui.js)
   // (1) where it is
   for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); await idle(); const v = await vis('#t-s5Still'); ok(`mode "${m}" does not offer the still switch`, !v || !v.shown, v); }
   await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await goRoom(17);

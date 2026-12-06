@@ -14,6 +14,7 @@ let pass = 0, fail = 0;
 const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + name); } else { fail++; console.log('FAIL ' + name, extra === undefined ? '' : JSON.stringify(extra).slice(0, 700)); } };
 (async () => {
   const a = await open({ w: 1500, h: 900, modes: true }), page = a.page, ev = (f, x) => page.evaluate(f, x), idle = () => a.idle();
+  await ev(() => { window.EVO.s5.still.HYP.MODEL = 'shadow'; });   /* V17b: this script measures the pictures that the POINTER pose changes (the V17 pose layer); in the projection model the pose moves nothing, so it runs with the V17 shadow / edge model, a test flag (the same mechanism as test_stage5_still_ui.js) */
   const goRoom = async (id) => { await ev((id) => { const e = window.__evo, S = e.S(), c = window.EVO.stage.roomCentre(S, id); e.st.stageIdx = e.st.stageRooms.indexOf(id); e.st.follow = true; e.st.hero = { x: S.ox + c.x, y: S.oy + c.y }; e.redraw(); }, id); await idle(); await idle(); };
   const hashCanvas = () => ev(() => { const cv = document.querySelector('#stage figure:not([hidden]) canvas'), d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let h = 2166136261 >>> 0; for (let i = 0; i < d.length; i += 4) { h ^= d[i] | (d[i + 1] << 8) | (d[i + 2] << 16); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16) + ':' + cv.width + 'x' + cv.height; });
   const cap = () => ev(() => (document.querySelector('#stage figure:not([hidden]) figcaption') || {}).innerText || '');

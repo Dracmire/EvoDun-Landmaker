@@ -13,6 +13,7 @@
   const ST = E.still = {};
   const HYP = ST.HYP = {
     K: 0.35, KY: 0.6, V0: [0, 0],        // v = v0 + K (tx, KY ty): the tilt of the light with the pose (tiles of ground per cell of height); v0 = the tilt at the centre pose (0 = no shadow there)
+    MODEL: 'projection',                 // V17b: 'projection' = the relief displacement of src/s5/project.js (the model of the still scene); 'shadow' = the shadow and the light edge of V17 below (a test flag, no UI)
     SHAD: [20, 20, 22],                  // the shadow: a neutral dark grey
     SOFT: 0.6, DS: 0.25, SMAX: 40,       // the occlusion: cells of height over the ray that are a full occlusion; the step along the ray (tiles); the longest ray (tiles)
     PEN: 0.12,                           // the penumbra: lateral offset of the two outer rays, tiles per tile of travel
