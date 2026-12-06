@@ -18,13 +18,14 @@ const KW = H.KW, CW = 150, CH = 112, SC_ = 2;
   const VAR = [['box', 1, 'Box k1 (today)'], ['box', 2, 'Box k2'], ['A', 2, 'A k2'], ['B', 2, 'B "Distance" k2'], ['C', 2, 'C "Curves" k2']];
   const diff = (a, b, x, y, w, h) => { let n = 0; for (let yy = y; yy < y + h; yy += 2) for (let xx = x; xx < x + w; xx += 2) { if (xx >= a.w || yy >= a.h || xx >= b.w || yy >= b.h) continue; const p = (yy * a.w + xx) * 4, q = (yy * b.w + xx) * 4; n += Math.abs(a.rgba[p] - b.rgba[q]) + Math.abs(a.rgba[p + 1] - b.rgba[q + 1]) + Math.abs(a.rgba[p + 2] - b.rgba[q + 2]); } return n; };
   const cells = [];
-  for (const room of ROOMS) for (const rigid of ['walk', 'stairs']) {
+  for (const room of ROOMS) { let win = null; for (const rigid of ['stairs', 'walk']) {   // 'stairs' first: its window (where the techniques differ most) is the one both sheets of the room show
     const fr = VAR.map(([tech, k]) => { const Sk = MD.refine(S, P, tech, k, { rigid, route }), sc = SC.build(Sk, room, { ...PAGE, route: MD.refineRoute(route, S.W, k), k }), fl = PNT.flat(sc), rm = D.prepare(D.input(sc, fl, {}));
       return { flat: PNT.frame(fl), depth: D.fx(rm, 0, 0, { ...KW }) }; });
     const ref = fr[1], dW = ref.flat.w - CW, dH = ref.flat.h - CH; let best = -1, bx = 0, by = 0;
+    if (win) { [bx, by] = win; best = 0; for (let i = 2; i < 5; i++) best += diff(ref.flat, fr[i].flat, bx, by, CW, CH); } else
     for (let y = 0; y <= dH; y += 8) for (let x = 0; x <= dW; x += 8) { let n = 0; for (let i = 2; i < 5; i++) n += diff(ref.flat, fr[i].flat, x, y, CW, CH); if (n > best) { best = n; bx = x; by = y; } }
     VAR.forEach(([, , label], i) => { for (const [kind, F] of [['flat', fr[i].flat], ['depth', fr[i].depth]]) { const f = `${room}_${rigid}_${kind}_${i}.png`; const cropF = crop({ w: F.w, h: F.h, rgba: F.rgba }, bx, by, CW, CH, SC_); fs.writeFileSync(path.join(OUT, f), png(cropF.w, cropF.h, cropF.rgba)); cells.push({ sheet: `${room}_${rigid}`, row: kind, col: i, label, file: f, w: cropF.w, h: cropF.h }); } });
-    console.log(room, rigid, 'window', bx, by, 'diff score', best);
-  }
+    win = [bx, by]; console.log(room, rigid, 'window', bx, by, 'diff score', best);
+  } }
   fs.writeFileSync(path.join(OUT, 'layout.json'), JSON.stringify(cells, null, 1)); console.log(cells.length + ' cells in ' + OUT); process.exit(0);
 })();
