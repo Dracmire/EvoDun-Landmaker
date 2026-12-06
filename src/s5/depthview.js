@@ -32,38 +32,49 @@
     o = o || {}; const onFrame = o.onFrame || (() => {}), sceneState = new WeakMap(); let job = null, timer = 0, want = null, disposed = false;
     // one state per scene AND hero tile (V4: the hero is part of the A1 input, so a hero on another tile is another input); the old state of a scene is dropped when its hero moves (a state holds up to 6 frames, 20 MB for the biggest room)
     const stateOf = (sc, flat, hero, hsc) => { const hk = (hero ? hero[0] + ',' + hero[1] : '') + (hsc && hsc !== 1 ? '|s' + hsc : ''), cur = sceneState.get(sc); let s = cur && cur.hk === hk ? cur : null;
-      if (!s) { const D = NS.depth, inp = D.input(sc, flat, hero || (hsc && hsc !== 1) ? Object.assign({}, hero ? { heroTile: hero } : null, hsc && hsc !== 1 ? { heroScale: hsc } : null) : null); s = { sc, hk, rm: D.prepare(inp), frames: new Map(), lastKey: '' }; sceneState.set(sc, s); }
+      if (!s) { const D = NS.depth, inp = D.input(sc, flat, hero || (hsc && hsc !== 1) ? Object.assign({}, hero ? { heroTile: hero } : null, hsc && hsc !== 1 ? { heroScale: hsc } : null) : null); s = { sc, hk, rm: D.prepare(inp), frames: new Map(), lastKey: '', stat: new Map(), lay: new Map(), flat }; sceneState.set(sc, s); }
       return s; };
     const fkey = (tx, ty, light, base) => poseKey(tx, ty) + '|' + light + (base < 1 ? '|b' + base : '');   // V11: base 1 keeps the key of before
     const kwOf = (light, base) => Object.assign({}, HYP.KW, { light }, base < 1 ? { base } : null);
+    const skey = (base) => 'still' + (base < 1 ? '|b' + base : '');   // V17: the static layer is the pass at the centre pose without halo: one per scene and base
     const pickNext = () => { if (!want) return null; const s = want.state;
+      if (want.still) return s.stat.has(skey(want.base)) ? null : { still: true, tx: 0, ty: 0 };                                // V17 STILL SCENE: only the static layer is a job (the pose layer is cheap and synchronous), no grid prefetch
       if (!s.frames.has(fkey(want.tx, want.ty, want.light, want.base))) return { tx: want.tx, ty: want.ty };                  // the pose the pointer is on
       for (const [tx, ty] of GRID) if (!s.frames.has(fkey(tx, ty, want.light, want.base))) return { tx, ty };                  // then the rest of the grid, while the page is idle
       return null; };
     const step = () => { timer = 0; if (disposed) return;
-      if (!job) { const nx = pickNext(); if (!nx) return; const s = want.state, light = want.light, base = want.base; job = { s, light, base, tx: nx.tx, ty: nx.ty, t0: performance.now(), busyMs: 0, gen: NS.depth.fxGen(s.rm, nx.tx, nx.ty, kwOf(light, base)) }; }
+      if (!job) { const nx = pickNext(); if (!nx) return; const s = want.state, light = want.light, base = want.base; const st = !!nx.still; job = { s, light: st ? 0 : light, base, still: st, tx: nx.tx, ty: nx.ty, t0: performance.now(), busyMs: 0, gen: NS.depth.fxGen(s.rm, nx.tx, nx.ty, kwOf(st ? 0 : light, base)) }; }
       const t0 = performance.now(); let r; do { r = job.gen.next(); } while (!r.done && performance.now() - t0 < HYP.SLICE_MS); job.busyMs += performance.now() - t0;
-      if (r.done) { const j = job; job = null; const fr = r.value, key = fkey(j.tx, j.ty, j.light, j.base);
+      if (r.done && job.still) { const j = job; job = null; const fr = r.value; fr.pose = [0, 0]; fr.light = 0; fr.base = j.base; fr.ms = j.busyMs; j.s.stat.set(skey(j.base), fr); j.s.last = { key: skey(j.base), ms: j.busyMs };
+        if (want && want.still && want.state === j.s && want.base === j.base) onFrame(); }
+      else if (r.done) { const j = job; job = null; const fr = r.value, key = fkey(j.tx, j.ty, j.light, j.base);
         fr.pose = [j.tx, j.ty]; fr.light = j.light; fr.base = j.base; j.s.frames.set(key, fr); fr.ms = j.busyMs;
         // (two lights of the grid at most; V6: the poses of the base grid in the light on the panel are never the victim, the finer poses go oldest first)
         while (j.s.frames.size > HYP.FRAMES_MAX * 2) { let v = null; for (const [k, f] of j.s.frames) if (!(f.light === j.light && f.base === j.base && GRID.some(([gx, gy]) => gx === f.pose[0] && gy === f.pose[1]))) { v = k; break; } j.s.frames.delete(v === null ? j.s.frames.keys().next().value : v); }
         j.s.last = { key, ms: j.busyMs };
         if (want && want.state === j.s && j.light === want.light && j.base === want.base && j.tx === want.tx && j.ty === want.ty) onFrame(); }
-      else if (want && (want.state !== job.s || want.light !== job.light || want.base !== job.base)) job = null;                                   // the scene or the light changed: the pass in flight is for a state that is gone
+      else if (want && (want.state !== job.s || want.base !== job.base || (job.still ? !want.still : (want.still || want.light !== job.light)))) job = null;                                   // the scene or the light changed: the pass in flight is for a state that is gone
       timer = setTimeout(step, 0); };
     const kick = () => { if (!timer && !disposed) timer = setTimeout(step, 0); };
     return {
       request(sc, flat, tx, ty, light, hero, opts) {
         const s = stateOf(sc, flat, hero, opts && typeof opts.heroScale === 'number' ? opts.heroScale : 1); light = light === undefined ? HYP.LIGHT : light;
         const base = opts && typeof opts.base === 'number' && Number.isFinite(opts.base) ? Math.min(1, Math.max(0, opts.base)) : 1;   // V11: the strength of the effect at the foot of the walls (1 = as before)
-        want = { state: s, tx, ty, light, base };
+        const still = !!(opts && opts.still);                                                                                    // V17 STILL SCENE (opt-in): the frame = the static layer + the pose layer (E.s5.still); `light` is the signed halo
+        want = { state: s, tx, ty, light, base, still };
+        if (still) {
+          if (job && (job.s !== s || job.base !== base || !job.still)) job = null;
+          const sf = s.stat.get(skey(base)) || null; kick(); if (!sf) return null;
+          const lk = tx + ',' + ty + '|' + light + '|' + base; let fr = s.lay.get(lk);
+          if (!fr) { const t0 = performance.now(); fr = NS.still.layer(sc, flat, sf, s.rm, [tx, ty], light, { base, v0: opts.v0 }); fr.ms = performance.now() - t0; fr.light = light; fr.base = base; s.lay.set(lk, fr); while (s.lay.size > 8) s.lay.delete(s.lay.keys().next().value); }
+          s.last = { key: lk, ms: fr.ms }; return fr; }
         if (job && (job.s !== s || job.light !== light || job.base !== base || (!(job.tx === tx && job.ty === ty) && !s.frames.has(fkey(tx, ty, light, base))))) job = null;   // a pass for a state that is gone, or a prefetch while the pose the pointer is on is not ready: the pointer first
         let fr = s.frames.get(fkey(tx, ty, light, base)) || null;
         // V6 RELIEF (opt-in): while the asked pose is computed, serve the NEAREST READY pose of this light (the page never falls back to the flat scene once one frame exists); `status().exact` says whether the frame served is the asked one
         if (!fr && opts && opts.nearest) { let best = Infinity; for (const f of s.frames.values()) if (f.light === light && f.base === base) { const d = (f.pose[0] - tx) ** 2 + (f.pose[1] - ty) ** 2; if (d < best) { best = d; fr = f; } } }
         kick(); return fr; },
-      status() { const s = want && want.state; return { busy: !!job || (!!want && !!pickNext()), key: job ? poseKey(job.tx, job.ty) : null, lastMs: s && s.last ? s.last.ms : 0, frames: s ? s.frames.size : 0, ready: s ? GRID.filter(([tx, ty]) => s.frames.has(fkey(tx, ty, want.light, want.base))).length : 0, warps: s ? s.rm._cache.size : 0, exact: !!s && s.frames.has(fkey(want.tx, want.ty, want.light, want.base)) }; },
-      pending() { return !!want && !want.state.frames.has(fkey(want.tx, want.ty, want.light, want.base)); },   // the pose the pointer is on is not ready yet (the prefetch of the rest of the grid does not count): what a test or the harness waits for
+      status() { const s = want && want.state; if (want && want.still) { const ok = s.stat.has(skey(want.base)); return { busy: !!job, key: job ? 'still' : null, lastMs: s.last ? s.last.ms : 0, frames: s.stat.size + s.lay.size, ready: ok ? 1 : 0, warps: s.rm._cache.size, exact: ok, still: true }; } return { busy: !!job || (!!want && !!pickNext()), key: job ? poseKey(job.tx, job.ty) : null, lastMs: s && s.last ? s.last.ms : 0, frames: s ? s.frames.size : 0, ready: s ? GRID.filter(([tx, ty]) => s.frames.has(fkey(tx, ty, want.light, want.base))).length : 0, warps: s ? s.rm._cache.size : 0, exact: !!s && s.frames.has(fkey(want.tx, want.ty, want.light, want.base)) }; },
+      pending() { if (want && want.still) return !want.state.stat.has(skey(want.base)); return !!want && !want.state.frames.has(fkey(want.tx, want.ty, want.light, want.base)); },   // the pose the pointer is on is not ready yet (the prefetch of the rest of the grid does not count): what a test or the harness waits for
       cancel() { job = null; want = null; if (timer) { clearTimeout(timer); timer = 0; } },
       dispose() { disposed = true; this.cancel(); }
     };
