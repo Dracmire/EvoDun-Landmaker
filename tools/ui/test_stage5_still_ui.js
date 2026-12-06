@@ -13,9 +13,9 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   const errs = []; page.on('pageerror', (e) => errs.push(String(e)));
   const hashCanvas = () => ev(() => { const cv = document.querySelector('#stage figure:not([hidden]) canvas'), d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let h = 2166136261 >>> 0; for (let i = 0; i < d.length; i += 4) { h ^= d[i] | (d[i + 1] << 8) | (d[i + 2] << 16); h = Math.imul(h, 16777619) >>> 0; } return h; });
   const waitFor = async (fn, arg, ms = 60000) => { const t0 = Date.now(); for (;;) { if (await ev(fn, arg)) return Date.now() - t0; if (Date.now() - t0 > ms) return -1; await page.waitForTimeout(30); } };
-  const vis = (id) => ev((id) => { const e = document.querySelector(id); return e ? { shown: !!e.offsetParent, disabled: !!e.disabled, checked: e.checked } : null; }, id);
+  const vis = (id) => ev((id) => { const e = document.querySelector(id); return e ? { shown: !!e.offsetParent, disabled: !!e.disabled, checked: e.checked, value: e.value } : null; }, id);
   const setDepth = async (on) => { await ev((on) => { const i = document.querySelector('#t-s5Depth'); i.checked = on; i.dispatchEvent(new Event('change', { bubbles: true })); }, on); await idle(); };
-  const setStill = async (on) => { await ev((on) => { const i = document.querySelector('#t-s5Still'); i.checked = on; i.dispatchEvent(new Event('change', { bubbles: true })); }, on); await idle(); };
+  const setStill = async (on) => { await ev((on) => { const i = document.querySelector('#s5Effect'); i.value = on ? 'shadows' : 'parallax'; i.dispatchEvent(new Event('change', { bubbles: true })); }, on); await idle(); };
   const setHalo = async (v) => { await ev((v) => { const i = document.querySelector('#s-s5Light'); i.value = String(v); i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); }, v); await idle(); };
   const vb = () => ev(() => JSON.parse(JSON.stringify(window.__evo.viewerBlock())));
   const goRoom = async (id) => { await ev((id) => { const e = window.__evo, S = e.S(), c = window.EVO.stage.roomCentre(S, id); e.st.stageIdx = e.st.stageRooms.indexOf(id); e.st.follow = true; e.st.hero = { x: S.ox + c.x, y: S.oy + c.y }; e.redraw(); }, id); await idle(); await idle(); };
@@ -24,10 +24,10 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
 
   await ev(() => { window.EVO.s5.still.HYP.MODEL = 'shadow'; });   // V17b: this script reads the shadow / edge model of V17, a test flag now; the projection has its own script (test_stage5_proj_ui.js)
   // (1) where it is
-  for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); await idle(); const v = await vis('#t-s5Still'); ok(`mode "${m}" does not offer the still switch`, !v || !v.shown, v); }
+  for (const m of ['terrain', 'rooms', 'stage', 'curves']) { await ev((m) => window.__evo.setMode(m), m); await idle(); await idle(); const v = await vis('#s5Effect'); ok(`mode "${m}" does not offer the depth effect selector`, !v || !v.shown, v); }
   await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); await goRoom(17);
-  let v = await vis('#t-s5Still'); ok('mode 7 at Cam 9 shows the switch, disabled until the depth pass is on, checked', v && v.shown && v.disabled && v.checked, v);
-  await setDepth(true); v = await vis('#t-s5Still'); ok('with the depth pass on the switch is enabled and checked (the default)', v && v.shown && !v.disabled && v.checked && (await ev(() => window.__evo.st.s5d.still)) === true, v);
+  let v = await vis('#s5Effect'); ok('mode 7 at Cam 9 shows the selector, disabled until the depth pass is on, Parallax (the V17c default)', v && v.shown && v.disabled && v.value === 'parallax', v);
+  await setDepth(true); v = await vis('#s5Effect'); ok('with the depth pass on the selector is enabled and says Parallax (the default); Projected shadows switches the still scene on', v && v.shown && !v.disabled && v.value === 'parallax' && (await ev(() => window.__evo.st.s5d.still)) === false, v); await setStill(true); ok('Projected shadows: the state is the still scene', (await ev(() => window.__evo.st.s5d.still)) === true);
 
   // (2) the floor does not move
   await setHalo(0); const t0 = await pose(0, 0); ok(`halo 0, pose (0, 0): the still frame arrives (${t0} ms)`, t0 >= 0); const h00 = await hashCanvas();
@@ -42,18 +42,18 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   ok('still OFF, halo 0: the splat is back, pose (1, 0) differs from (0, 0) and the shift is not zero', o10 !== o00 && osh && (osh.none || osh[0] !== 0 || osh[1] !== 0), { o00, o10, osh });
   await setStill(true); await pose(1, 0); const back = await hashCanvas(); ok('still ON again: the still picture again, pixel for pixel (cached)', back === h00, { h00, back });
 
-  // (3) the manifest
-  await setHalo(0.4); let b = await vb(); ok('default: the block has no `still` key', b.stage5 && !('still' in b.stage5), b.stage5);
-  await setStill(false); b = await vb(); ok('OFF writes `still: false` beside depth', JSON.stringify(b.stage5) === '{"depth":true,"still":false}', b.stage5);
-  const vbOff = b; await setStill(true);
-  await ev((v) => { window.__evo.applyViewerBlock(v); window.__evo.redraw(); }, vbOff); await idle(); await idle();
-  let c = await ev(() => ({ chk: document.querySelector('#t-s5Still').checked, st: window.__evo.st.s5d.still })); ok('applying a block with still false unchecks the switch and the state', c.chk === false && c.st === false, c);
+  // (3) the manifest (V17c: the key is `effect: 'shadows'`, written only for Projected shadows; Parallax is the default and writes nothing)
+  await setStill(false); await setHalo(0.4); let b = await vb(); ok('default (Parallax): the block has no `effect` and no `still` key', b.stage5 && !('effect' in b.stage5) && !('still' in b.stage5), b.stage5);
+  await setStill(true); await setHalo(0); b = await vb(); ok('Projected shadows writes `effect: shadows` beside depth (halo 0 is its default: no halo key)', JSON.stringify(b.stage5) === '{"depth":true,"effect":"shadows"}', b.stage5);
+  const vbOn = b; await setStill(false);
+  await ev((v) => { window.__evo.applyViewerBlock(v); window.__evo.redraw(); }, vbOn); await idle(); await idle();
+  let c = await ev(() => ({ chk: document.querySelector('#s5Effect').value, st: window.__evo.st.s5d.still, light: window.__evo.st.s5d.light })); ok('applying a block with effect shadows selects Projected shadows (halo 0)', c.chk === 'shadows' && c.st === true && c.light === 0, c);
   await ev(() => { window.__evo.applyViewerBlock({ mode: 'stage5', camera: 's5', stage5: { depth: true } }); window.__evo.redraw(); }); await idle(); await idle();
-  c = await ev(() => ({ chk: document.querySelector('#t-s5Still').checked, st: window.__evo.st.s5d.still })); ok('a block WITHOUT the key opens WITH the still scene (a pack saved before V17)', c.chk === true && c.st === true, c);
+  c = await ev(() => ({ chk: document.querySelector('#s5Effect').value, st: window.__evo.st.s5d.still, light: window.__evo.st.s5d.light })); ok('a block WITHOUT the key opens with Parallax (a pack saved before V17c, with or without `still`)', c.chk === 'parallax' && c.st === false && c.light === 0.4, c);
 
   // (4) entering the mode again resets it
-  await setStill(false); await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle();
-  c = await ev(() => ({ chk: document.querySelector('#t-s5Still').checked, st: window.__evo.st.s5d.still })); ok('entering mode 7 again resets the switch to ON', c.chk === true && c.st === true, c);
+  await setStill(true); await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle();
+  c = await ev(() => ({ chk: document.querySelector('#s5Effect').value, st: window.__evo.st.s5d.still })); ok('entering mode 7 again resets the selector to Parallax', c.chk === 'parallax' && c.st === false, c);
   ok('no page error', errs.length === 0, errs.slice(0, 3));
   console.log(`\n${pass} passed, ${fail} failed`); await a.browser.close(); process.exit(fail ? 1 : 0);
 })();

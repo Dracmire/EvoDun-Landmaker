@@ -18,7 +18,7 @@
     R0: 12,                       // tiles: the reach of g(r) = 1 - exp(-r / R0) (the half width of room 17); slider "Projection reach" 4-40
     K: 1,                         // the share of the full relief displacement (slider "Projection strength" 0-1)
     COT: null,                    // null = cot of the xform angle (COS / SIN); a number overrides it (the sheet of angles; no UI)
-    FILL: 'static',               // the colour of the fill: 'static' = the pixel of the static layer (its edge lines and AO are dragged along the sweep), 'clean' = the pass without edges and AO (a second static job): [U] decides after the sheet
+    FILL: 'clean',               // the colour of the fill: 'static' = the pixel of the static layer (its edge lines and AO are dragged along the sweep), 'clean' = the pass without edges and AO (a second static job): [U] decides after the sheet
     STEP: 0.5,                    // px along the sweep
     SHAD: [20, 20, 22], BACK: [255, 236, 190], TONE_K: 1,   // the tone of the fill with the halo slider (neutral dark grey / the backlight colour of the depth pass) and the share at |halo| 1
     RAIL_LAT: 0.5                 // the lateral strip of a stair rail has no height fraction in the flat paint: half of RAIL_H (PROV, measured count in README 1.19)
@@ -32,7 +32,8 @@
      Returns { n, fx, fy (frame pixel), qx, qy (the foot position, tiles), h (cells), kind (1 cap, 2 front, 3 side, 4 rail), ord (indices by increasing h), str (Uint8 w*h: 1 on a structure pixel), hero ([x, y] tile centre of the A1 hero) } */
   PR.prepare = function (sc, fl, base, rm) {
     const { w, h: fh, org } = base, inp = rm.inp, CROP = E.depth.HYP.CROP, T = sc.T, { Wc, Hc, HT, CL, BASE } = sc, Hy = E.scene.HYP, Wp = fl.Wp, face = fl.face, tid = fl.tid, fht = fl.ht, cls = fl.cls, sloped = fl.sloped || null, und = sc.paint.under || null, WTOP = sc.WTOP || null, rl = sc.paint.rail || null;
-    const NEW = sc.conv !== undefined && sc.conv !== 'c', WEST = sc.sideDir === -1, str = new Uint8Array(w * fh);
+    const NEW = sc.conv !== undefined && sc.conv !== 'c', WEST = sc.sideDir === -1, str = new Uint8Array(w * fh), prot = new Uint8Array(w * fh);   // V17c: prot = the pixels of a stair, a ramp or the wall under a stair: the fill never covers them
+    for (let y = 0; y < fh; y++) for (let x = 0; x < w; x++) { const bp = (y + org[1]) * Wp + x + org[0]; if (face[bp] && (cls[bp] === 3 || (sloped && sloped[bp]) || (und && und[bp]))) prot[y * w + x] = 1; }
     const dropOf = (c) => (c === 4 ? Hy.WALL_H : (c === 5 ? Hy.PILLAR_H : 2.0));
     // the same two rules as paint.js `below` / `belowE` (the tile in front / beside, or a drop of the class at the edge of the scene): the height of the face of a tile
     const below = (y, i, c, hh) => { let hs = y + 1 < Hc ? HT[i + Wc] : NaN; if (Number.isNaN(hs)) { const drop = dropOf(c); hs = c !== 5 ? hh - drop : (!Number.isNaN(BASE[i]) ? BASE[i] : hh - Hy.PILLAR_H); if (c === 4) hs = BASE[i]; } return hs; };
@@ -50,15 +51,15 @@
     const n = fx.length, ord = new Uint32Array(n); for (let i = 0; i < n; i++) ord[i] = i; ord.sort((a, b) => hs[a] - hs[b] || a - b);
     const kinds = [0, 0, 0, 0, 0]; for (const k of kd) kinds[k]++;
     const ht = rm.inp.heroTile || [0, 0];
-    return { n, fx: Int32Array.from(fx), fy: Int32Array.from(fy), qx: Float32Array.from(qxs), qy: Float32Array.from(qys), h: Float32Array.from(hs), kind: Uint8Array.from(kd), ord, str, kinds: { cap: kinds[1], front: kinds[2], side: kinds[3], rail: kinds[4] }, hero: [ht[0] + 0.5, ht[1] + 0.5] };
+    return { n, fx: Int32Array.from(fx), fy: Int32Array.from(fy), qx: Float32Array.from(qxs), qy: Float32Array.from(qys), h: Float32Array.from(hs), kind: Uint8Array.from(kd), ord, str, prot, kinds: { cap: kinds[1], front: kinds[2], side: kinds[3], rail: kinds[4] }, hero: [ht[0] + 0.5, ht[1] + 0.5] };
   };
 
   /* the displacement of every structure pixel for a hero position: world d, and the screen vector (du, dv) = T.fwd(q + d u) - T.fwd(q) (affine: two unit images) */
   PR.field = function (sc, src, hero, o) {
     o = o || {}; const K = typeof o.k === 'number' ? o.k : HYP.K, R0 = typeof o.reach === 'number' ? o.reach : HYP.R0, T = sc.T, f00 = T.fwd(0, 0, 0), ex = T.fwd(1, 0, 0), ey = T.fwd(0, 1, 0);
-    const ux = ex[0] - f00[0], vx = ex[1] - f00[1], uy = ey[0] - f00[0], vy = ey[1] - f00[1], n = src.n, d = new Float32Array(n), du = new Float32Array(n), dv = new Float32Array(n), r = new Float32Array(n), cot = PR.cot(), hx = hero[0], hy = hero[1];
+    const ux = ex[0] - f00[0], vx = ex[1] - f00[1], uy = ey[0] - f00[0], vy = ey[1] - f00[1], n = src.n, d = new Float32Array(n), du = new Float32Array(n), dv = new Float32Array(n), r = new Float32Array(n), cot = PR.cot(), ps = sc.ps || 2, hx = hero[0], hy = hero[1];   // V17c: h is in CELLS (8 px) and the ground position in TILES (8 ps px): d = K (h / ps) cot g(r), the literal 71 degrees
     for (let j = 0; j < n; j++) { const dx = src.qx[j] - hx, dy = src.qy[j] - hy, rr = Math.hypot(dx, dy); r[j] = rr; if (rr < 1e-9 || K <= 0) continue;
-      const dd = K * src.h[j] * cot * (1 - Math.exp(-rr / R0)); d[j] = dd; const gx = dx / rr * dd, gy = dy / rr * dd; du[j] = gx * ux + gy * uy; dv[j] = gx * vx + gy * vy; }
+      const dd = K * (src.h[j] / ps) * cot * (1 - Math.exp(-rr / R0)); d[j] = dd; const gx = dx / rr * dd, gy = dy / rr * dd; du[j] = gx * ux + gy * uy; dv[j] = gx * vx + gy * vy; }
     return { d, du, dv, r };
   };
 
@@ -67,7 +68,7 @@
     o = o || {}; halo = typeof halo === 'number' && Number.isFinite(halo) ? clamp(halo, -1, 1) : 0; const K = typeof o.k === 'number' ? o.k : HYP.K, mode = o.mode === 'tail' ? 'tail' : 'lean', hero = o.hero || src.hero;
     const out = { ...base, still: true, proj: true, mode, k: K, halo, hero, touchedPct: 0, touched: 0, shift: () => [0, 0] };
     if (!(K > 0) || !src.n) { out.rgba = base.rgba; return out; }
-    const { w, h: fh, org } = base, inp = rm.inp, CROP = E.depth.HYP.CROP, Wp = fl.Wp, Z = fl.Z, z0 = base.rgba, zc = o.fill && o.fill.rgba && HYP.FILL === 'clean' ? o.fill.rgba : z0, rgba = new Uint8ClampedArray(z0), F = PR.field(sc, src, hero, o), str = src.str, step = HYP.STEP;
+    const { w, h: fh, org } = base, inp = rm.inp, CROP = E.depth.HYP.CROP, Wp = fl.Wp, Z = fl.Z, prot = src.prot, z0 = base.rgba, zc = o.fill && o.fill.rgba && HYP.FILL === 'clean' ? o.fill.rgba : z0, rgba = new Uint8ClampedArray(z0), F = PR.field(sc, src, hero, o), str = src.str, step = HYP.STEP;
     const tw = Math.abs(halo) * HYP.TONE_K, tc = halo < 0 ? HYP.SHAD : HYP.BACK, hasTone = tw > 0, touched = new Uint8Array(w * fh); let cnt = 0;
     for (let a = 0; a < src.n; a++) { const j = src.ord[a], du = F.du[j], dv = F.dv[j], len = Math.max(Math.abs(du), Math.abs(dv)); if (len < 0.5) continue;
       const sx = src.fx[j], sy = src.fy[j], si = sy * w + sx, zs = Z[(sy + org[1]) * Wp + sx + org[0]], n = Math.ceil(len / step); let R = zc[si * 4], G = zc[si * 4 + 1], B = zc[si * 4 + 2];
@@ -75,6 +76,7 @@
       let last = -1;
       for (let k = 1; k <= n; k++) { const t = k / n, x = Math.round(sx + t * du), y = Math.round(sy + t * dv); if (x < 0 || y < 0 || x >= w || y >= fh) continue; const di = y * w + x; if (di === last || di === si) continue; last = di;
         if (inp.ids[(y + CROP) * inp.W + x + CROP] === 7) continue;                                                         // the hero is never covered
+        if (prot[di]) continue;                                                                                               // V17c: a stair, a ramp and the wall under a stair stay as they are
         if (str[di]) { if (mode === 'tail') continue; if (Z[(y + org[1]) * Wp + x + org[0]] < zs - 1e-9) continue; }        // a structure of the static layer: tail never; lean only if the source is nearer
         const o4 = di * 4; rgba[o4] = R; rgba[o4 + 1] = G; rgba[o4 + 2] = B; if (!touched[di]) { touched[di] = 1; cnt++; } } }
     out.rgba = rgba; out.touched = cnt; out.touchedPct = 100 * cnt / (w * fh); out.field = F; return out;
