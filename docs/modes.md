@@ -162,14 +162,14 @@ Banner: **2.5D crystallizer (Stage 5): in construction (V4: Cam 9, the depth pas
 | camera (default) | `s5` |
 | cameras offered | `isoE`, `isoW`, `oblique`, `low`, `top`, `stage`, `classic`, `stagez`, `s5` |
 | technique (default) | `box` |
-| techniques offered | `box`, `B` |
-| compare | no |
-| main controls | `stageTerraces`, `tilesPerH`, `heroFrac`, `vScale`, `stageUnits`, `s5TerH`, `s5SubF`, `s5Exag`, `stageReset`, `stageFollow`, `s5Depth`, `s5Light`, `s5Effect`, `s5ProjK`, `s5ProjReach`, `s5ProjMode`, `s5BaseFx`, `s5Guide`, `s5Conv`, `s5Union`, `s5Flow`, `s5PillarRule`, `s5PillarGap`, `s5Plates`, `s5PlateRim`, `s5PlateTone`, `s5PlateShadow`, `s5StairFit`, `s5Direct`, `s5RoomTint`, `s5RoomTintK`, `s5Relief`, `s5Treads`, `s5TreadsN`, `s5Rails`, `s5RailW`, `s5StairLen`, `s5Talud`, `s5TaludOverlap`, `s5TaludWall`, `s5TaludSub`, `s5TaludSubK`, `s5TaludPillar`, `stageWindow`, `stagePrev`, `stageNext` |
+| techniques offered | `box`, `A`, `B`, `C` |
+| compare | yes (off at entry) |
+| main controls | `stageTerraces`, `tilesPerH`, `heroFrac`, `vScale`, `stageUnits`, `s5TerH`, `s5SubF`, `s5Exag`, `stageReset`, `stageFollow`, `s5Depth`, `s5Light`, `s5Effect`, `s5ProjK`, `s5ProjReach`, `s5ProjMode`, `s5BaseFx`, `s5Guide`, `s5Conv`, `s5Union`, `s5Flow`, `s5PillarRule`, `s5PillarGap`, `s5Plates`, `s5PlateRim`, `s5PlateTone`, `s5PlateShadow`, `s5StairFit`, `s5Direct`, `s5RoomTint`, `s5RoomTintK`, `s5Relief`, `s5Treads`, `s5TreadsN`, `s5Rails`, `s5RailW`, `s5StairLen`, `s5Talud`, `s5TaludOverlap`, `s5TaludWall`, `s5TaludSub`, `s5TaludSubK`, `s5TaludPillar`, `curvesPreset`, `wallPass`, `wallExtrude`, `stageWindow`, `stagePrev`, `stageNext` |
 | advanced controls (folded) | `roomBorders`, `roomTint`, `nowalk` |
 | slice controls | - |
 | terrain controls | folded: `terraces`, `subs`, `terH`, `spread`, `stairW`, `stairStyle`, `rampDepth`, `smooth`, `radius`, `curvesPreset`, `wallPass`, `wallExtrude` |
 | fixed by the mode (hidden) | - |
-| not offered (dropped from the shared blocks) | `smooth`, `curvesPreset`, `wallPass`, `wallExtrude`, `features`, `markers`, `zones`, `edges`, `masks` |
+| not offered (dropped from the shared blocks) | `features`, `markers`, `zones`, `edges`, `masks` |
 | shared passes | `outlines`, `gradient`, `rampLines`, `dress`, `sliced` |
 | overlays | `features`, `markers`, `zones`, `edges`, `masks`, `veil`, `border` |
 | incursion | yes |
