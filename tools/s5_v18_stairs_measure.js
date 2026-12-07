@@ -4,7 +4,7 @@
    floor eaten by the stairs (the tiles of the footprints), walkable tiles, route reachable (every route tile walkable).      NODE_PATH=$(npm root -g) node tools/s5_v18_stairs_measure.js [--json out.json] */
 const fx = require('./s5_fixture.js');
 (async () => {
-  const f = await fx.setup(['render', 's5/paint']), { E, S, terH, IDS, route } = f, SC = E.s5.scene, ps = SC.HYP.PS, W = S.W;
+  const f = await fx.setup(['render', 'curves', 's5/paint', 's5/model']), { E, S, terH, IDS, route } = f, SC = E.s5.scene, ps = SC.HYP.PS, W = S.W;
   const PAGE = { terH, route, subH: f.P.subH, direct: true, stairFit: true, relief: true, treads: true, treadsN: 3, rails: true, railW: 3, talud: true, taludPillar: 0.7, taludWall: 1, taludOverlap: true, taludSub: true, taludSubK: 1, pillarRule: true, pillarGap: 6, stairLen: 0.75 };
   const OPT = { A: [0, false], B: [0.5, false], C: [1, false], D: [0, true] };
   const out = [], H = SC.HYP;

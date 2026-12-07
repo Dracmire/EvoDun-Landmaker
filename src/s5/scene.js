@@ -73,7 +73,8 @@
     // V8 (PLANO COMUN, README 1.9): `room` is a room id (the scene of ONE room, as in V1-V7.6) or a LIST of room ids (ONE scene over all of them: their borders are floor, the walls close only what is not floor of the set)
     const many = Array.isArray(room); if (many && !room.length) throw new Error('E.s5.scene.build: an empty list of rooms');
     const rooms = many ? room.slice() : [room], RS = new Set(rooms), rid = rooms[0];
-    const ps = opts.ps == null ? HYP.PS : opts.ps, terH = opts.terH;
+    const K = opts.k > 1 ? Math.round(opts.k) : 1;   // V19 (README 1.22, E.s5.model): S is the shape REFINED k times (every tile is k x k sub-tiles, W and H are k x the map's): the scene is built on the sub-tiles with ps' = ps / k, so a sub-tile is the cell of PS 1 and a whole tile still measures the same on screen; absent / 1 = the scene of before, byte for byte. Everything that is counted in tiles below is multiplied by K (margin, doorway, rail look, the search radii of the drop tiles); the pillar rule and the stair rows are in cells and already follow ps'
+    const ps = (opts.ps == null ? HYP.PS : opts.ps) / K, terH = opts.terH;
     // V14 (README 1.15): ONE conversion T of the 2.5D pass. T0 = the geometry one (orientation, px per tile); TP (built once OFF is known, below) = the one that places and reads back pixels. opts.conv absent = 'c' = Stage 5 as it was, byte for byte
     const CONV = opts.conv == null ? 'c' : opts.conv, T0 = E.xform.make(CONV, { ps, mirror: opts.convMirror === true }), YAW = opts.yaw == null ? 2 : opts.yaw;
     const NEWROW = CONV !== 'c';   // fondo / piso: the polygon painter below; V15 X4 (README 1.16): the effects (talud, plates, stair rails and treads) are re-derived in WORLD units and projected through T (the floor-step lean, V7.2, is the only one that stays off there: the plates replace it)
@@ -107,8 +108,9 @@
     let xmin = 1e9, xmax = -1, ymin = 1e9, ymax = -1;
     for (let i = 0; i < W * H; i++) if (RS.has(S.roomMap[i])) { const x = i % W, y = (i / W) | 0; if (x < xmin) xmin = x; if (x > xmax) xmax = x; if (y < ymin) ymin = y; if (y > ymax) ymax = y; }
     if (xmax < 0) throw new Error(`E.s5.scene.build: room ${many ? rooms.join(',') : rid} has no tile in this shape`);
-    const M = HYP.MARGIN, x0 = xmin - M, x1 = xmax + M, y0 = ymin - M, y1 = ymax + M;
+    const M = HYP.MARGIN * K, x0 = xmin - M, x1 = xmax + M, y0 = ymin - M, y1 = ymax + M;
     const FR = E.xform.yaw(YAW, { x0, x1, y0, y1 }), Wc = FR.Wc, Hc = FR.Hc, N = Wc * Hc, toMap = FR.toMap, toC = FR.toC;   // the frame of the view: yaw 2 (180 deg) = today's x = x1 - cx, y = y1 - cy
+    const toMapT = K > 1 ? (cx, cy) => { const [x, y] = toMap(cx, cy); return [Math.floor(x / K), Math.floor(y / K)]; } : toMap, toCT = K > 1 ? (tx, ty) => toC(tx * K + (K >> 1), ty * K + (K >> 1)) : toC;   // V19: the MAP (tile) coordinates the page, the route and the marks speak; toMap / toC of the frame itself are in sub-tiles (the crop of S, which is S_k)
     const crop = (a, fill, T) => { const o = new T(N); for (let cy = 0; cy < Hc; cy++) for (let cx = 0; cx < Wc; cx++) { const [x, y] = toMap(cx, cy); o[cy * Wc + cx] = (x >= 0 && x < W && y >= 0 && y < H) ? +a[y * W + x] : fill; } return o; };
     const none = new Uint8Array(W * H); // a shape without the rooms layer has no nowalk / region: nothing is non-walkable, one region
     const fineC = crop(S.fine, 0, Int32Array), blockC = crop(S.block, 1, Uint8Array), voidC = crop(S.void || none, 0, Uint8Array), nowC = crop(S.nowalk || none, 1, Uint8Array), rmC = crop(S.roomMap, 0, Int32Array), regC = crop(S.region || none, -1, Int32Array);
@@ -204,20 +206,23 @@
       for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x; if (walk[i] || otherWalk[i] || voidC[i]) continue;
         let near = false; for (let yy = Math.max(0, y - WALL_T); yy <= Math.min(Hc - 1, y + WALL_T) && !near; yy++) for (let xx = Math.max(0, x - WALL_T); xx <= Math.min(Wc - 1, x + WALL_T); xx++) if (walk[yy * Wc + xx]) { near = true; break; }
         if (near || dropSet.has(i)) ring[i] = 1; }
-      for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x; if (!ring[i]) continue; const [ix, iy] = dropSet.has(i) ? (nearest(x, y, 6) || nearest(x, y, 12) || [x, y]) : nearest(x, y), b = h[iy * Wc + ix];
-        let south = T0.farther(ix, iy, x, y); if (!south) for (let k = 1; k <= HYP.RAIL_LOOK_ROWS; k++) { const [dx, dy] = T0.far(k), xx = x + dx, yy = y + dy; if (inb(xx, yy) && walk[yy * Wc + xx]) { south = true; break; } }   // V14: a rail (low) when the floor is FARTHER from the camera than the wall (n . d), looking along the camera ray in the plan (row c: the rows above, in the same column)
+      for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x; if (!ring[i]) continue; const [ix, iy] = dropSet.has(i) ? (nearest(x, y, 6 * K) || nearest(x, y, 12 * K) || [x, y]) : nearest(x, y), b = h[iy * Wc + ix];
+        let south = T0.farther(ix, iy, x, y); if (!south) for (let k = 1; k <= HYP.RAIL_LOOK_ROWS * K; k++) { const [dx, dy] = T0.far(k), xx = x + dx, yy = y + dy; if (inb(xx, yy) && walk[yy * Wc + xx]) { south = true; break; } }   // V14: a rail (low) when the floor is FARTHER from the camera than the wall (n . d), looking along the camera ray in the plan (row c: the rows above, in the same column)
         HT[i] = b + (south ? HYP.RAIL_H : HYP.WALL_H); CL[i] = 4; BASE[i] = b; if (WTOP) WTOP[i] = HT[i]; }
       for (const g of gates) for (const [gx, gy] of g.tiles) for (const p of pairsAt.get(gy * Wc + gx)) { const [ox, oy] = p.b;
-        for (let t = 0; t < HYP.DOOR_TILES; t++) { const px = ox + (ox - p.a[0]) * t, py = oy + (oy - p.a[1]) * t; if (inb(px, py) && !walk[py * Wc + px]) { const j = py * Wc + px; HT[j] = h[gy * Wc + gx]; CL[j] = 6; BASE[j] = h[gy * Wc + gx]; } } }
+        for (let t = 0; t < HYP.DOOR_TILES * K; t++) { const px = ox + (ox - p.a[0]) * t, py = oy + (oy - p.a[1]) * t; if (inb(px, py) && !walk[py * Wc + px]) { const j = py * Wc + px; HT[j] = h[gy * Wc + gx]; CL[j] = 6; BASE[j] = h[gy * Wc + gx]; } } }
     }
     let pillarRule = null;
     if (doPillars) {
       // the rule: a pillar (PT x PT) at each end of every straight run of the first ring row, every <= 12 cells inside a longer run, and at the jambs of every gate; never on a tile that is not wall, never overlapping another pillar
       const first = new Uint8Array(N); for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) { const i = y * Wc + x; if (!ring[i]) continue; let t = false; for (let dy = -1; dy <= 1 && !t; dy++) for (let dx = -1; dx <= 1; dx++) if (inb(x + dx, y + dy) && walk[(y + dy) * Wc + x + dx]) { t = true; break; } if (t) first[i] = 1; }
       const seen = new Set();
-      const add = (fx, fy) => { const px = Math.trunc(fx), py = Math.trunc(fy); if (seen.has(py * Wc + px) || !(px >= 0 && px < Wc - PT + 1 && py >= 0 && py < Hc - PT + 1)) return;
-        for (let dy = 0; dy < PT; dy++) for (let dx = 0; dx < PT; dx++) if (CL[(py + dy) * Wc + px + dx] !== 4) return;
-        for (const q of pillars) if (Math.abs(q.x - px) < PT && Math.abs(q.y - py) < PT) return;
+      const fitsAt = (px, py) => { if (seen.has(py * Wc + px) || !(px >= 0 && px < Wc - PT + 1 && py >= 0 && py < Hc - PT + 1)) return false;
+        for (let dy = 0; dy < PT; dy++) for (let dx = 0; dx < PT; dx++) if (CL[(py + dy) * Wc + px + dx] !== 4) return false;
+        for (const q of pillars) if (Math.abs(q.x - px) < PT && Math.abs(q.y - py) < PT) return false; return true; };
+      const add = (fx, fy) => { let px = Math.trunc(fx), py = Math.trunc(fy);
+        if (K > 1 && PT > 1) { const o = PT - 1; const c = [[px, py], [px - o, py], [px, py - o], [px - o, py - o]].find(([a, b]) => fitsAt(a, b)); if (!c) return; [px, py] = c; }   // V19: a pillar PT x PT anchored on the first ring row may poke out the other side of the ring: try the three shifted anchors (k = 1 never takes this branch)
+        else if (!fitsAt(px, py)) return;
         seen.add(py * Wc + px); let b = Infinity; for (let dy = 0; dy < PT; dy++) for (let dx = 0; dx < PT; dx++) { const [ix, iy] = nearest(px + dx, py + dy); b = Math.min(b, h[iy * Wc + ix]); } pillars.push({ x: px, y: py, base: b }); };
       for (const axis of ['x', 'y']) { const runs = [];
         if (axis === 'x') { for (let y = 0; y < Hc; y++) { let x = 0; while (x < Wc) { if (first[y * Wc + x]) { const s = x; while (x + 1 < Wc && first[y * Wc + x + 1]) x++; runs.push([[s, y], [x, y]]); } x++; } } }
@@ -395,11 +400,11 @@
         const r25 = bfs(hExp, walkX, st), rN = bfs(hNative, walkN, st), reg = regC[st[1] * Wc + st[0]], dac = new Uint8Array(N); let dacN = 0;
         for (let i = 0; i < N; i++) if (walkN[i] && regC[i] === reg) { dac[i] = 1; dacN++; }
         let only25 = 0, onlyDac = 0, sameN = true; const unreached = [];
-        for (let i = 0; i < N; i++) { if (r25.seen[i] && !dac[i]) only25++; if (dac[i] && !r25.seen[i]) { onlyDac++; if (unreached.length < 20) unreached.push(toMap(i % Wc, (i / Wc) | 0)); } if (!!r25.seen[i] !== !!rN.seen[i]) sameN = false; }
+        for (let i = 0; i < N; i++) { if (r25.seen[i] && !dac[i]) only25++; if (dac[i] && !r25.seen[i]) { onlyDac++; if (unreached.length < 20) unreached.push(toMapT(i % Wc, (i / Wc) | 0)); } if (!!r25.seen[i] !== !!rN.seen[i]) sameN = false; }
         const gi = gl[1] * Wc + gl[0]; let route = null; if (r25.seen[gi]) { route = []; for (let c = gi; c >= 0; c = r25.par[c]) route.push([c % Wc, (c / Wc) | 0]); route.reverse(); }
-        pauta = { entry: st, exit: gl, entryMap: toMap(st[0], st[1]), exitMap: toMap(gl[0], gl[1]), reachable: !!r25.seen[gi], routeTiles: route ? route.length : null, route, reach25: r25.count, reachNative: rN.count, dacRegion: dacN,
+        pauta = { entry: st, exit: gl, entryMap: toMapT(st[0], st[1]), exitMap: toMapT(gl[0], gl[1]), reachable: !!r25.seen[gi], routeTiles: route ? route.length : null, route, reach25: r25.count, reachNative: rN.count, dacRegion: dacN,
           sameSetRegion: only25 === 0 && onlyDac === 0, sameSetNative: sameN, only25, onlyDac, unreached }; } }
-    return { room: rid, ...(many ? { rooms, perRoom } : {}), ps, terH, Wc, Hc, x0, x1, y0, y1, toMap, toC, walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, ...(pillarRule ? { pillarRule } : {}), wallTiles,
+    return { room: rid, ...(many ? { rooms, perRoom } : {}), ps, terH, Wc, Hc, x0, x1, y0, y1, toMap: toMapT, toC: toCT, ...(K > 1 ? { k: K, toMapK: toMap, toCK: toC } : {}), walk, walkNative: walkN, walkableTiles: walk.reduce((a, b) => a + b, 0), gates, connectors: exp, ter, stairC, hExp, hNative, HT, CL, BASE, ring, pillars, ...(pillarRule ? { pillarRule } : {}), wallTiles,
       ...(DRESS ? { dressInfo: dinfo } : {}), T: TP, conv: CONV, yaw: YAW, ...(NEWROW && T0.vis(-1, 0) ? { sideDir: -1 } : {}), ...(NEWROW ? { effectsOff: ['taludSub'] } : {}), paint: { tid, face, area, OFF, Hp, Wp, ...(DRESS ? { drD, drL, ...(drT ? { drT } : {}) } : {}), ...(under ? { under } : {}), ...(sideH ? { sideH } : {}), ...(railM ? { rail: railM } : {}) }, ...(WTOP ? { WTOP } : {}), visibility, routeStretch, pauta, relief, zGain: relief ? SC.RELIEF.ZH : 1, ...(relief && opts.treads === true ? { treads: true, ...(HYP.STAIR_EXAG_TREADS && EXAG > 1 ? { exagTreads: EXAG } : {}), treadsN: typeof opts.treadsN === 'number' && Number.isFinite(opts.treadsN) ? Math.min(5, Math.max(1, Math.round(opts.treadsN))) : 3 } : {}), ...(rails ? { rails: true } : {}), ...(SLEN < 1 ? { stairLen: SLEN } : {}), hyp: { WALL_T, PT, CLIMB, KSC, DYT, CT, ...(talud ? { LEAN, PILLAR_BASE: PBASE } : {}), ...(overlap ? { OVERLAP: true } : {}), ...(sub ? { LEAN_SUB } : {}), ...(rails ? { RAIL_W: RW } : {}), ...(NEWROW && talud ? { LEAN_W: LEANW } : {}), ...(NEWROW && rails ? { RAIL_WT: RW * WPX } : {}) }, ...(talud ? { talud: true } : {}), ...(roomTint ? { roomTint: true, roomC: rmC, ...(typeof opts.roomTintK === 'number' && Number.isFinite(opts.roomTintK) ? { roomTintK: Math.min(1, Math.max(0, opts.roomTintK)) } : {}) } : {}), ...(plates ? { plates, subTone } : {}) };
   };
 })(window.EVO);
