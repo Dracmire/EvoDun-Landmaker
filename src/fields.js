@@ -312,6 +312,7 @@
         if (g.still !== undefined && typeof g.still !== 'boolean') bad('still (a boolean: false = the parallax of V3-V16, absent / true = the still scene of V17)');
         if (g.baseFx !== undefined && !(typeof g.baseFx === 'number' && g.baseFx >= 0 && g.baseFx <= 1)) bad('baseFx (a number from 0 to 1: the strength of the depth pass at the foot of the walls and pillars)');
         if (g.guide !== undefined && typeof g.guide !== 'boolean') bad('guide (true or false: the route, the marks and the hero over the scene)');
+        if (g.tech !== undefined && g.tech !== 'box' && g.tech !== 'A' && g.tech !== 'B' && g.tech !== 'C') bad("tech ('box', 'A', 'B' or 'C': the technique that chooses the 3D model of Cam 9; written only when it is not Box)");
         if (g.conv !== undefined && g.conv !== 'fondo' && g.conv !== 'piso') bad("conv ('fondo' or 'piso': the viewer of Cam 9)");
         if (g.relief !== undefined && typeof g.relief !== 'boolean') bad('relief (true or false: the stair slope, the tone and depth step per terrace and the wider parallax of Cam 9)');
         if (g.talud !== undefined && typeof g.talud !== 'boolean') bad('talud (true or false: the walls lean and the pillars flare in the 2.5D scene of Cam 9)');

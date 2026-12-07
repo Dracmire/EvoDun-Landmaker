@@ -804,6 +804,9 @@
   T.CHAIN_KEY = ['rooms', 'terraces', 'subs', 'subH', 'terH', 'climb', 'tread', 'spread', 'spreadCentre', 'minPlateau', 'minSub', 'pre', 'passGap', 'gateThr', 'gateMin', 'stairW', 'stairStyle', 'rampDepth', 'rampPreferFill', 'rampKeep', 'rampShift', 'noUnmerge', 'roomsIsoLimit',
     'rGentle', 'rSteep', 'rExp', 'rHTol', 'rRadius', 'rMinRoom', 'rHardEdge', 'rMinSizeEdge', 'roomsMinCore', 'roomsCross', 'rScanFirst', 'cake', 'cakeLayers', 'cakePer', 'cakeStep', 'cakeSeam', 'cakeMargin', 'cakeCorridor', 'cakeUpV1', 'cakeCoreOpen', 'cakeCut',
     'anchors', 'anchorH', 'chainExtra', 'chainNodes', 'chainJustified', 'dioChain'];
+  // [DAC3-DIVERGENCE-BEGIN V21]
+  T.CHAIN_KEY.push('stairTreadsFix');   // V21 (Stage 5): the canonical number of treads of the stair carve of src/s3/shape.js (changes the carved stairs, so the heights of the plan)
+  // [DAC3-DIVERGENCE-END]
   T.CHAIN_NOT_KEY = {
     // [DAC3-DIVERGENCE-BEGIN Q5]
     stairStretch: 'DAC3 only (PR Q5): { room, m } read by the stair carve of src/s3/shape.js AFTER the chain: it changes the carve (the risers of the hero\'s lego room), not the rooms layer, the chain or the plan',
