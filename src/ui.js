@@ -382,7 +382,7 @@
     $('#stage').addEventListener('pointerup', (e) => {
       const moved = drag ? Math.hypot(e.clientX - drag.x, e.clientY - drag.y) : 99, was = drag; drag = null;
       if (st.dragging) { st.dragging = false; if (E.hasFloors(packs[st.pack].pack) && st.floors === 'cut') invalidate(false); } // the cutaway plane follows the yaw: recomputed on release, not on every move
-      if (s5ViewOn()) { if (was && !was.shift && e.button === 0 && moved < 4) clickS5(e); return; } // Cam 9 draws the scene, not the terrain: the click is resolved on the scene (V4: the id buffer of the painter), not by the terrain pickers
+      if (s5ViewOn()) { if (was && !was.shift && e.button === 0 && moved < 4 && !maqOn()) clickS5(e); return; } // Cam 9 draws the scene, not the terrain: the click is resolved on the scene (V4: the id buffer of the painter), not by the terrain pickers
       if (inc.mode && was && !was.shift && e.button === 0 && moved < 4) clickMap(e);
       else if (!inc.mode && stageOn() && was && !was.shift && e.button === 0 && moved < 4) clickHero(e);
       else if (!inc.mode && P.pocket && P.rooms && was && !was.shift && e.button === 0 && moved < 4) clickRoom(e);
@@ -1006,6 +1006,10 @@
   }
   const s5v = () => st.s5v || (st.s5v = { zoom: 1, panX: 0, panY: 0 }); // the view of Cam 9 (zoom and pan on screen, reset by a camera click and by a new example)
   const s5ViewOn = () => !NO_MODES && st.modeId === 'stage5' && st.preset === 's5' && !!S && !!E.s5 && !!E.s5.paint; // Cam 9 in mode 7: the panel shows the 2.5D scene (V2), not the terrain
+  /* PROTO MAQUETA 5F (example `proto_maqueta_5f` of mode 7, src/s5/maqueta.js): the maqueta's data decoded once (async, zlib), one scene per conversion row; it is not a room of the DAC3 window */
+  const maqOn = () => s5ViewOn() && !!(curEx() && curEx().maqueta) && !!E.s5.maqueta && !!window.EVO_MAQUETA_5F;
+  const maqData = () => { if (st.maqD) return st.maqD; if (!st.maqP) st.maqP = E.s5.maqueta.load(window.EVO_MAQUETA_5F).then((d) => { st.maqD = d; invalidate(false); }, (e) => { st.maqErr = String(e && e.message || e); invalidate(false); }); return null; };
+  const maqScene = (d, conv) => { st.maqS = st.maqS || {}; return st.maqS[conv] || (st.maqS[conv] = E.s5.maqueta.build(d, { conv })); };
   const s5UnionOn = () => !NO_MODES && st.modeId === 'stage5' && st.s5u.on && !!S && !!E.s5 && !!E.s5.scene && st.stageRooms.length > 1; // V8 (plano comun): the window as ONE scene (the list of its rooms), not the room of the hero
   const s5SceneOf = (rm) => s5UnionOn() ? scene25Get(st.stageRooms.slice()) : scene25Get(rm);
   const s5DepthOn = () => s5ViewOn() && st.s5d.on && !!E.s5.depth && !!E.s5.depthview; // the depth pass (V3) over the 2.5D scene: off by default, Cam 9 only
@@ -1218,6 +1222,10 @@
       const f = stage.children[i], cv = f.querySelector('canvas'), pend = f.querySelector('.pending');
       if (pend) pend.remove();
       if (volView) { const r = E.volume.render(cv, raw, mvk, v, O); st.volStats = r.stats; f.querySelector('figcaption').innerHTML = `<b>Macroform · ${MACRO_NAMES[st.macro] || st.macro}${st.macro === 'cut' ? ' ' + st.macroFloor : ''}</b><span>${r.faces} faces (${r.stats.top} tops, ${r.stats.side} sides, ${r.stats.cutFaces} section) · ${r.ms.toFixed(0)} ms</span>`; return; }
+      if (s5View && maqOn()) { const d = maqData(), cap = f.querySelector('figcaption'); st.s5geo = null; // PROTO MAQUETA 5F: the maqueta's own data through the flat painter (src/s5/maqueta.js); no scene of the DAC3 window, no hero, route or guide
+        if (!d) { E.s5.paint.empty(cv); cap.innerHTML = `<b>Proto maqueta 5F</b><span>${st.maqErr || 'decoding the data…'}</span>`; st.s5Stats = null; return; }
+        const sc = maqScene(d, st.s5x.conv), r = E.s5.maqueta.render(cv, sc, s5v(), O), fp = sc.paint; st.s5Stats = { maqueta: true, conv: sc.conv, w: r.w, h: r.h, scale: r.scale, painted: r.painted, cached: r.cached, cells: [d.Wc, d.Hc], pillars: sc.pillars.length };
+        cap.innerHTML = `<b>Proto maqueta 5F</b><span>${d.Hc} x ${d.Wc} cells (1 cell = 1 tile = 8 px) · ${sc.pillars.length} pillars · ${r.w} x ${r.h} px · x${+r.scale.toFixed(2)} · ${r.painted} painted px · ${r.cached ? 'cached' : r.ms.toFixed(0) + ' ms'}</span>`; return; }
       if (s5View) { const rm = s5Room(), un = s5UnionOn(); if (s5SceneWait(un ? st.stageRooms.slice() : rm)) { f.querySelector('figcaption').innerHTML = `<b>Stage 5 · 2.5D scene</b><span>computing the model of technique ${s5Tech()}…</span>`; return; } const sc = s5SceneOf(rm), cap = f.querySelector('figcaption'), tag = un ? 'rooms ' + st.stageRooms.join(' · ') : 'room ' + rm;
         if (!sc || sc.error) { st.s5geo = null; E.s5.paint.empty(cv); cap.innerHTML = `<b>Stage 5 · 2.5D scene</b><span>${sc ? sc.error : 'no room under the hero'}</span>`; return; }
         const hc = st.s5g.on ? s5HeroCell(sc) : null, rt = st.s5g.on ? s5RouteTiles() : null, rs = sc.routeStretch, here = (t) => !!rt && (un ? st.stageRooms.includes(S.roomMap[t]) : S.roomMap[t] === rm), guide = (r, fr) => { st.s5geo = { sc, x: r.x, y: r.y, s: r.scale, org: r.org, shift: fr ? fr.shift : null }; const FA = s5FlowOn() ? s5FlowGet() : null, dm = FA ? E.s5.paint.doorMarks(sc, FA.doors, [S.ox, S.oy]) : []; if (st.s5g.on || dm.length) E.s5.paint.overlay(cv, sc, st.s5geo, { route: st.s5g.on && !!rs, entry: rt && here(rt[0]) ? 'stake' : 'in', exit: rt && here(rt[rt.length - 1]) ? 'goal' : 'out', hero: fr ? null : hc, heroScale: s5HeroScale(), doors: dm }); return dm.length; }; // V4: the guide over the scene (route, entry and exit, the hero in the flat frame); the click resolves on the same geometry
@@ -1407,6 +1415,8 @@
     const si = S.sliceInfo, sinfo = si ? `slice ${si.tiles} tiles · window ${si.window.w}×${si.window.h} at (${si.window.x0}, ${si.window.y0}) of ${S.mapW}×${S.mapH}` : 'whole map';
     $('#sliceInfo').textContent = sinfo;
     $('#info').innerHTML = (NO_MODES ? '' : dioHostLine()) + stageText() + `<b>${S.name}</b> · ${S.mapW}×${S.mapH}${zn} · ${S.levelCount.terraces} terraces, ${S.levelCount.levels} levels in the ${si ? 'slice' : 'map'} · ${stairText}${borderText} · ${rs.length} regions in the ${si ? 'slice' : 'map'} (${Math.max(0, rs.length - 1)} not connected to the largest), largest ${(big / tot * 100).toFixed(0)}%` + roomsText() + typesText() + ascText() + pocketText() + contractText() + dressText() + curvesText() + wallText() + floorsText() + macroText();
+    if (maqOn()) { const d = st.maqD, c = [0, 0, 0, 0, 0]; if (d) for (const v of d.a.clase) c[v]++; const pb = { simple: 0, medio: 0, doble: 0 }; if (d) for (const q of d.pilares) pb[q.tipo]++; // PROTO MAQUETA 5F: the line says what is on the panel (the source behind the example is not)
+      $('#info').innerHTML = `<b>Proto maqueta 5F</b> · the data of vessel_prueba_B_5F.npz copied as it is (sha256 f977a8b8...)` + (d ? ` · ${d.Hc} rows x ${d.Wc} columns, 1 cell = 1 tile = 8 px · cells: void ${c[0]}, floor ${c[1]}, stair ${c[2]}, wall ${c[3]}, face (cara) ${c[4]} · ${d.pilares.length} pillars v4.6 (${pb.simple} simple, ${pb.medio} medio, ${pb.doble} doble) · the face is drawn as wall` : ' · decoding the data...') + ` · not a room of the DAC3 window: no hero, route, chain or effects`; }
     s5ChainRefresh(); // V4: the chain strip of mode 7
     syncWindowList(); // M2c: the window list follows the state (rebuilt only when its key changes)
     { const si = $('#s-s5SubF'); if (si) { const mn = s5SubMin(); if (+si.min !== mn) si.min = mn; } } // V17c: the minimum follows the spread / the number of sub-terraces

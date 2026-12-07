@@ -163,6 +163,7 @@
     if (isStage(mode.id) && ctx.stageWin) { if (ctx.stageUnits) { delete s.terH; delete s.subH; } else s.subH = 'fold'; } // S2a: with "Measures in H" on the shape units (terH, subH) follow the hero scale and are hidden; off, they come back (subH too, it is folded with the terrain controls)
     if (mode.examples.some((e) => e.images) && ctx.exampleId === 'images') for (const id of COMMON.images) s[id] = 'show';
     for (const id of mode.drop || []) delete s[id]; // PR 1b: a control of the shared blocks (terrain fold, overlays...) that the mode does not offer
+    const ex1 = mode.examples.find((e) => e.id === ctx.exampleId); if (ex1 && ex1.only) for (const id of Object.keys(s)) if (!ex1.only.includes(id)) delete s[id]; // an example with `only` (the Proto maqueta 5F) offers just those controls
     return s;
   }
 
@@ -179,9 +180,10 @@
     const img = mode.examples.some((e) => e.images) && ctx.exampleId === 'images';
     for (const en of C.TABLE) {
       const els = [...root.querySelectorAll(en.dom)], state = vis[en.id] || 'hide';
-      if (en.id === 'cams') { els.forEach((b) => hide(b, !mode.cameras.includes(b.dataset.id))); continue; }
-      if (en.id === 'tech') { els.forEach((b) => hide(b, !mode.techs.includes(b.dataset.id))); continue; }
-      if (en.id === 'mode') { els.forEach((b) => hide(b, !mode.compare)); continue; }
+      const exo = (mode.examples.find((e) => e.id === ctx.exampleId) || {}).only;   // an example with `only` (the Proto maqueta 5F): Cam 9 alone, no technique, no Compare
+      if (en.id === 'cams') { els.forEach((b) => hide(b, !mode.cameras.includes(b.dataset.id) || (!!exo && b.dataset.id !== 's5'))); continue; }
+      if (en.id === 'tech') { els.forEach((b) => hide(b, !mode.techs.includes(b.dataset.id) || !!exo)); continue; }
+      if (en.id === 'mode') { els.forEach((b) => hide(b, !mode.compare || !!exo)); continue; }
       if (en.id === 'reset') continue;
       const multi = en.dom.includes(',') || els.length > 1;
       for (const el of els) {
@@ -244,6 +246,9 @@
     const stg = MODES.find((m) => m.id === 'stage'), base = stg.examples.find((e) => e.id === 'dac_stage');
     /* STAGE 5, PR 1: the chain of the 2.5D mock (rooms 27 -> 20 -> 17 -> 6 -> 5 of the real map, Balanced types, 5 terraces; docs/crystallizers/07-stage5/README.md) as a window of the Stage: the example of mode 3 with that room set, no declared objects or volumes (the placeholders of the S4 experiments), the yaw 180 of the Stage. */
     MODES.find((m) => m.id === 'stage5').examples.push(Object.assign({}, base, { id: 'chain_27_20_17_6_5', label: 'Chain 27 > 20 > 17 > 6 > 5 (2.5D mock)', roomSet: [27, 20, 17, 6, 5], objects: [], volumes: [], orient: false, planes: false, props: false, stake: { x: 93, y: 120 }, objectives: [{ x: 34, y: 131, label: 'Goal' }] })); // V4: the stake and the goal of the chain (map coordinates): the stake proxy = the tile of room 27 farthest from its exit, the goal = the tile of room 5 farthest from its entry, the two of the mock (mock/dump3.js), so the DAC3 route between them is the 71-tile route of the golden // PR 1b: the HD2D switches (orientation, planes, props) have no control in this mode, so they start OFF (a hidden switch must not stay on)
+    /* STAGE 5, PROTO MAQUETA 5F (request of [U] 2026-12-07 18:52): the data of the 5F maqueta (data/proto_maqueta_5f.json, copied bit for bit) as one more example of mode 7, drawn by the flat painter of Cam 9 (src/s5/maqueta.js). It is NOT a DAC3 room: no window, hero, route or chain; `src` is only the cheapest built-in source (the page needs a source behind any example, nothing of it is drawn);
+       `maqueta` = the draw branch of src/ui.js, `only` = the controls this example offers (the viewer selector; everything else of the mode is hidden, and so are the other cameras, the techniques and Compare: nothing else applies to it). */
+    MODES.find((m) => m.id === 'stage5').examples.push({ id: 'proto_maqueta_5f', label: 'Proto maqueta 5F', src: 'shrine_pier', maqueta: true, only: ['s5Conv'], cam: 's5', stake: null, objectives: [] });
     stg.examples.push({ id: 'images', label: 'Your images (PNG + roles)', images: true, stageHero: true, stageZones: true, tech: 'box', orient: true, planes: true, props: true, stairs: { style: 0, tread: 1, preferFill: true }, display: { roomBorders: false, nowalk: false, gateMarks: false, rampLines: false, veil: false, border: false, markers: false, edgeWarn: false } }); // M2b: the window of the Stage on the ZONES of a PNG (role `zone`), the levels from the role `elevation`; the loader of the images appears with this example
     const forest = (v, label, terraces, subs) => ({ id: 'forest_' + v.toLowerCase(), label, src: 'forest_' + v.toLowerCase(), stageHero: true, stageZones: true, tech: 'box', orient: true, planes: true, props: true, terraces, subs, stairs: { style: 0, tread: 1, preferFill: true }, display: { roomBorders: false, nowalk: false, gateMarks: false, rampLines: false, veil: false, border: false, markers: false, edgeWarn: false } }); // M3a: Forest, the old map of the game with the zones of v53 (a built-in source: PNGs of docs/crystallizers/03-stage/refs/dq3/forest_plains/annotated/), terraces and sub-terraces per variant
     stg.examples.push(forest('A', 'Forest A (v53)', 2, 6), forest('B', 'Forest B (amplified relief)', 4, 3));
