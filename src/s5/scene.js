@@ -17,7 +17,7 @@
     PILLAR_H: 7.77,                                   // cells, A1052 (62 px)
     RAIL_H: 3,                                        // cells: the camera-facing wall is a 3-cell rail (24 px), A1060 / A1061
     STAIR_EXAG_K: 0,                                  // V18a (module level, no UI until [U] chooses): the length of a fitted stair grows with the vertical exaggeration, D = D0 (1 + (exag - 1) K): 0 = the length of before (option A, byte for byte), 0.5 = B, 1 = C (the same slope as at exag 1)
-    STAIR_EXAG_TREADS: false,                         // V18a option D: the treads per tile grow with the exaggeration (the riser keeps its height), the length stays
+    STAIR_EXAG_TREADS: true,                          // V20: ON by default ([U] 2026-12-07 03:29 "escaleras D para simplificar"; exag 1 draws the same pixels, D only acts with exag > 1). V18a option D: the treads per tile grow with the exaggeration (the riser keeps its height), the length stays
     TER_JUMP: 5.81,                                   // PROV: a terrace jump reads as one wall height
     K_DIRECT: 5.81 / 4,                               // V13 (opts.direct): cells per DAC height unit = TER_JUMP at the mock's terH 4, so terH 4 is the V11 build and any other terH / subH scales from there
     SUB_FRAC: 0.22,                                   // DAC subH rule (0.22 terH)

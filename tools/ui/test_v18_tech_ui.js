@@ -1,6 +1,7 @@
 /* STAGE 5 (mode 7), V18b: the techniques A, B ("Distance") and C ("Curves") are offered next to Box, for Cam 1-8 (Cam 9 is the flat 2.5D painter and ignores them).
    (1) the technique bar of mode 7 shows Box, A, B, C; the controls smooth, curvesPreset, wallPass, wallExtrude are visible; Compare is offered and OFF at entry; mode 3 keeps ['box', 'B'] and no Compare;
-   (2) Cam 9: the canvas is the same pixel for pixel with Box, A, B and C chosen (hash), and the same as with the technique bar of main (Box);
+   (2) Cam 9: the canvas is the same pixel for pixel with Box, A, B and C chosen (hash; the technique is chosen in Cam 3 and the camera changed to Cam 9, because V20: the buttons are DISABLED in Cam 9), and the same as with the technique bar of main (Box);
+   (2b) V20: the four buttons of the technique bar are disabled in Cam 9 with the tooltip "Requires: Cam 1-8" and enabled in Cam 1-8 (Cam 1 to Cam 8);
    (3) Cam 3 and Cam 6, the five rooms of the chain, techniques A, B and C: no page error, the stair coverage of each technique (info line), time to the frame (ms), wall pass of C (T3 default) on;
    (4) Compare (2 x 2) on the chain window in Cam 3: four panels, no error.      NODE_PATH=$(npm root -g) node tools/ui/test_v18_tech_ui.js [--rooms 27,20,17,6,5] */
 const { open } = require('./common');
@@ -33,9 +34,15 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   await ev(() => window.__evo.setMode('stage5')); await idle(); await idle();
   const rooms = (process.argv.find((x) => x.startsWith('--rooms=')) || '--rooms=27,20,17,6,5').slice(8).split(',').map(Number);
   // (2) Cam 9: identical with any technique
-  const h9 = {}; for (const r of [rooms[0], rooms[3]]) { await goRoom(r); for (const t of ['box', 'A', 'B', 'C']) { await tech(t); (h9[r] = h9[r] || {})[t] = await hashCanvas(); } }
+  const h9 = {}; for (const r of [rooms[0], rooms[3]]) { await goRoom(r); for (const t of ['box', 'A', 'B', 'C']) { await cam('oblique'); await tech(t); await cam('s5'); (h9[r] = h9[r] || {})[t] = await hashCanvas(); } }
   ok('Cam 9: the canvas is the same with Box, A, B and C (rooms ' + [rooms[0], rooms[3]] + ')', Object.values(h9).every((o) => new Set(Object.values(o)).size === 1), h9);
-  await tech('box');
+  // (2b) V20: disabled in Cam 9, enabled in Cam 1-8
+  const barState = () => ev(() => [...document.querySelectorAll('#techs button')].map((b) => ({ id: b.dataset.id, off: !!b.disabled, tip: (b.closest('label, .row') || b).title || b.title })));
+  const s9 = await barState(); ok('Cam 9: the four technique buttons are disabled with the tooltip "Requires: Cam 1-8"', s9.length === 4 && s9.every((b) => b.off && /Requires: Cam 1-8/.test(b.tip)), s9);
+  const en = {}; for (const c of ['isoE', 'isoW', 'oblique', 'low', 'top', 'stage', 'classic']) { await cam(c); en[c] = (await barState()).every((b) => !b.off); }
+  const c8 = await ev(() => { const b = [...document.querySelectorAll('#presets button')].map((x) => x.dataset.id); return b; });
+  ok('Cam 1-8 (the cameras of the bar): the four technique buttons are enabled', Object.values(en).every(Boolean), { en, cams: c8 });
+  await cam('oblique'); await tech('box');
   // (3) Cam 3 and Cam 6
   const rows = [];
   for (const c of ['oblique', 'stage']) {
