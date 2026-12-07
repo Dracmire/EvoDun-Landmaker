@@ -22,4 +22,4 @@ def sheet(rows, out, head):
 by = OrderedDict()
 for c in cells: by.setdefault(c['sheet'], OrderedDict()).setdefault(c['row'], []).append(c)
 for k, rows in by.items():
-        sheet(rows, os.path.join(d, f'sheet_{k}.png'), 'V19: the technique chooses the 3D model (2x crops, same window in every column) - room ' + k.replace('_', ', rigid footprint: '))
+        sheet(rows, os.path.join(d, f'sheet_{k}.png'), 'V19: the technique chooses the 3D model (2x crops, same window in every column) - room ' + (k.replace('_ring', ', V19b ring from the technique (rigid walk + ringTech)') if k.endswith('_ring') else k.replace('_', ', rigid footprint: ')))
