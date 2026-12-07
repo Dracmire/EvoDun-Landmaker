@@ -2,7 +2,7 @@
    Box = the scene of before (k 1); A / B / C = the shape refined k 2 (rigid 'walk') + the route refined + `opts.ringTech`, the build of tools/s5_v19b_measure.js.
    (1) in Cam 9 of mode 7 the four buttons are ENABLED; the Compare button is disabled with "Requires: Cam 1-8"; Cam 1-8 as before;
    (2) Box = the pixels of main: the canvas hash of the default state equals the one of the tree given by EVO_BASE (e.g. /home/user/wt-main), when it is given;
-   (3) A / B / C draw the scene of the same room set with their own model: the route is valid (the union) and the stairs placed are those of Box in every technique, the FLAT PAINTER (as tools/s5_v19b_measure.js, exact, no alignment) differs from BOX AT K 2 (`E.s5TechTest.boxK2`, the reference of README 1.23) in each of the five rooms by at most A 0.15 %, B 1.45 %, C 1.41 % of the painted px (the union is reported, not enforced); the crop origin shift of the canvas is reported; at the level of the canvas only that B or C differ from Box in some scene
+   (3) A / B / C draw the scene of the same room set with their own model: the route is valid (the union) and the stairs placed are those of Box in every technique, the FLAT PAINTER (as tools/s5_v19b_measure.js, exact, no alignment) differs from BOX AT K 2 (`E.s5TechTest.boxK2`, the reference of README 1.23) in each of the five rooms by at most A 0.16 %, B 1.45 %, C 1.41 % of the painted px (the union is reported, not enforced); the crop origin shift of the canvas is reported; at the level of the canvas only that B or C differ from Box in some scene
        going back to Box gives the pixels of Box again; a repeated technique is served from the cache (no second refine);
    (4) the manifest: tech A / B / C is saved in viewer.stage5.tech and restored; Box writes no key; a manifest without the key opens in Box; a bad value is refused by the validator;
    (5) MUTATIONS (copies of the tree in /tmp): `s5Tech` ignoring the technique turns (3) red; the requirement `techCams` put back on the technique buttons turns (1) red;   (6) no page error.
@@ -46,8 +46,8 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   ok('(1) Cam 9: Compare is disabled with "Requires: Cam 1-8"', b1.mode.dis && /Requires: Cam 1-8/.test(b1.mode.title), b1.mode);
   // default window = the union of the five rooms, then every room alone
   const SETS = [['union', null], ...[27, 20, 17, 6, 5].map((r) => ['room' + r, [r]])], res = {}; let anyBC = false; const shot = process.env.EVO_SHOT; if (shot) fs.mkdirSync(shot, { recursive: true });
-  { const RF = await roomsFlat(), lim = { A: 0.15, B: 1.45, C: 1.41 }; let anyRF = false;
-    for (const r of [27, 20, 17, 6, 5]) { const row = RF[r], over = ['A', 'B', 'C'].filter((t) => !row[t].size || row[t].pct > lim[t] + 1e-9); ok(`(3) room ${r}: flat painter (the method of tools/s5_v19b_measure.js) vs Box k 2: A ${row.A.pct} %, B ${row.B.pct} %, C ${row.C.pct} % of the painted px (bounds .15 / 1.45 / 1.41, enforced)`, over.length === 0, { over, row }); }
+  { const RF = await roomsFlat(), lim = { A: 0.16, B: 1.45, C: 1.41 }; let anyRF  /* A raised from 0.15 to 0.16 on purpose, approved by [U] 2026-12-07 17:37: the rounding of the 0.154 % measured in room 6 (542 of 351335 px) */ = false;
+    for (const r of [27, 20, 17, 6, 5]) { const row = RF[r], over = ['A', 'B', 'C'].filter((t) => !row[t].size || row[t].pct > lim[t] + 1e-9); ok(`(3) room ${r}: flat painter (the method of tools/s5_v19b_measure.js) vs Box k 2: A ${row.A.pct} %, B ${row.B.pct} %, C ${row.C.pct} % of the painted px (bounds .16 / 1.45 / 1.41, enforced)`, over.length === 0, { over, row }); }
     for (const r of [27, 20, 17, 6, 5]) if (RF[r].B.d > 0 || RF[r].C.d > 0) anyRF = true; ok('(3) B or C differ from Box k 2 at the flat painter in at least one room', anyRF, RF); }
   for (const [name, rooms] of SETS) {
     if (rooms) { await ev((r) => window.__evo.stageSetRooms(r), rooms); await idle(); await idle(); }
