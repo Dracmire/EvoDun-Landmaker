@@ -49,7 +49,7 @@
     }
     const expand = (a) => { const out = []; for (const t of a) out.push(...subIds(t, W, k)); return out; };
     const stairs = (S.stairs || []).map((st) => ({ ...st, bottom: expand(st.bottom), top: expand(st.top), steps: (st.steps || []).map((q) => ({ ...q, tiles: expand(q.tiles) })) }));
-    return { W: Wk, H: Hk, k, tech: tc, levelH: S.levelH, maxFine: S.maxFine, fine, block: rep(S.block), void: rep(S.void), nowalk: rep(S.nowalk), roomMap: rep(S.roomMap), region: rep(S.region), stairs, cache: {},
+    return { W: Wk, H: Hk, k, tech: tc, levelH: S.levelH, maxFine: S.maxFine, fine, fineBox: rep(S.fine),   /* V19b: the level a Box model gives every sub-tile (the parent's), the reference of opts.ringTech */ block: rep(S.block), void: rep(S.void), nowalk: rep(S.nowalk), roomMap: rep(S.roomMap), region: rep(S.region), stairs, cache: {},
       model: { tech: tc, k, rigid: rigidMode, rigidTiles, subTiles, changed, up, down, inconsistent, ms: Date.now() - t0 } };
   };
 })(window.EVO);
