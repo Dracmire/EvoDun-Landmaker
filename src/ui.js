@@ -792,6 +792,8 @@
   const stageOn = () => !NO_MODES && isStageMode() && st.stageRooms.length > 0;
   /* THE DAC CHAIN OF THE CURRENT MODE (stage_s3_sello_go.md, rule of [U] 2026-11-19): in mode 3 every call of the room chain (rooms, room types, pocket, route, walking helpers) goes to DAC3 (`E.s3`, src/s3/), NEVER to the original, which stays for modes 1, 2 and 4. */
   function DAC() { return stageShape() ? E.s3 : E; }
+  const S5_TREADS_FIX = 3;   // V21: the canonical number of treads of a stair of Stage 5 (src/s3/shape.js `P.stairTreadsFix`): the stairs no longer depend on the sub-terrace height; mode 7 only, on a COPY of P (the user's P and every other mode are untouched); `E.stairFixTest = { off: true }` (tests only) builds the carve of before V21
+  const shapeP = () => (!NO_MODES && st.modeId === 'stage5' && !(E.stairFixTest && E.stairFixTest.off) ? { ...P, stairTreadsFix: S5_TREADS_FIX } : P);
   const stageShape = () => !NO_MODES && isStageMode(); // the constructor of mode 3 (E.s3.shape): every example of mode 3, the window ones and the legacy ones (a floors package never: mode 5)
   /* C1, ORIENTATION BY ROOM (src/orient.js): the table of the window's rooms is computed lazily from S (it is dropped with S); the camera yaw is the one of the room the hero stands in (a cut on crossing: the smooth transition is for polish) */
   const orientOn = () => !NO_MODES && !!st.win && st.stageRooms.length > 0 && isStageMode() && st.stage.orient === 'on';
@@ -1124,7 +1126,7 @@
     if (!S) {
       const pack = fl ? E.floorPack(raw, st.floors === 'single' ? st.layer : 0) : raw;
       try {
-        S = (stageShape() ? E.s3.shape : E.shape)(pack, P, fl ? null : sliceSpec()); // STAGE CONSTRUCTOR (fork of DAC, stage_s3_fork_go.md): mode 3 builds its shape with the clone E.s3.shape; modes 1, 2, 4 (and 5, 6) keep E.shape
+        S = (stageShape() ? E.s3.shape : E.shape)(pack, shapeP(), fl ? null : sliceSpec()); // STAGE CONSTRUCTOR (fork of DAC, stage_s3_fork_go.md): mode 3 builds its shape with the clone E.s3.shape; modes 1, 2, 4 (and 5, 6) keep E.shape
         if (!fl && stageShape()) { // PR Q5 (P7): the stairs of the hero's LEGO room get risers 1 / m (longer, never taller); the carve needs m before it runs, so the shape is rebuilt ONCE when it changes (the same pattern as the yaw flip)
           const sr = legoOn() && !(E.legoTest && E.legoTest.noStairStretch) ? orientRoom() : null, tt = sr ? E.s3.lego.terraces(S, P, sr, baseYaw()) : [], mm = tt.length >= 2 ? E.s3.lego.mOf(tt, P.terraces) : 1, want = mm >= 2 ? { room: sr.id, m: mm } : undefined, have = P.stairStretch;
           if (!((!want && !have) || (want && have && want.room === have.room && want.m === have.m))) { P.stairStretch = want; S = null; invalidate(true); return; } }
@@ -1143,7 +1145,7 @@
         if (fl) E.floors.prepare(S, raw, P, st.floors === 'single' ? st.layer : 0);
         if (fl && P.backdrop && E.backdrop && st.floors === 'single' && st.layer > 0 && st.preset === 'isoE') E.backdrop.apply(S, P, raw, st.layer); // Floor backdrop (crystallizer 5, Option 2, phase 1): a band of the mountain behind the floor
         if (S.sliceInfo && S.sliceInfo.warnings.length) message([...(pack.warnings || []), ...S.sliceInfo.warnings].join(' '));
-      } catch (e) { message(e.message); S = (stageShape() ? E.s3.shape : E.shape)(pack, P, null); }
+      } catch (e) { message(e.message); S = (stageShape() ? E.s3.shape : E.shape)(pack, shapeP(), null); }
       buildRoomChips(); buildFloorChips(); buildMacroChips();
       if (st.roomsGone) { st.roomsGone = false; applyDacRule(); refreshMessage(); invalidate(true); return; }
       if (S.types && applyDacRule()) { invalidate(true); return; } // the classification of a new source / preset / parameters is known only now: if the rule gives other switches than the ones set before it, one more build (the usual case: nothing changes)

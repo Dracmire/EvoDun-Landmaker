@@ -15,6 +15,7 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + na
   const set = async (id, v) => { await ev(([id, v]) => { const i = document.querySelector(id); i.value = String(v); i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); }, [id, v]); await idle(); await idle(); };
   const stairs = () => ev(() => { const S = window.__evo.S(), i = S.stairInfo; return { placed: i.placed, sites: i.sites, dropped: i.dropped, gates: i.gates }; });
   const fresh = async () => { await ev(() => window.__evo.setMode('stage')); await idle(); await ev(() => window.__evo.setMode('stage5')); await idle(); await idle(); };
+  await ev(() => { window.EVO.stairFixTest = { off: true }; });   // V21: this test measures the carve of BEFORE `P.stairTreadsFix` (the sub-terrace limit of the 6 treads, which the fix removes in Cam 9; tools/ui/test_stage5_stairfix_ui.js tests the fix)
   await fresh();
   const d0 = await stairs(), h0 = await hashCanvas(); ok('the defaults place every stair (4 of 4 on the union of the five rooms)', d0.placed === d0.sites && d0.sites > 0, d0);
   // (1) the minimum
