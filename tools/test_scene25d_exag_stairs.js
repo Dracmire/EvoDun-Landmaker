@@ -6,6 +6,7 @@
    (3) option A: the slope grows with exag (x exag, measured); option C: the slope at exag 3 is at most 1.5 x the one of exag 1 at stairLen 1 and at most 2 x at 0.75 (the rows are whole tiles); B is between A and C; the length never shrinks below the one of today;
    (4) a stair that does not fit at its wanted length falls to the longest that fits, never below today's (reported: got <= wanted);
    (5) D: the treads per tile of the paint are treadsN x exag, the footprint is the one of A;
+   (5b) V20: the MODULE DEFAULT is K 0 + treads true (option D, [U] 2026-12-07 03:29); the default build equals option D at exag 3 and the V17c golden at exag 1;
    (6) mutation: the multiplier of the length removed -> (3) turns red.      node tools/test_scene25d_exag_stairs.js [--print]  (--print writes the golden table) */
 const crypto = require('crypto'), fs = require('fs'), path = require('path'), vm = require('vm');
 const fx = require('./s5_fixture.js');
@@ -14,7 +15,8 @@ const fx = require('./s5_fixture.js');
   const PAGE = { terH, route, subH: f.P.subH, direct: true, stairFit: true, relief: true, treads: true, treadsN: 3, rails: true, railW: 3, talud: true, taludPillar: 0.7, taludWall: 1, taludOverlap: true, taludSub: true, taludSubK: 1, pillarRule: true, pillarGap: 6, stairLen: 0.75 };
   const OPT = { A: [0, false], B: [0.5, false], C: [1, false], D: [0, true] };
   const md5 = (fl) => crypto.createHash('md5').update(Buffer.from(fl.rgb.buffer)).update(Buffer.from(fl.Z.buffer)).update(Buffer.from(fl.cls)).digest('hex');
-  const build = (room, exag, opt, sl) => { const H = SC().HYP; H.STAIR_EXAG_K = OPT[opt][0]; H.STAIR_EXAG_TREADS = OPT[opt][1]; const sc = SC().build(S, room, { ...PAGE, stairLen: sl, exag }); H.STAIR_EXAG_K = 0; H.STAIR_EXAG_TREADS = false; return sc; };
+  const build = (room, exag, opt, sl) => { const H = SC().HYP; H.STAIR_EXAG_K = OPT[opt][0]; H.STAIR_EXAG_TREADS = OPT[opt][1]; const sc = SC().build(S, room, { ...PAGE, stairLen: sl, exag }); H.STAIR_EXAG_K = DEF.k; H.STAIR_EXAG_TREADS = DEF.t; return sc; };
+  const DEF = { k: SC().HYP.STAIR_EXAG_K, t: SC().HYP.STAIR_EXAG_TREADS };   // V20: the module defaults, read before any build sets an option
   const SCN = [['union', IDS], ['20', 20], ['17', 17], ['6', 6], ['5', 5]];
   const slopes = (sc) => sc.connectors.filter((e) => e.fits).map((e) => { const [r0, r1] = e.rows, n = r1 - r0 + 1, x = Math.round((e.cols[0] + e.cols[1]) / 2), a = sc.hExp[r0 * sc.Wc + x], b = sc.hExp[r1 * sc.Wc + x], rise = Math.abs(a - b) + (n > 1 ? Math.abs(a - b) / (n - 1) : 0); return { k: e.k, n, slope: rise / (n * ps), fp: e.footprint.length, got: e.lenInfo ? e.lenInfo.got : n, wanted: e.lenInfo ? e.lenInfo.wanted : n }; });
   // (1) the golden of the V17c tree
@@ -46,6 +48,11 @@ const fx = require('./s5_fixture.js');
   // (5) D
   { const a = build(IDS, 3, 'A', 0.75), d = build(IDS, 3, 'D', 0.75), d1 = build(IDS, 1, 'D', 0.75);
     ok('option D: the treads per tile are treadsN x exag (9 at exag 3, 3 at exag 1: unchanged), the footprints are those of A', (d.exagTreads || 1) === 3 && d.treadsN === 3 && (d1.exagTreads || 1) === 1 && !('exagTreads' in a) && JSON.stringify(d.connectors.map((e) => e.footprint)) === JSON.stringify(a.connectors.map((e) => e.footprint)), [d.exagTreads, d.treadsN]); }
+  // (5b) V20: option D is the DEFAULT ([U] 2026-12-07 03:29): no selector, the module default is K 0 + treads on
+  { const dflt = (room, exag) => SC().build(S, room, { ...PAGE, stairLen: 0.75, exag });
+    ok('V20: the module default is option D (STAIR_EXAG_K 0, STAIR_EXAG_TREADS true)', DEF.k === 0 && DEF.t === true, DEF);
+    const bad = []; for (const [name, room] of SCN) { if (md5(PNT.flat(dflt(room, 3))) !== md5(PNT.flat(build(room, 3, 'D', 0.75)))) bad.push('D ' + name); if (md5(PNT.flat(dflt(room, 3))) === md5(PNT.flat(build(room, 3, 'A', 0.75)))) bad.push('=A ' + name); if (md5(PNT.flat(dflt(room, 1))) !== gold[`${name}|0.75|1`]) bad.push('exag1 ' + name); }
+    ok('V20: a build with the module defaults = option D at exag 3 (and differs from A where there are stairs), and = the V17c golden at exag 1 (union and rooms 20, 17, 6, 5)', bad.filter((x) => !/^=A (27|5)/.test(x)).length === 0 && !bad.includes('=A union'), bad); }
   // (6) mutation: the length multiplier removed
   { const src = fs.readFileSync(path.join(__dirname, '../src/s5/scene.js'), 'utf8'), anchor = '* (1 + (EXAG - 1) * HYP.STAIR_EXAG_K)'; if (!src.includes(anchor)) throw new Error('mutation anchor missing');
     vm.runInThisContext(src.replace(anchor, '* 1'), { filename: 'src/s5/scene.js (mutated)' });

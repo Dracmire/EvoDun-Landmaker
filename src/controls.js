@@ -45,6 +45,7 @@
     floors: { ok: (c) => c.floors, text: 'load a pack with floors (Snake Mountain floors)' },
     singleFloor: { ok: (c) => !c.floors || c.floorsView === 'single', text: 'set Floors view to Single floor' },
     backdropOn: { ok: (c) => c.backdrop, text: 'turn on Floor backdrop' },
+    techCams: { ok: (c) => !c.s5Cam9, text: 'Cam 1-8' },   // V20: Cam 9 is the flat 2.5D painter; the technique does not choose its model (V19 PR 2 is not wired)
     cam1: { ok: (c) => c.preset === 'isoE', text: 'use Cam 1: the backdrop is composed for Cam 1 until its camera phase' },
     stageWin: { ok: (c) => c.stageWin, text: 'choose the example "DAC window (2D-HD, S1)" of mode 3 (the legacy contract examples have no hero)' },
     s5Cam9: { ok: (c) => c.s5Cam9, text: 'use Cam 9 in Stage 5 (the depth pass shades the 2.5D scene)' },
@@ -77,7 +78,7 @@
     e('scenario', '#scenarios button', 'Scenarios', ALL, [], 'One click sets existing parameters (source, preset, rooms, chips, camera, switches). Nothing else changes.'),
     // ---- View bar
     e('cams', '#presets button', 'View bar', ALL, [], null, { keep: true }),
-    e('tech', '#techs button', 'View bar', ALL, [], 'Show this technique alone. Box: one column per tile (the exact reference) · A: per-level tile outline, Chaikin-smoothed (stepped border) · B: signed distance field, marching squares (smooth border) · C: one Voronoi seed per tile, displaced at the corners (Unexplored 2).'),
+    e('tech', '#techs button', 'View bar', ALL, ['techCams'], 'Show this technique alone. Box: one column per tile (the exact reference) · A: per-level tile outline, Chaikin-smoothed (stepped border) · B: signed distance field, marching squares (smooth border) · C: one Voronoi seed per tile, displaced at the corners (Unexplored 2).'),
     e('mode', '#mode', 'View bar', ALL, [], 'Box, A, B and C side by side (2 x 2) with one shared camera.'),
     e('reset', '#reset', 'View bar', ALL, [], 'Back to the camera\'s default framing (angle variation, pan and zoom).'),
     // ---- Source & slice

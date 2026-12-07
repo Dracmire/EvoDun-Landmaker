@@ -481,6 +481,50 @@ Equal to Box in every room and technique: frame size, walkable tiles, stairs (pl
 
 **Not done.** UI, manifest, technique buttons of mode 7, Cam 9 wiring (PR 2, only if [U] approves); a rule that closes the gaps; ring tiles read by the rails / talud passes beyond what the scene already does.
 
+### 1.24 V20 "stairs D by default, technique buttons in Cam 9, diagnostics" (branch `stage5-v20-escaleras-d`; request of [R] 2026-12-07; [U] 03:29: "escaleras D para simplificar", "procede"; no manifest change)
+
+**V20a (code).** (1) `E.s5.scene.HYP.STAIR_EXAG_TREADS = true` (option D of 1.21; `STAIR_EXAG_K` stays 0, no UI). At exag 1 the canvas is the same (D only multiplies the treads per tile by exag); at exag > 1 the stairs show more, thinner treads. Changed expectations (announced): `tools/test_scene25d_exag_stairs.js` (new block 5b: module default K 0 + treads true; the default build equals option D at exag 3 and the V17c golden at exag 1; the tests restore the module default, not a hard-coded `false`). (2) The four technique buttons (`#techs button`) are DISABLED in Cam 9 with the tooltip "Requires: Cam 1-8" (`techCams` in `src/controls.js`; the V19 PR 2 wiring of A / B / C in Cam 9 is NOT done). `tools/ui/test_v18_tech_ui.js` keeps "Cam 9 identical between techniques" (the technique is chosen in Cam 3 and then Cam 9 is entered) and adds disabled in Cam 9 / enabled in Cam 1-8.
+
+**V20b (diagnostics only, no behaviour change; defaults untouched; [U] decides).**
+
+*Item 3, stairs against the sub-terrace (`node tools/s5_v20_stairs_subf.js`, rooms 27, 20, 17, 6, 5; 4 stairs: #1 and #3 in room 20, #0 in 17, #2 in 6; rooms 27 and 5 have none).* Visible = pixels of the stair that the flat frame shows over the area it projects (the rest is covered by the wall / rail, a pillar or the floor in front). subF 0.22 and 0.3 give the same canvas (effective subH cap `terH / (subs + climb - 0.5)` = 0.222 terH).
+
+| stair | subF | variant, columns | visible exag 1 | visible exag 3 (covered by) |
+|---|---|---|---|---|
+| 20 #1 | 0.13 | cut into the high terrace, 1 / 3 columns | 74.3 % (wall / rail 97, pillar 16 px) | 83.1 % (wall / rail 65) |
+| 20 #1 | 0.18 | built up on the low terrace, 1 / 3 | 95 % (floor 12, wall / rail 12) | 65.9 % (floor 450) |
+| 20 #1 | 0.22 / 0.3 | cut, 3 / 3 | 100 % | 86.3 / 86.6 % (floor 374 / 363) |
+| 20 #3 | 0.13 | built up, 3 / 3 | 100 % | 100 % |
+| 20 #3 | 0.18 / 0.22 / 0.3 | cut, 3 / 3 | 100 % | 100 % |
+| 17 #0 | 0.13 .. 0.3 | built up, 3 / 3 | 100 % | 94.4 / 94.3 / 95.4 / 96.8 % (pillar 268 / 289 / 221 / 212) |
+| 6 #2 | 0.13 / 0.18 | cut, 1 / 3 | 100 % | 100 % |
+| 6 #2 | 0.22 / 0.3 | cut, 3 / 3 | 100 % | 100 % |
+
+Reading: the sub-terrace changes WHICH variant carves and how many columns fit (the narrowing of 20 #1 and 6 #2 disappears from 0.22), and the covering is a function of the variant (a built-up stair is hidden by the floor in front when the exaggeration grows; a cut one by the wall). Design question for later (not done): should the stair choose the most visible variant instead of depending on subF? DAC3 carving is not touched without this table and [U]'s decision.
+
+*Item 4, the double edge of Parallax in displaced poses (`tools/s5_v20_dedge.js`, `tools/s5_v20_hairline.js`).* Cause found: the J flag of the jump edge is dilated by 1 px on BOTH sides of the jump (`J3 = morph(J, ...)` in `prepare`); in a displaced pose the near side moves, the far side stays and the crack fill (no J) opens between them, so the line splits in two. Measure: at every Z jump of the warped frame, runs of `jmp > 0.3` in a window of 10 px (5 rooms x 6 poses (-1, +-0.5), (1, +-0.5), (-1, 0), (1, 0)): default 52.8 % of the jumps that carry an edge show 2 or more runs. The luma "hairline" count (`s5_v20_hairline.js`, room 17: 161 light / 259 dark at pose (0, 0) against 226-308 / 860-1556 displaced) is dominated by the edge lines themselves (with `edges` off: 9 / 10 at rest, 40 / 10 displaced), and the variants that only change the mask of the crack fill (dilate 2, cov < 0.9, both, cov < 0.99) do not reduce it, so they are discarded. Options measured on a vm copy of `depth.js`:
+
+| option | double edge (share of the edged jumps) | jmp px | changed at rest (pose 0, 0), px of the frame (room 5 / 6 / 17 / 20 / 27) |
+|---|---|---|---|
+| default | 52.8 % | 173139 | 0 |
+| O1 J without the dilation (line of 1 px on the near side) | 10.8 % | 70560 | 1746 / 7562 / 2782 / 4076 / 2253 |
+| O2 dilation clipped to the near surface | 15.7 % | 131503 | 834 / 3566 / 1287 / 1883 / 1066 |
+
+O1 removes most of the doubling but thins every edge line (the look of every pose, including rest, changes); O2 keeps the thickness at rest and halves the cost, leaving more doubles. Third candidate not measured: recompute `jmp` from the warped `u` after the splat (no source flag). Nothing applied.
+
+*Item 5, floating plates of the projected shadows (`tools/s5_v20_plates.js`).* For every cap of a wall / pillar (57 in room 17, 411 in the five rooms, three hero places) the convex hull of the cap at its displaced place: pixels inside it that the sweep left as BACKGROUND (not painted, not a static structure pixel): default 29.7 % (K 0.5) / 28.4 % (K 1) of 1.08-1.18 M hull px, 25 % of the caps have > 10 % of background (room 17 alone: 5.8 %); those pixels are the dark seams (2115 of 2142 are darker than the cap mean by > 40 in room 17). Lean and Tail leave the same background (the mode only changes what static structure is kept). The hypothesis holds: cracks plus no source pixel for the exposed back face. Options (copy of the sweep in the script, the default copy equals `E.s5.project.layer` byte by byte):
+
+| option | background in hull (K 1) | caps with > 10 % | extra px painted (5 rooms x 3 heroes) | ms / frame |
+|---|---|---|---|---|
+| default | 28.4 % | 99 | 0 | 44-58 |
+| W wider sweep (4 neighbours of each sample) | 27.2 % | 88 | 355k (lean) / 59k (tail) | 67-92 |
+| G gather (>= 3 swept neighbours, 2 passes) | 26.8 % | 85 | 76k / 57k | 37-39 |
+| F hull fill (hull of cap + displaced cap, mean cap colour) | 0.34 % | 0 | 108k | 53-57 |
+
+Only F closes the plates; W and G close cracks, not the body. F paints a body of the cap colour (a flat fill; V17b spec "no siluetas, ni bordes solo fill" holds). Nothing applied; [U] chooses.
+
+Tools (informative, not in verify): `tools/s5_v20_stairs_subf.js`, `tools/s5_v20_hairline.js`, `tools/s5_v20_dedge.js`, `tools/s5_v20_plates.js`.
+
 ## 2. Goal
 
 Materialize the same map data (the DAC3 rooms of mode 3) as a **2.5D scene drawn with sprites**, using the measures of
