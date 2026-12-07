@@ -17,8 +17,8 @@ Techniques: Box, A, B, C = the panels the control changes; a badge [A] / [B] / [
 | id | techniques | requires | help |
 |---|---|---|---|
 | cams | all | - | (keeps its own tooltip: see the title in the viewer) |
-| tech | all | Cam 1-8 | Show this technique alone. Box: one column per tile (the exact reference) · A: per-level tile outline, Chaikin-smoothed (stepped border) · B: signed distance field, marching squares (smooth border) · C: one Voronoi seed per tile, displaced at the corners (Unexplored 2). |
-| mode | all | - | Box, A, B and C side by side (2 x 2) with one shared camera. |
+| tech | all | - | Show this technique alone. Box: one column per tile (the exact reference) · A: per-level tile outline, Chaikin-smoothed (stepped border) · B: signed distance field, marching squares (smooth border) · C: one Voronoi seed per tile, displaced at the corners (Unexplored 2). |
+| mode | all | Cam 1-8 (Compare 2 x 2 is not offered in Cam 9) | Box, A, B and C side by side (2 x 2) with one shared camera. |
 | reset | all | - | Back to the camera's default framing (angle variation, pan and zoom). |
 
 ## Source & slice
