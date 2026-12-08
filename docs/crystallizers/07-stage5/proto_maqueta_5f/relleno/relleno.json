@@ -3,7 +3,7 @@
   2105,
   2067
  ],
- "fillMs": 1742,
+ "fillMs": 1053,
  "before": {
   "holePx": 1423,
   "pieces": 5
@@ -14,6 +14,53 @@
  },
  "filledPx": 24,
  "voidPx": 1399,
+ "pozo": {
+  "filledPx": 24,
+  "pitPx": 1399,
+  "voidPx": 0,
+  "holesAfter": 0,
+  "colour": [
+   58,
+   84,
+   102
+  ],
+  "depth": 1,
+  "planeZ": -3,
+  "lowestColumnBottom": -2,
+  "highestTop": 11.8100004196167,
+  "byPiece": [
+   {
+    "piece": 0,
+    "px": 839,
+    "filled": 0,
+    "pit": 839
+   },
+   {
+    "piece": 1,
+    "px": 166,
+    "filled": 24,
+    "pit": 142
+   },
+   {
+    "piece": 2,
+    "px": 156,
+    "filled": 0,
+    "pit": 156
+   },
+   {
+    "piece": 3,
+    "px": 131,
+    "filled": 0,
+    "pit": 131
+   },
+   {
+    "piece": 4,
+    "px": 131,
+    "filled": 0,
+    "pit": 131
+   }
+  ]
+ },
  "pieces": [
   {
    "piece": 0,
