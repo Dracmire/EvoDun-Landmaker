@@ -117,4 +117,71 @@
       if (p >= 0 && q >= 0) { blocked.add(key(p, q)); blocked.add(key(q, p)); } }
     const nb = new Array(N); for (const [i, g] of gc) { const out = []; for (const s of st) { const j = R.at(g[0] + s[0], g[1] + s[1]); if (j >= 0 && walk[j] && !blocked.has(key(i, j))) out.push(j); } nb[i] = out; }
     return { n: N, Wc, label, walk, nbrs: (i) => nb[i] || [], blocked, ras: R }; };
+  /* ------------------------------------------------------------------------------------------------------------------------------ 8. PHASE B: fill the HOLES of the converted frame from the 3D (request of [U] 2026-12-08, README 07-stage5 section 1.28) */
+  /* A HOLE = an unpainted pixel of the FINAL flat frame (pillars included) that is not 4-connected to the border of the buffer through unpainted pixels (it is enclosed by painted ones). The same flood as tools/measure_maqueta5f_capas.js.
+     Returns { mask: Uint8Array (1 = hole), px: [pixel index], pieces: [{ px: [..], bbox: [x0, y0, x1, y1] }] sorted by size }. */
+  K.holes = function (fl, Wp, Hp) {
+    Wp = Wp || fl.Wp; Hp = Hp || fl.Hp; const face = fl.face, n = Wp * Hp, out0 = new Uint8Array(n), q = [], push = (p) => { if (!face[p] && !out0[p]) { out0[p] = 1; q.push(p); } };
+    for (let c = 0; c < Wp; c++) { push(c); push((Hp - 1) * Wp + c); } for (let r = 0; r < Hp; r++) { push(r * Wp); push(r * Wp + Wp - 1); }
+    for (let h = 0; h < q.length; h++) { const p = q[h], r = (p / Wp) | 0, c = p - r * Wp; if (c > 0) push(p - 1); if (c < Wp - 1) push(p + 1); if (r > 0) push(p - Wp); if (r < Hp - 1) push(p + Wp); }
+    const mask = new Uint8Array(n), px = [], seen = new Uint8Array(n), pieces = [];
+    for (let p = 0; p < n; p++) if (!face[p] && !out0[p]) { mask[p] = 1; px.push(p); }
+    for (const p0 of px) if (!seen[p0]) { const st = [p0], pp = []; seen[p0] = 1; let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+      while (st.length) { const u = st.pop(); pp.push(u); const r = (u / Wp) | 0, c = u - r * Wp; if (c < x0) x0 = c; if (c > x1) x1 = c; if (r < y0) y0 = r; if (r > y1) y1 = r;
+        for (const v of [c > 0 ? u - 1 : -1, c < Wp - 1 ? u + 1 : -1, r > 0 ? u - Wp : -1, r < Hp - 1 ? u + Wp : -1]) if (v >= 0 && mask[v] && !seen[v]) { seen[v] = 1; st.push(v); } }
+      pieces.push({ px: pp, bbox: [x0, y0, x1, y1] }); }
+    pieces.sort((a, b) => b.px.length - a.px.length);
+    return { mask, px, pieces }; };
+
+  /* PHASE B2 (request of [U] 2026-12-08 05:58, "genera un plano de piso de otro color abajo, asi parece que son hoyos estructurales"): the pixels whose ray meets NO column (a real void of the 3D) are not left unpainted, they are drawn as a STRUCTURAL PIT: the ray
+     reaches a horizontal PIT PLANE under the whole maqueta (one more solid of K.cast, no lateral limit), painted in ONE flat colour that no class of the painter has.
+       RGB   (PROV): the colour of the pit floor. A cool slate blue-green: every colour of the painter (PAL 1..6, the background) is warm brown / grey or the dark violet of the frame, so it reads as another floor, not as a class of the maqueta and not as the hole of the image.
+       DEPTH (PROV): the plane lies DEPTH cells under the lowest bottom of any column (surf.zmin). Nothing is below the plane, so its depth does not change which pixels are painted, only the Z it gets. */
+  K.PIT = { RGB: [58, 84, 102], DEPTH: 1, CLASS: 7, FACE: 4 };   // CLASS 7 / FACE 4 are the marks of the pit in the flat (cls / face); the painter's classes are 1..6 and its faces 1..3
+  /* The SOLIDS the view ray meets, read from the converted layers (the elements keep their identity and their z): a column per cell, from lo to its top z.
+       wall / cara (palette class 4): from its top down to its base (`soporte` for a wall, top - 1 for the cara: the base `classes` gives it) and, on each side, at least down to the drop the painter draws there; floor and stair: ONLY the faces the painter draws (2 cells at the void, the neighbour's top
+       where it is lower): the data do not say how thick a floor is, so it is not invented (slab = 0). loS / loE = the lowest z a ray can enter the south / east face at.
+     Only the faces the camera sees can be entered: the top, the south face (the ray comes from the south neighbour) and the east face (from the east neighbour): in the row fondo the ray goes NORTH-WEST as it descends. */
+  K.surface = function (C, layers, o) {
+    o = o || {}; const slab = o.slab || 0, wallDeep = o.wallDeep || 0, wallBase = o.wallBase !== false;   // slab: thickness given to a floor / stair column (0 = only the faces the painter draws); wallDeep: how far a wall column goes below its base; wallBase = false: a wall has no column below the face the painter draws. The defaults are D1; the sensitivity measure passes others
+    const lay = layers || ['piso', 'muros', 'escaleras'], N = C.N, z = new Float32Array(N).fill(NaN), loS = new Float32Array(N).fill(NaN), loE = new Float32Array(N).fill(NaN), el = new Array(N).fill(null);
+    for (const n of ['piso', 'muros', 'escaleras']) if (lay.includes(n)) for (const e of C[n]) { el[e.i] = e; z[e.i] = e.z;
+      const low = e.pal === 4 ? (wallBase ? e.base - wallDeep : e.z) : e.z - slab;   // the bottom of the column of this cell; each side goes down to the lower of it and the drop the painter draws on that side
+      loS[e.i] = Math.min(low, e.hsz); loE[e.i] = Math.min(low, e.hez); }
+    let zmax = -Infinity, zmin = Infinity; for (let i = 0; i < N; i++) if (el[i]) { if (z[i] > zmax) zmax = z[i]; if (loS[i] < zmin) zmin = loS[i]; if (loE[i] < zmin) zmin = loE[i]; }
+    return { z, loS, loE, el, zmax, zmin, Wc: C.Wc, Hc: C.Hc, pit: o.pit === true && zmin < Infinity ? zmin - K.PIT.DEPTH : null }; };   // pit (phase B2, only when o.pit === true): the z of the PIT PLANE, one more solid of the ray: a horizontal plane under everything, with no lateral limit
+  /* The first solid the ray of the pixel (pu, pv) (a pixel centre) meets going from the camera down: exact walk over the cells (the ray is a straight line in the plan, x and y fall linearly with z), through T.invAtZ.
+     Returns { i, face (1 top, 2 south, 3 east, 4 the pit plane: i = -1), z, x, y } or null (the ray meets nothing, not even the pit plane (surf.pit unset): a real void). `visit` (optional) is called with every cell of the map the ray crosses: { i, x, y, zEnter, zExit, via, h (the top, NaN = void cell), lo (the lowest z it can be entered at) }. */
+  K.cast = function (T, surf, pu, pv, visit) {
+    const { z: Z, loS, loE, Wc, Hc } = surf, a = T.invAtZ(pu, pv, 0), b = T.invAtZ(pu, pv, 1), ax = b[0] - a[0], ay = b[1] - a[1];
+    if (!(ax > 0 && ay > 0)) throw new Error('E.s5.maqueta.capas.cast: the ray must fall to the north-west (row fondo)');
+    const plane = () => surf.pit === null || surf.pit === undefined ? null : { i: -1, face: 4, z: surf.pit, x: a[0] + ax * surf.pit, y: a[1] + ay * surf.pit };   // the PIT PLANE (face 4, cell -1): met when the ray has left every column (below the lowest one or off the map); null without a pit (a real void)
+    let zc = surf.zmax + 1, cx = Math.floor(a[0] + ax * zc), cy = Math.floor(a[1] + ay * zc), via = 0;   // via: 2 = entered through the south face, 3 = through the east face
+    for (let g = 0; g < 100000; g++) {
+      const zx = (cx - a[0]) / ax, zy = (cy - a[1]) / ay, zExit = Math.max(zx, zy);
+      if (cx >= 0 && cy >= 0 && cx < Wc && cy < Hc) { const i = cy * Wc + cx, h = Z[i];
+        if (visit) visit({ i, x: cx, y: cy, zEnter: zc, zExit, via, h, lo: via === 3 ? loE[i] : loS[i] });   // diagnostic hook: every cell of the map the ray crosses
+        if (!Number.isNaN(h)) { if (zc > h) { if (zExit <= h) return { i, face: 1, z: h, x: cx, y: cy }; } else if (zc >= (via === 3 ? loE[i] : loS[i])) return { i, face: via || 2, z: zc, x: cx, y: cy }; } }
+      if (zExit < surf.zmin - 1e-6) return plane();
+      if (zx >= zy) { cx--; via = 3; } else { cy--; via = 2; }
+      zc = zExit; if (cx < 0 || cy < 0) return plane(); }
+    return plane(); };
+  /* K.fill(C, sc, o): the HOLES of the final frame of the scene `sc` (K.paint) filled from the 3D. For every hole pixel: the first solid of the ray (K.cast); if it is a column, the pixel takes that cell and that face (tid / face / seq) and the
+     painter's own colouring (M.flat) gives it the colour of that element: same palette, same shading, same class (a FILLED pixel). If the ray meets no column it reaches the PIT PLANE (phase B2, K.PIT): the pixel is a PIT pixel, drawn in the flat colour
+     K.PIT.RGB; it is not a tile (the tile buffer sc.paint keeps it unpainted: there is no cell there), the colour is written on the cached flat of the new scene (`K.dig`). `o.pit === false` = the phase B fill (no plane: the pixel stays unpainted = `voided`).
+     Nothing else changes (R1). Deterministic and idempotent (R5); it works on the frame, not on the view (R6).
+     Returns { scene (a NEW scene-like object: `sc` is not modified), filled: [{ p, i, face, z }], pit: [{ p, z, x, y }], voided: [p], before, after }. */
+  K.fill = function (C, sc, o) {
+    o = o || {}; const T = C.T, { Wp, Hp } = sc.paint, fl0 = M.flat(sc), H0 = K.holes(fl0, Wp, Hp), surf = K.surface(C, sc.layers, { ...o.surface, pit: o.pit !== false }), tid = new Int32Array(sc.paint.tid), face = new Uint8Array(sc.paint.face), seq = new Int32Array(sc.paint.seq),
+      order = C.frame.conv !== 'c' ? C.frame.T0.order : { x: 1, y: 1 }, Wc = C.Wc, Hc = C.Hc, keyOfCell = (x, y) => (order.y > 0 ? y : Hc - 1 - y) * Wc + (order.x > 0 ? x : Wc - 1 - x), filled = [], voided = [], pit = [];
+    for (const p of (o.px || H0.px)) { const r = (p / Wp) | 0, c = p - r * Wp, hit = K.cast(o.T || T, surf, c + 0.5, r + 0.5), pk = o.pick ? o.pick(hit, p) : hit;   // o.T, o.px, o.pick: hooks of the mutation tests (a shifted inverse, another list of pixels, another choice); not used by the viewer
+      if (!pk) { voided.push(p); continue; }
+      if (pk.face === K.PIT.FACE) { pit.push({ p, z: pk.z, x: pk.x, y: pk.y }); continue; }
+      const i = pk.i; tid[p] = i; face[p] = pk.face; seq[p] = keyOfCell(i % Wc, (i / Wc) | 0); filled.push({ p, i, face: pk.face, z: pk.z, x: pk.x, y: pk.y }); }
+    const scene = { ...sc, filled: true, paint: { ...sc.paint, tid, face, seq }, pitPx: (sc.pitPx || []).concat(pit) }; K.dig(scene);
+    return { scene, filled, pit, voided, before: H0, after: o.after === false ? null : K.holes(M.flat(scene), Wp, Hp) }; };   // `after` (the holes of the filled frame) is measured unless o.after === false (the panel does not need it)
+  /* K.dig(scene): writes the PIT pixels (scene.pitPx = [{ p, z, x, y }]) on the flat of the scene (M.flat, cached per scene: the panel and the tests read the same object): colour K.PIT.RGB, face / class marks of the pit, the Z of the plane. Once per flat. */
+  K.dig = function (scene) {
+    const list = scene.pitPx || []; if (!list.length) return; const fl = M.flat(scene); if (fl.pitDug) return; fl.pitDug = true; const c = K.PIT.RGB;
+    for (const q of list) { const p = q.p; if (fl.face[p]) continue; fl.rgb[p * 3] = c[0]; fl.rgb[p * 3 + 1] = c[1]; fl.rgb[p * 3 + 2] = c[2]; fl.face[p] = K.PIT.FACE; fl.cls[p] = K.PIT.CLASS; fl.Z[p] = -scene.T.w(q.x, q.y, q.z); fl.painted++; } };
 })(window.EVO);

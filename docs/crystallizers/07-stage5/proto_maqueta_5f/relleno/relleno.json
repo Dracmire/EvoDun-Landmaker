@@ -1,0 +1,255 @@
+{
+ "buffer": [
+  2105,
+  2067
+ ],
+ "fillMs": 1053,
+ "before": {
+  "holePx": 1423,
+  "pieces": 5
+ },
+ "after": {
+  "holePx": 1399,
+  "pieces": 5
+ },
+ "filledPx": 24,
+ "voidPx": 1399,
+ "pozo": {
+  "filledPx": 24,
+  "pitPx": 1399,
+  "voidPx": 0,
+  "holesAfter": 0,
+  "colour": [
+   58,
+   84,
+   102
+  ],
+  "depth": 1,
+  "planeZ": -3,
+  "lowestColumnBottom": -2,
+  "highestTop": 11.8100004196167,
+  "byPiece": [
+   {
+    "piece": 0,
+    "px": 839,
+    "filled": 0,
+    "pit": 839
+   },
+   {
+    "piece": 1,
+    "px": 166,
+    "filled": 24,
+    "pit": 142
+   },
+   {
+    "piece": 2,
+    "px": 156,
+    "filled": 0,
+    "pit": 156
+   },
+   {
+    "piece": 3,
+    "px": 131,
+    "filled": 0,
+    "pit": 131
+   },
+   {
+    "piece": 4,
+    "px": 131,
+    "filled": 0,
+    "pit": 131
+   }
+  ]
+ },
+ "pieces": [
+  {
+   "piece": 0,
+   "px": 839,
+   "bbox": [
+    1739,
+    778,
+    1782,
+    808
+   ],
+   "middle": [
+    1750,
+    796
+   ],
+   "rayHit": 0,
+   "noSurface": 839,
+   "hits": {
+    "the ray crosses only void cells": 135
+   },
+   "passesUnder": {
+    "px": 704,
+    "dzMin": 0.014,
+    "dzMedian": 1.014,
+    "dzMax": 1.991,
+    "columns": {
+     "(168, 81) wall base 0.00": 112,
+     "(167, 82) wall base 0.00": 32,
+     "(167, 83) wall base 0.00": 176,
+     "(166, 83) wall base 0.00": 128,
+     "(165, 83) wall base 0.00": 128,
+     "(164, 83) wall base 0.00": 128
+    }
+   },
+   "bordersCells": []
+  },
+  {
+   "piece": 1,
+   "px": 166,
+   "bbox": [
+    1626,
+    944,
+    1633,
+    966
+   ],
+   "middle": [
+    1633,
+    945
+   ],
+   "rayHit": 24,
+   "noSurface": 142,
+   "hits": {
+    "(156, 105) cara face east": 24
+   },
+   "passesUnder": {
+    "px": 142,
+    "dzMin": 0.088,
+    "dzMedian": 1.588,
+    "dzMax": 2.838,
+    "columns": {
+     "(157, 105) wall base 2.00": 142
+    }
+   },
+   "bordersCells": [
+    "(157, 105) wall"
+   ]
+  },
+  {
+   "piece": 2,
+   "px": 156,
+   "bbox": [
+    1503,
+    912,
+    1505,
+    966
+   ],
+   "middle": [
+    1505,
+    941
+   ],
+   "rayHit": 0,
+   "noSurface": 156,
+   "hits": {},
+   "passesUnder": {
+    "px": 156,
+    "dzMin": 0.088,
+    "dzMedian": 3.338,
+    "dzMax": 6.838,
+    "columns": {
+     "(141, 105) wall base 6.00": 156
+    }
+   },
+   "bordersCells": [
+    "(141, 105) wall"
+   ]
+  },
+  {
+   "piece": 3,
+   "px": 131,
+   "bbox": [
+    1211,
+    222,
+    1214,
+    258
+   ],
+   "middle": [
+    1212,
+    231
+   ],
+   "rayHit": 0,
+   "noSurface": 131,
+   "hits": {
+    "the ray crosses only void cells": 131
+   },
+   "passesUnder": null,
+   "bordersCells": []
+  },
+  {
+   "piece": 4,
+   "px": 131,
+   "bbox": [
+    1483,
+    222,
+    1486,
+    258
+   ],
+   "middle": [
+    1484,
+    231
+   ],
+   "rayHit": 0,
+   "noSurface": 131,
+   "hits": {
+    "the ray crosses only void cells": 131
+   },
+   "passesUnder": null,
+   "bordersCells": []
+  }
+ ],
+ "sensitivity": {
+  "painter faces only (a wall has no column below its drawn face)": {
+   "holePxWithSurface": 0,
+   "byPiece": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "D1 default (walls and cara down to their base, floors only the drawn faces)": {
+   "holePxWithSurface": 24,
+   "byPiece": [
+    0,
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "floors with a slab of 2 (the painter drop at a void)": {
+   "holePxWithSurface": 75,
+   "byPiece": [
+    51,
+    24,
+    0,
+    0,
+    0
+   ]
+  },
+  "walls and floors solid 20 below": {
+   "holePxWithSurface": 1161,
+   "byPiece": [
+    839,
+    166,
+    156,
+    0,
+    0
+   ]
+  }
+ },
+ "agreement": {
+  "paintedPx": 2304864,
+  "sameCellAndFace": 2304864,
+  "unpaintedWithPainterSurfaceInHoles": 0,
+  "unpaintedWithPainterSurfaceOutside": 0,
+  "unpaintedNotEnclosedWithD1Surface": 592
+ },
+ "frame": [
+  1885,
+  1845
+ ]
+}
