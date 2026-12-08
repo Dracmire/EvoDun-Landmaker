@@ -1,0 +1,547 @@
+{
+ "size": {
+  "Wc": 182,
+  "Hc": 247
+ },
+ "layers": {
+  "conjunto": {
+   "name": "conjunto",
+   "buffer": [
+    2105,
+    2067
+   ],
+   "paintedPx": 2316830,
+   "holePx": 1423,
+   "holeComponents": 5,
+   "holeShareOfPainted": 0.06142,
+   "rowGapPx": 46929,
+   "sizeHistogram": {
+    "1": 0,
+    "2-3": 0,
+    "4-15": 0,
+    "16-99": 0,
+    "100+": 5
+   },
+   "holePxByBorderingClass": {
+    "wall": 1423,
+    "floor": 1423,
+    "cara": 322
+   },
+   "top": [
+    {
+     "nearestStairCells": 18,
+     "nearestWallCells": 0,
+     "px": 839,
+     "bbox": [
+      1739,
+      778,
+      1782,
+      808
+     ],
+     "borderTiles": 14,
+     "byClass": {
+      "wall": 6,
+      "floor": 8
+     },
+     "cell": [
+      167,
+      83
+     ],
+     "room": -1
+    },
+    {
+     "nearestStairCells": 2,
+     "nearestWallCells": 0,
+     "px": 166,
+     "bbox": [
+      1626,
+      944,
+      1633,
+      966
+     ],
+     "borderTiles": 7,
+     "byClass": {
+      "cara": 1,
+      "wall": 1,
+      "floor": 5
+     },
+     "cell": [
+      157,
+      105
+     ],
+     "room": -1
+    },
+    {
+     "nearestStairCells": 7,
+     "nearestWallCells": 0,
+     "px": 156,
+     "bbox": [
+      1503,
+      912,
+      1505,
+      966
+     ],
+     "borderTiles": 5,
+     "byClass": {
+      "wall": 2,
+      "floor": 2,
+      "cara": 1
+     },
+     "cell": [
+      141,
+      107
+     ],
+     "room": -1
+    },
+    {
+     "nearestStairCells": 53,
+     "nearestWallCells": 0,
+     "px": 131,
+     "bbox": [
+      1211,
+      222,
+      1214,
+      258
+     ],
+     "borderTiles": 2,
+     "byClass": {
+      "wall": 1,
+      "floor": 1
+     },
+     "cell": [
+      76,
+      14
+     ],
+     "room": -1
+    },
+    {
+     "nearestStairCells": 53,
+     "nearestWallCells": 0,
+     "px": 131,
+     "bbox": [
+      1483,
+      222,
+      1486,
+      258
+     ],
+     "borderTiles": 2,
+     "byClass": {
+      "wall": 1,
+      "floor": 1
+     },
+     "cell": [
+      110,
+      14
+     ],
+     "room": -1
+    }
+   ],
+   "holeRoomsTop": [
+    [
+     "-1",
+     1423
+    ]
+   ],
+   "frame": [
+    1885,
+    1845
+   ],
+   "pixelsByClass": {
+    "1": 100931,
+    "2": 1269004,
+    "3": 92357,
+    "4": 723322,
+    "5": 131216,
+    "6": 0,
+    "total": 2316830
+   }
+  },
+  "piso": {
+   "name": "piso",
+   "buffer": [
+    2105,
+    2067
+   ],
+   "paintedPx": 1695599,
+   "holePx": 71880,
+   "holeComponents": 12,
+   "holeShareOfPainted": 4.23921,
+   "rowGapPx": 332918,
+   "sizeHistogram": {
+    "1": 0,
+    "2-3": 0,
+    "4-15": 0,
+    "16-99": 3,
+    "100+": 9
+   },
+   "holePxByBorderingClass": {
+    "floor": 71880
+   },
+   "top": [
+    {
+     "nearestStairCells": 30,
+     "nearestWallCells": 1,
+     "px": 32215,
+     "bbox": [
+      995,
+      373,
+      1511,
+      760
+     ],
+     "borderTiles": 311,
+     "byClass": {
+      "floor": 311
+     },
+     "cell": [
+      69,
+      37
+     ],
+     "room": 17
+    },
+    {
+     "nearestStairCells": 1,
+     "nearestWallCells": 1,
+     "px": 11324,
+     "bbox": [
+      1481,
+      665,
+      1638,
+      820
+     ],
+     "borderTiles": 67,
+     "byClass": {
+      "floor": 67
+     },
+     "cell": [
+      137,
+      80
+     ],
+     "room": 18
+    },
+    {
+     "nearestStairCells": 1,
+     "nearestWallCells": 1,
+     "px": 10552,
+     "bbox": [
+      665,
+      665,
+      796,
+      820
+     ],
+     "borderTiles": 63,
+     "byClass": {
+      "floor": 63
+     },
+     "cell": [
+      33,
+      80
+     ],
+     "room": 17
+    },
+    {
+     "nearestStairCells": 1,
+     "nearestWallCells": 9,
+     "px": 6356,
+     "bbox": [
+      544,
+      912,
+      630,
+      1012
+     ],
+     "borderTiles": 42,
+     "byClass": {
+      "floor": 42
+     },
+     "cell": [
+      23,
+      105
+     ],
+     "room": 5
+    },
+    {
+     "nearestStairCells": 18,
+     "nearestWallCells": 1,
+     "px": 5216,
+     "bbox": [
+      882,
+      771,
+      969,
+      933
+     ],
+     "borderTiles": 52,
+     "byClass": {
+      "floor": 52
+     },
+     "cell": [
+      69,
+      100
+     ],
+     "room": 4
+    },
+    {
+     "nearestStairCells": 19,
+     "nearestWallCells": 1,
+     "px": 3872,
+     "bbox": [
+      1029,
+      912,
+      1137,
+      971
+     ],
+     "borderTiles": 38,
+     "byClass": {
+      "floor": 38
+     },
+     "cell": [
+      86,
+      111
+     ],
+     "room": 5
+    }
+   ],
+   "holeRoomsTop": [
+    [
+     "17",
+     42767
+    ],
+    [
+     "18",
+     11324
+    ],
+    [
+     "5",
+     10228
+    ],
+    [
+     "4",
+     5540
+    ],
+    [
+     "19",
+     1655
+    ],
+    [
+     "23",
+     296
+    ]
+   ],
+   "frame": [
+    1885,
+    1845
+   ],
+   "pixelsByClass": {
+    "1": 142694,
+    "2": 1552905,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "total": 1695599
+   }
+  },
+  "muros": {
+   "name": "muros",
+   "buffer": [
+    2105,
+    2067
+   ],
+   "paintedPx": 802189,
+   "holePx": 68048,
+   "holeComponents": 3,
+   "holeShareOfPainted": 8.48279,
+   "rowGapPx": 1183886,
+   "sizeHistogram": {
+    "1": 1,
+    "2-3": 0,
+    "4-15": 0,
+    "16-99": 1,
+    "100+": 1
+   },
+   "holePxByBorderingClass": {
+    "wall": 68048,
+    "cara": 1
+   },
+   "top": [
+    {
+     "nearestStairCells": 28,
+     "nearestWallCells": 0,
+     "px": 67999,
+     "bbox": [
+      1046,
+      423,
+      1426,
+      660
+     ],
+     "borderTiles": 138,
+     "byClass": {
+      "wall": 138
+     },
+     "cell": [
+      110,
+      77
+     ],
+     "room": -1
+    },
+    {
+     "nearestStairCells": 23,
+     "nearestWallCells": 0,
+     "px": 48,
+     "bbox": [
+      1795,
+      718,
+      1804,
+      723
+     ],
+     "borderTiles": 5,
+     "byClass": {
+      "wall": 5
+     },
+     "cell": [
+      168,
+      73
+     ],
+     "room": -1
+    },
+    {
+     "nearestStairCells": 1,
+     "nearestWallCells": 0,
+     "px": 1,
+     "bbox": [
+      620,
+      951,
+      620,
+      951
+     ],
+     "borderTiles": 2,
+     "byClass": {
+      "wall": 1,
+      "cara": 1
+     },
+     "cell": [
+      32,
+      111
+     ],
+     "room": -1
+    }
+   ],
+   "holeRoomsTop": [
+    [
+     "-1",
+     68048
+    ]
+   ],
+   "frame": [
+    1885,
+    1845
+   ],
+   "pixelsByClass": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 802189,
+    "5": 0,
+    "6": 0,
+    "total": 802189
+   }
+  },
+  "escaleras": {
+   "name": "escaleras",
+   "buffer": [
+    2105,
+    2067
+   ],
+   "paintedPx": 112222,
+   "holePx": 0,
+   "holeComponents": 0,
+   "holeShareOfPainted": 0,
+   "rowGapPx": 354900,
+   "sizeHistogram": {
+    "1": 0,
+    "2-3": 0,
+    "4-15": 0,
+    "16-99": 0,
+    "100+": 0
+   },
+   "holePxByBorderingClass": {},
+   "top": [],
+   "holeRoomsTop": [],
+   "frame": [
+    1885,
+    1845
+   ],
+   "pixelsByClass": {
+    "1": 0,
+    "2": 0,
+    "3": 112222,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "total": 112222
+   }
+  },
+  "pilares": {
+   "name": "pilares",
+   "buffer": [
+    2105,
+    2067
+   ],
+   "paintedPx": 158907,
+   "holePx": 0,
+   "holeComponents": 0,
+   "holeShareOfPainted": 0,
+   "rowGapPx": 737866,
+   "sizeHistogram": {
+    "1": 0,
+    "2-3": 0,
+    "4-15": 0,
+    "16-99": 0,
+    "100+": 0
+   },
+   "holePxByBorderingClass": {},
+   "top": [],
+   "holeRoomsTop": [],
+   "frame": [
+    1885,
+    1845
+   ],
+   "pixelsByClass": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 158907,
+    "6": 0,
+    "total": 158907
+   }
+  },
+  "etiquetas": {
+   "labelsColoured": 29649
+  }
+ },
+ "topview": {
+  "piso": {
+   "elements": 27983,
+   "off": 0
+  },
+  "etiquetas": {
+   "elements": 29649,
+   "off": 0
+  },
+  "muros": {
+   "elements": 7091,
+   "off": 0
+  },
+  "escaleras": {
+   "elements": 1666,
+   "off": 0
+  },
+  "pilares": {
+   "elements": 44,
+   "off": 0
+  },
+  "todo": {
+   "elements": 66433,
+   "off": 0
+  }
+ }
+}
