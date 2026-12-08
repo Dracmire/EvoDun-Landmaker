@@ -158,7 +158,7 @@ Banner: **2.5D crystallizer (Stage 5): in construction (V4: Cam 9, the depth pas
 | field | value |
 |---|---|
 | id | `stage5` |
-| examples (first = default) | Chain 27 > 20 > 17 > 6 > 5 (2.5D mock) (`real_map`); Proto maqueta 5F (`shrine_pier`) |
+| examples (first = default) | Chain 27 > 20 > 17 > 6 > 5 (2.5D mock) (`real_map`); Proto maqueta 5F (`shrine_pier`); Proto maqueta 5F · capas (fondo) (`shrine_pier`) |
 | camera (default) | `s5` |
 | cameras offered | `isoE`, `isoW`, `oblique`, `low`, `top`, `stage`, `classic`, `stagez`, `s5` |
 | technique (default) | `box` |
