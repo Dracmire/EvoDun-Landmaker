@@ -1,0 +1,3160 @@
+{
+ "meta": {
+  "Wc": 182,
+  "Hc": 247,
+  "walls": 6448,
+  "cara": 643,
+  "pillars": 44,
+  "definitions": "tools/maqueta_muros.js",
+  "note": "measures and labels, no thresholds, no verdicts"
+ },
+ "functions": {
+  "source": "[U] 2026-11-25, PASE_2_5D_muros.md message 6 (taken from a session summary, not from the chat)",
+  "rows": [
+   {
+    "id": 0,
+    "name": "X0",
+    "kind": "room",
+    "cells": 1940,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 1,
+    "name": null,
+    "kind": null,
+    "cells": null,
+    "inPaV2": false,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "sin resolver",
+    "notes": [
+     "c"
+    ]
+   },
+   {
+    "id": 2,
+    "name": null,
+    "kind": null,
+    "cells": null,
+    "inPaV2": false,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "sin resolver",
+    "notes": [
+     "c"
+    ]
+   },
+   {
+    "id": 3,
+    "name": "X3",
+    "kind": "room",
+    "cells": 1680,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 4,
+    "name": "X4",
+    "kind": "room",
+    "cells": 1046,
+    "inPaV2": true,
+    "fn": [
+     "mostrar"
+    ],
+    "sources": [
+     "mostrar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 5,
+    "name": "X5",
+    "kind": "room",
+    "cells": 2029,
+    "inPaV2": true,
+    "fn": [
+     "mostrar"
+    ],
+    "sources": [
+     "mostrar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 6,
+    "name": "X6",
+    "kind": "room",
+    "cells": 1418,
+    "inPaV2": true,
+    "fn": [
+     "mostrar"
+    ],
+    "sources": [
+     "mostrar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 9,
+    "name": "X9",
+    "kind": "corridor",
+    "cells": 269,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": [
+     "a"
+    ]
+   },
+   {
+    "id": 10,
+    "name": "Y10",
+    "kind": "room",
+    "cells": 2413,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 11,
+    "name": "Y11",
+    "kind": "room",
+    "cells": 3257,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 12,
+    "name": "Y12",
+    "kind": "corridor",
+    "cells": 208,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 13,
+    "name": "Y13",
+    "kind": "corridor",
+    "cells": 213,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 14,
+    "name": "Y14",
+    "kind": "corridor",
+    "cells": 176,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 15,
+    "name": "Y15",
+    "kind": "corridor",
+    "cells": 176,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 16,
+    "name": "Y16",
+    "kind": "room",
+    "cells": 251,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 17,
+    "name": "h17",
+    "kind": "room",
+    "cells": 2625,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 18,
+    "name": "h18",
+    "kind": "room",
+    "cells": 2490,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 19,
+    "name": "h19",
+    "kind": "room",
+    "cells": 2585,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura"
+    ],
+    "status": "declarado",
+    "notes": [
+     "a"
+    ]
+   },
+   {
+    "id": 20,
+    "name": "h20",
+    "kind": "room",
+    "cells": 2674,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 23,
+    "name": "h23",
+    "kind": "room",
+    "cells": 1014,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 24,
+    "name": "h24",
+    "kind": "room",
+    "cells": 1076,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 25,
+    "name": "h25",
+    "kind": "room",
+    "cells": 1248,
+    "inPaV2": true,
+    "fn": [
+     "captura",
+     "mostrar"
+    ],
+    "sources": [
+     "hubCaptura",
+     "mostrar",
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": [
+     "b"
+    ]
+   },
+   {
+    "id": 103,
+    "name": "X0-h17",
+    "kind": "connector",
+    "cells": 56,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 104,
+    "name": "X0-h18",
+    "kind": "connector",
+    "cells": 56,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 116,
+    "name": "Y16-h23",
+    "kind": "connector",
+    "cells": 30,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 202,
+    "name": "X4-X5",
+    "kind": "connector",
+    "cells": 45,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 203,
+    "name": "X4-X6",
+    "kind": "connector",
+    "cells": 50,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 204,
+    "name": "X6-Y11",
+    "kind": "connector",
+    "cells": 56,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 205,
+    "name": "X5-Y10",
+    "kind": "connector",
+    "cells": 56,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 206,
+    "name": "Y10-h23",
+    "kind": "connector",
+    "cells": 256,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 207,
+    "name": "Y11-h24",
+    "kind": "connector",
+    "cells": 256,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   }
+  ],
+  "contradictions": [
+   {
+    "code": "a",
+    "text": "\"19\" in the hub phrase and \"9\" in the capture phrase: in pa_v2 19 = h19 (room, 2585 cells) and 9 = X9 (corridor, 269 cells); 19 is not in the capture list and 9 is not in the hub list; both are labelled with the function of the phrase that names them (not resolved)"
+   },
+   {
+    "code": "b",
+    "text": "25 (h25) is named as \"mostrar\" (elevated terrain) and as \"captura\" (hub and capture rooms): labelled with BOTH functions (the function is not exclusive)"
+   },
+   {
+    "code": "c",
+    "text": "the pairs [17, 1] and [18, 2]: the ids 1 and 2 do not exist in pa_v2 (groups 0, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 25, 103, 104, 116, 202, 203, 204, 205, 206, 207); h17 and h18 are labelled captura (named), 1 and 2 stay \"sin resolver\""
+   },
+   {
+    "code": "d",
+    "text": "not declared: 14, 15, 16, 23, 103, 104, 116, 202, 203, 204, 205, 206, 207 (14, 15, 16, 23 and the connectors); not inferred"
+   },
+   {
+    "code": "e",
+    "text": "kind of pa_v2 against the declared function (found, not resolved): room / avanzar: 0, 10, 11, 24; room / captura: 3, 17, 18, 19, 20, 25; room / mostrar: 4, 5, 6, 25; corridor / captura: 9; corridor / avanzar: 12, 13; corridor / sin declarar: 14, 15; room / sin declarar: 16, 23; connector / sin declarar: 103, 104, 116, 202, 203, 204, 205, 206, 207",
+    "kindFunction": {
+     "room / avanzar": [
+      0,
+      10,
+      11,
+      24
+     ],
+     "room / captura": [
+      3,
+      17,
+      18,
+      19,
+      20,
+      25
+     ],
+     "room / mostrar": [
+      4,
+      5,
+      6,
+      25
+     ],
+     "corridor / captura": [
+      9
+     ],
+     "corridor / avanzar": [
+      12,
+      13
+     ],
+     "corridor / sin declarar": [
+      14,
+      15
+     ],
+     "room / sin declarar": [
+      16,
+      23
+     ],
+     "connector / sin declarar": [
+      103,
+      104,
+      116,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207
+     ]
+    }
+   }
+  ]
+ },
+ "thickness": {
+  "cells": 6448,
+  "tables": {
+   "byClass": {
+    "interior": {
+     "cells": 2507,
+     "hist": {
+      "1": 195,
+      "2": 290,
+      "3": 322,
+      "4": 464,
+      "5": 502,
+      "6": 462,
+      "7": 36,
+      "9": 20,
+      "10": 15,
+      "12": 10,
+      "13": 22,
+      "14": 7,
+      "15": 6,
+      "17": 14,
+      "19": 15,
+      "20": 12,
+      "21": 12,
+      "24": 1,
+      "27": 22,
+      "28": 10,
+      "29": 20,
+      "32": 4,
+      "37": 6,
+      "41": 20,
+      "48": 8,
+      "51": 3,
+      "54": 6,
+      "61": 3
+     },
+     "n": 2507,
+     "min": 1,
+     "median": 4,
+     "max": 61
+    },
+    "externo": {
+     "cells": 3247,
+     "hist": {
+      "1": 13,
+      "3": 54,
+      "4": 1108,
+      "5": 36,
+      "7": 93,
+      "9": 32,
+      "10": 4,
+      "11": 10,
+      "12": 168,
+      "14": 103,
+      "16": 16,
+      "17": 1266,
+      "18": 49,
+      "20": 17,
+      "24": 32,
+      "25": 12,
+      "26": 5,
+      "29": 97,
+      "30": 14,
+      "31": 16,
+      "32": 12,
+      "55": 90
+     },
+     "n": 3247,
+     "min": 1,
+     "median": 16,
+     "max": 55
+    },
+    "otro": {
+     "cells": 694,
+     "hist": {
+      "1": 26,
+      "2": 14,
+      "5": 1,
+      "6": 25,
+      "9": 28,
+      "11": 4,
+      "12": 416,
+      "13": 1,
+      "15": 75,
+      "17": 102,
+      "20": 2
+     },
+     "n": 694,
+     "min": 1,
+     "median": 12,
+     "max": 20
+    }
+   },
+   "byGroup": {
+    "0|externo": {
+     "cells": 342,
+     "hist": {
+      "1": 8,
+      "3": 54,
+      "4": 224,
+      "7": 56
+     },
+     "n": 342,
+     "min": 1,
+     "median": 4,
+     "max": 7
+    },
+    "0|interior": {
+     "cells": 157,
+     "hist": {
+      "1": 40,
+      "2": 16,
+      "3": 38,
+      "4": 6,
+      "5": 8,
+      "7": 21,
+      "13": 2,
+      "20": 12,
+      "21": 12,
+      "41": 2
+     },
+     "n": 157,
+     "min": 1,
+     "median": 3,
+     "max": 41
+    },
+    "103|interior": {
+     "cells": 19,
+     "hist": {
+      "2": 2,
+      "3": 15,
+      "13": 2
+     },
+     "n": 19,
+     "min": 2,
+     "median": 3,
+     "max": 13
+    },
+    "104|interior": {
+     "cells": 25,
+     "hist": {
+      "2": 4,
+      "3": 3,
+      "7": 12,
+      "9": 6
+     },
+     "n": 25,
+     "min": 2,
+     "median": 7,
+     "max": 9
+    },
+    "10|externo": {
+     "cells": 68,
+     "hist": {
+      "4": 44,
+      "7": 12,
+      "32": 12
+     },
+     "n": 68,
+     "min": 4,
+     "median": 4,
+     "max": 32
+    },
+    "10|interior": {
+     "cells": 127,
+     "hist": {
+      "1": 19,
+      "2": 90,
+      "4": 16,
+      "17": 2
+     },
+     "n": 127,
+     "min": 1,
+     "median": 2,
+     "max": 17
+    },
+    "116|interior": {
+     "cells": 1,
+     "hist": {
+      "1": 1
+     },
+     "n": 1,
+     "min": 1,
+     "median": 1,
+     "max": 1
+    },
+    "11|externo": {
+     "cells": 146,
+     "hist": {
+      "1": 5,
+      "4": 76,
+      "5": 15,
+      "9": 32,
+      "10": 4,
+      "30": 14
+     },
+     "n": 146,
+     "min": 1,
+     "median": 4,
+     "max": 30
+    },
+    "11|interior": {
+     "cells": 165,
+     "hist": {
+      "1": 84,
+      "2": 40,
+      "3": 12,
+      "5": 2,
+      "7": 3,
+      "12": 10,
+      "14": 1,
+      "17": 12,
+      "24": 1
+     },
+     "n": 165,
+     "min": 1,
+     "median": 1,
+     "max": 24
+    },
+    "12|externo": {
+     "cells": 15,
+     "hist": {
+      "31": 15
+     },
+     "n": 15,
+     "min": 31,
+     "median": 31,
+     "max": 31
+    },
+    "12|interior": {
+     "cells": 43,
+     "hist": {
+      "1": 8,
+      "3": 15,
+      "29": 20
+     },
+     "n": 43,
+     "min": 1,
+     "median": 3,
+     "max": 29
+    },
+    "13|interior": {
+     "cells": 52,
+     "hist": {
+      "1": 8,
+      "3": 24,
+      "12": 10,
+      "27": 10
+     },
+     "n": 52,
+     "min": 1,
+     "median": 3,
+     "max": 27
+    },
+    "16|externo": {
+     "cells": 327,
+     "hist": {
+      "12": 168,
+      "17": 142,
+      "29": 16,
+      "31": 1
+     },
+     "n": 327,
+     "min": 12,
+     "median": 12,
+     "max": 31
+    },
+    "16|interior": {
+     "cells": 82,
+     "hist": {
+      "2": 14,
+      "3": 2,
+      "6": 66
+     },
+     "n": 82,
+     "min": 2,
+     "median": 6,
+     "max": 6
+    },
+    "17|externo": {
+     "cells": 393,
+     "hist": {
+      "4": 320,
+      "5": 20,
+      "18": 32,
+      "24": 16,
+      "26": 5
+     },
+     "n": 393,
+     "min": 4,
+     "median": 4,
+     "max": 26
+    },
+    "17|interior": {
+     "cells": 490,
+     "hist": {
+      "1": 1,
+      "2": 18,
+      "3": 21,
+      "4": 150,
+      "5": 234,
+      "7": 9,
+      "10": 15,
+      "13": 5,
+      "20": 12,
+      "28": 10,
+      "32": 4,
+      "48": 8,
+      "51": 3
+     },
+     "n": 490,
+     "min": 1,
+     "median": 5,
+     "max": 51
+    },
+    "18|externo": {
+     "cells": 426,
+     "hist": {
+      "4": 336,
+      "11": 10,
+      "14": 16,
+      "16": 16,
+      "17": 32,
+      "24": 16
+     },
+     "n": 426,
+     "min": 4,
+     "median": 4,
+     "max": 24
+    },
+    "18|interior": {
+     "cells": 422,
+     "hist": {
+      "1": 2,
+      "2": 30,
+      "3": 20,
+      "4": 156,
+      "5": 154,
+      "9": 20,
+      "13": 15,
+      "21": 12,
+      "41": 2,
+      "48": 8,
+      "51": 3
+     },
+     "n": 422,
+     "min": 1,
+     "median": 5,
+     "max": 51
+    },
+    "19|externo": {
+     "cells": 90,
+     "hist": {
+      "55": 90
+     },
+     "n": 90,
+     "min": 55,
+     "median": 55,
+     "max": 55
+    },
+    "19|interior": {
+     "cells": 467,
+     "hist": {
+      "1": 19,
+      "2": 91,
+      "3": 123,
+      "4": 9,
+      "5": 87,
+      "6": 138
+     },
+     "n": 467,
+     "min": 1,
+     "median": 4,
+     "max": 6
+    },
+    "205|interior": {
+     "cells": 2,
+     "hist": {
+      "1": 2
+     },
+     "n": 2,
+     "min": 1,
+     "median": 1,
+     "max": 1
+    },
+    "206|interior": {
+     "cells": 2,
+     "hist": {
+      "5": 2
+     },
+     "n": 2,
+     "min": 5,
+     "median": 5,
+     "max": 5
+    },
+    "207|interior": {
+     "cells": 18,
+     "hist": {
+      "3": 18
+     },
+     "n": 18,
+     "min": 3,
+     "median": 3,
+     "max": 3
+    },
+    "20|interior": {
+     "cells": 501,
+     "hist": {
+      "1": 68,
+      "2": 43,
+      "3": 210,
+      "4": 1,
+      "5": 25,
+      "6": 90,
+      "7": 13,
+      "14": 6,
+      "19": 15,
+      "37": 6,
+      "41": 18,
+      "54": 6
+     },
+     "n": 501,
+     "min": 1,
+     "median": 3,
+     "max": 54
+    },
+    "23|externo": {
+     "cells": 439,
+     "hist": {
+      "4": 32,
+      "7": 21,
+      "14": 3,
+      "17": 310,
+      "18": 17,
+      "20": 17,
+      "29": 39
+     },
+     "n": 439,
+     "min": 4,
+     "median": 17,
+     "max": 29
+    },
+    "23|interior": {
+     "cells": 265,
+     "hist": {
+      "1": 14,
+      "2": 13,
+      "3": 20,
+      "4": 9,
+      "6": 180,
+      "15": 6,
+      "17": 2,
+      "41": 18,
+      "61": 3
+     },
+     "n": 265,
+     "min": 1,
+     "median": 6,
+     "max": 61
+    },
+    "24|externo": {
+     "cells": 480,
+     "hist": {
+      "4": 32,
+      "7": 4,
+      "14": 84,
+      "17": 306,
+      "25": 12,
+      "29": 42
+     },
+     "n": 480,
+     "min": 4,
+     "median": 17,
+     "max": 29
+    },
+    "24|interior": {
+     "cells": 246,
+     "hist": {
+      "1": 17,
+      "2": 17,
+      "3": 36,
+      "4": 1,
+      "6": 132,
+      "7": 14,
+      "14": 1,
+      "17": 12,
+      "24": 1,
+      "27": 12,
+      "61": 3
+     },
+     "n": 246,
+     "min": 1,
+     "median": 6,
+     "max": 61
+    },
+    "25|interior": {
+     "cells": 489,
+     "hist": {
+      "3": 39,
+      "5": 105,
+      "6": 318,
+      "15": 6,
+      "19": 15,
+      "54": 6
+     },
+     "n": 489,
+     "min": 3,
+     "median": 6,
+     "max": 54
+    },
+    "3|interior": {
+     "cells": 430,
+     "hist": {
+      "1": 41,
+      "2": 102,
+      "3": 3,
+      "4": 284
+     },
+     "n": 430,
+     "min": 1,
+     "median": 4,
+     "max": 4
+    },
+    "4|interior": {
+     "cells": 196,
+     "hist": {
+      "2": 76,
+      "4": 100,
+      "29": 20
+     },
+     "n": 196,
+     "min": 2,
+     "median": 4,
+     "max": 29
+    },
+    "5|externo": {
+     "cells": 44,
+     "hist": {
+      "4": 44
+     },
+     "n": 44,
+     "min": 4,
+     "median": 4,
+     "max": 4
+    },
+    "5|interior": {
+     "cells": 453,
+     "hist": {
+      "1": 23,
+      "2": 6,
+      "3": 15,
+      "4": 140,
+      "5": 235,
+      "10": 15,
+      "13": 5,
+      "28": 10,
+      "32": 4
+     },
+     "n": 453,
+     "min": 1,
+     "median": 5,
+     "max": 32
+    },
+    "6|externo": {
+     "cells": 1,
+     "hist": {
+      "5": 1
+     },
+     "n": 1,
+     "min": 5,
+     "median": 5,
+     "max": 5
+    },
+    "6|interior": {
+     "cells": 320,
+     "hist": {
+      "1": 39,
+      "2": 10,
+      "3": 24,
+      "4": 56,
+      "5": 152,
+      "9": 14,
+      "13": 15,
+      "27": 10
+     },
+     "n": 320,
+     "min": 1,
+     "median": 5,
+     "max": 27
+    },
+    "9|externo": {
+     "cells": 476,
+     "hist": {
+      "17": 476
+     },
+     "n": 476,
+     "min": 17,
+     "median": 17,
+     "max": 17
+    },
+    "9|interior": {
+     "cells": 18,
+     "hist": {
+      "27": 12,
+      "37": 6
+     },
+     "n": 18,
+     "min": 27,
+     "median": 27,
+     "max": 37
+    }
+   },
+   "byPair": {
+    "externo | avanzar / vacio": {
+     "cells": 1051,
+     "hist": {
+      "1": 13,
+      "3": 54,
+      "4": 376,
+      "5": 15,
+      "7": 72,
+      "9": 32,
+      "10": 4,
+      "14": 84,
+      "17": 306,
+      "25": 12,
+      "29": 42,
+      "30": 14,
+      "31": 15,
+      "32": 12
+     },
+     "n": 1051,
+     "min": 1,
+     "median": 7,
+     "max": 32
+    },
+    "externo | captura / vacio": {
+     "cells": 1385,
+     "hist": {
+      "4": 656,
+      "5": 20,
+      "11": 10,
+      "14": 16,
+      "16": 16,
+      "17": 508,
+      "18": 32,
+      "24": 32,
+      "26": 5,
+      "55": 90
+     },
+     "n": 1385,
+     "min": 4,
+     "median": 14,
+     "max": 55
+    },
+    "externo | mostrar / vacio": {
+     "cells": 45,
+     "hist": {
+      "4": 44,
+      "5": 1
+     },
+     "n": 45,
+     "min": 4,
+     "median": 4,
+     "max": 5
+    },
+    "externo | sin declarar / vacio": {
+     "cells": 766,
+     "hist": {
+      "4": 32,
+      "7": 21,
+      "12": 168,
+      "14": 3,
+      "17": 452,
+      "18": 17,
+      "20": 17,
+      "29": 55,
+      "31": 1
+     },
+     "n": 766,
+     "min": 4,
+     "median": 17,
+     "max": 31
+    },
+    "interior | avanzar / avanzar": {
+     "cells": 36,
+     "hist": {
+      "1": 2,
+      "2": 2,
+      "3": 6,
+      "7": 2,
+      "12": 10,
+      "14": 1,
+      "17": 12,
+      "24": 1
+     },
+     "n": 36,
+     "min": 1,
+     "median": 12,
+     "max": 24
+    },
+    "interior | avanzar / captura": {
+     "cells": 434,
+     "hist": {
+      "1": 114,
+      "2": 157,
+      "3": 74,
+      "4": 15,
+      "5": 8,
+      "6": 6,
+      "7": 22,
+      "20": 12,
+      "21": 12,
+      "27": 12,
+      "41": 2
+     },
+     "n": 434,
+     "min": 1,
+     "median": 2,
+     "max": 41
+    },
+    "interior | avanzar / captura+mostrar": {
+     "cells": 126,
+     "hist": {
+      "6": 126
+     },
+     "n": 126,
+     "min": 6,
+     "median": 6,
+     "max": 6
+    },
+    "interior | avanzar / mostrar": {
+     "cells": 131,
+     "hist": {
+      "1": 60,
+      "3": 39,
+      "5": 2,
+      "27": 10,
+      "29": 20
+     },
+     "n": 131,
+     "min": 1,
+     "median": 3,
+     "max": 29
+    },
+    "interior | avanzar / sin declarar": {
+     "cells": 37,
+     "hist": {
+      "2": 4,
+      "3": 6,
+      "4": 8,
+      "7": 12,
+      "13": 2,
+      "17": 2,
+      "61": 3
+     },
+     "n": 37,
+     "min": 2,
+     "median": 7,
+     "max": 61
+    },
+    "interior | captura / captura": {
+     "cells": 524,
+     "hist": {
+      "1": 3,
+      "2": 22,
+      "3": 108,
+      "4": 284,
+      "6": 84,
+      "14": 6,
+      "37": 6,
+      "48": 8,
+      "51": 3
+     },
+     "n": 524,
+     "min": 1,
+     "median": 4,
+     "max": 51
+    },
+    "interior | captura / captura+mostrar": {
+     "cells": 165,
+     "hist": {
+      "3": 39,
+      "5": 105,
+      "19": 15,
+      "54": 6
+     },
+     "n": 165,
+     "min": 3,
+     "median": 5,
+     "max": 54
+    },
+    "interior | captura / mostrar": {
+     "cells": 544,
+     "hist": {
+      "2": 80,
+      "4": 16,
+      "5": 385,
+      "9": 14,
+      "10": 15,
+      "13": 20,
+      "28": 10,
+      "32": 4
+     },
+     "n": 544,
+     "min": 2,
+     "median": 5,
+     "max": 32
+    },
+    "interior | captura / sin declarar": {
+     "cells": 143,
+     "hist": {
+      "1": 11,
+      "2": 3,
+      "3": 48,
+      "4": 1,
+      "5": 2,
+      "6": 54,
+      "9": 6,
+      "41": 18
+     },
+     "n": 143,
+     "min": 1,
+     "median": 6,
+     "max": 41
+    },
+    "interior | captura+mostrar / sin declarar": {
+     "cells": 198,
+     "hist": {
+      "6": 192,
+      "15": 6
+     },
+     "n": 198,
+     "min": 6,
+     "median": 6,
+     "max": 15
+    },
+    "interior | mostrar / mostrar": {
+     "cells": 146,
+     "hist": {
+      "2": 6,
+      "4": 140
+     },
+     "n": 146,
+     "min": 2,
+     "median": 4,
+     "max": 4
+    },
+    "interior | mostrar / sin declarar": {
+     "cells": 2,
+     "hist": {
+      "1": 2
+     },
+     "n": 2,
+     "min": 1,
+     "median": 1,
+     "max": 1
+    },
+    "interior | sin declarar / sin declarar": {
+     "cells": 21,
+     "hist": {
+      "1": 3,
+      "2": 16,
+      "3": 2
+     },
+     "n": 21,
+     "min": 1,
+     "median": 2,
+     "max": 3
+    }
+   }
+  }
+ },
+ "faceHeight": {
+  "wallsWithSouthFace": 1354,
+  "visible": 1131,
+  "pctVisible": 83.53,
+  "byKindAndFunction": {
+   "cara | avanzar": {
+    "south": 17,
+    "visible": 17,
+    "pctVisible": 100,
+    "heightCells": {
+     "n": 17,
+     "min": 1,
+     "median": 1.2,
+     "max": 3
+    },
+    "heightPx": {
+     "n": 17,
+     "min": 8,
+     "median": 9.6,
+     "max": 24
+    },
+    "visRows": {
+     "n": 17,
+     "min": 8,
+     "median": 10,
+     "max": 24
+    }
+   },
+   "cara | captura": {
+    "south": 72,
+    "visible": 71,
+    "pctVisible": 98.61,
+    "heightCells": {
+     "n": 72,
+     "min": 1,
+     "median": 1,
+     "max": 2
+    },
+    "heightPx": {
+     "n": 72,
+     "min": 8,
+     "median": 8,
+     "max": 16
+    },
+    "visRows": {
+     "n": 71,
+     "min": 6,
+     "median": 8,
+     "max": 16
+    }
+   },
+   "cara | sin sala": {
+    "south": 463,
+    "visible": 304,
+    "pctVisible": 65.66,
+    "heightCells": {
+     "n": 463,
+     "min": 1,
+     "median": 1,
+     "max": 2
+    },
+    "heightPx": {
+     "n": 463,
+     "min": 8,
+     "median": 8,
+     "max": 16
+    },
+    "visRows": {
+     "n": 304,
+     "min": 5,
+     "median": 8,
+     "max": 16
+    }
+   },
+   "muro | avanzar": {
+    "south": 92,
+    "visible": 89,
+    "pctVisible": 96.74,
+    "heightCells": {
+     "n": 92,
+     "min": 5.81,
+     "median": 5.81,
+     "max": 11.81
+    },
+    "heightPx": {
+     "n": 92,
+     "min": 46.48,
+     "median": 46.48,
+     "max": 94.48
+    },
+    "visRows": {
+     "n": 89,
+     "min": 3,
+     "median": 46,
+     "max": 95
+    }
+   },
+   "muro | captura": {
+    "south": 184,
+    "visible": 163,
+    "pctVisible": 88.59,
+    "heightCells": {
+     "n": 184,
+     "min": 5.81,
+     "median": 5.81,
+     "max": 11.81
+    },
+    "heightPx": {
+     "n": 184,
+     "min": 46.48,
+     "median": 46.48,
+     "max": 94.48
+    },
+    "visRows": {
+     "n": 163,
+     "min": 4,
+     "median": 47,
+     "max": 95
+    }
+   },
+   "muro | captura+mostrar": {
+    "south": 40,
+    "visible": 40,
+    "pctVisible": 100,
+    "heightCells": {
+     "n": 40,
+     "min": 5.81,
+     "median": 5.81,
+     "max": 5.81
+    },
+    "heightPx": {
+     "n": 40,
+     "min": 46.48,
+     "median": 46.48,
+     "max": 46.48
+    },
+    "visRows": {
+     "n": 40,
+     "min": 22,
+     "median": 46,
+     "max": 46
+    }
+   },
+   "muro | mostrar": {
+    "south": 136,
+    "visible": 115,
+    "pctVisible": 84.56,
+    "heightCells": {
+     "n": 136,
+     "min": 5.81,
+     "median": 5.81,
+     "max": 5.81
+    },
+    "heightPx": {
+     "n": 136,
+     "min": 46.48,
+     "median": 46.48,
+     "max": 46.48
+    },
+    "visRows": {
+     "n": 115,
+     "min": 7,
+     "median": 47,
+     "max": 47
+    }
+   },
+   "muro | sin declarar": {
+    "south": 45,
+    "visible": 43,
+    "pctVisible": 95.56,
+    "heightCells": {
+     "n": 45,
+     "min": 5.81,
+     "median": 7.31,
+     "max": 7.31
+    },
+    "heightPx": {
+     "n": 45,
+     "min": 46.48,
+     "median": 58.48,
+     "max": 58.48
+    },
+    "visRows": {
+     "n": 43,
+     "min": 8,
+     "median": 58,
+     "max": 59
+    }
+   },
+   "muro | sin sala": {
+    "south": 305,
+    "visible": 289,
+    "pctVisible": 94.75,
+    "heightCells": {
+     "n": 305,
+     "min": 0.25,
+     "median": 5.81,
+     "max": 8.81
+    },
+    "heightPx": {
+     "n": 305,
+     "min": 2,
+     "median": 46.48,
+     "max": 70.48
+    },
+    "visRows": {
+     "n": 289,
+     "min": 2,
+     "median": 47,
+     "max": 70
+    }
+   }
+  }
+ },
+ "junctions": [
+  {
+   "id": "corredor 9 | 25",
+   "type": "corredor",
+   "group": 9,
+   "name": "X9",
+   "fn": "captura",
+   "pairs": [
+    "9-25"
+   ],
+   "apertures": 3,
+   "width": [
+    3,
+    9,
+    8
+   ],
+   "jambas": 2,
+   "jambasTouch": 1,
+   "jambasOverlap": 0,
+   "jambasCara": 1,
+   "detail": [
+    {
+     "pair": "9-25",
+     "dir": "-1,0",
+     "across": 110,
+     "from": 208,
+     "to": 210,
+     "width": 3,
+     "jambas": 1,
+     "jambasCara": 0,
+     "jambasTouch": 1,
+     "jambasOverlap": 0,
+     "jambaCells": [
+      "110,207"
+     ],
+     "fnGroup": "captura",
+     "fnRoom": "captura+mostrar"
+    },
+    {
+     "pair": "9-25",
+     "dir": "-1,0",
+     "across": 102,
+     "from": 211,
+     "to": 219,
+     "width": 9,
+     "jambas": 1,
+     "jambasCara": 1,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [
+      "102,220"
+     ],
+     "fnGroup": "captura",
+     "fnRoom": "captura+mostrar"
+    },
+    {
+     "pair": "9-25",
+     "dir": "0,-1",
+     "across": 211,
+     "from": 102,
+     "to": 109,
+     "width": 8,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "captura",
+     "fnRoom": "captura+mostrar"
+    }
+   ]
+  },
+  {
+   "id": "corredor 9 | 24",
+   "type": "corredor",
+   "group": 9,
+   "name": "X9",
+   "fn": "captura",
+   "pairs": [
+    "9-24"
+   ],
+   "apertures": 7,
+   "width": [
+    5,
+    1,
+    3,
+    3,
+    2,
+    1,
+    3
+   ],
+   "jambas": 1,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 0,
+   "detail": [
+    {
+     "pair": "9-24",
+     "dir": "1,0",
+     "across": 123,
+     "from": 208,
+     "to": 212,
+     "width": 5,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "captura",
+     "fnRoom": "avanzar"
+    },
+    {
+     "pair": "9-24",
+     "dir": "1,0",
+     "across": 125,
+     "from": 213,
+     "to": 213,
+     "width": 1,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "captura",
+     "fnRoom": "avanzar"
+    },
+    {
+     "pair": "9-24",
+     "dir": "1,0",
+     "across": 126,
+     "from": 214,
+     "to": 216,
+     "width": 3,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "captura",
+     "fnRoom": "avanzar"
+    },
+    {
+     "pair": "9-24",
+     "dir": "1,0",
+     "across": 129,
+     "from": 217,
+     "to": 219,
+     "width": 3,
+     "jambas": 1,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [
+      "129,220"
+     ],
+     "fnGroup": "captura",
+     "fnRoom": "avanzar"
+    },
+    {
+     "pair": "9-24",
+     "dir": "0,-1",
+     "across": 213,
+     "from": 124,
+     "to": 125,
+     "width": 2,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "captura",
+     "fnRoom": "avanzar"
+    },
+    {
+     "pair": "9-24",
+     "dir": "0,-1",
+     "across": 214,
+     "from": 126,
+     "to": 126,
+     "width": 1,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "captura",
+     "fnRoom": "avanzar"
+    },
+    {
+     "pair": "9-24",
+     "dir": "0,-1",
+     "across": 217,
+     "from": 127,
+     "to": 129,
+     "width": 3,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "captura",
+     "fnRoom": "avanzar"
+    }
+   ]
+  },
+  {
+   "id": "corredor 12 | 17",
+   "type": "corredor",
+   "group": 12,
+   "name": "Y12",
+   "fn": "avanzar",
+   "pairs": [
+    "12-17"
+   ],
+   "apertures": 2,
+   "width": [
+    6,
+    2
+   ],
+   "jambas": 0,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 0,
+   "detail": [
+    {
+     "pair": "12-17",
+     "dir": "0,-1",
+     "across": 67,
+     "from": 34,
+     "to": 39,
+     "width": 6,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "avanzar",
+     "fnRoom": "captura"
+    },
+    {
+     "pair": "12-17",
+     "dir": "0,-1",
+     "across": 71,
+     "from": 40,
+     "to": 41,
+     "width": 2,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "avanzar",
+     "fnRoom": "captura"
+    }
+   ]
+  },
+  {
+   "id": "corredor 12 | 5",
+   "type": "corredor",
+   "group": 12,
+   "name": "Y12",
+   "fn": "avanzar",
+   "pairs": [
+    "12-5"
+   ],
+   "apertures": 1,
+   "width": [
+    8
+   ],
+   "jambas": 1,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 0,
+   "detail": [
+    {
+     "pair": "12-5",
+     "dir": "0,1",
+     "across": 93,
+     "from": 34,
+     "to": 41,
+     "width": 8,
+     "jambas": 1,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [
+      "33,93"
+     ],
+     "fnGroup": "avanzar",
+     "fnRoom": "mostrar"
+    }
+   ]
+  },
+  {
+   "id": "corredor 13 | 18",
+   "type": "corredor",
+   "group": 13,
+   "name": "Y13",
+   "fn": "avanzar",
+   "pairs": [
+    "13-18"
+   ],
+   "apertures": 2,
+   "width": [
+    7,
+    1
+   ],
+   "jambas": 0,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 0,
+   "detail": [
+    {
+     "pair": "13-18",
+     "dir": "0,-1",
+     "across": 67,
+     "from": 139,
+     "to": 145,
+     "width": 7,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "avanzar",
+     "fnRoom": "captura"
+    },
+    {
+     "pair": "13-18",
+     "dir": "0,-1",
+     "across": 70,
+     "from": 138,
+     "to": 138,
+     "width": 1,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "avanzar",
+     "fnRoom": "captura"
+    }
+   ]
+  },
+  {
+   "id": "corredor 13 | 6",
+   "type": "corredor",
+   "group": 13,
+   "name": "Y13",
+   "fn": "avanzar",
+   "pairs": [
+    "13-6"
+   ],
+   "apertures": 1,
+   "width": [
+    8
+   ],
+   "jambas": 2,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 0,
+   "detail": [
+    {
+     "pair": "13-6",
+     "dir": "0,1",
+     "across": 93,
+     "from": 138,
+     "to": 145,
+     "width": 8,
+     "jambas": 2,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [
+      "137,93",
+      "146,93"
+     ],
+     "fnGroup": "avanzar",
+     "fnRoom": "mostrar"
+    }
+   ]
+  },
+  {
+   "id": "corredor 14 | 5",
+   "type": "corredor",
+   "group": 14,
+   "name": "Y14",
+   "fn": "sin declarar",
+   "pairs": [
+    "14-5"
+   ],
+   "apertures": 3,
+   "width": [
+    8,
+    2,
+    2
+   ],
+   "jambas": 0,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 0,
+   "detail": [
+    {
+     "pair": "14-5",
+     "dir": "0,-1",
+     "across": 118,
+     "from": 60,
+     "to": 67,
+     "width": 8,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    },
+    {
+     "pair": "14-5",
+     "dir": "-1,0",
+     "across": 60,
+     "from": 118,
+     "to": 119,
+     "width": 2,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    },
+    {
+     "pair": "14-5",
+     "dir": "1,0",
+     "across": 67,
+     "from": 118,
+     "to": 119,
+     "width": 2,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    }
+   ]
+  },
+  {
+   "id": "corredor 14 | 19",
+   "type": "corredor",
+   "group": 14,
+   "name": "Y14",
+   "fn": "sin declarar",
+   "pairs": [
+    "14-19"
+   ],
+   "apertures": 3,
+   "width": [
+    2,
+    2,
+    8
+   ],
+   "jambas": 0,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 0,
+   "detail": [
+    {
+     "pair": "14-19",
+     "dir": "-1,0",
+     "across": 60,
+     "from": 138,
+     "to": 139,
+     "width": 2,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "captura"
+    },
+    {
+     "pair": "14-19",
+     "dir": "1,0",
+     "across": 67,
+     "from": 138,
+     "to": 139,
+     "width": 2,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "captura"
+    },
+    {
+     "pair": "14-19",
+     "dir": "0,1",
+     "across": 139,
+     "from": 60,
+     "to": 67,
+     "width": 8,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "captura"
+    }
+   ]
+  },
+  {
+   "id": "corredor 15 | 6",
+   "type": "corredor",
+   "group": 15,
+   "name": "Y15",
+   "fn": "sin declarar",
+   "pairs": [
+    "15-6"
+   ],
+   "apertures": 3,
+   "width": [
+    8,
+    2,
+    2
+   ],
+   "jambas": 0,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 0,
+   "detail": [
+    {
+     "pair": "15-6",
+     "dir": "0,-1",
+     "across": 118,
+     "from": 108,
+     "to": 115,
+     "width": 8,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    },
+    {
+     "pair": "15-6",
+     "dir": "-1,0",
+     "across": 108,
+     "from": 118,
+     "to": 119,
+     "width": 2,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    },
+    {
+     "pair": "15-6",
+     "dir": "1,0",
+     "across": 115,
+     "from": 118,
+     "to": 119,
+     "width": 2,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    }
+   ]
+  },
+  {
+   "id": "corredor 15 | 20",
+   "type": "corredor",
+   "group": 15,
+   "name": "Y15",
+   "fn": "sin declarar",
+   "pairs": [
+    "15-20"
+   ],
+   "apertures": 3,
+   "width": [
+    2,
+    2,
+    8
+   ],
+   "jambas": 0,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 0,
+   "detail": [
+    {
+     "pair": "15-20",
+     "dir": "-1,0",
+     "across": 108,
+     "from": 138,
+     "to": 139,
+     "width": 2,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "captura"
+    },
+    {
+     "pair": "15-20",
+     "dir": "1,0",
+     "across": 115,
+     "from": 138,
+     "to": 139,
+     "width": 2,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "captura"
+    },
+    {
+     "pair": "15-20",
+     "dir": "0,1",
+     "across": 139,
+     "from": 108,
+     "to": 115,
+     "width": 8,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "captura"
+    }
+   ]
+  },
+  {
+   "id": "conector 103",
+   "type": "conector",
+   "group": 103,
+   "name": "X0-h17",
+   "fn": "sin declarar",
+   "pairs": [
+    "103-0",
+    "103-17"
+   ],
+   "apertures": 2,
+   "width": [
+    8,
+    8
+   ],
+   "jambas": 3,
+   "jambasTouch": 3,
+   "jambasOverlap": 3,
+   "jambasCara": 0,
+   "detail": [
+    {
+     "pair": "103-0",
+     "dir": "0,-1",
+     "across": 30,
+     "from": 50,
+     "to": 57,
+     "width": 8,
+     "jambas": 3,
+     "jambasCara": 0,
+     "jambasTouch": 3,
+     "jambasOverlap": 3,
+     "jambaCells": [
+      "49,30",
+      "49,29",
+      "58,30"
+     ],
+     "fnGroup": "sin declarar",
+     "fnRoom": "avanzar"
+    },
+    {
+     "pair": "103-17",
+     "dir": "0,1",
+     "across": 36,
+     "from": 50,
+     "to": 57,
+     "width": 8,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "captura"
+    }
+   ]
+  },
+  {
+   "id": "conector 104",
+   "type": "conector",
+   "group": 104,
+   "name": "X0-h18",
+   "fn": "sin declarar",
+   "pairs": [
+    "104-0",
+    "104-18"
+   ],
+   "apertures": 2,
+   "width": [
+    8,
+    8
+   ],
+   "jambas": 2,
+   "jambasTouch": 2,
+   "jambasOverlap": 2,
+   "jambasCara": 0,
+   "detail": [
+    {
+     "pair": "104-0",
+     "dir": "0,-1",
+     "across": 30,
+     "from": 118,
+     "to": 125,
+     "width": 8,
+     "jambas": 2,
+     "jambasCara": 0,
+     "jambasTouch": 2,
+     "jambasOverlap": 2,
+     "jambaCells": [
+      "117,30",
+      "126,30"
+     ],
+     "fnGroup": "sin declarar",
+     "fnRoom": "avanzar"
+    },
+    {
+     "pair": "104-18",
+     "dir": "0,1",
+     "across": 36,
+     "from": 118,
+     "to": 125,
+     "width": 8,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "captura"
+    }
+   ]
+  },
+  {
+   "id": "conector 116",
+   "type": "conector",
+   "group": 116,
+   "name": "Y16-h23",
+   "fn": "sin declarar",
+   "pairs": [
+    "116-16",
+    "116-23"
+   ],
+   "apertures": 4,
+   "width": [
+    6,
+    5,
+    5,
+    5
+   ],
+   "jambas": 2,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 0,
+   "detail": [
+    {
+     "pair": "116-16",
+     "dir": "1,0",
+     "across": 50,
+     "from": 209,
+     "to": 214,
+     "width": 6,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "sin declarar"
+    },
+    {
+     "pair": "116-16",
+     "dir": "0,1",
+     "across": 214,
+     "from": 46,
+     "to": 50,
+     "width": 5,
+     "jambas": 1,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [
+      "45,214"
+     ],
+     "fnGroup": "sin declarar",
+     "fnRoom": "sin declarar"
+    },
+    {
+     "pair": "116-23",
+     "dir": "0,-1",
+     "across": 209,
+     "from": 46,
+     "to": 50,
+     "width": 5,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "sin declarar"
+    },
+    {
+     "pair": "116-23",
+     "dir": "-1,0",
+     "across": 46,
+     "from": 209,
+     "to": 213,
+     "width": 5,
+     "jambas": 1,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [
+      "45,214"
+     ],
+     "fnGroup": "sin declarar",
+     "fnRoom": "sin declarar"
+    }
+   ]
+  },
+  {
+   "id": "conector 202",
+   "type": "conector",
+   "group": 202,
+   "name": "X4-X5",
+   "fn": "sin declarar",
+   "pairs": [
+    "202-4",
+    "202-5"
+   ],
+   "apertures": 4,
+   "width": [
+    9,
+    5,
+    5,
+    9
+   ],
+   "jambas": 0,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 0,
+   "detail": [
+    {
+     "pair": "202-4",
+     "dir": "0,-1",
+     "across": 104,
+     "from": 71,
+     "to": 79,
+     "width": 9,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    },
+    {
+     "pair": "202-4",
+     "dir": "-1,0",
+     "across": 71,
+     "from": 104,
+     "to": 108,
+     "width": 5,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    },
+    {
+     "pair": "202-4",
+     "dir": "1,0",
+     "across": 79,
+     "from": 104,
+     "to": 108,
+     "width": 5,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    },
+    {
+     "pair": "202-5",
+     "dir": "0,1",
+     "across": 108,
+     "from": 71,
+     "to": 79,
+     "width": 9,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    }
+   ]
+  },
+  {
+   "id": "conector 203",
+   "type": "conector",
+   "group": 203,
+   "name": "X4-X6",
+   "fn": "sin declarar",
+   "pairs": [
+    "203-4",
+    "203-6"
+   ],
+   "apertures": 5,
+   "width": [
+    10,
+    2,
+    2,
+    3,
+    10
+   ],
+   "jambas": 0,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 3,
+   "detail": [
+    {
+     "pair": "203-4",
+     "dir": "0,-1",
+     "across": 104,
+     "from": 96,
+     "to": 105,
+     "width": 10,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    },
+    {
+     "pair": "203-4",
+     "dir": "-1,0",
+     "across": 96,
+     "from": 104,
+     "to": 105,
+     "width": 2,
+     "jambas": 0,
+     "jambasCara": 1,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    },
+    {
+     "pair": "203-4",
+     "dir": "1,0",
+     "across": 105,
+     "from": 104,
+     "to": 105,
+     "width": 2,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    },
+    {
+     "pair": "203-6",
+     "dir": "1,0",
+     "across": 105,
+     "from": 106,
+     "to": 108,
+     "width": 3,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    },
+    {
+     "pair": "203-6",
+     "dir": "0,1",
+     "across": 108,
+     "from": 96,
+     "to": 105,
+     "width": 10,
+     "jambas": 0,
+     "jambasCara": 2,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    }
+   ]
+  },
+  {
+   "id": "conector 204",
+   "type": "conector",
+   "group": 204,
+   "name": "X6-Y11",
+   "fn": "sin declarar",
+   "pairs": [
+    "204-6",
+    "204-11"
+   ],
+   "apertures": 2,
+   "width": [
+    8,
+    8
+   ],
+   "jambas": 0,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 2,
+   "detail": [
+    {
+     "pair": "204-6",
+     "dir": "0,-1",
+     "across": 101,
+     "from": 148,
+     "to": 155,
+     "width": 8,
+     "jambas": 0,
+     "jambasCara": 2,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    },
+    {
+     "pair": "204-11",
+     "dir": "0,1",
+     "across": 107,
+     "from": 148,
+     "to": 155,
+     "width": 8,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "avanzar"
+    }
+   ]
+  },
+  {
+   "id": "conector 205",
+   "type": "conector",
+   "group": 205,
+   "name": "X5-Y10",
+   "fn": "sin declarar",
+   "pairs": [
+    "205-5",
+    "205-10"
+   ],
+   "apertures": 2,
+   "width": [
+    8,
+    8
+   ],
+   "jambas": 2,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 2,
+   "detail": [
+    {
+     "pair": "205-5",
+     "dir": "0,-1",
+     "across": 106,
+     "from": 24,
+     "to": 31,
+     "width": 8,
+     "jambas": 0,
+     "jambasCara": 2,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "mostrar"
+    },
+    {
+     "pair": "205-10",
+     "dir": "0,1",
+     "across": 112,
+     "from": 24,
+     "to": 31,
+     "width": 8,
+     "jambas": 2,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [
+      "32,112",
+      "32,113"
+     ],
+     "fnGroup": "sin declarar",
+     "fnRoom": "avanzar"
+    }
+   ]
+  },
+  {
+   "id": "conector 206",
+   "type": "conector",
+   "group": 206,
+   "name": "Y10-h23",
+   "fn": "sin declarar",
+   "pairs": [
+    "206-10",
+    "206-23"
+   ],
+   "apertures": 7,
+   "width": [
+    1,
+    15,
+    1,
+    16,
+    1,
+    1,
+    1
+   ],
+   "jambas": 0,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 0,
+   "detail": [
+    {
+     "pair": "206-10",
+     "dir": "0,-1",
+     "across": 187,
+     "from": 25,
+     "to": 25,
+     "width": 1,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "avanzar"
+    },
+    {
+     "pair": "206-10",
+     "dir": "-1,0",
+     "across": 25,
+     "from": 187,
+     "to": 201,
+     "width": 15,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "avanzar"
+    },
+    {
+     "pair": "206-23",
+     "dir": "0,-1",
+     "across": 187,
+     "from": 40,
+     "to": 40,
+     "width": 1,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "sin declarar"
+    },
+    {
+     "pair": "206-23",
+     "dir": "1,0",
+     "across": 40,
+     "from": 187,
+     "to": 202,
+     "width": 16,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "sin declarar"
+    },
+    {
+     "pair": "206-23",
+     "dir": "0,1",
+     "across": 202,
+     "from": 25,
+     "to": 25,
+     "width": 1,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "sin declarar"
+    },
+    {
+     "pair": "206-23",
+     "dir": "0,1",
+     "across": 202,
+     "from": 40,
+     "to": 40,
+     "width": 1,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "sin declarar"
+    },
+    {
+     "pair": "206-23",
+     "dir": "-1,0",
+     "across": 25,
+     "from": 202,
+     "to": 202,
+     "width": 1,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "sin declarar"
+    }
+   ]
+  },
+  {
+   "id": "conector 207",
+   "type": "conector",
+   "group": 207,
+   "name": "Y11-h24",
+   "fn": "sin declarar",
+   "pairs": [
+    "207-11",
+    "207-24"
+   ],
+   "apertures": 6,
+   "width": [
+    1,
+    16,
+    1,
+    16,
+    1,
+    1
+   ],
+   "jambas": 0,
+   "jambasTouch": 0,
+   "jambasOverlap": 0,
+   "jambasCara": 0,
+   "detail": [
+    {
+     "pair": "207-11",
+     "dir": "0,-1",
+     "across": 187,
+     "from": 154,
+     "to": 154,
+     "width": 1,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "avanzar"
+    },
+    {
+     "pair": "207-11",
+     "dir": "1,0",
+     "across": 154,
+     "from": 187,
+     "to": 202,
+     "width": 16,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "avanzar"
+    },
+    {
+     "pair": "207-24",
+     "dir": "0,-1",
+     "across": 187,
+     "from": 139,
+     "to": 139,
+     "width": 1,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "avanzar"
+    },
+    {
+     "pair": "207-24",
+     "dir": "-1,0",
+     "across": 139,
+     "from": 187,
+     "to": 202,
+     "width": 16,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "avanzar"
+    },
+    {
+     "pair": "207-24",
+     "dir": "0,1",
+     "across": 202,
+     "from": 139,
+     "to": 139,
+     "width": 1,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "avanzar"
+    },
+    {
+     "pair": "207-24",
+     "dir": "0,1",
+     "across": 202,
+     "from": 154,
+     "to": 154,
+     "width": 1,
+     "jambas": 0,
+     "jambasCara": 0,
+     "jambasTouch": 0,
+     "jambasOverlap": 0,
+     "jambaCells": [],
+     "fnGroup": "sin declarar",
+     "fnRoom": "avanzar"
+    }
+   ]
+  }
+ ],
+ "junctionTotals": {
+  "unions": 19,
+  "corredores": 10,
+  "conectores": 9,
+  "apertures": 62,
+  "jambas": 15,
+  "jambasTouch": 6,
+  "jambasOverlap": 5,
+  "byFunction": {
+   "captura": {
+    "unions": 2,
+    "apertures": 10,
+    "jambas": 3,
+    "jambasTouch": 1,
+    "jambasOverlap": 0
+   },
+   "avanzar": {
+    "unions": 4,
+    "apertures": 6,
+    "jambas": 3,
+    "jambasTouch": 0,
+    "jambasOverlap": 0
+   },
+   "sin declarar": {
+    "unions": 13,
+    "apertures": 46,
+    "jambas": 9,
+    "jambasTouch": 5,
+    "jambasOverlap": 5
+   }
+  }
+ },
+ "elbows": {
+  "elbows": 140,
+  "bulk": 6074,
+  "elbowsTouch": 42,
+  "elbowsOverlap": 27,
+  "byFunction": {
+   "bulk | avanzar": {
+    "n": 366,
+    "touch": 95,
+    "overlap": 66
+   },
+   "bulk | avanzar / captura": {
+    "n": 13,
+    "touch": 7,
+    "overlap": 6
+   },
+   "bulk | avanzar / mostrar": {
+    "n": 4,
+    "touch": 1,
+    "overlap": 1
+   },
+   "bulk | avanzar / sin declarar": {
+    "n": 2,
+    "touch": 2,
+    "overlap": 2
+   },
+   "bulk | captura": {
+    "n": 816,
+    "touch": 223,
+    "overlap": 183
+   },
+   "bulk | captura / sin declarar": {
+    "n": 3,
+    "touch": 1,
+    "overlap": 1
+   },
+   "bulk | captura+mostrar": {
+    "n": 96,
+    "touch": 13,
+    "overlap": 6
+   },
+   "bulk | mostrar": {
+    "n": 237,
+    "touch": 79,
+    "overlap": 61
+   },
+   "bulk | sin declarar": {
+    "n": 143,
+    "touch": 16,
+    "overlap": 16
+   },
+   "bulk | sin sala": {
+    "n": 4394,
+    "touch": 499,
+    "overlap": 304
+   },
+   "elbow | avanzar": {
+    "n": 22,
+    "touch": 9,
+    "overlap": 6
+   },
+   "elbow | avanzar / captura": {
+    "n": 7,
+    "touch": 4,
+    "overlap": 4
+   },
+   "elbow | avanzar / mostrar": {
+    "n": 2,
+    "touch": 0,
+    "overlap": 0
+   },
+   "elbow | avanzar / sin declarar": {
+    "n": 7,
+    "touch": 6,
+    "overlap": 5
+   },
+   "elbow | captura": {
+    "n": 33,
+    "touch": 16,
+    "overlap": 9
+   },
+   "elbow | captura / captura+mostrar": {
+    "n": 2,
+    "touch": 1,
+    "overlap": 0
+   },
+   "elbow | captura / sin declarar": {
+    "n": 7,
+    "touch": 4,
+    "overlap": 2
+   },
+   "elbow | mostrar": {
+    "n": 16,
+    "touch": 1,
+    "overlap": 0
+   },
+   "elbow | sin declarar": {
+    "n": 16,
+    "touch": 1,
+    "overlap": 1
+   },
+   "elbow | sin sala": {
+    "n": 28,
+    "touch": 0,
+    "overlap": 0
+   }
+  }
+ }
+}

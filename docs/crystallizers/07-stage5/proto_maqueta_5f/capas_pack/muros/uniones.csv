@@ -1,0 +1,20 @@
+id,type,name,fn,pairs,apertures,width,jambas,jambas_touch_pillar,jambas_overlap_pillar,jambas_cara
+corredor 9 | 25,corredor,X9,captura,9-25,3,3 9 8,2,1,0,1
+corredor 9 | 24,corredor,X9,captura,9-24,7,5 1 3 3 2 1 3,1,0,0,0
+corredor 12 | 17,corredor,Y12,avanzar,12-17,2,6 2,0,0,0,0
+corredor 12 | 5,corredor,Y12,avanzar,12-5,1,8,1,0,0,0
+corredor 13 | 18,corredor,Y13,avanzar,13-18,2,7 1,0,0,0,0
+corredor 13 | 6,corredor,Y13,avanzar,13-6,1,8,2,0,0,0
+corredor 14 | 5,corredor,Y14,sin declarar,14-5,3,8 2 2,0,0,0,0
+corredor 14 | 19,corredor,Y14,sin declarar,14-19,3,2 2 8,0,0,0,0
+corredor 15 | 6,corredor,Y15,sin declarar,15-6,3,8 2 2,0,0,0,0
+corredor 15 | 20,corredor,Y15,sin declarar,15-20,3,2 2 8,0,0,0,0
+conector 103,conector,X0-h17,sin declarar,103-0 103-17,2,8 8,3,3,3,0
+conector 104,conector,X0-h18,sin declarar,104-0 104-18,2,8 8,2,2,2,0
+conector 116,conector,Y16-h23,sin declarar,116-16 116-23,4,6 5 5 5,2,0,0,0
+conector 202,conector,X4-X5,sin declarar,202-4 202-5,4,9 5 5 9,0,0,0,0
+conector 203,conector,X4-X6,sin declarar,203-4 203-6,5,10 2 2 3 10,0,0,0,3
+conector 204,conector,X6-Y11,sin declarar,204-6 204-11,2,8 8,0,0,0,2
+conector 205,conector,X5-Y10,sin declarar,205-5 205-10,2,8 8,2,0,0,2
+conector 206,conector,Y10-h23,sin declarar,206-10 206-23,7,1 15 1 16 1 1 1,0,0,0,0
+conector 207,conector,Y11-h24,sin declarar,207-11 207-24,6,1 16 1 16 1 1,0,0,0,0
