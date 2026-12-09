@@ -1,0 +1,21 @@
+key,n,touch_pillar,overlap_pillar
+bulk | avanzar,366,95,66
+bulk | avanzar / captura,13,7,6
+bulk | avanzar / mostrar,4,1,1
+bulk | avanzar / sin declarar,2,2,2
+bulk | captura,816,223,183
+bulk | captura / sin declarar,3,1,1
+bulk | captura+mostrar,96,13,6
+bulk | mostrar,237,79,61
+bulk | sin declarar,143,16,16
+bulk | sin sala,4394,499,304
+elbow | avanzar,22,9,6
+elbow | avanzar / captura,7,4,4
+elbow | avanzar / mostrar,2,0,0
+elbow | avanzar / sin declarar,7,6,5
+elbow | captura,33,16,9
+elbow | captura / captura+mostrar,2,1,0
+elbow | captura / sin declarar,7,4,2
+elbow | mostrar,16,1,0
+elbow | sin declarar,16,1,1
+elbow | sin sala,28,0,0

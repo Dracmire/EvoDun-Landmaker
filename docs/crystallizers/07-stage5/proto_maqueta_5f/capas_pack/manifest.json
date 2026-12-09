@@ -1,0 +1,1402 @@
+{
+ "format": "evodun-maqueta-capas-pack/0.1",
+ "row": "fondo",
+ "camera": "Cam 9 (Cavalier 71, the back plane true)",
+ "note": "a 3D that emulates a 2D under ONE camera (row fondo); nothing is baked; any 2D shell is derived",
+ "source": {
+  "npz_sha256": "f977a8b800bbaf94c6ff0ecd033d00bb865b6a138eba5aa3ef75a6c6ed1f5f86",
+  "etiquetas_sha256": "55e95fdb6a1db96d8f9e74f1649eddaca47ada29c17d05dc286b6c59b45ade71",
+  "pack_sha256": "cf4267bae3599b5fdddbcb9d7178a6bfa8308a562afbf0ebde38acb6f6d7624a"
+ },
+ "T": {
+  "rows": [
+   [
+    8,
+    -2.6045452356572696,
+    0,
+    646
+   ],
+   [
+    0,
+    7.564148604794525,
+    -8,
+    158
+   ],
+   [
+    -0.23021144975504484,
+    -0.7071067811865475,
+    -0.6685825965441221,
+    0
+   ]
+  ],
+  "ps": 1,
+  "ox": 646,
+  "oy": 158,
+  "linearError": 2.0463630789890885e-12,
+  "note": "u = cx x + cy y + cz z + c0 with (x, y) in cells and z in height units; rows = u, v, w; the third row evaluates to the w of the elements = -T.w (the frame Z)"
+ },
+ "frame": {
+  "OFF": 158,
+  "OX": 646,
+  "Wp": 2105,
+  "Hp": 2067,
+  "PS": 1,
+  "cellPx": 8,
+  "heightPx": 8,
+  "H_cells": 4,
+  "H_px": 32,
+  "order": {
+   "x": 1,
+   "y": 1
+  },
+  "box": {
+   "r0": 127,
+   "r1": 1972,
+   "c0": 108,
+   "c1": 1993
+  },
+  "viewW": 1885,
+  "viewH": 1845,
+  "Wc": 182,
+  "Hc": 247
+ },
+ "w16": {
+  "wmin": -207.5421905517578,
+  "step": 0.0028887816910617542,
+  "maxError": 0.0014443908455308771,
+  "encoding": "w = wmin + (v - 1) * step, 0 = nothing"
+ },
+ "precision": {
+  "uvwz": "6 decimals",
+  "polygons": "3 decimals (max error 5e-4 px)"
+ },
+ "layers": {
+  "piso": {
+   "count": 27983,
+   "elements": "elementos/piso.json",
+   "columns": [
+    "i",
+    "x",
+    "y",
+    "room",
+    "fn",
+    "k",
+    "pal",
+    "ter",
+    "walk",
+    "seq",
+    "z",
+    "hs",
+    "he",
+    "u",
+    "v",
+    "w",
+    "top",
+    "south",
+    "east"
+   ],
+   "ids": "buffers/piso_ids.png",
+   "face": "buffers/piso_face.png",
+   "w": "buffers/piso_w.png",
+   "sola": "previews/piso_sola.png",
+   "en_cuadro": "previews/piso_en_cuadro.png"
+  },
+  "etiquetas": {
+   "count": 29649,
+   "elements": "elementos/etiquetas.json",
+   "columns": [
+    "i",
+    "x",
+    "y",
+    "room",
+    "fn",
+    "walk",
+    "z",
+    "u",
+    "v",
+    "w"
+   ],
+   "view": "vistas/etiquetas_cenital.png",
+   "drawn": false
+  },
+  "muros": {
+   "count": 7091,
+   "rails": 366,
+   "cara": 643,
+   "muro": 6448,
+   "elements": "elementos/muros.json",
+   "columns": [
+    "i",
+    "x",
+    "y",
+    "room",
+    "fn",
+    "k",
+    "pal",
+    "ter",
+    "walk",
+    "seq",
+    "z",
+    "hs",
+    "he",
+    "u",
+    "v",
+    "w",
+    "top",
+    "south",
+    "east",
+    "rooms",
+    "near",
+    "dist",
+    "rails.rooms"
+   ],
+   "ids": "buffers/muros_ids.png",
+   "face": "buffers/muros_face.png",
+   "w": "buffers/muros_w.png",
+   "sola": "previews/muros_sola.png",
+   "en_cuadro": "previews/muros_en_cuadro.png"
+  },
+  "escaleras": {
+   "count": 1666,
+   "elements": "elementos/escaleras.json",
+   "columns": [
+    "i",
+    "x",
+    "y",
+    "room",
+    "fn",
+    "k",
+    "pal",
+    "ter",
+    "walk",
+    "seq",
+    "z",
+    "hs",
+    "he",
+    "u",
+    "v",
+    "w",
+    "top",
+    "south",
+    "east"
+   ],
+   "ids": "buffers/escaleras_ids.png",
+   "face": "buffers/escaleras_face.png",
+   "w": "buffers/escaleras_w.png",
+   "sola": "previews/escaleras_sola.png",
+   "en_cuadro": "previews/escaleras_en_cuadro.png"
+  },
+  "pilares": {
+   "count": 44,
+   "elements": "elementos/pilares.json",
+   "columns": [
+    "id",
+    "tipo",
+    "cx",
+    "cy",
+    "hw",
+    "z_base",
+    "alto",
+    "top",
+    "seq",
+    "room",
+    "fn",
+    "cap",
+    "base",
+    "capQuad",
+    "rooms"
+   ],
+   "ids": "buffers/pilares_ids.png",
+   "face": "buffers/pilares_face.png",
+   "w": "buffers/pilares_w.png",
+   "sola": "previews/pilares_sola.png",
+   "en_cuadro": "previews/pilares_en_cuadro.png"
+  }
+ },
+ "rooms_rule": {
+  "note": "room / fn of the elements without a room of their own (P3-fix): muros and cara = the first floor 4-neighbour in the order S N E W (-1 if none), `rooms` = every distinct room of the four; rails = the floor of cell i, else of the cell across the edge, else the adjacency rule of i; pilares = their own cell, else the first step of v4 / r1 / r2 rings with a floor (room = the lowest of that step, `rooms` = all); fn = the function of room, `sin sala` when room is -1 (`sin declarar` = a room without declared function); `near` / `dist` (muros): the room of the nearest floor cell and the BFS steps (4-neighbours through every non-empty cell, sources in ascending cell order; 1 = contiguous, -1 = not reached): a measure, no threshold, no verdict",
+  "counts": {
+   "muros": {
+    "adj": 2218,
+    "two": 245,
+    "none": 4873
+   },
+   "rails": {
+    "i": 366,
+    "j": 0,
+    "adj": 0,
+    "none": 0
+   },
+   "pilares": [
+    {
+     "id": 2,
+     "room": 3,
+     "rooms": [
+      3
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 4,
+     "room": 3,
+     "rooms": [
+      3
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 26,
+     "room": 20,
+     "rooms": [
+      20
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 27,
+     "room": 19,
+     "rooms": [
+      19,
+      23
+     ],
+     "step": "r2"
+    },
+    {
+     "id": 30,
+     "room": 17,
+     "rooms": [
+      17
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 31,
+     "room": 18,
+     "rooms": [
+      18
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 32,
+     "room": 17,
+     "rooms": [
+      17
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 39,
+     "room": 0,
+     "rooms": [
+      0
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 44,
+     "room": 0,
+     "rooms": [
+      0,
+      18
+     ],
+     "step": "r2"
+    },
+    {
+     "id": 46,
+     "room": 17,
+     "rooms": [
+      17
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 47,
+     "room": 18,
+     "rooms": [
+      18
+     ],
+     "step": "v4"
+    }
+   ]
+  }
+ },
+ "functions": {
+  "source": "[U] 2026-11-25, PASE_2_5D_muros.md message 6 (taken from a session summary, not from the chat)",
+  "words": {
+   "hubCaptura": {
+    "ids": [
+     19,
+     20,
+     25,
+     3,
+     17,
+     1,
+     18,
+     2
+    ],
+    "fn": "captura",
+    "text": "hub 19, 20, 25, y 3 y los pares [17, 1] y [18,2], estos son 100% captura"
+   },
+   "mostrar": {
+    "ids": [
+     4,
+     5,
+     6,
+     25
+    ],
+    "fn": "mostrar",
+    "text": "4,5,6, 25 son terreno elevado -> funcion mostrar o POI"
+   },
+   "captura": {
+    "ids": [
+     9,
+     20,
+     25,
+     3,
+     17,
+     1,
+     18,
+     2
+    ],
+    "fn": "captura",
+    "text": "9, 20, 25, 3, [17, 1] y [18,2] son cuartos de captura -> funcion captura"
+   },
+   "avanzar": {
+    "ids": [
+     0,
+     10,
+     11,
+     12,
+     13,
+     24
+    ],
+    "fn": "avanzar",
+    "text": "0,10,11,12,13, 24 son corredores -> funcion avanzar"
+   }
+  },
+  "rows": [
+   {
+    "id": 0,
+    "name": "X0",
+    "kind": "room",
+    "cells": 1940,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 1,
+    "name": null,
+    "kind": null,
+    "cells": null,
+    "inPaV2": false,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "sin resolver",
+    "notes": [
+     "c"
+    ]
+   },
+   {
+    "id": 2,
+    "name": null,
+    "kind": null,
+    "cells": null,
+    "inPaV2": false,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "sin resolver",
+    "notes": [
+     "c"
+    ]
+   },
+   {
+    "id": 3,
+    "name": "X3",
+    "kind": "room",
+    "cells": 1680,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 4,
+    "name": "X4",
+    "kind": "room",
+    "cells": 1046,
+    "inPaV2": true,
+    "fn": [
+     "mostrar"
+    ],
+    "sources": [
+     "mostrar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 5,
+    "name": "X5",
+    "kind": "room",
+    "cells": 2029,
+    "inPaV2": true,
+    "fn": [
+     "mostrar"
+    ],
+    "sources": [
+     "mostrar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 6,
+    "name": "X6",
+    "kind": "room",
+    "cells": 1418,
+    "inPaV2": true,
+    "fn": [
+     "mostrar"
+    ],
+    "sources": [
+     "mostrar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 9,
+    "name": "X9",
+    "kind": "corridor",
+    "cells": 269,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": [
+     "a"
+    ]
+   },
+   {
+    "id": 10,
+    "name": "Y10",
+    "kind": "room",
+    "cells": 2413,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 11,
+    "name": "Y11",
+    "kind": "room",
+    "cells": 3257,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 12,
+    "name": "Y12",
+    "kind": "corridor",
+    "cells": 208,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 13,
+    "name": "Y13",
+    "kind": "corridor",
+    "cells": 213,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 14,
+    "name": "Y14",
+    "kind": "corridor",
+    "cells": 176,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 15,
+    "name": "Y15",
+    "kind": "corridor",
+    "cells": 176,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 16,
+    "name": "Y16",
+    "kind": "room",
+    "cells": 251,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 17,
+    "name": "h17",
+    "kind": "room",
+    "cells": 2625,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 18,
+    "name": "h18",
+    "kind": "room",
+    "cells": 2490,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 19,
+    "name": "h19",
+    "kind": "room",
+    "cells": 2585,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura"
+    ],
+    "status": "declarado",
+    "notes": [
+     "a"
+    ]
+   },
+   {
+    "id": 20,
+    "name": "h20",
+    "kind": "room",
+    "cells": 2674,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 23,
+    "name": "h23",
+    "kind": "room",
+    "cells": 1014,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 24,
+    "name": "h24",
+    "kind": "room",
+    "cells": 1076,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   {
+    "id": 25,
+    "name": "h25",
+    "kind": "room",
+    "cells": 1248,
+    "inPaV2": true,
+    "fn": [
+     "captura",
+     "mostrar"
+    ],
+    "sources": [
+     "hubCaptura",
+     "mostrar",
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": [
+     "b"
+    ]
+   },
+   {
+    "id": 103,
+    "name": "X0-h17",
+    "kind": "connector",
+    "cells": 56,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 104,
+    "name": "X0-h18",
+    "kind": "connector",
+    "cells": 56,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 116,
+    "name": "Y16-h23",
+    "kind": "connector",
+    "cells": 30,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 202,
+    "name": "X4-X5",
+    "kind": "connector",
+    "cells": 45,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 203,
+    "name": "X4-X6",
+    "kind": "connector",
+    "cells": 50,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 204,
+    "name": "X6-Y11",
+    "kind": "connector",
+    "cells": 56,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 205,
+    "name": "X5-Y10",
+    "kind": "connector",
+    "cells": 56,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 206,
+    "name": "Y10-h23",
+    "kind": "connector",
+    "cells": 256,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   {
+    "id": 207,
+    "name": "Y11-h24",
+    "kind": "connector",
+    "cells": 256,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   }
+  ],
+  "byId": {
+   "0": {
+    "id": 0,
+    "name": "X0",
+    "kind": "room",
+    "cells": 1940,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   "1": {
+    "id": 1,
+    "name": null,
+    "kind": null,
+    "cells": null,
+    "inPaV2": false,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "sin resolver",
+    "notes": [
+     "c"
+    ]
+   },
+   "2": {
+    "id": 2,
+    "name": null,
+    "kind": null,
+    "cells": null,
+    "inPaV2": false,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "sin resolver",
+    "notes": [
+     "c"
+    ]
+   },
+   "3": {
+    "id": 3,
+    "name": "X3",
+    "kind": "room",
+    "cells": 1680,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   "4": {
+    "id": 4,
+    "name": "X4",
+    "kind": "room",
+    "cells": 1046,
+    "inPaV2": true,
+    "fn": [
+     "mostrar"
+    ],
+    "sources": [
+     "mostrar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   "5": {
+    "id": 5,
+    "name": "X5",
+    "kind": "room",
+    "cells": 2029,
+    "inPaV2": true,
+    "fn": [
+     "mostrar"
+    ],
+    "sources": [
+     "mostrar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   "6": {
+    "id": 6,
+    "name": "X6",
+    "kind": "room",
+    "cells": 1418,
+    "inPaV2": true,
+    "fn": [
+     "mostrar"
+    ],
+    "sources": [
+     "mostrar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   "9": {
+    "id": 9,
+    "name": "X9",
+    "kind": "corridor",
+    "cells": 269,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": [
+     "a"
+    ]
+   },
+   "10": {
+    "id": 10,
+    "name": "Y10",
+    "kind": "room",
+    "cells": 2413,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   "11": {
+    "id": 11,
+    "name": "Y11",
+    "kind": "room",
+    "cells": 3257,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   "12": {
+    "id": 12,
+    "name": "Y12",
+    "kind": "corridor",
+    "cells": 208,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   "13": {
+    "id": 13,
+    "name": "Y13",
+    "kind": "corridor",
+    "cells": 213,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   "14": {
+    "id": 14,
+    "name": "Y14",
+    "kind": "corridor",
+    "cells": 176,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   "15": {
+    "id": 15,
+    "name": "Y15",
+    "kind": "corridor",
+    "cells": 176,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   "16": {
+    "id": 16,
+    "name": "Y16",
+    "kind": "room",
+    "cells": 251,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   "17": {
+    "id": 17,
+    "name": "h17",
+    "kind": "room",
+    "cells": 2625,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   "18": {
+    "id": 18,
+    "name": "h18",
+    "kind": "room",
+    "cells": 2490,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   "19": {
+    "id": 19,
+    "name": "h19",
+    "kind": "room",
+    "cells": 2585,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura"
+    ],
+    "status": "declarado",
+    "notes": [
+     "a"
+    ]
+   },
+   "20": {
+    "id": 20,
+    "name": "h20",
+    "kind": "room",
+    "cells": 2674,
+    "inPaV2": true,
+    "fn": [
+     "captura"
+    ],
+    "sources": [
+     "hubCaptura",
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   "23": {
+    "id": 23,
+    "name": "h23",
+    "kind": "room",
+    "cells": 1014,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   "24": {
+    "id": 24,
+    "name": "h24",
+    "kind": "room",
+    "cells": 1076,
+    "inPaV2": true,
+    "fn": [
+     "avanzar"
+    ],
+    "sources": [
+     "avanzar"
+    ],
+    "status": "declarado",
+    "notes": []
+   },
+   "25": {
+    "id": 25,
+    "name": "h25",
+    "kind": "room",
+    "cells": 1248,
+    "inPaV2": true,
+    "fn": [
+     "captura",
+     "mostrar"
+    ],
+    "sources": [
+     "hubCaptura",
+     "mostrar",
+     "captura"
+    ],
+    "status": "declarado",
+    "notes": [
+     "b"
+    ]
+   },
+   "103": {
+    "id": 103,
+    "name": "X0-h17",
+    "kind": "connector",
+    "cells": 56,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   "104": {
+    "id": 104,
+    "name": "X0-h18",
+    "kind": "connector",
+    "cells": 56,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   "116": {
+    "id": 116,
+    "name": "Y16-h23",
+    "kind": "connector",
+    "cells": 30,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   "202": {
+    "id": 202,
+    "name": "X4-X5",
+    "kind": "connector",
+    "cells": 45,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   "203": {
+    "id": 203,
+    "name": "X4-X6",
+    "kind": "connector",
+    "cells": 50,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   "204": {
+    "id": 204,
+    "name": "X6-Y11",
+    "kind": "connector",
+    "cells": 56,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   "205": {
+    "id": 205,
+    "name": "X5-Y10",
+    "kind": "connector",
+    "cells": 56,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   "206": {
+    "id": 206,
+    "name": "Y10-h23",
+    "kind": "connector",
+    "cells": 256,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   },
+   "207": {
+    "id": 207,
+    "name": "Y11-h24",
+    "kind": "connector",
+    "cells": 256,
+    "inPaV2": true,
+    "fn": [],
+    "sources": [],
+    "status": "sin declarar",
+    "notes": [
+     "d"
+    ]
+   }
+  },
+  "contradictions": [
+   {
+    "code": "a",
+    "text": "\"19\" in the hub phrase and \"9\" in the capture phrase: in pa_v2 19 = h19 (room, 2585 cells) and 9 = X9 (corridor, 269 cells); 19 is not in the capture list and 9 is not in the hub list; both are labelled with the function of the phrase that names them (not resolved)"
+   },
+   {
+    "code": "b",
+    "text": "25 (h25) is named as \"mostrar\" (elevated terrain) and as \"captura\" (hub and capture rooms): labelled with BOTH functions (the function is not exclusive)"
+   },
+   {
+    "code": "c",
+    "text": "the pairs [17, 1] and [18, 2]: the ids 1 and 2 do not exist in pa_v2 (groups 0, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 25, 103, 104, 116, 202, 203, 204, 205, 206, 207); h17 and h18 are labelled captura (named), 1 and 2 stay \"sin resolver\""
+   },
+   {
+    "code": "d",
+    "text": "not declared: 14, 15, 16, 23, 103, 104, 116, 202, 203, 204, 205, 206, 207 (14, 15, 16, 23 and the connectors); not inferred"
+   },
+   {
+    "code": "e",
+    "text": "kind of pa_v2 against the declared function (found, not resolved): room / avanzar: 0, 10, 11, 24; room / captura: 3, 17, 18, 19, 20, 25; room / mostrar: 4, 5, 6, 25; corridor / captura: 9; corridor / avanzar: 12, 13; corridor / sin declarar: 14, 15; room / sin declarar: 16, 23; connector / sin declarar: 103, 104, 116, 202, 203, 204, 205, 206, 207",
+    "kindFunction": {
+     "room / avanzar": [
+      0,
+      10,
+      11,
+      24
+     ],
+     "room / captura": [
+      3,
+      17,
+      18,
+      19,
+      20,
+      25
+     ],
+     "room / mostrar": [
+      4,
+      5,
+      6,
+      25
+     ],
+     "corridor / captura": [
+      9
+     ],
+     "corridor / avanzar": [
+      12,
+      13
+     ],
+     "corridor / sin declarar": [
+      14,
+      15
+     ],
+     "room / sin declarar": [
+      16,
+      23
+     ],
+     "connector / sin declarar": [
+      103,
+      104,
+      116,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207
+     ]
+    }
+   }
+  ]
+ },
+ "views": {
+  "cuadro_main": "vistas/cuadro_main.png",
+  "cuadro_main_sha256_pixels": "46f7cfa24c9f683112451b62dfda05557e905d9c08246d490f65d92bb408389c"
+ },
+ "files": {
+  "buffers/escaleras_face.png": "2afc5e444f449d63b801ffb482445ccc83539a97b95189258c8bded79eb0a1e9",
+  "buffers/escaleras_ids.png": "f2c35cb07be8267f6a6e9df9b0cf46269b0c51f016d2662bafa93dd5fb13023f",
+  "buffers/escaleras_w.png": "59837ca3269f1d582aeaf4905930a8162b11329edd02002b5492ec1313110f16",
+  "buffers/muros_face.png": "52bcfcc950d24e446705820addc8f6a2a916e91fe83236e52bd753dd7e599078",
+  "buffers/muros_ids.png": "2e1243049a27a3545c3934903d5dde3939f156eb97f6686781cd75ca2a045e9b",
+  "buffers/muros_w.png": "28e6321c91ddafb1ee6e06ee344e882542b01626a92bc651b6e452ad39e0b9d9",
+  "buffers/pilares_face.png": "b0acdd81702b6cdad1235de757ab9e0b1da3a318d0ce7238a33a3836ca41beca",
+  "buffers/pilares_ids.png": "cf3e160f92a3d6889e93f878947ed2fc07a0e1b07fed5137d12770d682f36723",
+  "buffers/pilares_w.png": "acad6bebf752afcc49191f36457bbd0c40e037443fe55de18a969d417aa12771",
+  "buffers/piso_face.png": "86e65545c75335feeca237274016e4b9e8d5e93974066afcbd0068a2b8ac9003",
+  "buffers/piso_ids.png": "60af4b865660b2180ccf69b72d03db3485845d3405bd077906bd5669309b0589",
+  "buffers/piso_w.png": "efcfa503dfb0400dab9ff650ab8a129c222032a700ca6d40fd8974d7ccf40683",
+  "elementos/escaleras.json": "8ee209e22086d3a9742b5c6c4d309de04d4cb89e40b90ff03ef161d3a44c634b",
+  "elementos/etiquetas.json": "337930a57f9bd4c69e39356ea7787aa03fcbc19a61e2c4744a8bda9ff0c1e5d2",
+  "elementos/muros.json": "6ffaf6fb0aa788bbd1de39d8623f167f7a696c3787d41aa7b15948db6cc13afd",
+  "elementos/pilares.json": "3dd4b015b767e124cc43717c93052e3d974003f2eeeed517cb07a8e8878d0b69",
+  "elementos/piso.json": "b1ca0132fc88233da96c0b47a0cd5a209fea454a112281cf2348cb2c31035344",
+  "previews/escaleras_en_cuadro.png": "447f1f4e4ef0c080b737189b47f4da1163932df6b53a3575a285bc6c0922f06c",
+  "previews/escaleras_sola.png": "97acc382180edd6474033421259001f5735c4c5d12114ee99c4506daa6c570a5",
+  "previews/muros_en_cuadro.png": "c97778c88807832d172bff856e72fe89d3a5f8ea43a9a2d42677c883e3b8e6a8",
+  "previews/muros_sola.png": "82dd7da7e3fafe92905084fc32ae10ebaa04876b8fa09b214abe99353170e4bc",
+  "previews/pilares_en_cuadro.png": "ce885847e2deadf2af7e1c936203628c3ae5d794cbb8f91816d4d8e4c7a34445",
+  "previews/pilares_sola.png": "2f0c3d58015479d5a54c452994e9f11c8667f90e4f56250096ccf37d33b83a4e",
+  "previews/piso_en_cuadro.png": "152d20ef68b3f6eb1a7f9d202ee4a46b804b77911a68bb39b9d7ba1c7a450cbb",
+  "previews/piso_sola.png": "fbcd8f08ff69412c9f0cce2a309a89832df13718496a32b1084253fe48550e29",
+  "vistas/cuadro_main.png": "7b1c9a8e1e0ba956e08ce75c41aead9a42e959e7ddc363d7004b3a7c296be7c5",
+  "vistas/etiquetas_cenital.png": "f56985b0c579922231bb345db89882f8942a76471d6f5756ac2641076e709d54"
+ }
+}
