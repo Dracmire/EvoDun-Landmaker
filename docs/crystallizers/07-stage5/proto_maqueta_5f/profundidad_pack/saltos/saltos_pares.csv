@@ -1,0 +1,2465 @@
+pair,layer_a,x_a,y_a,layer_b,x_b,y_b,room,fn,edge_px,max_dw
+pilares/piso,piso,102,6,pilares,108,16.6,0,avanzar,11,11.7285
+pilares/piso,piso,102,7,pilares,108,16.6,0,avanzar,11,11.7256
+pilares/piso,piso,102,8,pilares,108,16.6,0,avanzar,9,11.7285
+muros/piso,piso,48,9,muros,49,13,0,avanzar,3,5.8989
+pilares/piso,piso,68,9,pilares,74,16.6,0,avanzar,11,11.7285
+pilares/piso,piso,102,9,pilares,108,16.6,0,avanzar,11,11.7256
+muros/piso,piso,129,9,muros,132,15,0,avanzar,9,8.7934
+muros/piso,piso,129,9,muros,132,16,0,avanzar,1,8.7183
+pilares/piso,piso,68,10,pilares,74,16.6,0,avanzar,9,11.7285
+pilares/piso,piso,102,10,pilares,108,16.6,0,avanzar,9,11.7285
+muros/piso,piso,129,10,muros,132,16,0,avanzar,8,8.7934
+muros/piso,piso,129,10,muros,132,17,0,avanzar,2,8.7934
+pilares/piso,piso,68,11,pilares,74,16.6,0,avanzar,9,11.7285
+pilares/piso,piso,69,11,pilares,74,16.6,0,avanzar,10,11.5176
+pilares/piso,piso,102,11,pilares,108,16.6,0,avanzar,9,11.7256
+pilares/piso,piso,103,11,pilares,108,16.6,0,avanzar,10,11.5205
+muros/piso,piso,129,11,muros,132,17,0,avanzar,9,8.7935
+muros/piso,piso,129,11,muros,132,18,0,avanzar,2,8.7934
+muros/piso,piso,129,12,muros,132,18,0,avanzar,7,8.7935
+muros/piso,piso,129,12,muros,132,19,0,avanzar,2,8.7934
+muros/piso,piso,129,13,muros,132,19,0,avanzar,9,8.7935
+muros/piso,piso,129,13,muros,132,20,0,avanzar,2,8.7935
+muros/piso,piso,129,14,muros,132,20,0,avanzar,7,8.7934
+muros/piso,piso,129,14,muros,132,21,0,avanzar,2,8.7935
+muros/piso,piso,129,15,muros,132,21,0,avanzar,9,8.7935
+muros/piso,piso,129,15,muros,132,22,0,avanzar,2,8.7935
+muros/piso,piso,129,16,muros,132,22,0,avanzar,8,8.7935
+muros/piso,piso,129,16,muros,132,23,0,avanzar,3,8.7935
+muros/piso,piso,129,17,muros,132,23,0,avanzar,7,8.7935
+muros/piso,piso,129,17,muros,132,24,0,avanzar,2,8.7935
+muros/piso,piso,129,18,muros,132,24,0,avanzar,9,8.7935
+muros/piso,piso,129,18,muros,132,25,0,avanzar,2,8.7935
+pilares/piso,piso,55,19,pilares,61,31,0,avanzar,8,11.7285
+pilares/piso,piso,56,19,pilares,61,31,0,avanzar,8,11.7285
+pilares/piso,piso,57,19,pilares,61,31,0,avanzar,8,11.7256
+pilares/piso,piso,58,19,pilares,61,31,0,avanzar,8,11.7285
+pilares/piso,piso,59,19,pilares,61,31,0,avanzar,8,11.7285
+pilares/piso,piso,60,19,pilares,61,31,0,avanzar,8,11.7256
+pilares/piso,piso,61,19,pilares,61,31,0,avanzar,3,11.8729
+pilares/piso,piso,109,19,pilares,115,31,0,avanzar,8,11.7256
+pilares/piso,piso,110,19,pilares,115,31,0,avanzar,8,11.7285
+pilares/piso,piso,111,19,pilares,115,31,0,avanzar,8,11.7285
+pilares/piso,piso,112,19,pilares,115,31,0,avanzar,8,11.7256
+pilares/piso,piso,113,19,pilares,115,31,0,avanzar,8,11.7285
+pilares/piso,piso,114,19,pilares,115,31,0,avanzar,8,11.7285
+pilares/piso,piso,115,19,pilares,115,31,0,avanzar,3,11.8758
+pilares/piso,piso,122,19,pilares,128.5,31,0,avanzar,4,11.7256
+pilares/piso,piso,123,19,pilares,128.5,31,0,avanzar,8,11.7285
+pilares/piso,piso,124,19,pilares,128.5,31,0,avanzar,8,11.7285
+pilares/piso,piso,125,19,pilares,128.5,31,0,avanzar,8,11.7256
+pilares/piso,piso,126,19,pilares,128.5,31,0,avanzar,8,11.7285
+pilares/piso,piso,127,19,pilares,128.5,31,0,avanzar,8,11.7285
+pilares/piso,piso,128,19,pilares,128.5,31,0,avanzar,7,11.8729
+muros/piso,piso,129,19,muros,132,25,0,avanzar,7,8.7935
+muros/piso,piso,129,19,muros,132,26,0,avanzar,2,8.7934
+pilares/piso,piso,55,20,pilares,61,31,0,avanzar,10,11.7256
+pilares/piso,piso,61,20,pilares,61,31,0,avanzar,11,11.9104
+pilares/piso,piso,109,20,pilares,115,31,0,avanzar,10,11.7285
+pilares/piso,piso,115,20,pilares,115,31,0,avanzar,11,11.9133
+pilares/piso,piso,122,20,pilares,128.5,31,0,avanzar,10,11.7285
+pilares/piso,piso,128,20,pilares,128.5,31,0,avanzar,11,11.9133
+muros/piso,piso,129,20,muros,132,26,0,avanzar,9,8.7935
+muros/piso,piso,129,20,muros,132,27,0,avanzar,2,8.7935
+pilares/piso,piso,55,21,pilares,61,31,0,avanzar,10,11.7285
+pilares/piso,piso,61,21,pilares,61,31,0,avanzar,9,11.8584
+pilares/piso,piso,109,21,pilares,115,31,0,avanzar,10,11.7285
+pilares/piso,piso,115,21,pilares,115,31,0,avanzar,9,11.8556
+pilares/piso,piso,122,21,pilares,128.5,31,0,avanzar,10,11.7256
+pilares/piso,piso,128,21,pilares,128.5,31,0,avanzar,9,11.8584
+muros/piso,piso,129,21,muros,132,27,0,avanzar,8,8.7935
+muros/piso,piso,129,21,muros,132,28,0,avanzar,1,8.7212
+pilares/piso,piso,55,22,pilares,61,31,0,avanzar,10,11.7285
+pilares/piso,piso,61,22,pilares,61,31,0,avanzar,11,11.974
+pilares/piso,piso,109,22,pilares,115,31,0,avanzar,10,11.7256
+pilares/piso,piso,115,22,pilares,115,31,0,avanzar,11,11.974
+pilares/piso,piso,122,22,pilares,128.5,31,0,avanzar,10,11.7285
+pilares/piso,piso,128,22,pilares,128.5,31,0,avanzar,11,11.974
+muros/piso,piso,129,22,muros,132,28,0,avanzar,9,8.7934
+muros/piso,piso,129,22,muros,132,29,0,avanzar,2,8.7934
+pilares/piso,piso,55,23,pilares,61,31,0,avanzar,11,11.7285
+pilares/piso,piso,61,23,pilares,61,31,0,avanzar,11,11.9538
+muros/piso,piso,64,23,muros,67,30,0,avanzar,3,8.7934
+muros/piso,piso,65,23,muros,67,30,0,avanzar,8,8.7935
+muros/piso,piso,66,23,muros,68,30,0,avanzar,8,8.7935
+muros/piso,piso,67,23,muros,69,30,0,avanzar,8,8.7935
+muros/piso,piso,68,23,muros,69,30,0,avanzar,2,8.6635
+muros/piso,piso,108,23,muros,111,30,0,avanzar,3,8.7934
+muros/piso,piso,109,23,muros,111,30,0,avanzar,2,8.7935
+pilares/piso,piso,109,23,pilares,115,31,0,avanzar,9,11.7256
+muros/piso,piso,115,23,muros,117,30,0,avanzar,5,8.7935
+pilares/piso,piso,115,23,pilares,115,31,0,avanzar,8,11.9538
+muros/piso,piso,116,23,muros,117,30,0,avanzar,2,8.6635
+pilares/piso,piso,122,23,pilares,128.5,31,0,avanzar,11,11.7285
+pilares/piso,piso,128,23,pilares,128.5,31,0,avanzar,11,11.9538
+muros/piso,piso,129,23,muros,132,29,0,avanzar,8,8.7934
+muros/piso,piso,129,23,muros,132,30,0,avanzar,3,8.7934
+pilares/piso,piso,55,24,pilares,61,31,0,avanzar,10,11.7285
+pilares/piso,piso,61,24,pilares,61,31,0,avanzar,9,11.9018
+muros/piso,piso,64,24,muros,67,30,0,avanzar,8,8.7935
+muros/piso,piso,64,24,muros,67,31,0,avanzar,1,8.7183
+muros/piso,piso,68,24,muros,69,30,0,avanzar,7,8.4757
+muros/piso,piso,108,24,muros,111,30,0,avanzar,8,8.7935
+muros/piso,piso,108,24,muros,111,31,0,avanzar,1,8.7183
+muros/piso,piso,116,24,muros,117,30,0,avanzar,7,8.4757
+pilares/piso,piso,122,24,pilares,128.5,31,0,avanzar,10,11.7285
+pilares/piso,piso,128,24,pilares,128.5,31,0,avanzar,9,11.9018
+muros/piso,piso,129,24,muros,132,30,0,avanzar,8,8.7934
+muros/piso,piso,129,24,muros,132,31,0,avanzar,1,8.7183
+muros/piso,piso,55,25,muros,58,31,103,sin declarar,1,8.7183
+muros/piso,piso,55,25,muros,58,32,103,sin declarar,2,8.7935
+pilares/piso,piso,55,25,pilares,61,31,0,avanzar,12,11.7285
+muros/piso,piso,61,25,muros,63,32,0,avanzar,4,8.7935
+muros/piso,piso,61,25,muros,64,32,0,avanzar,1,8.7934
+pilares/piso,piso,61,25,pilares,61,31,0,avanzar,9,11.8642
+muros/piso,piso,62,25,muros,64,32,0,avanzar,7,8.7935
+muros/piso,piso,62,25,muros,65,32,0,avanzar,1,8.7934
+muros/piso,piso,63,25,muros,65,32,0,avanzar,7,8.7935
+muros/piso,piso,63,25,muros,66,32,0,avanzar,1,8.7934
+muros/piso,piso,64,25,muros,67,31,0,avanzar,9,8.7935
+muros/piso,piso,64,25,muros,66,32,0,avanzar,7,8.7935
+muros/piso,piso,68,25,muros,69,30,0,avanzar,7,7.1642
+muros/piso,piso,68,25,muros,70,32,0,avanzar,3,8.7935
+muros/piso,piso,69,25,muros,70,32,0,avanzar,1,8.571
+muros/piso,piso,108,25,muros,111,31,0,avanzar,9,8.7935
+muros/piso,piso,108,25,muros,111,32,0,avanzar,2,8.7935
+muros/piso,piso,116,25,muros,117,30,0,avanzar,8,7.1642
+pilares/piso,piso,122,25,pilares,128.5,31,0,avanzar,8,11.7285
+muros/piso,piso,123,25,muros,126,32,104,sin declarar,1,8.7183
+pilares/piso,piso,123,25,pilares,128.5,31,0,avanzar,8,11.5205
+muros/piso,piso,128,25,muros,131,32,0,avanzar,1,8.7934
+pilares/piso,piso,128,25,pilares,128.5,31,0,avanzar,9,11.8642
+muros/piso,piso,129,25,muros,132,31,0,avanzar,9,8.7934
+muros/piso,piso,129,25,muros,131,32,0,avanzar,8,8.7935
+muros/piso,piso,55,26,muros,58,32,103,sin declarar,8,8.7935
+muros/piso,piso,55,26,muros,58,33,103,sin declarar,1,8.7183
+muros/piso,piso,69,26,muros,70,32,0,avanzar,7,8.3832
+muros/piso,piso,108,26,muros,111,32,0,avanzar,8,8.7935
+muros/piso,piso,108,26,muros,111,33,0,avanzar,1,8.7212
+muros/piso,piso,116,26,muros,117,30,0,avanzar,5,5.6707
+muros/piso,piso,117,26,muros,117,30,0,avanzar,2,4.7347
+muros/piso,piso,123,26,muros,126,32,104,sin declarar,8,8.7935
+muros/piso,piso,123,26,muros,126,33,104,sin declarar,1,8.7183
+muros/piso,piso,55,27,muros,58,33,103,sin declarar,11,8.7935
+muros/piso,piso,69,27,muros,70,32,0,avanzar,7,7.0775
+muros/piso,piso,69,27,muros,71,34,3,captura,2,8.7935
+muros/piso,piso,69,27,muros,72,34,3,captura,1,8.7934
+muros/piso,piso,70,27,muros,72,34,3,captura,7,8.7935
+muros/piso,piso,70,27,muros,73,34,3,captura,1,8.7935
+muros/piso,piso,71,27,muros,73,34,3,captura,7,8.7935
+muros/piso,piso,71,27,muros,74,34,3,captura,1,8.7934
+muros/piso,piso,72,27,muros,74,34,3,captura,7,8.7935
+muros/piso,piso,72,27,muros,75,34,3,captura,1,8.7935
+muros/piso,piso,73,27,muros,75,34,3,captura,7,8.7935
+muros/piso,piso,73,27,muros,76,34,3,captura,1,8.7935
+muros/piso,piso,74,27,muros,76,34,3,captura,7,8.7935
+muros/piso,piso,74,27,muros,77,34,3,captura,1,8.7935
+muros/piso,piso,75,27,muros,77,34,3,captura,7,8.7935
+muros/piso,piso,75,27,muros,78,34,3,captura,1,8.7935
+muros/piso,piso,76,27,muros,78,34,3,captura,7,8.7935
+muros/piso,piso,76,27,muros,79,34,3,captura,1,8.7935
+muros/piso,piso,77,27,muros,79,34,3,captura,7,8.7935
+muros/piso,piso,77,27,muros,80,34,3,captura,1,8.7934
+muros/piso,piso,78,27,muros,80,34,3,captura,7,8.7935
+muros/piso,piso,78,27,muros,81,34,3,captura,1,8.7935
+muros/piso,piso,79,27,muros,81,34,3,captura,7,8.7935
+muros/piso,piso,79,27,muros,82,34,3,captura,1,8.7934
+muros/piso,piso,80,27,muros,82,34,3,captura,7,8.7935
+muros/piso,piso,80,27,muros,83,34,3,captura,1,8.7934
+muros/piso,piso,81,27,muros,83,34,3,captura,7,8.7935
+muros/piso,piso,81,27,muros,84,34,3,captura,1,8.7934
+muros/piso,piso,82,27,muros,84,34,3,captura,7,8.7935
+muros/piso,piso,82,27,muros,85,34,3,captura,1,8.7934
+muros/piso,piso,83,27,muros,85,34,3,captura,7,8.7935
+muros/piso,piso,83,27,muros,86,34,3,captura,1,8.7934
+muros/piso,piso,84,27,muros,86,34,3,captura,7,8.7935
+muros/piso,piso,84,27,muros,87,34,3,captura,1,8.7934
+muros/piso,piso,85,27,muros,87,34,3,captura,7,8.7935
+muros/piso,piso,85,27,muros,88,34,3,captura,1,8.7934
+muros/piso,piso,86,27,muros,88,34,3,captura,7,8.7935
+muros/piso,piso,86,27,muros,89,34,3,captura,1,8.7935
+muros/piso,piso,87,27,muros,89,34,3,captura,7,8.7935
+muros/piso,piso,87,27,muros,90,34,3,captura,1,8.7934
+muros/piso,piso,88,27,muros,90,34,3,captura,7,8.7935
+muros/piso,piso,88,27,muros,91,34,3,captura,1,8.7935
+muros/piso,piso,89,27,muros,91,34,3,captura,7,8.7935
+muros/piso,piso,89,27,muros,92,34,3,captura,1,8.7935
+muros/piso,piso,90,27,muros,92,34,3,captura,7,8.7935
+muros/piso,piso,90,27,muros,93,34,3,captura,1,8.7935
+muros/piso,piso,91,27,muros,93,34,3,captura,7,8.7935
+muros/piso,piso,91,27,muros,94,34,3,captura,1,8.7935
+muros/piso,piso,92,27,muros,94,34,3,captura,7,8.7935
+muros/piso,piso,92,27,muros,95,34,3,captura,1,8.7935
+muros/piso,piso,93,27,muros,95,34,3,captura,7,8.7935
+muros/piso,piso,93,27,muros,96,34,3,captura,1,8.7935
+muros/piso,piso,94,27,muros,96,34,3,captura,7,8.7935
+muros/piso,piso,94,27,muros,97,34,3,captura,1,8.7935
+muros/piso,piso,95,27,muros,97,34,3,captura,7,8.7935
+muros/piso,piso,95,27,muros,98,34,3,captura,1,8.7935
+muros/piso,piso,96,27,muros,98,34,3,captura,7,8.7935
+muros/piso,piso,96,27,muros,99,34,3,captura,1,8.7934
+muros/piso,piso,97,27,muros,99,34,3,captura,7,8.7935
+muros/piso,piso,97,27,muros,100,34,3,captura,1,8.7935
+muros/piso,piso,98,27,muros,100,34,3,captura,7,8.7935
+muros/piso,piso,98,27,muros,101,34,3,captura,1,8.7934
+muros/piso,piso,99,27,muros,101,34,3,captura,7,8.7935
+muros/piso,piso,99,27,muros,102,34,3,captura,1,8.7934
+muros/piso,piso,100,27,muros,102,34,3,captura,7,8.7935
+muros/piso,piso,100,27,muros,103,34,3,captura,1,8.7934
+muros/piso,piso,101,27,muros,103,34,3,captura,7,8.7935
+muros/piso,piso,101,27,muros,104,34,3,captura,1,8.7934
+muros/piso,piso,102,27,muros,104,34,3,captura,7,8.7935
+muros/piso,piso,102,27,muros,105,34,3,captura,1,8.7934
+muros/piso,piso,103,27,muros,105,34,3,captura,7,8.7935
+muros/piso,piso,103,27,muros,106,34,3,captura,1,8.7906
+muros/piso,piso,104,27,muros,106,34,3,captura,7,8.7935
+muros/piso,piso,104,27,muros,107,34,3,captura,1,8.7934
+muros/piso,piso,105,27,muros,107,34,3,captura,7,8.7935
+muros/piso,piso,105,27,muros,108,34,3,captura,1,8.7935
+muros/piso,piso,106,27,muros,108,34,3,captura,7,8.7935
+muros/piso,piso,106,27,muros,109,34,3,captura,1,8.7935
+muros/piso,piso,107,27,muros,109,34,3,captura,7,8.7935
+muros/piso,piso,107,27,muros,110,34,3,captura,1,8.7935
+muros/piso,piso,108,27,muros,111,33,0,avanzar,10,8.7935
+muros/piso,piso,108,27,muros,110,34,3,captura,7,8.7935
+muros/piso,piso,117,27,muros,117,30,0,avanzar,1,4.3592
+muros/piso,piso,123,27,muros,126,33,104,sin declarar,11,8.7935
+muros/piso,piso,55,28,muros,58,33,103,sin declarar,1,8.4237
+muros/piso,piso,56,28,muros,58,33,103,sin declarar,6,8.2359
+muros/piso,piso,123,28,muros,126,33,104,sin declarar,1,8.4237
+muros/piso,piso,124,28,muros,126,33,104,sin declarar,6,8.2359
+muros/piso,piso,56,29,muros,58,34,17,captura,10,7.2971
+muros/piso,piso,124,29,muros,126,34,18,captura,10,7.3
+muros/piso,piso,56,30,muros,58,34,17,captura,9,7.0342
+muros/piso,piso,124,30,muros,126,34,18,captura,7,7.0342
+muros/piso,piso,56,31,muros,58,34,17,captura,2,5.7227
+muros/piso,piso,124,31,muros,126,34,18,captura,1,5.7227
+pilares/piso,piso,149,32,pilares,155.5,43.5,18,captura,10,11.7256
+pilares/piso,piso,150,32,pilares,155.5,43.5,18,captura,8,11.7285
+pilares/piso,piso,151,32,pilares,155.5,43.5,18,captura,8,11.7285
+pilares/piso,piso,152,32,pilares,155.5,43.5,18,captura,8,11.7256
+pilares/piso,piso,153,32,pilares,155.5,43.5,18,captura,7,11.7285
+pilares/piso,piso,26,33,pilares,26.5,44.5,17,captura,14,11.8469
+pilares/piso,piso,149,33,pilares,155.5,43.5,18,captura,9,11.7285
+pilares/piso,piso,26,34,pilares,26.5,44.5,17,captura,10,11.8267
+pilares/piso,piso,149,34,pilares,155.5,43.5,18,captura,11,11.7285
+pilares/piso,piso,26,35,pilares,26.5,44.5,17,captura,10,11.9624
+muros/piso,piso,64,35,muros,67,41,17,captura,8,8.7935
+muros/piso,piso,64,35,muros,67,42,17,captura,2,8.7934
+pilares/piso,piso,72,35,pilares,71,37,3,captura,7,6.156
+pilares/piso,piso,106,35,pilares,111,37,3,captura,10,5.9133
+pilares/piso,piso,149,35,pilares,155.5,43.5,18,captura,9,11.7285
+pilares/piso,piso,26,36,pilares,26.5,44.5,17,captura,11,11.9047
+muros/piso,piso,64,36,muros,67,42,17,captura,9,8.7935
+muros/piso,piso,64,36,muros,67,43,17,captura,2,8.7934
+pilares/piso,piso,106,36,pilares,111,37,3,captura,1,5.5205
+pilares/piso,piso,107,36,pilares,111,37,3,captura,6,5.5205
+pilares/piso,piso,149,36,pilares,155.5,43.5,18,captura,11,11.7285
+pilares/piso,piso,26,37,pilares,26.5,44.5,17,captura,9,11.8729
+muros/piso,piso,64,37,muros,67,43,17,captura,7,8.7934
+muros/piso,piso,64,37,muros,67,44,17,captura,2,8.7934
+muros/piso,piso,108,37,muros,111,43,3,captura,7,8.7935
+muros/piso,piso,108,37,muros,111,44,3,captura,2,8.7935
+pilares/piso,piso,149,37,pilares,155.5,43.5,18,captura,9,11.7285
+pilares/piso,piso,26,38,pilares,26.5,44.5,17,captura,11,11.9682
+muros/piso,piso,64,38,muros,67,44,17,captura,9,8.7934
+muros/piso,piso,64,38,muros,67,45,17,captura,2,8.7934
+muros/piso,piso,108,38,muros,111,44,3,captura,9,8.7935
+muros/piso,piso,108,38,muros,111,45,3,captura,2,8.7935
+pilares/piso,piso,149,38,pilares,155.5,43.5,18,captura,5,11.7256
+pilares/piso,piso,150,38,pilares,155.5,43.5,18,captura,9,11.5205
+pilares/piso,piso,151,38,pilares,155.5,43.5,18,captura,9,10.3649
+pilares/piso,piso,26,39,pilares,26.5,44.5,17,captura,4,11.7833
+muros/piso,piso,64,39,muros,67,45,17,captura,7,8.7934
+muros/piso,piso,64,39,muros,67,46,17,captura,4,8.7934
+muros/piso,piso,108,39,muros,111,45,3,captura,7,8.7935
+muros/piso,piso,108,39,muros,111,46,3,captura,4,8.7935
+pilares/piso,piso,151,39,pilares,155.5,43.5,18,captura,4,8.6259
+pilares/piso,piso,152,39,pilares,155.5,43.5,18,captura,5,7.9557
+muros/piso,piso,64,40,muros,67,46,17,captura,7,8.7934
+muros/piso,piso,64,40,muros,67,47,17,captura,2,8.7934
+muros/piso,piso,108,40,muros,111,46,3,captura,7,8.7935
+muros/piso,piso,108,40,muros,111,47,3,captura,2,8.7935
+pilares/piso,piso,152,40,pilares,155.5,43.5,18,captura,7,6.988
+muros/piso,piso,64,41,muros,67,47,17,captura,9,8.7934
+muros/piso,piso,64,41,muros,67,48,17,captura,2,8.7935
+muros/piso,piso,108,41,muros,111,47,3,captura,9,8.7935
+muros/piso,piso,108,41,muros,111,48,3,captura,2,8.7935
+pilares/piso,piso,152,41,pilares,155.5,43.5,18,captura,3,5.6765
+muros/piso,piso,64,42,muros,67,48,17,captura,7,8.7934
+muros/piso,piso,64,42,muros,67,49,17,captura,2,8.7935
+muros/piso,piso,108,42,muros,111,48,3,captura,7,8.7934
+muros/piso,piso,108,42,muros,111,49,3,captura,2,8.7934
+muros/piso,piso,64,43,muros,67,49,17,captura,9,8.7935
+muros/piso,piso,64,43,muros,67,50,17,captura,2,8.7935
+muros/piso,piso,108,43,muros,111,49,3,captura,9,8.7934
+muros/piso,piso,108,43,muros,111,50,3,captura,2,8.7935
+muros/piso,piso,64,44,muros,67,50,17,captura,8,8.7935
+muros/piso,piso,64,44,muros,67,51,17,captura,1,8.7183
+muros/piso,piso,108,44,muros,111,50,3,captura,8,8.7935
+muros/piso,piso,108,44,muros,111,51,3,captura,1,8.7212
+muros/piso,piso,64,45,muros,67,51,17,captura,9,8.7935
+muros/piso,piso,64,45,muros,67,52,17,captura,2,8.7935
+muros/piso,piso,108,45,muros,111,51,3,captura,9,8.7935
+muros/piso,piso,108,45,muros,111,52,3,captura,2,8.7935
+muros/piso,piso,173,45,muros,176,51,18,captura,7,8.7935
+muros/piso,piso,173,45,muros,176,52,18,captura,2,8.7935
+muros/piso,piso,64,46,muros,67,52,17,captura,8,8.7935
+muros/piso,piso,64,46,muros,67,53,17,captura,3,8.7935
+muros/piso,piso,108,46,muros,111,52,3,captura,8,8.7935
+muros/piso,piso,108,46,muros,111,53,3,captura,3,8.7934
+muros/piso,piso,173,46,muros,176,52,18,captura,8,8.7934
+muros/piso,piso,173,46,muros,176,53,18,captura,3,8.7934
+muros/piso,piso,64,47,muros,67,53,17,captura,7,8.7935
+muros/piso,piso,64,47,muros,67,54,17,captura,2,8.7935
+muros/piso,piso,108,47,muros,111,53,3,captura,7,8.7935
+muros/piso,piso,108,47,muros,111,54,3,captura,2,8.7935
+muros/piso,piso,173,47,muros,176,53,18,captura,7,8.7934
+muros/piso,piso,173,47,muros,176,54,18,captura,2,8.7934
+muros/piso,piso,64,48,muros,67,54,17,captura,9,8.7935
+muros/piso,piso,64,48,muros,67,55,17,captura,2,8.7934
+muros/piso,piso,108,48,muros,111,54,3,captura,9,8.7934
+muros/piso,piso,108,48,muros,111,55,3,captura,2,8.7935
+muros/piso,piso,173,48,muros,176,54,18,captura,9,8.7934
+muros/piso,piso,173,48,muros,176,55,18,captura,2,8.7906
+muros/piso,piso,64,49,muros,67,55,17,captura,8,8.7935
+muros/piso,piso,64,49,muros,67,56,17,captura,1,8.7183
+muros/piso,piso,108,49,muros,111,55,3,captura,8,8.7935
+muros/piso,piso,108,49,muros,111,56,3,captura,1,8.7183
+muros/piso,piso,173,49,muros,176,55,18,captura,8,8.7934
+muros/piso,piso,173,49,muros,176,56,18,captura,1,8.7183
+muros/piso,piso,64,50,muros,67,56,17,captura,9,8.7934
+muros/piso,piso,64,50,muros,67,57,17,captura,2,8.7934
+muros/piso,piso,108,50,muros,111,56,3,captura,9,8.7935
+muros/piso,piso,108,50,muros,111,57,3,captura,2,8.7934
+muros/piso,piso,173,50,muros,176,56,18,captura,9,8.7934
+muros/piso,piso,173,50,muros,176,57,18,captura,2,8.7934
+muros/piso,piso,64,51,muros,67,57,17,captura,8,8.7934
+muros/piso,piso,64,51,muros,67,58,17,captura,1,8.7183
+muros/piso,piso,108,51,muros,111,57,3,captura,8,8.7934
+muros/piso,piso,108,51,muros,111,58,3,captura,1,8.7183
+muros/piso,piso,173,51,muros,176,57,18,captura,8,8.7934
+muros/piso,piso,173,51,muros,176,58,18,captura,1,8.7183
+muros/piso,piso,64,52,muros,67,58,17,captura,10,8.7934
+muros/piso,piso,64,52,muros,67,59,17,captura,1,8.7183
+muros/piso,piso,108,52,muros,111,58,3,captura,10,8.7935
+muros/piso,piso,108,52,muros,111,59,3,captura,1,8.7212
+muros/piso,piso,173,52,muros,176,58,18,captura,10,8.7935
+muros/piso,piso,173,52,muros,176,59,18,captura,1,8.7212
+muros/piso,piso,64,53,muros,67,59,17,captura,8,8.7934
+muros/piso,piso,64,53,muros,67,60,17,captura,2,8.7934
+muros/piso,piso,108,53,muros,111,59,3,captura,8,8.7935
+muros/piso,piso,108,53,muros,111,60,3,captura,2,8.7935
+muros/piso,piso,173,53,muros,176,59,18,captura,8,8.7934
+muros/piso,piso,173,53,muros,176,60,18,captura,2,8.7935
+muros/piso,piso,64,54,muros,67,60,17,captura,9,8.7935
+muros/piso,piso,64,54,muros,67,61,17,captura,1,8.7183
+muros/piso,piso,108,54,muros,111,60,3,captura,9,8.7935
+muros/piso,piso,108,54,muros,111,61,3,captura,1,8.7183
+muros/piso,piso,173,54,muros,176,60,18,captura,9,8.7935
+muros/piso,piso,173,54,muros,176,61,18,captura,1,8.7212
+muros/piso,piso,64,55,muros,67,61,17,captura,8,8.7935
+muros/piso,piso,64,55,muros,67,62,17,captura,3,8.7935
+muros/piso,piso,108,55,muros,111,61,3,captura,8,8.7934
+muros/piso,piso,108,55,muros,111,62,3,captura,3,8.7935
+muros/piso,piso,173,55,muros,176,61,18,captura,8,8.7935
+muros/piso,piso,173,55,muros,176,62,18,captura,3,8.7935
+muros/piso,piso,64,56,muros,67,62,17,captura,8,8.7935
+muros/piso,piso,64,56,muros,67,63,17,captura,2,8.7935
+muros/piso,piso,108,56,muros,111,62,3,captura,8,8.7934
+muros/piso,piso,108,56,muros,111,63,3,captura,2,8.7934
+muros/piso,piso,173,56,muros,176,62,18,captura,8,8.7934
+muros/piso,piso,173,56,muros,176,63,18,captura,2,8.7906
+muros/piso,piso,64,57,muros,67,63,17,captura,9,8.7934
+muros/piso,piso,64,57,muros,67,64,17,captura,1,8.7183
+muros/piso,piso,108,57,muros,111,63,3,captura,9,8.7935
+muros/piso,piso,108,57,muros,111,64,3,captura,1,8.7183
+pilares/piso,piso,169,57,pilares,175,69,18,captura,9,11.7285
+pilares/piso,piso,170,57,pilares,175,69,18,captura,8,11.7285
+pilares/piso,piso,171,57,pilares,175,69,18,captura,8,11.7285
+pilares/piso,piso,172,57,pilares,175,69,18,captura,8,11.7256
+muros/piso,piso,173,57,muros,176,63,18,captura,7,8.7935
+pilares/piso,piso,173,57,pilares,175,69,18,captura,8,11.7285
+pilares/piso,piso,6,58,pilares,7,70,17,captura,8,11.7285
+pilares/piso,piso,7,58,pilares,7,70,17,captura,3,11.7285
+muros/piso,piso,64,58,muros,67,64,17,captura,8,8.7935
+muros/piso,piso,64,58,muros,67,65,17,captura,2,8.7935
+muros/piso,piso,108,58,muros,111,64,3,captura,8,8.7934
+muros/piso,piso,108,58,muros,111,65,3,captura,2,8.7935
+pilares/piso,piso,169,58,pilares,175,69,18,captura,9,11.7285
+pilares/piso,piso,7,59,pilares,7,70,17,captura,11,11.9567
+muros/piso,piso,64,59,muros,67,65,17,captura,9,8.7934
+muros/piso,piso,64,59,muros,67,66,17,captura,2,8.7935
+muros/piso,piso,108,59,muros,111,65,3,captura,9,8.7935
+muros/piso,piso,108,59,muros,111,66,3,captura,2,8.7934
+pilares/piso,piso,169,59,pilares,175,69,18,captura,11,11.7285
+pilares/piso,piso,7,60,pilares,7,70,17,captura,9,11.9191
+muros/piso,piso,64,60,muros,67,66,17,captura,7,8.7935
+muros/piso,piso,64,60,muros,67,67,17,captura,2,8.7935
+muros/piso,piso,108,60,muros,111,66,3,captura,7,8.7934
+muros/piso,piso,108,60,muros,111,67,3,captura,2,8.7935
+pilares/piso,piso,169,60,pilares,175,69,18,captura,9,11.7285
+pilares/piso,piso,7,61,pilares,7,70,17,captura,11,11.8671
+muros/piso,piso,64,61,muros,67,67,17,captura,9,8.7934
+muros/piso,piso,64,61,muros,67,68,17,captura,2,8.7935
+muros/piso,piso,108,61,muros,111,67,3,captura,9,8.7935
+muros/piso,piso,108,61,muros,111,68,3,captura,2,8.7934
+pilares/piso,piso,169,61,pilares,175,69,18,captura,11,11.7285
+pilares/piso,piso,7,62,pilares,7,70,17,captura,10,11.8296
+muros/piso,piso,64,62,muros,67,68,17,captura,7,8.7935
+muros/piso,piso,64,62,muros,67,69,17,captura,3,8.7935
+muros/piso,piso,108,62,muros,111,68,3,captura,7,8.7934
+muros/piso,piso,108,62,muros,111,69,3,captura,3,8.7934
+pilares/piso,piso,169,62,pilares,175,69,18,captura,11,11.7284
+pilares/piso,piso,7,63,pilares,7,70,17,captura,10,11.9624
+muros/piso,piso,64,63,muros,67,69,17,captura,8,8.7934
+muros/piso,piso,64,63,muros,67,70,17,captura,2,8.7935
+muros/piso,piso,108,63,muros,111,69,3,captura,8,8.7934
+muros/piso,piso,108,63,muros,111,70,3,captura,2,8.7934
+muros/piso,piso,161,63,muros,164,70,18,captura,2,8.7934
+muros/piso,piso,162,63,muros,164,70,18,captura,8,8.7935
+muros/piso,piso,163,63,muros,165,70,18,captura,8,8.7935
+muros/piso,piso,164,63,muros,166,70,18,captura,8,8.7935
+muros/piso,piso,165,63,muros,167,70,18,captura,8,8.7935
+muros/piso,piso,166,63,muros,168,70,18,captura,8,8.7935
+muros/piso,piso,167,63,muros,169,70,18,captura,8,8.7935
+muros/piso,piso,168,63,muros,170,70,18,captura,8,8.7935
+muros/piso,piso,169,63,muros,171,70,18,captura,5,8.7935
+pilares/piso,piso,169,63,pilares,175,69,18,captura,9,11.7256
+pilares/piso,piso,7,64,pilares,7,70,17,captura,10,11.9076
+muros/piso,piso,64,64,muros,67,70,17,captura,9,8.7935
+muros/piso,piso,64,64,muros,67,71,17,captura,2,8.7934
+muros/piso,piso,71,64,muros,75,77,3,captura,7,17.7689
+muros/piso,piso,71,64,muros,76,77,3,captura,1,17.766
+muros/piso,piso,72,64,muros,76,77,3,captura,7,17.766
+muros/piso,piso,72,64,muros,77,77,3,captura,1,17.7689
+muros/piso,piso,73,64,muros,77,77,3,captura,7,17.7689
+muros/piso,piso,73,64,muros,78,77,3,captura,1,17.7689
+muros/piso,piso,74,64,muros,78,77,3,captura,7,17.7689
+muros/piso,piso,74,64,muros,79,77,3,captura,1,17.766
+muros/piso,piso,75,64,muros,79,77,3,captura,7,17.766
+muros/piso,piso,75,64,muros,80,77,3,captura,1,17.766
+muros/piso,piso,76,64,muros,80,77,3,captura,7,17.7689
+muros/piso,piso,76,64,muros,81,77,3,captura,1,17.7689
+muros/piso,piso,77,64,muros,81,77,3,captura,7,17.7689
+muros/piso,piso,77,64,muros,82,77,3,captura,1,17.766
+muros/piso,piso,78,64,muros,82,77,3,captura,7,17.766
+muros/piso,piso,78,64,muros,83,77,3,captura,1,17.766
+muros/piso,piso,79,64,muros,83,77,3,captura,7,17.7689
+muros/piso,piso,79,64,muros,84,77,3,captura,1,17.7689
+muros/piso,piso,80,64,muros,84,77,3,captura,7,17.7689
+muros/piso,piso,80,64,muros,85,77,3,captura,1,17.7689
+muros/piso,piso,81,64,muros,85,77,3,captura,7,17.7689
+muros/piso,piso,81,64,muros,86,77,3,captura,1,17.766
+muros/piso,piso,82,64,muros,86,77,3,captura,7,17.7689
+muros/piso,piso,82,64,muros,87,77,3,captura,1,17.7689
+muros/piso,piso,83,64,muros,87,77,3,captura,7,17.7689
+muros/piso,piso,83,64,muros,88,77,3,captura,1,17.7689
+muros/piso,piso,84,64,muros,88,77,3,captura,7,17.7689
+muros/piso,piso,84,64,muros,89,77,3,captura,1,17.766
+muros/piso,piso,85,64,muros,89,77,3,captura,7,17.766
+muros/piso,piso,85,64,muros,90,77,3,captura,1,17.7689
+muros/piso,piso,86,64,muros,90,77,3,captura,7,17.7689
+muros/piso,piso,86,64,muros,91,77,3,captura,1,17.7689
+muros/piso,piso,87,64,muros,91,77,3,captura,7,17.7689
+muros/piso,piso,87,64,muros,92,77,3,captura,1,17.766
+muros/piso,piso,88,64,muros,92,77,3,captura,7,17.766
+muros/piso,piso,88,64,muros,93,77,3,captura,1,17.766
+muros/piso,piso,89,64,muros,93,77,3,captura,7,17.7689
+muros/piso,piso,89,64,muros,94,77,3,captura,1,17.7689
+muros/piso,piso,90,64,muros,94,77,3,captura,7,17.7689
+muros/piso,piso,90,64,muros,95,77,3,captura,1,17.766
+muros/piso,piso,91,64,muros,95,77,3,captura,7,17.766
+muros/piso,piso,91,64,muros,96,77,3,captura,1,17.766
+muros/piso,piso,92,64,muros,96,77,3,captura,7,17.7689
+muros/piso,piso,92,64,muros,97,77,3,captura,1,17.7689
+muros/piso,piso,93,64,muros,97,77,3,captura,7,17.7689
+muros/piso,piso,93,64,muros,98,77,3,captura,1,17.7689
+muros/piso,piso,94,64,muros,98,77,3,captura,7,17.7689
+muros/piso,piso,94,64,muros,99,77,3,captura,1,17.766
+muros/piso,piso,95,64,muros,99,77,3,captura,7,17.7689
+muros/piso,piso,95,64,muros,100,77,3,captura,1,17.7689
+muros/piso,piso,96,64,muros,100,77,3,captura,7,17.7689
+muros/piso,piso,96,64,muros,101,77,3,captura,1,17.7689
+muros/piso,piso,97,64,muros,101,77,3,captura,7,17.7689
+muros/piso,piso,97,64,muros,102,77,3,captura,1,17.766
+muros/piso,piso,98,64,muros,102,77,3,captura,7,17.7689
+muros/piso,piso,98,64,muros,103,77,3,captura,1,17.7689
+muros/piso,piso,99,64,muros,103,77,3,captura,7,17.7689
+muros/piso,piso,99,64,muros,104,77,3,captura,1,17.7689
+muros/piso,piso,100,64,muros,104,77,3,captura,7,17.7689
+muros/piso,piso,100,64,muros,105,77,3,captura,1,17.766
+muros/piso,piso,101,64,muros,105,77,3,captura,7,17.766
+muros/piso,piso,101,64,muros,106,77,3,captura,1,17.766
+muros/piso,piso,102,64,muros,106,77,3,captura,7,17.7689
+muros/piso,piso,102,64,muros,107,77,3,captura,1,17.7689
+muros/piso,piso,103,64,muros,107,77,3,captura,7,17.7689
+muros/piso,piso,103,64,muros,108,77,3,captura,1,17.766
+muros/piso,piso,104,64,muros,108,77,3,captura,7,17.766
+muros/piso,piso,104,64,muros,109,77,3,captura,1,17.766
+muros/piso,piso,105,64,muros,109,77,3,captura,7,17.7689
+muros/piso,piso,105,64,muros,110,77,3,captura,1,17.7689
+muros/piso,piso,106,64,muros,110,77,3,captura,8,17.7689
+muros/piso,piso,107,64,muros,110,77,3,captura,3,17.636
+muros/piso,piso,108,64,muros,111,70,3,captura,5,8.7934
+muros/piso,piso,108,64,muros,113,77,18,captura,6,17.7689
+muros/piso,piso,161,64,muros,164,70,18,captura,9,8.7934
+muros/piso,piso,161,64,muros,164,71,18,captura,2,8.7934
+muros/piso,piso,64,65,muros,67,71,17,captura,9,8.7935
+muros/piso,piso,107,65,muros,110,77,3,captura,7,17.3009
+muros/piso,piso,108,65,muros,113,77,18,captura,5,17.7689
+muros/piso,piso,108,65,muros,113,78,-1,sin sala,5,17.7689
+muros/piso,piso,161,65,muros,164,71,18,captura,7,8.7934
+muros/piso,piso,161,65,muros,164,72,18,captura,2,8.7934
+muros/piso,piso,62,66,muros,67,79,17,captura,6,17.7689
+muros/piso,piso,63,66,muros,67,79,17,captura,7,17.7689
+muros/piso,piso,63,66,muros,68,79,-1,sin sala,1,17.7689
+muros/piso,piso,64,66,muros,67,71,17,captura,2,8.5046
+muros/piso,piso,64,66,muros,68,79,-1,sin sala,7,17.7689
+muros/piso,piso,64,66,muros,69,79,-1,sin sala,1,17.7689
+muros/piso,piso,65,66,muros,67,71,17,captura,2,8.1319
+muros/piso,piso,65,66,muros,69,79,-1,sin sala,1,17.7689
+muros/piso,piso,107,66,muros,110,77,3,captura,4,15.9952
+muros/piso,piso,107,66,muros,111,79,6,mostrar,3,17.766
+muros/piso,piso,107,66,muros,112,79,-1,sin sala,1,17.766
+muros/piso,piso,108,66,muros,113,78,-1,sin sala,5,17.766
+muros/piso,piso,108,66,muros,112,79,-1,sin sala,7,17.7689
+muros/piso,piso,161,66,muros,164,72,18,captura,9,8.7934
+muros/piso,piso,161,66,muros,164,73,18,captura,2,8.7934
+muros/piso,piso,62,67,muros,67,79,17,captura,5,17.766
+muros/piso,piso,62,67,muros,67,80,17,captura,5,17.7689
+muros/piso,piso,161,67,muros,164,73,18,captura,7,8.7934
+muros/piso,piso,161,67,muros,164,74,18,captura,2,8.7934
+muros/piso,piso,8,68,muros,12,81,17,captura,3,17.7689
+muros/piso,piso,8,68,muros,13,81,17,captura,1,17.7689
+muros/piso,piso,9,68,muros,13,81,17,captura,7,17.7689
+muros/piso,piso,9,68,muros,14,81,17,captura,1,17.7689
+muros/piso,piso,10,68,muros,14,81,17,captura,7,17.7689
+muros/piso,piso,10,68,muros,15,81,17,captura,1,17.766
+muros/piso,piso,11,68,muros,15,81,17,captura,7,17.7689
+muros/piso,piso,11,68,muros,16,81,17,captura,1,17.7689
+muros/piso,piso,12,68,muros,16,81,17,captura,7,17.7689
+muros/piso,piso,12,68,muros,17,81,17,captura,1,17.7689
+muros/piso,piso,13,68,muros,17,81,17,captura,7,17.7689
+muros/piso,piso,13,68,muros,18,81,17,captura,1,17.766
+muros/piso,piso,14,68,muros,18,81,17,captura,7,17.7689
+muros/piso,piso,14,68,muros,19,81,17,captura,1,17.7689
+muros/piso,piso,15,68,muros,19,81,17,captura,7,17.7689
+muros/piso,piso,15,68,muros,20,81,17,captura,1,17.7689
+muros/piso,piso,16,68,muros,20,81,17,captura,7,17.7689
+muros/piso,piso,16,68,muros,21,81,17,captura,1,17.766
+muros/piso,piso,17,68,muros,21,81,17,captura,7,17.766
+muros/piso,piso,17,68,muros,22,81,17,captura,1,17.766
+muros/piso,piso,18,68,muros,22,81,17,captura,7,17.7689
+muros/piso,piso,18,68,muros,23,81,17,captura,1,17.7689
+muros/piso,piso,19,68,muros,23,81,17,captura,7,17.7689
+muros/piso,piso,19,68,muros,24,81,17,captura,1,17.766
+muros/piso,piso,20,68,muros,24,81,17,captura,7,17.766
+muros/piso,piso,20,68,muros,25,81,17,captura,1,17.766
+muros/piso,piso,21,68,muros,25,81,17,captura,7,17.7689
+muros/piso,piso,21,68,muros,26,81,17,captura,1,17.7689
+muros/piso,piso,22,68,muros,26,81,17,captura,7,17.7689
+muros/piso,piso,22,68,muros,27,81,17,captura,1,17.7689
+muros/piso,piso,23,68,muros,27,81,17,captura,7,17.7689
+muros/piso,piso,23,68,muros,28,81,17,captura,1,17.766
+muros/piso,piso,24,68,muros,28,81,17,captura,7,17.7689
+muros/piso,piso,24,68,muros,29,81,17,captura,1,17.7689
+muros/piso,piso,25,68,muros,29,81,17,captura,7,17.7689
+muros/piso,piso,25,68,muros,30,81,17,captura,1,17.7689
+muros/piso,piso,26,68,muros,30,81,17,captura,7,17.7689
+muros/piso,piso,26,68,muros,31,81,17,captura,1,17.766
+muros/piso,piso,27,68,muros,31,81,17,captura,7,17.7689
+muros/piso,piso,27,68,muros,32,81,17,captura,1,17.7689
+muros/piso,piso,28,68,muros,32,81,17,captura,7,17.7689
+muros/piso,piso,28,68,muros,33,81,17,captura,1,17.7689
+muros/piso,piso,29,68,muros,33,81,17,captura,7,17.7689
+muros/piso,piso,30,68,muros,33,81,17,captura,4,17.636
+muros/piso,piso,40,68,muros,44,81,17,captura,7,17.7689
+muros/piso,piso,40,68,muros,45,81,17,captura,1,17.7689
+muros/piso,piso,41,68,muros,45,81,17,captura,7,17.7689
+muros/piso,piso,41,68,muros,46,81,17,captura,1,17.7689
+muros/piso,piso,42,68,muros,46,81,17,captura,7,17.7689
+muros/piso,piso,42,68,muros,47,81,17,captura,1,17.766
+muros/piso,piso,43,68,muros,47,81,17,captura,7,17.766
+muros/piso,piso,43,68,muros,48,81,17,captura,1,17.766
+muros/piso,piso,44,68,muros,48,81,17,captura,7,17.7689
+muros/piso,piso,44,68,muros,49,81,17,captura,1,17.7689
+muros/piso,piso,45,68,muros,49,81,17,captura,7,17.7689
+muros/piso,piso,45,68,muros,50,81,17,captura,1,17.766
+muros/piso,piso,46,68,muros,50,81,17,captura,7,17.766
+muros/piso,piso,46,68,muros,51,81,17,captura,1,17.766
+muros/piso,piso,47,68,muros,51,81,17,captura,7,17.7689
+muros/piso,piso,47,68,muros,52,81,17,captura,1,17.7689
+muros/piso,piso,48,68,muros,52,81,17,captura,7,17.7689
+muros/piso,piso,48,68,muros,53,81,17,captura,1,17.7689
+muros/piso,piso,49,68,muros,53,81,17,captura,7,17.766
+muros/piso,piso,49,68,muros,54,81,17,captura,1,17.766
+muros/piso,piso,50,68,muros,54,81,17,captura,7,17.7689
+muros/piso,piso,50,68,muros,55,81,17,captura,1,17.7689
+muros/piso,piso,51,68,muros,55,81,17,captura,7,17.7689
+muros/piso,piso,51,68,muros,56,81,17,captura,1,17.7689
+muros/piso,piso,52,68,muros,56,81,17,captura,7,17.7689
+muros/piso,piso,52,68,muros,57,81,17,captura,1,17.766
+muros/piso,piso,53,68,muros,57,81,17,captura,7,17.7689
+muros/piso,piso,53,68,muros,58,81,17,captura,1,17.7689
+muros/piso,piso,54,68,muros,58,81,17,captura,7,17.7689
+muros/piso,piso,54,68,muros,59,81,17,captura,1,17.7689
+muros/piso,piso,55,68,muros,59,81,17,captura,7,17.7689
+muros/piso,piso,55,68,muros,60,81,17,captura,1,17.766
+muros/piso,piso,56,68,muros,60,81,17,captura,7,17.766
+muros/piso,piso,56,68,muros,61,81,17,captura,1,17.7689
+muros/piso,piso,57,68,muros,61,81,17,captura,7,17.7689
+muros/piso,piso,57,68,muros,62,81,17,captura,1,17.7689
+muros/piso,piso,58,68,muros,62,81,17,captura,7,17.7689
+muros/piso,piso,58,68,muros,63,81,17,captura,1,17.766
+muros/piso,piso,59,68,muros,63,81,17,captura,7,17.766
+muros/piso,piso,59,68,muros,64,81,17,captura,1,17.766
+muros/piso,piso,60,68,muros,64,81,17,captura,7,17.7689
+muros/piso,piso,61,68,muros,64,81,17,captura,4,17.636
+muros/piso,piso,62,68,muros,67,80,17,captura,5,17.766
+muros/piso,piso,62,68,muros,67,81,-1,sin sala,5,17.7689
+muros/piso,piso,115,68,muros,119,81,18,captura,7,17.7689
+muros/piso,piso,115,68,muros,120,81,18,captura,1,17.7689
+muros/piso,piso,116,68,muros,120,81,18,captura,7,17.7689
+muros/piso,piso,116,68,muros,121,81,18,captura,1,17.7689
+muros/piso,piso,117,68,muros,121,81,18,captura,7,17.7689
+muros/piso,piso,117,68,muros,122,81,18,captura,1,17.766
+muros/piso,piso,118,68,muros,122,81,18,captura,7,17.7689
+muros/piso,piso,118,68,muros,123,81,18,captura,1,17.7689
+muros/piso,piso,119,68,muros,123,81,18,captura,7,17.7689
+muros/piso,piso,119,68,muros,124,81,18,captura,1,17.7689
+muros/piso,piso,120,68,muros,124,81,18,captura,7,17.7689
+muros/piso,piso,120,68,muros,125,81,18,captura,1,17.766
+muros/piso,piso,121,68,muros,125,81,18,captura,7,17.7689
+muros/piso,piso,121,68,muros,126,81,18,captura,1,17.7689
+muros/piso,piso,122,68,muros,126,81,18,captura,7,17.7689
+muros/piso,piso,122,68,muros,127,81,18,captura,1,17.7689
+muros/piso,piso,123,68,muros,127,81,18,captura,7,17.7689
+muros/piso,piso,123,68,muros,128,81,18,captura,1,17.766
+muros/piso,piso,124,68,muros,128,81,18,captura,7,17.766
+muros/piso,piso,124,68,muros,129,81,18,captura,1,17.766
+muros/piso,piso,125,68,muros,129,81,18,captura,7,17.7689
+muros/piso,piso,125,68,muros,130,81,18,captura,1,17.7689
+muros/piso,piso,126,68,muros,130,81,18,captura,7,17.7689
+muros/piso,piso,126,68,muros,131,81,18,captura,1,17.766
+muros/piso,piso,127,68,muros,131,81,18,captura,7,17.766
+muros/piso,piso,127,68,muros,132,81,18,captura,1,17.766
+muros/piso,piso,128,68,muros,132,81,18,captura,7,17.7689
+muros/piso,piso,128,68,muros,133,81,18,captura,1,17.7689
+muros/piso,piso,129,68,muros,133,81,18,captura,7,17.7689
+muros/piso,piso,129,68,muros,134,81,18,captura,1,17.7689
+muros/piso,piso,130,68,muros,134,81,18,captura,7,17.7689
+muros/piso,piso,130,68,muros,135,81,18,captura,1,17.766
+muros/piso,piso,131,68,muros,135,81,18,captura,7,17.7689
+muros/piso,piso,131,68,muros,136,81,18,captura,1,17.7689
+muros/piso,piso,132,68,muros,136,81,18,captura,7,17.7689
+muros/piso,piso,132,68,muros,137,81,18,captura,1,17.7689
+muros/piso,piso,133,68,muros,137,81,18,captura,7,17.7689
+muros/piso,piso,134,68,muros,137,81,18,captura,4,17.636
+muros/piso,piso,146,68,muros,150,81,18,captura,7,17.7689
+muros/piso,piso,146,68,muros,151,81,18,captura,1,17.766
+muros/piso,piso,147,68,muros,151,81,18,captura,7,17.7689
+muros/piso,piso,147,68,muros,152,81,18,captura,1,17.7689
+muros/piso,piso,148,68,muros,152,81,18,captura,7,17.7689
+muros/piso,piso,148,68,muros,153,81,18,captura,1,17.7689
+muros/piso,piso,149,68,muros,153,81,18,captura,7,17.7689
+muros/piso,piso,149,68,muros,154,81,18,captura,1,17.766
+muros/piso,piso,150,68,muros,154,81,18,captura,7,17.766
+muros/piso,piso,150,68,muros,155,81,18,captura,1,17.766
+muros/piso,piso,151,68,muros,155,81,18,captura,7,17.7689
+muros/piso,piso,151,68,muros,156,81,18,captura,1,17.7689
+muros/piso,piso,152,68,muros,156,81,18,captura,7,17.7689
+muros/piso,piso,153,68,muros,156,81,18,captura,4,17.636
+muros/piso,piso,161,68,muros,164,74,18,captura,9,8.7934
+muros/piso,piso,161,68,muros,164,75,18,captura,2,8.7934
+muros/piso,piso,30,69,muros,33,81,17,captura,7,17.1218
+muros/piso,piso,61,69,muros,64,81,17,captura,7,17.1247
+muros/piso,piso,62,69,muros,67,81,-1,sin sala,5,17.766
+muros/piso,piso,62,69,muros,67,82,-1,sin sala,5,17.7689
+muros/piso,piso,134,69,muros,137,81,18,captura,7,17.1218
+muros/piso,piso,153,69,muros,156,81,18,captura,7,17.1218
+muros/piso,piso,161,69,muros,164,75,18,captura,8,8.7934
+muros/piso,piso,161,69,muros,164,76,18,captura,1,8.7183
+muros/piso,piso,30,70,muros,33,81,17,captura,8,15.8161
+muros/piso,piso,61,70,muros,64,81,17,captura,8,15.8132
+muros/piso,piso,62,70,muros,67,82,-1,sin sala,5,17.7689
+muros/piso,piso,62,70,muros,67,83,-1,sin sala,6,17.766
+muros/piso,piso,134,70,muros,137,81,18,captura,8,15.8161
+muros/piso,piso,153,70,muros,156,81,18,captura,8,15.8161
+muros/piso,piso,154,70,muros,157,77,18,captura,2,8.7934
+muros/piso,piso,155,70,muros,157,77,18,captura,7,8.7935
+muros/piso,piso,155,70,muros,158,77,18,captura,1,8.7934
+muros/piso,piso,156,70,muros,158,77,18,captura,7,8.7935
+muros/piso,piso,156,70,muros,159,77,18,captura,1,8.7935
+muros/piso,piso,157,70,muros,159,77,18,captura,7,8.7935
+muros/piso,piso,157,70,muros,160,77,18,captura,1,8.7935
+muros/piso,piso,158,70,muros,160,77,18,captura,7,8.7935
+muros/piso,piso,158,70,muros,161,77,18,captura,1,8.7934
+muros/piso,piso,159,70,muros,161,77,18,captura,7,8.7935
+muros/piso,piso,159,70,muros,162,77,18,captura,1,8.7934
+muros/piso,piso,160,70,muros,162,77,18,captura,7,8.7935
+muros/piso,piso,160,70,muros,163,77,18,captura,1,8.7934
+muros/piso,piso,161,70,muros,164,76,18,captura,9,8.7935
+muros/piso,piso,161,70,muros,163,77,18,captura,7,8.7935
+muros/piso,piso,161,70,muros,164,77,-1,sin sala,1,8.7934
+muros/piso,piso,30,71,muros,33,81,17,captura,5,14.3168
+muros/piso,piso,31,71,muros,33,81,17,captura,3,13.3837
+muros/piso,piso,61,71,muros,64,81,17,captura,5,14.3197
+muros/piso,piso,62,71,muros,64,81,17,captura,3,13.3837
+muros/piso,piso,62,71,muros,67,83,-1,sin sala,5,17.7689
+muros/piso,piso,62,71,muros,67,84,-1,sin sala,5,17.766
+muros/piso,piso,134,71,muros,137,81,18,captura,5,14.3168
+muros/piso,piso,135,71,muros,137,81,18,captura,3,13.3866
+muros/piso,piso,153,71,muros,156,81,18,captura,3,14.3168
+muros/piso,piso,153,71,muros,157,81,11,avanzar,1,13.6264
+muros/piso,piso,154,71,muros,157,77,18,captura,7,8.7935
+muros/piso,piso,154,71,muros,157,81,11,avanzar,9,13.6264
+muros/piso,piso,31,72,muros,33,81,17,captura,7,12.8233
+muros/piso,piso,62,72,muros,64,81,17,captura,7,12.8233
+muros/piso,piso,62,72,muros,67,84,-1,sin sala,4,17.7689
+muros/piso,piso,62,72,muros,67,85,-1,sin sala,6,17.7689
+muros/piso,piso,135,72,muros,137,81,18,captura,7,12.8233
+muros/piso,piso,31,73,muros,33,81,17,captura,7,11.5147
+pilares/piso,piso,31,73,pilares,30.5,81,17,captura,3,5.9162
+pilares/piso,piso,32,73,pilares,30.5,81,17,captura,2,5.9942
+muros/piso,piso,62,73,muros,64,81,17,captura,4,11.5147
+muros/piso,piso,62,73,muros,67,85,-1,sin sala,5,17.7689
+muros/piso,piso,62,73,muros,66,86,-1,sin sala,3,17.7689
+muros/piso,piso,135,73,muros,137,81,18,captura,7,11.5147
+pilares/piso,piso,135,73,pilares,134.5,81,18,captura,3,5.9133
+pilares/piso,piso,136,73,pilares,134.5,81,18,captura,2,5.9942
+pilares/piso,piso,32,74,pilares,30.5,81,17,captura,10,6.0318
+pilares/piso,piso,136,74,pilares,134.5,81,18,captura,10,6.0318
+muros/piso,piso,32,75,muros,33,81,17,captura,3,7.7766
+pilares/piso,piso,32,75,pilares,30.5,81,17,captura,6,5.9971
+muros/piso,piso,136,75,muros,137,81,18,captura,3,7.7766
+pilares/piso,piso,136,75,pilares,134.5,81,18,captura,6,5.9971
+muros/piso,piso,32,76,muros,33,81,17,captura,7,7.2133
+escaleras/piso,piso,32,76,escaleras,34,80,12,avanzar,2,4.5903
+muros/piso,piso,136,76,muros,137,81,18,captura,7,7.2133
+escaleras/piso,piso,136,76,escaleras,138,80,13,avanzar,2,4.5903
+muros/piso,piso,32,77,muros,33,81,17,captura,5,5.9047
+escaleras/piso,piso,32,77,escaleras,34,80,12,avanzar,6,4.5903
+escaleras/piso,piso,32,77,escaleras,34,81,12,avanzar,1,4.9369
+muros/piso,piso,136,77,muros,137,81,18,captura,5,5.9047
+escaleras/piso,piso,136,77,escaleras,138,80,13,avanzar,6,4.5903
+escaleras/piso,piso,136,77,escaleras,138,81,13,avanzar,1,4.9369
+muros/piso,piso,108,79,muros,111,85,6,mostrar,9,8.7935
+muros/piso,piso,108,80,muros,111,85,6,mostrar,1,8.4872
+muros/piso,piso,109,80,muros,111,85,6,mostrar,7,8.2995
+muros/piso,piso,109,81,muros,111,85,6,mostrar,7,6.9909
+muros/piso,piso,109,82,muros,111,85,6,mostrar,3,5.6822
+muros/piso,piso,154,86,muros,157,92,11,avanzar,8,8.7935
+muros/piso,piso,154,86,muros,157,93,11,avanzar,2,8.7935
+muros/piso,piso,154,87,muros,157,93,11,avanzar,9,8.7934
+muros/piso,piso,154,87,muros,157,94,11,avanzar,1,8.7183
+muros/piso,piso,31,88,muros,33,93,5,mostrar,5,8.0221
+muros/piso,piso,62,88,muros,65,94,5,mostrar,2,8.7183
+muros/piso,piso,62,88,muros,65,95,5,mostrar,2,8.7934
+muros/piso,piso,133,88,muros,135,93,6,mostrar,3,7.6466
+muros/piso,piso,154,88,muros,157,94,11,avanzar,8,8.7935
+muros/piso,piso,154,88,muros,157,95,11,avanzar,2,8.7934
+muros/piso,piso,31,89,muros,33,93,5,mostrar,8,7.0891
+muros/piso,piso,62,89,muros,65,95,5,mostrar,9,8.7934
+muros/piso,piso,62,89,muros,65,96,5,mostrar,2,8.7935
+muros/piso,piso,133,89,muros,135,93,6,mostrar,8,7.0862
+muros/piso,piso,154,89,muros,157,95,11,avanzar,9,8.7934
+muros/piso,piso,154,89,muros,157,96,11,avanzar,2,8.7934
+muros/piso,piso,31,90,muros,33,93,5,mostrar,3,5.5898
+muros/piso,piso,62,90,muros,65,96,5,mostrar,7,8.7934
+muros/piso,piso,62,90,muros,65,97,5,mostrar,2,8.7934
+muros/piso,piso,133,90,muros,135,93,6,mostrar,5,5.5927
+muros/piso,piso,154,90,muros,157,96,11,avanzar,7,8.7934
+muros/piso,piso,154,90,muros,157,97,11,avanzar,2,8.7934
+muros/piso,piso,62,91,muros,65,97,5,mostrar,9,8.7935
+muros/piso,piso,62,91,muros,65,98,5,mostrar,2,8.7935
+muros/piso,piso,154,91,muros,157,97,11,avanzar,9,8.7934
+muros/piso,piso,154,91,muros,157,98,11,avanzar,2,8.7934
+muros/piso,piso,62,92,muros,65,98,5,mostrar,8,8.7934
+muros/piso,piso,62,92,muros,65,99,5,mostrar,1,8.7183
+muros/piso,piso,154,92,muros,157,98,11,avanzar,8,8.7934
+muros/piso,piso,154,92,muros,157,99,11,avanzar,1,8.7183
+muros/piso,piso,62,93,muros,65,99,5,mostrar,9,8.7935
+muros/piso,piso,62,93,muros,65,100,5,mostrar,2,8.7934
+muros/piso,piso,154,93,muros,157,99,11,avanzar,9,8.7934
+muros/piso,piso,154,93,muros,157,100,11,avanzar,2,8.7934
+muros/piso,piso,62,94,muros,65,100,5,mostrar,8,8.7934
+muros/piso,piso,62,94,muros,65,101,5,mostrar,3,8.7935
+muros/piso,piso,138,94,muros,141,101,6,mostrar,3,8.7935
+muros/piso,piso,139,94,muros,141,101,6,mostrar,8,8.7935
+muros/piso,piso,140,94,muros,142,101,6,mostrar,8,8.7935
+muros/piso,piso,141,94,muros,143,101,6,mostrar,8,8.7935
+muros/piso,piso,142,94,muros,144,101,6,mostrar,8,8.7935
+muros/piso,piso,143,94,muros,145,101,6,mostrar,8,8.7935
+muros/piso,piso,144,94,muros,146,101,6,mostrar,8,8.7935
+muros/piso,piso,145,94,muros,146,101,6,mostrar,2,8.6635
+muros/piso,piso,154,94,muros,157,100,11,avanzar,8,8.7935
+muros/piso,piso,154,94,muros,157,101,11,avanzar,3,8.7935
+muros/piso,piso,62,95,muros,65,101,5,mostrar,7,8.7935
+muros/piso,piso,62,95,muros,65,102,5,mostrar,2,8.7934
+muros/piso,piso,138,95,muros,141,101,6,mostrar,7,8.7934
+muros/piso,piso,138,95,muros,141,102,6,mostrar,2,8.7934
+muros/piso,piso,145,95,muros,146,101,6,mostrar,7,8.5277
+muros/piso,piso,154,95,muros,157,101,11,avanzar,9,8.7934
+muros/piso,piso,62,96,muros,65,102,5,mostrar,9,8.7935
+muros/piso,piso,62,96,muros,65,103,5,mostrar,2,8.7935
+muros/piso,piso,138,96,muros,141,102,6,mostrar,9,8.7935
+muros/piso,piso,138,96,muros,141,103,6,mostrar,2,8.7934
+muros/piso,piso,145,96,muros,146,101,6,mostrar,8,7.2162
+muros/piso,piso,154,96,muros,157,101,11,avanzar,2,8.4901
+muros/piso,piso,155,96,muros,157,101,11,avanzar,5,8.1204
+muros/piso,piso,155,96,muros,157,102,11,avanzar,1,7.2248
+muros/piso,piso,62,97,muros,65,103,5,mostrar,8,8.7934
+muros/piso,piso,62,97,muros,65,104,5,mostrar,1,8.7212
+muros/piso,piso,138,97,muros,141,103,6,mostrar,8,8.7934
+muros/piso,piso,138,97,muros,141,104,6,mostrar,1,8.7183
+muros/piso,piso,145,97,muros,146,101,6,mostrar,5,5.7227
+muros/piso,piso,146,97,muros,146,101,6,mostrar,2,4.7867
+muros/piso,piso,155,97,muros,157,102,11,avanzar,9,7.2971
+muros/piso,piso,62,98,muros,65,104,5,mostrar,9,8.7935
+muros/piso,piso,62,98,muros,65,105,5,mostrar,2,8.7934
+muros/piso,piso,138,98,muros,141,104,6,mostrar,9,8.7935
+muros/piso,piso,138,98,muros,141,105,6,mostrar,2,8.7934
+muros/piso,piso,155,98,muros,157,102,11,avanzar,2,7.1006
+pilares/piso,piso,7,99,pilares,7.5,110.5,10,avanzar,13,11.9422
+muros/piso,piso,62,99,muros,65,105,5,mostrar,8,8.7934
+muros/piso,piso,62,99,muros,65,106,5,mostrar,1,8.7183
+muros/piso,piso,134,99,muros,137,106,6,mostrar,1,8.7183
+muros/piso,piso,135,99,muros,137,106,6,mostrar,8,8.7935
+muros/piso,piso,136,99,muros,138,106,6,mostrar,8,8.7935
+muros/piso,piso,137,99,muros,138,106,6,mostrar,1,8.6606
+muros/piso,piso,138,99,muros,141,105,6,mostrar,9,8.7934
+pilares/piso,piso,7,100,pilares,7.5,110.5,10,avanzar,10,11.9278
+muros/piso,piso,62,100,muros,65,106,5,mostrar,10,8.7934
+muros/piso,piso,62,100,muros,65,107,5,mostrar,1,8.7183
+muros/piso,piso,134,100,muros,137,106,6,mostrar,11,8.7935
+muros/piso,piso,137,100,muros,138,106,6,mostrar,8,8.6635
+muros/piso,piso,138,100,muros,141,105,6,mostrar,1,8.5392
+muros/piso,piso,138,100,muros,141,107,11,avanzar,1,8.7212
+muros/piso,piso,139,100,muros,141,105,6,mostrar,6,8.3515
+muros/piso,piso,139,100,muros,141,107,11,avanzar,3,8.7934
+pilares/piso,piso,7,101,pilares,7.5,110.5,10,avanzar,11,11.87
+muros/piso,piso,62,101,muros,65,107,5,mostrar,8,8.7934
+muros/piso,piso,62,101,muros,65,108,5,mostrar,3,8.7934
+muros/piso,piso,134,101,muros,137,106,6,mostrar,1,8.4584
+muros/piso,piso,135,101,muros,137,106,6,mostrar,7,8.2735
+muros/piso,piso,137,101,muros,138,106,6,mostrar,8,7.17
+muros/piso,piso,138,101,muros,141,107,11,avanzar,9,8.7935
+muros/piso,piso,139,101,muros,141,107,11,avanzar,1,8.5623
+pilares/piso,piso,7,102,pilares,7.5,110.5,10,avanzar,9,11.818
+muros/piso,piso,62,102,muros,65,108,5,mostrar,9,8.7934
+muros/piso,piso,135,102,muros,137,106,6,mostrar,7,6.962
+muros/piso,piso,137,102,muros,138,106,6,mostrar,5,5.6765
+muros/piso,piso,138,102,muros,138,106,6,mostrar,2,4.7405
+muros/piso,piso,139,102,muros,141,107,11,avanzar,7,8.3775
+pilares/piso,piso,7,103,pilares,7.5,110.5,10,avanzar,20,12.8695
+muros/piso,piso,62,103,muros,65,108,5,mostrar,1,8.4815
+muros/piso,piso,63,103,muros,65,108,5,mostrar,7,8.2937
+muros/piso,piso,135,103,muros,137,106,6,mostrar,7,5.6562
+muros/piso,piso,138,103,muros,138,106,6,mostrar,1,4.3649
+muros/piso,piso,139,103,muros,141,107,11,avanzar,2,7.0688
+muros/piso,piso,29,104,muros,32,111,5,mostrar,2,8.7935
+muros/piso,piso,30,104,muros,32,111,5,mostrar,8,8.7935
+muros/piso,piso,31,104,muros,32,111,5,mostrar,1,8.6606
+muros/piso,piso,63,104,muros,65,108,5,mostrar,7,6.988
+muros/piso,piso,84,104,muros,87,111,5,mostrar,2,8.7934
+muros/piso,piso,85,104,muros,87,111,5,mostrar,8,8.7935
+muros/piso,piso,86,104,muros,88,111,6,mostrar,8,8.7935
+muros/piso,piso,87,104,muros,88,111,6,mostrar,1,8.6606
+muros/piso,piso,125,104,muros,128,111,6,mostrar,2,8.7934
+muros/piso,piso,126,104,muros,128,111,6,mostrar,8,8.7935
+muros/piso,piso,127,104,muros,129,111,-1,sin sala,8,8.7935
+muros/piso,piso,128,104,muros,130,111,-1,sin sala,8,8.7935
+muros/piso,piso,129,104,muros,131,111,-1,sin sala,8,8.7935
+muros/piso,piso,130,104,muros,132,111,11,avanzar,8,8.7935
+muros/piso,piso,131,104,muros,132,111,11,avanzar,1,8.6606
+muros/piso,piso,29,105,muros,32,111,5,mostrar,9,8.7934
+muros/piso,piso,29,105,muros,32,112,5,mostrar,1,8.7183
+muros/piso,piso,31,105,muros,32,111,5,mostrar,8,8.6201
+muros/piso,piso,63,105,muros,65,108,5,mostrar,7,5.6765
+muros/piso,piso,84,105,muros,87,111,5,mostrar,9,8.7934
+muros/piso,piso,84,105,muros,87,112,5,mostrar,1,8.7183
+muros/piso,piso,87,105,muros,88,111,6,mostrar,16,8.623
+muros/piso,piso,125,105,muros,128,111,6,mostrar,9,8.7934
+muros/piso,piso,125,105,muros,128,112,6,mostrar,1,8.7183
+muros/piso,piso,131,105,muros,132,111,11,avanzar,16,8.6201
+muros/piso,piso,125,106,muros,128,112,6,mostrar,8,8.7935
+muros/piso,piso,125,106,muros,128,113,11,avanzar,2,8.7934
+escaleras/piso,piso,23,107,escaleras,24,109,205,sin declarar,1,4.2869
+muros/piso,piso,125,107,muros,128,113,11,avanzar,9,8.7934
+muros/piso,piso,125,107,muros,128,114,11,avanzar,1,8.7183
+muros/piso,piso,125,108,muros,128,114,11,avanzar,8,8.7934
+muros/piso,piso,125,108,muros,128,115,11,avanzar,2,8.7934
+muros/piso,piso,125,109,muros,128,115,11,avanzar,9,8.7934
+muros/piso,piso,125,109,muros,128,116,11,avanzar,2,8.7934
+muros/piso,piso,125,110,muros,128,116,11,avanzar,9,8.7934
+muros/piso,piso,125,110,muros,128,117,11,avanzar,1,8.7183
+muros/piso,piso,85,111,muros,87,113,5,mostrar,1,4.1483
+muros/piso,piso,125,111,muros,128,117,11,avanzar,8,8.7935
+muros/piso,piso,125,111,muros,128,118,11,avanzar,2,8.7934
+muros/piso,piso,125,112,muros,128,118,11,avanzar,9,8.7935
+muros/piso,piso,125,112,muros,128,119,11,avanzar,2,8.7934
+muros/piso,piso,27,113,muros,32,125,5,mostrar,7,17.766
+muros/piso,piso,28,113,muros,32,125,5,mostrar,1,17.1911
+muros/piso,piso,86,113,muros,89,120,5,mostrar,1,8.7183
+muros/piso,piso,125,113,muros,128,119,11,avanzar,7,8.7934
+muros/piso,piso,125,113,muros,128,120,11,avanzar,2,8.7934
+muros/piso,piso,28,114,muros,32,125,5,mostrar,5,17.0063
+muros/piso,piso,28,114,muros,32,126,10,avanzar,5,16.2725
+muros/piso,piso,86,114,muros,89,120,5,mostrar,9,8.7935
+muros/piso,piso,86,114,muros,89,121,5,mostrar,2,8.7934
+muros/piso,piso,125,114,muros,128,120,11,avanzar,9,8.7935
+muros/piso,piso,125,114,muros,128,121,11,avanzar,2,8.7934
+muros/piso,piso,28,115,muros,32,126,10,avanzar,8,16.2696
+muros/piso,piso,86,115,muros,89,121,5,mostrar,7,8.7934
+muros/piso,piso,86,115,muros,89,122,5,mostrar,2,8.7934
+muros/piso,piso,125,115,muros,128,121,11,avanzar,7,8.7934
+muros/piso,piso,125,115,muros,128,122,11,avanzar,2,8.7934
+muros/piso,piso,28,116,muros,32,126,10,avanzar,5,15.6139
+muros/piso,piso,28,116,muros,32,127,10,avanzar,4,14.7761
+muros/piso,piso,86,116,muros,89,122,5,mostrar,9,8.7934
+muros/piso,piso,86,116,muros,89,123,5,mostrar,2,8.7934
+muros/piso,piso,125,116,muros,128,122,11,avanzar,9,8.7935
+muros/piso,piso,125,116,muros,128,123,11,avanzar,2,8.7934
+muros/piso,piso,28,117,muros,32,127,10,avanzar,9,14.7761
+muros/piso,piso,86,117,muros,89,123,5,mostrar,8,8.7934
+muros/piso,piso,86,117,muros,89,124,5,mostrar,3,8.7934
+muros/piso,piso,125,117,muros,128,123,11,avanzar,8,8.7935
+muros/piso,piso,125,117,muros,128,124,11,avanzar,3,8.7935
+muros/piso,piso,28,118,muros,32,127,10,avanzar,5,14.0395
+muros/piso,piso,28,118,muros,32,128,10,avanzar,3,13.2826
+muros/piso,piso,86,118,muros,89,124,5,mostrar,7,8.7934
+muros/piso,piso,86,118,muros,89,125,5,mostrar,2,8.7934
+muros/piso,piso,125,118,muros,128,124,11,avanzar,7,8.7934
+muros/piso,piso,125,118,muros,128,125,11,avanzar,2,8.7934
+muros/piso,piso,28,119,muros,32,128,10,avanzar,10,13.2826
+muros/piso,piso,84,119,muros,87,126,5,mostrar,2,8.7934
+muros/piso,piso,85,119,muros,87,126,5,mostrar,8,8.7935
+muros/piso,piso,86,119,muros,89,125,5,mostrar,9,8.7934
+muros/piso,piso,86,119,muros,88,126,5,mostrar,8,8.7935
+muros/piso,piso,125,119,muros,128,125,11,avanzar,9,8.7934
+muros/piso,piso,125,119,muros,128,126,11,avanzar,2,8.7934
+muros/piso,piso,29,120,muros,32,128,10,avanzar,5,12.65
+muros/piso,piso,29,120,muros,32,129,10,avanzar,3,11.7833
+muros/piso,piso,84,120,muros,87,126,5,mostrar,8,8.7935
+muros/piso,piso,84,120,muros,87,127,-1,sin sala,1,8.7212
+muros/piso,piso,125,120,muros,128,126,11,avanzar,8,8.7934
+muros/piso,piso,125,120,muros,128,127,11,avanzar,1,8.7183
+muros/piso,piso,29,121,muros,32,129,10,avanzar,10,11.7862
+muros/piso,piso,84,121,muros,87,127,-1,sin sala,9,8.7934
+muros/piso,piso,84,121,muros,87,128,-1,sin sala,2,8.7935
+muros/piso,piso,125,121,muros,128,127,11,avanzar,9,8.7934
+muros/piso,piso,125,121,muros,128,128,11,avanzar,2,8.7934
+muros/piso,piso,29,122,muros,32,129,10,avanzar,6,11.2576
+muros/piso,piso,29,122,muros,32,130,10,avanzar,1,10.2147
+muros/piso,piso,84,122,muros,87,128,-1,sin sala,8,8.7935
+muros/piso,piso,84,122,muros,87,129,-1,sin sala,1,8.7183
+muros/piso,piso,125,122,muros,128,128,11,avanzar,9,8.7934
+pilares/piso,piso,134,122,pilares,140,134,20,captura,7,11.7256
+pilares/piso,piso,135,122,pilares,140,134,20,captura,8,11.7285
+pilares/piso,piso,136,122,pilares,140,134,20,captura,8,11.7285
+pilares/piso,piso,137,122,pilares,140,134,20,captura,8,11.7256
+pilares/piso,piso,138,122,pilares,140,134,20,captura,8,11.7285
+pilares/piso,piso,139,122,pilares,140,134,20,captura,8,11.7285
+pilares/piso,piso,140,122,pilares,140,134,20,captura,4,11.7487
+muros/piso,piso,29,123,muros,32,130,10,avanzar,10,10.2898
+muros/piso,piso,84,123,muros,87,129,-1,sin sala,9,8.7935
+muros/piso,piso,84,123,muros,87,130,-1,sin sala,2,8.7935
+muros/piso,piso,125,123,muros,128,128,11,avanzar,1,8.5335
+muros/piso,piso,126,123,muros,128,128,11,avanzar,7,8.3486
+muros/piso,piso,129,123,muros,131,130,11,avanzar,7,8.7935
+muros/piso,piso,129,123,muros,132,130,11,avanzar,1,8.7934
+muros/piso,piso,130,123,muros,132,130,11,avanzar,7,8.7935
+muros/piso,piso,130,123,muros,133,130,11,avanzar,1,8.7934
+muros/piso,piso,131,123,muros,133,130,11,avanzar,7,8.7935
+muros/piso,piso,131,123,muros,134,130,11,avanzar,1,8.7934
+muros/piso,piso,132,123,muros,134,130,11,avanzar,7,8.7935
+muros/piso,piso,132,123,muros,135,130,11,avanzar,1,8.7934
+muros/piso,piso,133,123,muros,135,130,11,avanzar,7,8.7935
+muros/piso,piso,133,123,muros,136,130,11,avanzar,1,8.7934
+muros/piso,piso,134,123,muros,136,130,11,avanzar,2,8.7935
+pilares/piso,piso,134,123,pilares,140,134,20,captura,9,11.7256
+pilares/piso,piso,140,123,pilares,140,134,20,captura,11,11.9538
+muros/piso,piso,29,124,muros,32,130,10,avanzar,6,9.8681
+muros/piso,piso,29,124,muros,32,131,10,avanzar,3,8.7934
+muros/piso,piso,84,124,muros,87,130,-1,sin sala,9,8.7934
+muros/piso,piso,85,124,muros,87,130,-1,sin sala,1,8.5595
+muros/piso,piso,126,124,muros,128,128,11,avanzar,1,7.04
+muros/piso,piso,126,124,muros,128,129,11,avanzar,10,7.0313
+muros/piso,piso,140,124,muros,142,131,11,avanzar,5,8.7935
+pilares/piso,piso,140,124,pilares,140,134,20,captura,8,11.9191
+muros/piso,piso,141,124,muros,143,131,11,avanzar,8,8.7935
+muros/piso,piso,142,124,muros,144,131,11,avanzar,8,8.7935
+muros/piso,piso,143,124,muros,145,131,11,avanzar,1,8.7934
+muros/piso,piso,29,125,muros,32,131,10,avanzar,8,8.7934
+muros/piso,piso,29,125,muros,32,132,10,avanzar,1,8.7183
+muros/piso,piso,85,125,muros,87,130,-1,sin sala,15,8.3717
+muros/piso,piso,126,125,muros,128,129,11,avanzar,4,6.9591
+muros/piso,piso,29,126,muros,32,132,10,avanzar,9,8.7934
+muros/piso,piso,29,126,muros,32,133,19,captura,2,8.7935
+muros/piso,piso,29,127,muros,32,133,19,captura,8,8.7935
+muros/piso,piso,29,127,muros,32,134,19,captura,1,8.7212
+muros/piso,piso,29,128,muros,32,134,19,captura,10,8.7935
+muros/piso,piso,29,128,muros,32,135,19,captura,1,8.7183
+muros/piso,piso,29,129,muros,32,135,19,captura,8,8.7934
+muros/piso,piso,29,129,muros,32,136,19,captura,2,8.7934
+muros/piso,piso,29,130,muros,32,136,19,captura,9,8.7935
+muros/piso,piso,29,130,muros,32,137,19,captura,1,8.7183
+muros/piso,piso,29,131,muros,32,137,19,captura,8,8.7934
+muros/piso,piso,29,131,muros,32,138,19,captura,2,8.7934
+muros/piso,piso,84,131,muros,87,137,19,captura,8,8.7934
+muros/piso,piso,84,131,muros,87,138,19,captura,2,8.7934
+muros/piso,piso,29,132,muros,32,138,19,captura,9,8.7935
+muros/piso,piso,29,132,muros,32,139,10,avanzar,2,8.7934
+muros/piso,piso,84,132,muros,87,138,19,captura,9,8.7935
+muros/piso,piso,84,132,muros,87,139,19,captura,2,8.7934
+muros/piso,piso,29,133,muros,32,139,10,avanzar,9,8.7935
+muros/piso,piso,29,133,muros,32,140,10,avanzar,1,8.7183
+muros/piso,piso,84,133,muros,87,139,19,captura,9,8.7935
+muros/piso,piso,84,133,muros,87,140,19,captura,1,8.7212
+muros/piso,piso,144,133,muros,147,139,11,avanzar,9,8.7934
+muros/piso,piso,144,133,muros,147,140,11,avanzar,1,8.7183
+muros/piso,piso,29,134,muros,32,140,10,avanzar,8,8.7934
+muros/piso,piso,29,134,muros,32,141,10,avanzar,2,8.7934
+muros/piso,piso,84,134,muros,87,140,19,captura,8,8.7935
+muros/piso,piso,84,134,muros,87,141,19,captura,2,8.7934
+muros/piso,piso,144,134,muros,147,140,11,avanzar,8,8.7935
+muros/piso,piso,144,134,muros,147,141,11,avanzar,2,8.7935
+muros/piso,piso,29,135,muros,32,141,10,avanzar,9,8.7934
+muros/piso,piso,29,135,muros,32,142,10,avanzar,1,8.7212
+muros/piso,piso,84,135,muros,87,141,19,captura,9,8.7935
+muros/piso,piso,84,135,muros,87,142,19,captura,1,8.7212
+muros/piso,piso,144,135,muros,147,141,11,avanzar,9,8.7934
+muros/piso,piso,144,135,muros,147,142,11,avanzar,1,8.7184
+muros/piso,piso,29,136,muros,32,142,10,avanzar,8,8.7934
+muros/piso,piso,29,136,muros,32,143,10,avanzar,2,8.7934
+muros/piso,piso,84,136,muros,87,142,19,captura,8,8.7934
+muros/piso,piso,84,136,muros,87,143,19,captura,2,8.7934
+muros/piso,piso,144,136,muros,147,142,11,avanzar,8,8.7935
+muros/piso,piso,144,136,muros,147,143,11,avanzar,2,8.7934
+muros/piso,piso,29,137,muros,32,143,10,avanzar,9,8.7934
+muros/piso,piso,29,137,muros,32,144,10,avanzar,2,8.7934
+muros/piso,piso,84,137,muros,87,143,19,captura,9,8.7935
+muros/piso,piso,84,137,muros,87,144,19,captura,2,8.7934
+muros/piso,piso,144,137,muros,147,143,11,avanzar,9,8.7935
+muros/piso,piso,144,137,muros,147,144,11,avanzar,2,8.7935
+muros/piso,piso,29,138,muros,32,144,10,avanzar,7,8.7934
+muros/piso,piso,29,138,muros,32,145,10,avanzar,2,8.7935
+muros/piso,piso,84,138,muros,87,144,19,captura,7,8.7934
+muros/piso,piso,84,138,muros,87,145,19,captura,2,8.7934
+muros/piso,piso,144,138,muros,147,144,11,avanzar,7,8.7935
+muros/piso,piso,144,138,muros,147,145,11,avanzar,2,8.7935
+muros/piso,piso,29,139,muros,32,145,10,avanzar,9,8.7934
+muros/piso,piso,29,139,muros,32,146,10,avanzar,2,8.7934
+muros/piso,piso,84,139,muros,87,145,19,captura,9,8.7934
+muros/piso,piso,84,139,muros,87,146,19,captura,2,8.7934
+muros/piso,piso,144,139,muros,147,145,11,avanzar,9,8.7935
+muros/piso,piso,144,139,muros,147,146,11,avanzar,2,8.7935
+muros/piso,piso,29,140,muros,32,146,10,avanzar,8,8.7935
+muros/piso,piso,29,140,muros,32,147,10,avanzar,3,8.7934
+muros/piso,piso,84,140,muros,87,146,19,captura,8,8.7934
+muros/piso,piso,84,140,muros,87,147,19,captura,3,8.7935
+muros/piso,piso,144,140,muros,147,146,11,avanzar,8,8.7935
+muros/piso,piso,144,140,muros,147,147,11,avanzar,3,8.7935
+muros/piso,piso,29,141,muros,32,147,10,avanzar,7,8.7934
+muros/piso,piso,29,141,muros,32,148,10,avanzar,2,8.7935
+muros/piso,piso,84,141,muros,87,147,19,captura,7,8.7935
+muros/piso,piso,84,141,muros,87,148,19,captura,2,8.7934
+muros/piso,piso,144,141,muros,147,147,11,avanzar,7,8.7935
+muros/piso,piso,144,141,muros,147,148,11,avanzar,2,8.7935
+muros/piso,piso,29,142,muros,32,148,10,avanzar,9,8.7935
+muros/piso,piso,29,142,muros,32,149,10,avanzar,2,8.7934
+muros/piso,piso,84,142,muros,87,148,19,captura,9,8.7935
+muros/piso,piso,84,142,muros,87,149,19,captura,2,8.7934
+muros/piso,piso,144,142,muros,147,148,11,avanzar,9,8.7934
+muros/piso,piso,144,142,muros,147,149,11,avanzar,2,8.7934
+muros/piso,piso,29,143,muros,32,149,10,avanzar,7,8.7934
+muros/piso,piso,29,143,muros,32,150,10,avanzar,2,8.7935
+muros/piso,piso,84,143,muros,87,149,19,captura,7,8.7934
+muros/piso,piso,84,143,muros,87,150,19,captura,2,8.7934
+muros/piso,piso,144,143,muros,147,149,11,avanzar,7,8.7934
+muros/piso,piso,144,143,muros,147,150,11,avanzar,2,8.7934
+muros/piso,piso,29,144,muros,32,150,10,avanzar,9,8.7935
+muros/piso,piso,29,144,muros,32,151,10,avanzar,2,8.7934
+muros/piso,piso,84,144,muros,87,150,19,captura,9,8.7934
+muros/piso,piso,84,144,muros,87,151,19,captura,2,8.7934
+muros/piso,piso,144,144,muros,147,150,11,avanzar,9,8.7935
+muros/piso,piso,144,144,muros,147,151,11,avanzar,2,8.7934
+muros/piso,piso,29,145,muros,32,151,10,avanzar,8,8.7935
+muros/piso,piso,29,145,muros,32,152,10,avanzar,1,8.7183
+muros/piso,piso,84,145,muros,87,151,19,captura,8,8.7934
+muros/piso,piso,84,145,muros,87,152,19,captura,1,8.7183
+muros/piso,piso,144,145,muros,147,151,11,avanzar,8,8.7935
+muros/piso,piso,144,145,muros,147,152,11,avanzar,1,8.7183
+muros/piso,piso,29,146,muros,32,152,10,avanzar,9,8.7934
+muros/piso,piso,29,146,muros,32,153,10,avanzar,2,8.7934
+muros/piso,piso,84,146,muros,87,152,19,captura,9,8.7935
+muros/piso,piso,84,146,muros,87,153,19,captura,2,8.7935
+muros/piso,piso,144,146,muros,147,152,11,avanzar,9,8.7935
+muros/piso,piso,144,146,muros,147,153,11,avanzar,2,8.7935
+muros/piso,piso,29,147,muros,32,153,10,avanzar,8,8.7935
+muros/piso,piso,29,147,muros,32,154,10,avanzar,1,8.7183
+muros/piso,piso,84,147,muros,87,153,19,captura,8,8.7935
+muros/piso,piso,84,147,muros,87,154,19,captura,1,8.7183
+muros/piso,piso,144,147,muros,147,153,11,avanzar,8,8.7935
+muros/piso,piso,144,147,muros,147,154,11,avanzar,1,8.7183
+muros/piso,piso,29,148,muros,32,154,10,avanzar,10,8.7934
+muros/piso,piso,29,148,muros,32,155,10,avanzar,1,8.7183
+muros/piso,piso,84,148,muros,87,154,19,captura,10,8.7935
+muros/piso,piso,84,148,muros,87,155,19,captura,1,8.7183
+muros/piso,piso,144,148,muros,147,154,11,avanzar,10,8.7935
+muros/piso,piso,144,148,muros,147,155,11,avanzar,1,8.7183
+muros/piso,piso,29,149,muros,32,155,10,avanzar,9,8.7934
+muros/piso,piso,29,149,muros,32,156,10,avanzar,2,8.7934
+muros/piso,piso,84,149,muros,87,155,19,captura,9,8.7935
+muros/piso,piso,84,149,muros,87,156,19,captura,2,8.7934
+muros/piso,piso,144,149,muros,147,155,11,avanzar,9,8.7935
+muros/piso,piso,144,149,muros,147,156,11,avanzar,2,8.7935
+muros/piso,piso,29,150,muros,32,156,10,avanzar,8,8.7934
+muros/piso,piso,29,150,muros,32,157,10,avanzar,1,8.7183
+muros/piso,piso,84,150,muros,87,156,19,captura,8,8.7934
+muros/piso,piso,84,150,muros,87,157,19,captura,1,8.7183
+muros/piso,piso,144,150,muros,147,156,11,avanzar,8,8.7934
+muros/piso,piso,144,150,muros,147,157,11,avanzar,1,8.7184
+muros/piso,piso,29,151,muros,32,157,10,avanzar,9,8.7934
+muros/piso,piso,29,151,muros,32,158,10,avanzar,2,8.7934
+muros/piso,piso,84,151,muros,87,157,19,captura,9,8.7934
+muros/piso,piso,84,151,muros,87,158,19,captura,2,8.7934
+muros/piso,piso,144,151,muros,147,157,11,avanzar,9,8.7935
+muros/piso,piso,144,151,muros,147,158,11,avanzar,2,8.7935
+muros/piso,piso,29,152,muros,32,158,10,avanzar,8,8.7935
+muros/piso,piso,29,152,muros,32,159,10,avanzar,2,8.7934
+muros/piso,piso,84,152,muros,87,158,19,captura,8,8.7934
+muros/piso,piso,84,152,muros,87,159,19,captura,2,8.7934
+muros/piso,piso,144,152,muros,147,158,11,avanzar,8,8.7935
+muros/piso,piso,144,152,muros,147,159,11,avanzar,2,8.7935
+muros/piso,piso,29,153,muros,32,159,10,avanzar,9,8.7935
+muros/piso,piso,29,153,muros,32,160,10,avanzar,1,8.7183
+muros/piso,piso,84,153,muros,87,159,19,captura,9,8.7934
+muros/piso,piso,84,153,muros,87,160,19,captura,1,8.7183
+muros/piso,piso,144,153,muros,147,159,11,avanzar,9,8.7935
+muros/piso,piso,144,153,muros,147,160,11,avanzar,1,8.7183
+muros/piso,piso,29,154,muros,32,160,10,avanzar,8,8.7935
+muros/piso,piso,29,154,muros,32,161,10,avanzar,2,8.7934
+muros/piso,piso,84,154,muros,87,160,19,captura,8,8.7935
+muros/piso,piso,84,154,muros,87,161,19,captura,2,8.7935
+muros/piso,piso,144,154,muros,147,160,11,avanzar,8,8.7935
+muros/piso,piso,144,154,muros,147,161,11,avanzar,2,8.7935
+muros/piso,piso,29,155,muros,32,161,10,avanzar,9,8.7935
+muros/piso,piso,29,155,muros,32,162,10,avanzar,1,8.7183
+muros/piso,piso,84,155,muros,87,161,19,captura,9,8.7935
+muros/piso,piso,84,155,muros,87,162,19,captura,1,8.7183
+muros/piso,piso,144,155,muros,147,161,11,avanzar,9,8.7935
+muros/piso,piso,144,155,muros,147,162,11,avanzar,1,8.7183
+muros/piso,piso,29,156,muros,32,162,10,avanzar,8,8.7935
+muros/piso,piso,29,156,muros,32,163,10,avanzar,3,8.7934
+muros/piso,piso,84,156,muros,87,162,19,captura,8,8.7935
+muros/piso,piso,84,156,muros,87,163,19,captura,3,8.7935
+muros/piso,piso,144,156,muros,147,162,11,avanzar,8,8.7935
+muros/piso,piso,144,156,muros,147,163,11,avanzar,3,8.7935
+muros/piso,piso,29,157,muros,32,163,10,avanzar,8,8.7935
+muros/piso,piso,29,157,muros,32,164,10,avanzar,2,8.7934
+muros/piso,piso,84,157,muros,87,163,19,captura,8,8.7935
+muros/piso,piso,84,157,muros,87,164,19,captura,2,8.7935
+muros/piso,piso,144,157,muros,147,163,11,avanzar,8,8.7935
+muros/piso,piso,144,157,muros,147,164,11,avanzar,2,8.7934
+muros/piso,piso,29,158,muros,32,164,10,avanzar,9,8.7935
+muros/piso,piso,29,158,muros,32,165,10,avanzar,1,8.7183
+muros/piso,piso,84,158,muros,87,164,19,captura,9,8.7935
+muros/piso,piso,84,158,muros,87,165,19,captura,1,8.7184
+muros/piso,piso,144,158,muros,147,164,11,avanzar,9,8.7934
+muros/piso,piso,144,158,muros,147,165,11,avanzar,1,8.7183
+muros/piso,piso,29,159,muros,32,165,10,avanzar,8,8.7934
+muros/piso,piso,29,159,muros,32,166,10,avanzar,2,8.7935
+muros/piso,piso,84,159,muros,87,165,19,captura,8,8.7934
+muros/piso,piso,84,159,muros,87,166,19,captura,2,8.7935
+pilares/piso,piso,102,159,pilares,108.5,170.5,20,captura,8,11.7285
+pilares/piso,piso,103,159,pilares,108.5,170.5,20,captura,8,11.7285
+pilares/piso,piso,104,159,pilares,108.5,170.5,20,captura,8,11.7256
+pilares/piso,piso,105,159,pilares,108.5,170.5,20,captura,8,11.7285
+pilares/piso,piso,106,159,pilares,108.5,170.5,20,captura,8,11.7285
+pilares/piso,piso,107,159,pilares,108.5,170.5,20,captura,8,11.7256
+pilares/piso,piso,108,159,pilares,108.5,170.5,20,captura,14,11.9364
+muros/piso,piso,144,159,muros,147,165,11,avanzar,8,8.7935
+muros/piso,piso,144,159,muros,147,166,11,avanzar,2,8.7935
+muros/piso,piso,29,160,muros,32,166,10,avanzar,9,8.7934
+muros/piso,piso,29,160,muros,32,167,10,avanzar,2,8.7934
+muros/piso,piso,84,160,muros,87,166,19,captura,9,8.7935
+muros/piso,piso,84,160,muros,87,167,19,captura,2,8.7934
+pilares/piso,piso,102,160,pilares,108.5,170.5,20,captura,11,11.7256
+pilares/piso,piso,108,160,pilares,108.5,170.5,20,captura,11,11.9191
+muros/piso,piso,144,160,muros,147,166,11,avanzar,9,8.7934
+muros/piso,piso,144,160,muros,147,167,11,avanzar,2,8.7935
+muros/piso,piso,29,161,muros,32,167,10,avanzar,7,8.7934
+muros/piso,piso,29,161,muros,32,168,10,avanzar,2,8.7934
+muros/piso,piso,84,161,muros,87,167,19,captura,7,8.7935
+muros/piso,piso,84,161,muros,87,168,19,captura,2,8.7934
+muros/piso,piso,90,161,muros,92,168,20,captura,7,8.7935
+muros/piso,piso,91,161,muros,92,168,20,captura,1,8.6606
+pilares/piso,piso,102,161,pilares,108.5,170.5,20,captura,9,11.7285
+pilares/piso,piso,108,161,pilares,108.5,170.5,20,captura,9,11.8815
+muros/piso,piso,144,161,muros,147,167,11,avanzar,7,8.7935
+muros/piso,piso,144,161,muros,147,168,11,avanzar,2,8.7935
+muros/piso,piso,29,162,muros,32,168,10,avanzar,9,8.7935
+muros/piso,piso,29,162,muros,32,169,10,avanzar,2,8.7935
+muros/piso,piso,46,162,muros,49,169,19,captura,2,8.7934
+muros/piso,piso,47,162,muros,49,169,19,captura,8,8.7935
+muros/piso,piso,48,162,muros,50,169,19,captura,8,8.7935
+muros/piso,piso,49,162,muros,51,169,19,captura,8,8.7935
+muros/piso,piso,50,162,muros,52,169,19,captura,8,8.7935
+muros/piso,piso,51,162,muros,53,169,19,captura,8,8.7935
+muros/piso,piso,52,162,muros,54,169,19,captura,8,8.7935
+muros/piso,piso,53,162,muros,54,169,19,captura,1,8.6606
+muros/piso,piso,84,162,muros,87,168,19,captura,9,8.7935
+muros/piso,piso,84,162,muros,87,169,19,captura,2,8.7935
+muros/piso,piso,91,162,muros,92,168,20,captura,8,8.6606
+pilares/piso,piso,102,162,pilares,108.5,170.5,20,captura,11,11.7256
+pilares/piso,piso,108,162,pilares,108.5,170.5,20,captura,11,11.8296
+muros/piso,piso,144,162,muros,147,168,11,avanzar,9,8.7935
+muros/piso,piso,144,162,muros,147,169,11,avanzar,2,8.7935
+muros/piso,piso,29,163,muros,32,169,10,avanzar,7,8.7934
+muros/piso,piso,29,163,muros,32,170,10,avanzar,3,8.7934
+muros/piso,piso,46,163,muros,49,169,19,captura,7,8.7934
+muros/piso,piso,46,163,muros,49,170,19,captura,3,8.7934
+muros/piso,piso,53,163,muros,54,169,19,captura,8,8.5335
+muros/piso,piso,84,163,muros,87,169,19,captura,7,8.7935
+muros/piso,piso,84,163,muros,87,170,19,captura,3,8.7935
+muros/piso,piso,91,163,muros,92,168,20,captura,8,7.4502
+pilares/piso,piso,102,163,pilares,108.5,170.5,20,captura,11,11.7285
+pilares/piso,piso,108,163,pilares,108.5,170.5,20,captura,11,11.9624
+muros/piso,piso,144,163,muros,147,169,11,avanzar,7,8.7935
+muros/piso,piso,144,163,muros,147,170,11,avanzar,3,8.7934
+muros/piso,piso,29,164,muros,32,170,10,avanzar,8,8.7935
+muros/piso,piso,29,164,muros,32,171,10,avanzar,2,8.7906
+muros/piso,piso,46,164,muros,49,170,19,captura,8,8.7934
+muros/piso,piso,46,164,muros,49,171,23,sin declarar,2,8.7934
+muros/piso,piso,53,164,muros,54,169,19,captura,7,7.04
+muros/piso,piso,84,164,muros,87,170,19,captura,8,8.7935
+muros/piso,piso,84,164,muros,87,171,19,captura,2,8.7935
+muros/piso,piso,91,164,muros,92,168,20,captura,3,5.9538
+pilares/piso,piso,102,164,pilares,108.5,170.5,20,captura,9,11.7285
+muros/piso,piso,108,164,muros,110,171,20,captura,1,8.7935
+muros/piso,piso,108,164,muros,111,171,20,captura,1,8.7934
+pilares/piso,piso,108,164,pilares,108.5,170.5,20,captura,8,11.9278
+muros/piso,piso,109,164,muros,111,171,20,captura,7,8.7935
+muros/piso,piso,109,164,muros,112,171,20,captura,1,8.7935
+muros/piso,piso,110,164,muros,112,171,20,captura,7,8.7935
+muros/piso,piso,110,164,muros,113,171,20,captura,1,8.7934
+muros/piso,piso,111,164,muros,113,171,20,captura,7,8.7935
+muros/piso,piso,111,164,muros,114,171,20,captura,1,8.7935
+muros/piso,piso,112,164,muros,114,171,20,captura,7,8.7935
+muros/piso,piso,112,164,muros,115,171,20,captura,1,8.7935
+muros/piso,piso,113,164,muros,115,171,20,captura,7,8.7935
+muros/piso,piso,113,164,muros,116,171,20,captura,1,8.7935
+muros/piso,piso,114,164,muros,116,171,20,captura,7,8.7935
+muros/piso,piso,114,164,muros,117,171,20,captura,1,8.7935
+muros/piso,piso,115,164,muros,117,171,20,captura,7,8.7935
+muros/piso,piso,115,164,muros,118,171,20,captura,1,8.7934
+muros/piso,piso,116,164,muros,118,171,20,captura,7,8.7935
+muros/piso,piso,116,164,muros,119,171,20,captura,1,8.7935
+muros/piso,piso,117,164,muros,119,171,20,captura,7,8.7935
+muros/piso,piso,117,164,muros,120,171,20,captura,1,8.7934
+muros/piso,piso,118,164,muros,120,171,20,captura,7,8.7935
+muros/piso,piso,118,164,muros,121,171,20,captura,1,8.7935
+muros/piso,piso,119,164,muros,121,171,20,captura,7,8.7935
+muros/piso,piso,119,164,muros,122,171,20,captura,1,8.7934
+muros/piso,piso,120,164,muros,122,171,20,captura,7,8.7935
+muros/piso,piso,120,164,muros,123,171,20,captura,1,8.7934
+muros/piso,piso,121,164,muros,123,171,20,captura,8,8.7935
+muros/piso,piso,122,164,muros,123,171,20,captura,1,8.6317
+muros/piso,piso,144,164,muros,147,170,11,avanzar,8,8.7935
+muros/piso,piso,144,164,muros,147,171,11,avanzar,2,8.7935
+muros/piso,piso,29,165,muros,32,171,10,avanzar,9,8.7935
+muros/piso,piso,29,165,muros,32,172,10,avanzar,2,8.7934
+muros/piso,piso,46,165,muros,49,171,23,sin declarar,10,8.7934
+muros/piso,piso,53,165,muros,54,169,19,captura,3,5.7313
+muros/piso,piso,84,165,muros,87,171,19,captura,9,8.7935
+muros/piso,piso,84,165,muros,87,172,19,captura,2,8.7934
+pilares/piso,piso,102,165,pilares,108.5,170.5,20,captura,4,11.7256
+pilares/piso,piso,103,165,pilares,108.5,170.5,20,captura,10,11.5205
+pilares/piso,piso,104,165,pilares,108.5,170.5,20,captura,9,10.1685
+muros/piso,piso,122,165,muros,123,171,20,captura,8,8.4439
+muros/piso,piso,144,165,muros,147,171,11,avanzar,9,8.7935
+muros/piso,piso,144,165,muros,147,172,11,avanzar,2,8.7934
+pilares/piso,piso,26,166,pilares,34,184,19,captura,12,20.701
+pilares/piso,piso,27,166,pilares,34,184,19,captura,8,20.701
+pilares/piso,piso,28,166,pilares,34,184,19,captura,8,20.701
+muros/piso,piso,29,166,muros,32,172,10,avanzar,3,8.7212
+pilares/piso,piso,29,166,pilares,34,184,19,captura,8,20.701
+muros/piso,piso,47,166,muros,49,171,23,sin declarar,7,8.3977
+muros/piso,piso,84,166,muros,87,172,19,captura,7,8.7934
+muros/piso,piso,84,166,muros,87,173,19,captura,2,8.7934
+pilares/piso,piso,104,166,pilares,108.5,170.5,20,captura,4,8.6692
+pilares/piso,piso,105,166,pilares,108.5,170.5,20,captura,5,7.869
+muros/piso,piso,122,166,muros,123,171,20,captura,7,6.9504
+pilares/piso,piso,137,166,pilares,145,184,20,captura,12,20.701
+pilares/piso,piso,138,166,pilares,145,184,20,captura,8,20.701
+pilares/piso,piso,139,166,pilares,145,184,20,captura,8,20.701
+pilares/piso,piso,140,166,pilares,145,184,20,captura,8,20.701
+pilares/piso,piso,141,166,pilares,145,184,20,captura,8,20.701
+pilares/piso,piso,142,166,pilares,145,184,20,captura,8,20.701
+pilares/piso,piso,143,166,pilares,145,184,20,captura,6,20.8628
+muros/piso,piso,144,166,muros,147,172,11,avanzar,7,8.7935
+muros/piso,piso,144,166,muros,147,173,11,avanzar,2,8.7935
+pilares/piso,piso,26,167,pilares,34,184,19,captura,11,20.701
+muros/piso,piso,47,167,muros,49,171,23,sin declarar,7,7.0862
+muros/piso,piso,84,167,muros,87,173,19,captura,9,8.7934
+muros/piso,piso,84,167,muros,87,174,19,captura,2,8.7935
+pilares/piso,piso,105,167,pilares,108.5,170.5,20,captura,8,7.1064
+muros/piso,piso,122,167,muros,123,171,20,captura,3,5.6389
+pilares/piso,piso,137,167,pilares,145,184,20,captura,11,20.701
+pilares/piso,piso,143,167,pilares,145,184,20,captura,10,20.8454
+muros/piso,piso,144,167,muros,147,173,11,avanzar,9,8.7935
+muros/piso,piso,144,167,muros,147,174,11,avanzar,2,8.7935
+pilares/piso,piso,26,168,pilares,34,184,19,captura,9,20.701
+muros/piso,piso,84,168,muros,87,174,19,captura,8,8.7935
+muros/piso,piso,84,168,muros,87,175,19,captura,1,8.7212
+pilares/piso,piso,105,168,pilares,108.5,170.5,20,captura,2,5.6129
+pilares/piso,piso,137,168,pilares,145,184,20,captura,9,20.701
+pilares/piso,piso,143,168,pilares,145,184,20,captura,10,20.9437
+muros/piso,piso,144,168,muros,147,174,11,avanzar,8,8.7935
+muros/piso,piso,144,168,muros,147,175,11,avanzar,1,8.7183
+pilares/piso,piso,26,169,pilares,34,184,19,captura,11,20.701
+pilares/piso,piso,62,169,pilares,68.5,181,19,captura,4,11.7256
+pilares/piso,piso,63,169,pilares,68.5,181,19,captura,8,11.7256
+pilares/piso,piso,64,169,pilares,68.5,181,19,captura,8,11.7285
+muros/piso,piso,65,169,muros,70,182,19,captura,3,17.766
+pilares/piso,piso,65,169,pilares,68.5,181,19,captura,8,11.7285
+muros/piso,piso,66,169,muros,70,182,19,captura,7,17.7689
+muros/piso,piso,66,169,muros,71,182,19,captura,1,17.7689
+muros/piso,piso,67,169,muros,71,182,19,captura,7,17.7689
+muros/piso,piso,67,169,muros,72,182,19,captura,1,17.766
+muros/piso,piso,68,169,muros,72,182,19,captura,7,17.766
+muros/piso,piso,68,169,muros,73,182,19,captura,1,17.766
+muros/piso,piso,69,169,muros,73,182,19,captura,7,17.7689
+muros/piso,piso,69,169,muros,74,182,19,captura,1,17.7689
+muros/piso,piso,70,169,muros,74,182,19,captura,7,17.7689
+muros/piso,piso,70,169,muros,75,182,19,captura,1,17.7689
+muros/piso,piso,71,169,muros,75,182,19,captura,7,17.766
+muros/piso,piso,71,169,muros,76,182,19,captura,1,17.766
+muros/piso,piso,72,169,muros,76,182,19,captura,7,17.7689
+muros/piso,piso,72,169,muros,77,182,19,captura,1,17.7689
+muros/piso,piso,73,169,muros,77,182,19,captura,7,17.7689
+muros/piso,piso,73,169,muros,78,182,19,captura,1,17.7689
+muros/piso,piso,74,169,muros,78,182,19,captura,7,17.7689
+muros/piso,piso,74,169,muros,79,182,19,captura,1,17.766
+muros/piso,piso,75,169,muros,79,182,19,captura,7,17.7689
+muros/piso,piso,75,169,muros,80,182,19,captura,1,17.7689
+muros/piso,piso,76,169,muros,80,182,19,captura,7,17.7689
+muros/piso,piso,76,169,muros,81,182,19,captura,1,17.7689
+muros/piso,piso,77,169,muros,81,182,19,captura,7,17.7689
+muros/piso,piso,77,169,muros,82,182,19,captura,1,17.766
+muros/piso,piso,78,169,muros,82,182,19,captura,7,17.766
+muros/piso,piso,78,169,muros,83,182,19,captura,1,17.766
+muros/piso,piso,79,169,muros,83,182,19,captura,7,17.7689
+muros/piso,piso,79,169,muros,84,182,19,captura,1,17.7689
+muros/piso,piso,80,169,muros,84,182,19,captura,7,17.7689
+muros/piso,piso,80,169,muros,85,182,19,captura,1,17.766
+muros/piso,piso,81,169,muros,85,182,19,captura,7,17.766
+muros/piso,piso,81,169,muros,86,182,19,captura,1,17.766
+muros/piso,piso,82,169,muros,86,182,19,captura,7,17.7689
+muros/piso,piso,82,169,muros,87,182,-1,sin sala,1,17.7689
+muros/piso,piso,83,169,muros,87,182,-1,sin sala,7,17.7689
+muros/piso,piso,83,169,muros,88,182,-1,sin sala,1,17.7689
+muros/piso,piso,84,169,muros,87,175,19,captura,5,8.7934
+muros/piso,piso,84,169,muros,88,182,-1,sin sala,7,17.766
+muros/piso,piso,84,169,muros,89,182,-1,sin sala,1,17.766
+muros/piso,piso,104,169,muros,109,182,20,captura,7,17.7689
+muros/piso,piso,105,169,muros,109,182,20,captura,7,17.7689
+muros/piso,piso,106,169,muros,109,182,20,captura,4,17.636
+pilares/piso,piso,137,169,pilares,145,184,20,captura,11,20.701
+pilares/piso,piso,143,169,pilares,145,184,20,captura,11,20.9234
+muros/piso,piso,144,169,muros,147,175,11,avanzar,9,8.7935
+muros/piso,piso,144,169,muros,147,176,11,avanzar,2,8.7935
+pilares/piso,piso,26,170,pilares,34,184,19,captura,9,20.701
+pilares/piso,piso,62,170,pilares,68.5,181,19,captura,10,11.7285
+muros/piso,piso,104,170,muros,109,182,20,captura,5,17.7689
+muros/piso,piso,104,170,muros,109,183,20,captura,4,17.766
+muros/piso,piso,106,170,muros,109,182,20,captura,7,17.0871
+pilares/piso,piso,137,170,pilares,145,184,20,captura,9,20.701
+pilares/piso,piso,143,170,pilares,145,184,20,captura,9,20.8859
+muros/piso,piso,144,170,muros,147,176,11,avanzar,8,8.7935
+muros/piso,piso,144,170,muros,147,177,11,avanzar,1,8.7183
+pilares/piso,piso,26,171,pilares,34,184,19,captura,11,20.701
+pilares/piso,piso,62,171,pilares,68.5,181,19,captura,11,11.7285
+muros/piso,piso,93,171,muros,97,184,20,captura,7,17.7689
+muros/piso,piso,93,171,muros,98,184,20,captura,1,17.766
+muros/piso,piso,94,171,muros,98,184,20,captura,7,17.766
+muros/piso,piso,94,171,muros,99,184,20,captura,1,17.766
+muros/piso,piso,95,171,muros,99,184,20,captura,7,17.7689
+muros/piso,piso,95,171,muros,100,184,20,captura,1,17.7689
+muros/piso,piso,96,171,muros,100,184,20,captura,7,17.7689
+muros/piso,piso,96,171,muros,101,184,20,captura,1,17.7689
+muros/piso,piso,97,171,muros,101,184,20,captura,7,17.7689
+muros/piso,piso,97,171,muros,102,184,20,captura,1,17.766
+muros/piso,piso,98,171,muros,102,184,20,captura,7,17.7689
+muros/piso,piso,98,171,muros,103,184,20,captura,1,17.7689
+muros/piso,piso,99,171,muros,103,184,20,captura,7,17.7689
+muros/piso,piso,99,171,muros,104,184,20,captura,1,17.7689
+muros/piso,piso,100,171,muros,104,184,20,captura,7,17.7689
+muros/piso,piso,100,171,muros,105,184,20,captura,1,17.766
+muros/piso,piso,101,171,muros,105,184,20,captura,7,17.7689
+muros/piso,piso,101,171,muros,106,184,20,captura,1,17.7689
+muros/piso,piso,102,171,muros,106,184,20,captura,7,17.7689
+muros/piso,piso,102,171,muros,107,184,20,captura,1,17.7689
+muros/piso,piso,103,171,muros,107,184,20,captura,7,17.7689
+muros/piso,piso,103,171,muros,108,184,20,captura,1,17.766
+muros/piso,piso,104,171,muros,109,183,20,captura,5,17.7689
+muros/piso,piso,104,171,muros,108,184,20,captura,7,17.766
+muros/piso,piso,106,171,muros,109,182,20,captura,6,15.7785
+pilares/piso,piso,106,171,pilares,108.5,183,20,captura,2,11.7256
+pilares/piso,piso,137,171,pilares,145,184,20,captura,11,20.701
+pilares/piso,piso,143,171,pilares,145,184,20,captura,11,20.8339
+muros/piso,piso,144,171,muros,147,177,11,avanzar,9,8.7934
+muros/piso,piso,144,171,muros,147,178,11,avanzar,2,8.7934
+pilares/piso,piso,26,172,pilares,34,184,19,captura,10,20.701
+pilares/piso,piso,27,172,pilares,34,184,19,captura,10,19.9326
+pilares/piso,piso,28,172,pilares,34,184,19,captura,2,18.3438
+pilares/piso,piso,62,172,pilares,68.5,181,19,captura,10,11.7256
+pilares/piso,piso,137,172,pilares,145,184,20,captura,10,20.701
+pilares/piso,piso,138,172,pilares,145,184,20,captura,10,19.9326
+pilares/piso,piso,139,172,pilares,145,184,20,captura,2,18.3438
+pilares/piso,piso,143,172,pilares,145,184,20,captura,9,20.7992
+muros/piso,piso,144,172,muros,147,178,11,avanzar,9,8.7934
+muros/piso,piso,144,172,muros,147,179,11,avanzar,2,8.7934
+pilares/piso,piso,28,173,pilares,34,184,19,captura,9,17.9855
+pilares/piso,piso,62,173,pilares,68.5,181,19,captura,10,11.7285
+pilares/piso,piso,139,173,pilares,145,184,20,captura,9,17.9884
+pilares/piso,piso,143,173,pilares,145,184,20,captura,7,13.5166
+muros/piso,piso,144,173,muros,147,179,11,avanzar,8,8.7935
+muros/piso,piso,144,173,muros,147,180,11,avanzar,1,8.7212
+pilares/piso,piso,28,174,pilares,34,184,19,captura,8,16.2898
+muros/piso,piso,52,174,muros,55,182,19,captura,12,11.038
+muros/piso,piso,53,174,muros,55,182,19,captura,4,11.038
+muros/piso,piso,53,174,muros,56,182,19,captura,4,11.038
+muros/piso,piso,54,174,muros,56,182,19,captura,4,11.038
+muros/piso,piso,59,174,muros,64,187,-1,sin sala,7,17.7689
+muros/piso,piso,60,174,muros,64,187,-1,sin sala,7,17.766
+muros/piso,piso,60,174,muros,65,187,-1,sin sala,1,17.766
+muros/piso,piso,61,174,muros,65,187,-1,sin sala,7,17.7689
+muros/piso,piso,61,174,muros,66,187,-1,sin sala,1,17.7689
+muros/piso,piso,62,174,muros,66,187,-1,sin sala,6,17.7689
+pilares/piso,piso,62,174,pilares,68.5,181,19,captura,5,11.7285
+muros/piso,piso,113,174,muros,115,181,24,avanzar,4,9.8479
+muros/piso,piso,114,174,muros,115,181,24,avanzar,4,9.1026
+pilares/piso,piso,139,174,pilares,145,184,20,captura,8,16.2898
+pilares/piso,piso,143,174,pilares,145,184,20,captura,4,12.208
+muros/piso,piso,144,174,muros,147,180,11,avanzar,9,8.7935
+muros/piso,piso,144,174,muros,147,181,11,avanzar,2,8.7935
+pilares/piso,piso,144,174,pilares,145,184,20,captura,4,11.4598
+pilares/piso,piso,28,175,pilares,34,184,19,captura,2,14.7963
+pilares/piso,piso,29,175,pilares,34,184,19,captura,5,14.4208
+muros/piso,piso,34,175,muros,35,182,19,captura,1,8.6606
+muros/piso,piso,52,175,muros,55,182,19,captura,3,11.038
+muros/piso,piso,52,175,muros,55,183,23,sin declarar,7,11.038
+muros/piso,piso,55,175,muros,57,182,19,captura,8,8.7935
+muros/piso,piso,56,175,muros,58,182,19,captura,8,8.7935
+muros/piso,piso,57,175,muros,59,182,19,captura,8,8.7935
+muros/piso,piso,58,175,muros,60,182,19,captura,8,8.7935
+muros/piso,piso,59,175,muros,61,182,19,captura,7,8.7935
+muros/piso,piso,59,175,muros,64,187,-1,sin sala,5,17.766
+muros/piso,piso,59,175,muros,64,188,23,sin declarar,3,17.7689
+muros/piso,piso,114,175,muros,115,181,24,avanzar,7,8.3544
+pilares/piso,piso,139,175,pilares,145,184,20,captura,2,14.7935
+pilares/piso,piso,140,175,pilares,145,184,20,captura,5,14.4208
+muros/piso,piso,144,175,muros,147,181,11,avanzar,8,8.7935
+muros/piso,piso,144,175,muros,147,182,11,avanzar,1,8.7183
+pilares/piso,piso,144,175,pilares,145,184,20,captura,7,10.7116
+pilares/piso,piso,29,176,pilares,34,184,19,captura,8,13.4848
+muros/piso,piso,34,176,muros,35,182,19,captura,8,8.6606
+muros/piso,piso,52,176,muros,55,183,23,sin declarar,2,10.9629
+muros/piso,piso,52,176,muros,55,184,23,sin declarar,8,11.038
+muros/piso,piso,114,176,muros,115,181,24,avanzar,8,7.0428
+muros/piso,piso,121,176,muros,124,184,24,avanzar,12,11.038
+muros/piso,piso,122,176,muros,124,184,24,avanzar,4,11.038
+muros/piso,piso,122,176,muros,125,184,20,captura,4,11.038
+muros/piso,piso,123,176,muros,125,184,20,captura,4,11.0352
+pilares/piso,piso,140,176,pilares,145,184,20,captura,8,13.4848
+muros/piso,piso,144,176,muros,147,182,11,avanzar,10,8.7935
+muros/piso,piso,144,176,muros,147,183,11,avanzar,1,8.7183
+pilares/piso,piso,144,176,pilares,145,184,20,captura,8,9.4059
+pilares/piso,piso,29,177,pilares,34,184,19,captura,7,11.9913
+muros/piso,piso,34,177,muros,35,182,19,captura,6,7.1786
+muros/piso,piso,34,177,muros,36,184,23,sin declarar,3,8.7935
+muros/piso,piso,35,177,muros,37,184,23,sin declarar,8,8.7935
+muros/piso,piso,36,177,muros,38,184,23,sin declarar,8,8.7935
+muros/piso,piso,37,177,muros,39,184,23,sin declarar,8,8.7935
+muros/piso,piso,38,177,muros,40,184,23,sin declarar,8,8.7935
+muros/piso,piso,39,177,muros,41,184,23,sin declarar,8,8.7935
+muros/piso,piso,40,177,muros,42,184,23,sin declarar,8,8.7935
+muros/piso,piso,41,177,muros,43,184,23,sin declarar,8,8.7935
+muros/piso,piso,42,177,muros,44,184,23,sin declarar,8,8.7935
+muros/piso,piso,43,177,muros,45,184,23,sin declarar,8,8.7935
+muros/piso,piso,44,177,muros,46,184,19,captura,8,8.7935
+muros/piso,piso,45,177,muros,47,184,19,captura,8,8.7935
+muros/piso,piso,46,177,muros,48,184,23,sin declarar,8,8.7935
+muros/piso,piso,47,177,muros,48,184,23,sin declarar,1,8.6606
+muros/piso,piso,52,177,muros,55,184,23,sin declarar,3,11.038
+muros/piso,piso,52,177,muros,55,185,23,sin declarar,7,11.038
+muros/piso,piso,114,177,muros,115,181,24,avanzar,2,5.5493
+muros/piso,piso,121,177,muros,124,184,24,avanzar,8,11.0351
+muros/piso,piso,124,177,muros,126,184,20,captura,8,8.7935
+muros/piso,piso,125,177,muros,127,184,24,avanzar,8,8.7935
+muros/piso,piso,126,177,muros,128,184,24,avanzar,8,8.7935
+muros/piso,piso,127,177,muros,129,184,24,avanzar,8,8.7935
+muros/piso,piso,128,177,muros,130,184,24,avanzar,8,8.7935
+muros/piso,piso,129,177,muros,131,184,24,avanzar,8,8.7935
+muros/piso,piso,130,177,muros,132,184,24,avanzar,8,8.7935
+muros/piso,piso,131,177,muros,133,184,24,avanzar,8,8.7935
+muros/piso,piso,132,177,muros,134,184,24,avanzar,8,8.7935
+muros/piso,piso,133,177,muros,135,184,24,avanzar,8,8.7935
+muros/piso,piso,134,177,muros,136,184,24,avanzar,8,8.7935
+muros/piso,piso,135,177,muros,137,184,24,avanzar,8,8.7935
+muros/piso,piso,136,177,muros,138,184,24,avanzar,8,8.7935
+muros/piso,piso,137,177,muros,139,184,24,avanzar,8,8.7935
+muros/piso,piso,138,177,muros,140,184,24,avanzar,8,8.7935
+muros/piso,piso,139,177,muros,141,184,20,captura,8,8.7935
+muros/piso,piso,140,177,muros,142,184,20,captura,7,8.7935
+pilares/piso,piso,140,177,pilares,145,184,20,captura,6,11.9913
+muros/piso,piso,144,177,muros,147,183,11,avanzar,6,8.7935
+pilares/piso,piso,144,177,pilares,145,184,20,captura,4,7.9066
+muros/piso,piso,29,178,muros,32,184,10,avanzar,6,8.7935
+muros/piso,piso,29,178,muros,32,185,10,avanzar,1,8.7212
+pilares/piso,piso,29,178,pilares,34,184,19,captura,3,10.6798
+muros/piso,piso,47,178,muros,48,184,23,sin declarar,8,8.5826
+muros/piso,piso,52,178,muros,55,185,23,sin declarar,2,10.9629
+muros/piso,piso,52,178,muros,55,186,23,sin declarar,9,11.038
+muros/piso,piso,121,178,muros,124,184,24,avanzar,8,9.9547
+muros/piso,piso,29,179,muros,32,185,10,avanzar,8,8.7935
+muros/piso,piso,29,179,muros,32,186,206,sin declarar,3,8.7935
+muros/piso,piso,47,179,muros,48,184,23,sin declarar,8,7.0891
+muros/piso,piso,52,179,muros,55,186,23,sin declarar,2,10.9629
+muros/piso,piso,52,179,muros,55,187,23,sin declarar,8,11.038
+muros/piso,piso,121,179,muros,124,184,24,avanzar,1,8.4583
+muros/piso,piso,122,179,muros,124,184,24,avanzar,7,8.2706
+muros/piso,piso,29,180,muros,32,186,206,sin declarar,9,8.7935
+muros/piso,piso,47,180,muros,48,184,23,sin declarar,1,5.5927
+muros/piso,piso,52,180,muros,55,187,23,sin declarar,8,11.0351
+muros/piso,piso,122,180,muros,124,184,24,avanzar,7,6.9649
+muros/piso,piso,30,181,muros,32,186,206,sin declarar,8,8.4843
+muros/piso,piso,52,181,muros,55,187,23,sin declarar,8,9.897
+muros/piso,piso,122,181,muros,124,184,24,avanzar,3,5.6534
+muros/piso,piso,30,182,muros,32,186,206,sin declarar,7,6.9851
+muros/piso,piso,52,182,muros,55,187,23,sin declarar,1,8.4035
+muros/piso,piso,53,182,muros,55,187,23,sin declarar,6,8.2157
+muros/piso,piso,30,183,muros,32,186,206,sin declarar,7,5.6794
+muros/piso,piso,53,183,muros,55,187,23,sin declarar,8,7.0919
+muros/piso,piso,53,184,muros,55,187,23,sin declarar,2,5.5985
+pilares/piso,piso,164,186,pilares,172.5,204,11,avanzar,8,20.701
+pilares/piso,piso,165,186,pilares,172.5,204,11,avanzar,8,20.701
+pilares/piso,piso,166,186,pilares,172.5,204,11,avanzar,8,20.701
+pilares/piso,piso,167,186,pilares,172.5,204,11,avanzar,8,20.701
+pilares/piso,piso,168,186,pilares,172.5,204,11,avanzar,8,20.701
+pilares/piso,piso,169,186,pilares,172.5,204,11,avanzar,8,20.701
+pilares/piso,piso,170,186,pilares,172.5,204,11,avanzar,10,20.701
+muros/piso,piso,107,187,muros,110,193,25,captura+mostrar,9,8.7934
+muros/piso,piso,107,187,muros,110,194,25,captura+mostrar,2,8.7935
+pilares/piso,piso,164,187,pilares,172.5,204,11,avanzar,11,20.701
+pilares/piso,piso,170,187,pilares,172.5,204,11,avanzar,10,20.8483
+muros/piso,piso,59,188,muros,64,202,23,sin declarar,10,20.0106
+muros/piso,piso,59,188,muros,64,203,23,sin declarar,1,19.9384
+muros/piso,piso,107,188,muros,110,194,25,captura+mostrar,9,8.7935
+muros/piso,piso,107,188,muros,110,195,25,captura+mostrar,2,8.7934
+pilares/piso,piso,164,188,pilares,172.5,204,11,avanzar,10,20.701
+pilares/piso,piso,170,188,pilares,172.5,204,11,avanzar,11,20.9466
+muros/piso,piso,59,189,muros,64,203,23,sin declarar,9,20.0106
+muros/piso,piso,59,189,muros,64,204,23,sin declarar,1,20.0106
+muros/piso,piso,107,189,muros,110,195,25,captura+mostrar,7,8.7935
+muros/piso,piso,107,189,muros,110,196,25,captura+mostrar,2,8.7935
+pilares/piso,piso,164,189,pilares,172.5,204,11,avanzar,10,20.701
+pilares/piso,piso,170,189,pilares,172.5,204,11,avanzar,10,20.9263
+muros/piso,piso,59,190,muros,64,204,23,sin declarar,9,20.0135
+muros/piso,piso,59,190,muros,64,205,23,sin declarar,1,19.9384
+muros/piso,piso,107,190,muros,110,196,25,captura+mostrar,9,8.7935
+muros/piso,piso,107,190,muros,110,197,25,captura+mostrar,2,8.7935
+pilares/piso,piso,164,190,pilares,172.5,204,11,avanzar,11,20.701
+pilares/piso,piso,170,190,pilares,172.5,204,11,avanzar,10,20.8917
+pilares/piso,piso,6,191,pilares,7.5,202,10,avanzar,7,13.6091
+muros/piso,piso,59,191,muros,64,205,23,sin declarar,9,20.0106
+muros/piso,piso,59,191,muros,64,206,23,sin declarar,1,20.0106
+muros/piso,piso,107,191,muros,110,197,25,captura+mostrar,7,8.7935
+muros/piso,piso,107,191,muros,110,198,25,captura+mostrar,2,8.7935
+pilares/piso,piso,164,191,pilares,172.5,204,11,avanzar,9,20.701
+pilares/piso,piso,170,191,pilares,172.5,204,11,avanzar,10,20.8368
+pilares/piso,piso,6,192,pilares,7.5,202,10,avanzar,8,12.3033
+muros/piso,piso,59,192,muros,64,206,23,sin declarar,9,20.0135
+muros/piso,piso,59,192,muros,64,207,23,sin declarar,2,20.0135
+pilares/piso,piso,102,192,pilares,108.5,204,25,captura+mostrar,4,11.7285
+pilares/piso,piso,103,192,pilares,108.5,204,25,captura+mostrar,8,11.7256
+pilares/piso,piso,104,192,pilares,108.5,204,25,captura+mostrar,8,11.7256
+pilares/piso,piso,105,192,pilares,108.5,204,25,captura+mostrar,8,11.7285
+pilares/piso,piso,106,192,pilares,108.5,204,25,captura+mostrar,8,11.7285
+muros/piso,piso,107,192,muros,110,198,25,captura+mostrar,8,8.7935
+pilares/piso,piso,107,192,pilares,108.5,204,25,captura+mostrar,8,11.7256
+pilares/piso,piso,164,192,pilares,172.5,204,11,avanzar,6,20.701
+pilares/piso,piso,165,192,pilares,172.5,204,11,avanzar,9,20.4959
+pilares/piso,piso,166,192,pilares,172.5,204,11,avanzar,7,19.3491
+pilares/piso,piso,170,192,pilares,172.5,204,11,avanzar,8,20.8021
+pilares/piso,piso,171,192,pilares,172.5,204,11,avanzar,1,13.7073
+pilares/piso,piso,6,193,pilares,7.5,202,10,avanzar,7,10.804
+muros/piso,piso,59,193,muros,64,207,23,sin declarar,9,20.0106
+pilares/piso,piso,102,193,pilares,108.5,204,25,captura+mostrar,10,11.7285
+pilares/piso,piso,166,193,pilares,172.5,204,11,avanzar,7,18.0404
+pilares/piso,piso,167,193,pilares,172.5,204,11,avanzar,2,16.7318
+pilares/piso,piso,171,193,pilares,172.5,204,11,avanzar,7,13.5195
+pilares/piso,piso,6,194,pilares,7.5,202,10,avanzar,1,9.4983
+pilares/piso,piso,7,194,pilares,7.5,202,10,avanzar,7,9.3105
+muros/piso,piso,59,194,muros,64,208,23,sin declarar,9,20.0106
+muros/piso,piso,59,194,muros,64,209,16,sin declarar,2,20.0135
+pilares/piso,piso,102,194,pilares,108.5,204,25,captura+mostrar,10,11.7285
+pilares/piso,piso,167,194,pilares,172.5,204,11,avanzar,8,16.3418
+pilares/piso,piso,171,194,pilares,172.5,204,11,avanzar,8,12.2138
+pilares/piso,piso,7,195,pilares,7.5,202,10,avanzar,8,8.0019
+muros/piso,piso,59,195,muros,64,209,16,sin declarar,9,20.0106
+muros/piso,piso,59,195,muros,64,210,16,sin declarar,1,19.9355
+pilares/piso,piso,102,195,pilares,108.5,204,25,captura+mostrar,11,11.7256
+pilares/piso,piso,167,195,pilares,172.5,204,11,avanzar,8,14.8483
+muros/piso,piso,171,195,muros,174,202,11,avanzar,3,8.7934
+pilares/piso,piso,171,195,pilares,172.5,204,11,avanzar,8,10.7145
+muros/piso,piso,172,195,muros,174,202,11,avanzar,8,8.7935
+muros/piso,piso,173,195,muros,174,202,11,avanzar,2,8.6606
+pilares/piso,piso,7,196,pilares,7.5,202,10,avanzar,7,6.5055
+muros/piso,piso,59,196,muros,64,210,16,sin declarar,10,20.0106
+pilares/piso,piso,102,196,pilares,108.5,204,25,captura+mostrar,10,11.7256
+pilares/piso,piso,167,196,pilares,172.5,204,11,avanzar,5,13.3519
+pilares/piso,piso,168,196,pilares,172.5,204,11,avanzar,2,12.4189
+muros/piso,piso,173,196,muros,174,202,11,avanzar,7,8.4901
+pilares/piso,piso,7,197,pilares,7.5,202,10,avanzar,1,5.1969
+pilares/piso,piso,8,197,pilares,7.5,202,10,avanzar,2,5.0092
+muros/piso,piso,59,197,muros,64,211,16,sin declarar,9,20.0106
+muros/piso,piso,59,197,muros,64,212,16,sin declarar,2,20.0106
+pilares/piso,piso,102,197,pilares,108.5,204,25,captura+mostrar,10,11.7285
+pilares/piso,piso,168,197,pilares,172.5,204,11,avanzar,8,12.0433
+muros/piso,piso,173,197,muros,174,202,11,avanzar,8,7.1815
+muros/piso,piso,8,198,muros,10,205,10,avanzar,4,8.7935
+muros/piso,piso,9,198,muros,11,205,10,avanzar,8,8.7935
+muros/piso,piso,10,198,muros,12,205,10,avanzar,8,8.7935
+muros/piso,piso,11,198,muros,13,205,10,avanzar,8,8.7935
+muros/piso,piso,12,198,muros,14,205,10,avanzar,8,8.7935
+muros/piso,piso,13,198,muros,15,205,10,avanzar,8,8.7935
+muros/piso,piso,14,198,muros,15,205,10,avanzar,1,8.6606
+muros/piso,piso,59,198,muros,64,212,16,sin declarar,9,20.0135
+pilares/piso,piso,102,198,pilares,108.5,204,25,captura+mostrar,9,11.7256
+pilares/piso,piso,103,198,pilares,108.5,204,25,captura+mostrar,8,11.5205
+pilares/piso,piso,168,198,pilares,172.5,204,11,avanzar,7,10.547
+muros/piso,piso,173,198,muros,174,202,11,avanzar,21,5.6851
+muros/piso,piso,173,198,muros,176,207,-1,sin sala,1,11.7025
+muros/piso,piso,14,199,muros,15,205,10,avanzar,8,8.6635
+muros/piso,piso,59,199,muros,64,213,16,sin declarar,9,20.0106
+muros/piso,piso,59,199,muros,64,214,16,sin declarar,2,20.0106
+pilares/piso,piso,103,199,pilares,108.5,204,25,captura+mostrar,1,10.3736
+pilares/piso,piso,104,199,pilares,108.5,204,25,captura+mostrar,13,10.3736
+pilares/piso,piso,105,199,pilares,108.5,204,25,captura+mostrar,1,7.9615
+pilares/piso,piso,168,199,pilares,172.5,204,11,avanzar,7,9.2383
+pilares/piso,piso,169,199,pilares,172.5,204,11,avanzar,1,7.9297
+muros/piso,piso,14,200,muros,15,205,10,avanzar,7,7.2248
+muros/piso,piso,59,200,muros,64,214,16,sin declarar,9,20.0135
+pilares/piso,piso,105,200,pilares,108.5,204,25,captura+mostrar,7,7.7564
+muros/piso,piso,155,200,muros,157,207,11,avanzar,8,8.7935
+muros/piso,piso,156,200,muros,158,207,11,avanzar,8,8.7935
+muros/piso,piso,157,200,muros,159,207,11,avanzar,8,8.7935
+muros/piso,piso,158,200,muros,160,207,11,avanzar,8,8.7935
+muros/piso,piso,159,200,muros,161,207,11,avanzar,8,8.7935
+muros/piso,piso,160,200,muros,162,207,11,avanzar,8,8.7935
+muros/piso,piso,161,200,muros,163,207,11,avanzar,8,8.7935
+muros/piso,piso,162,200,muros,164,207,11,avanzar,8,8.7935
+muros/piso,piso,163,200,muros,165,207,11,avanzar,8,8.7935
+muros/piso,piso,164,200,muros,166,207,11,avanzar,8,8.7935
+muros/piso,piso,165,200,muros,167,207,11,avanzar,8,8.7935
+muros/piso,piso,166,200,muros,168,207,11,avanzar,8,8.7935
+muros/piso,piso,167,200,muros,169,207,11,avanzar,8,8.7935
+muros/piso,piso,168,200,muros,170,207,11,avanzar,8,8.7935
+muros/piso,piso,169,200,muros,170,207,11,avanzar,1,8.6606
+pilares/piso,piso,169,200,pilares,172.5,204,11,avanzar,7,7.7419
+muros/piso,piso,14,201,muros,15,205,10,avanzar,6,5.9191
+muros/piso,piso,15,201,muros,15,205,10,avanzar,2,4.7954
+muros/piso,piso,59,201,muros,64,215,16,sin declarar,9,20.0135
+muros/piso,piso,59,201,muros,64,216,16,sin declarar,2,20.0106
+pilares/piso,piso,105,201,pilares,108.5,204,25,captura+mostrar,8,6.4333
+muros/piso,piso,169,201,muros,170,207,11,avanzar,8,8.6317
+pilares/piso,piso,169,201,pilares,172.5,204,11,avanzar,8,6.4333
+muros/piso,piso,59,202,muros,64,216,16,sin declarar,9,20.0106
+muros/piso,piso,59,202,muros,64,217,16,sin declarar,2,20.0135
+pilares/piso,piso,105,202,pilares,108.5,204,25,captura+mostrar,4,4.9398
+muros/piso,piso,169,202,muros,170,207,11,avanzar,8,7.1353
+pilares/piso,piso,169,202,pilares,172.5,204,11,avanzar,6,4.9369
+muros/piso,piso,15,203,muros,17,208,23,sin declarar,4,6.5518
+muros/piso,piso,16,203,muros,17,208,23,sin declarar,4,6.5518
+muros/piso,piso,16,203,muros,18,208,23,sin declarar,4,6.5518
+muros/piso,piso,17,203,muros,18,208,23,sin declarar,8,6.5489
+muros/piso,piso,59,203,muros,64,217,16,sin declarar,9,20.0106
+escaleras/piso,piso,116,203,escaleras,117,208,9,captura,6,6.2224
+muros/piso,piso,151,203,muros,154,210,24,avanzar,3,11.0351
+muros/piso,piso,151,203,muros,154,211,24,avanzar,7,11.038
+muros/piso,piso,169,203,muros,170,207,11,avanzar,5,5.6418
+muros/piso,piso,170,203,muros,170,207,11,avanzar,2,4.7058
+muros/piso,piso,17,204,muros,18,208,23,sin declarar,5,5.9596
+muros/piso,piso,59,204,muros,64,218,16,sin declarar,9,20.0106
+muros/piso,piso,59,204,muros,64,219,16,sin declarar,2,20.0106
+escaleras/piso,piso,116,204,escaleras,117,208,9,captura,3,5.9624
+escaleras/piso,piso,116,204,escaleras,118,208,9,captura,2,5.2027
+escaleras/piso,piso,117,204,escaleras,118,208,9,captura,9,5.2027
+escaleras/piso,piso,118,204,escaleras,118,208,9,captura,2,4.8387
+muros/piso,piso,151,204,muros,154,211,24,avanzar,8,10.9629
+muros/piso,piso,170,204,muros,170,207,11,avanzar,3,4.3303
+muros/piso,piso,59,205,muros,64,219,16,sin declarar,9,20.0106
+escaleras/piso,piso,118,205,escaleras,118,208,9,captura,1,4.4661
+muros/piso,piso,151,205,muros,154,211,24,avanzar,6,9.8103
+muros/piso,piso,151,205,muros,154,212,24,avanzar,2,8.7935
+muros/piso,piso,170,205,muros,172,212,11,avanzar,3,8.7935
+muros/piso,piso,171,205,muros,174,211,11,avanzar,2,8.7183
+muros/piso,piso,171,205,muros,173,212,11,avanzar,8,8.7935
+muros/piso,piso,59,206,muros,64,219,16,sin declarar,8,19.817
+muros/piso,piso,151,206,muros,154,212,24,avanzar,9,8.7935
+muros/piso,piso,151,206,muros,154,213,24,avanzar,1,8.7184
+muros/piso,piso,42,207,muros,45,214,16,sin declarar,2,8.7935
+muros/piso,piso,43,207,muros,45,214,16,sin declarar,8,8.7935
+muros/piso,piso,44,207,muros,45,214,16,sin declarar,1,8.6606
+muros/piso,piso,59,207,muros,64,219,16,sin declarar,7,18.3206
+muros/piso,piso,151,207,muros,154,213,24,avanzar,8,8.7934
+muros/piso,piso,151,207,muros,154,214,24,avanzar,2,8.7935
+muros/piso,piso,40,208,muros,43,215,23,sin declarar,2,8.7935
+muros/piso,piso,41,208,muros,43,215,23,sin declarar,8,8.7935
+muros/piso,piso,42,208,muros,45,214,16,sin declarar,9,8.7935
+muros/piso,piso,42,208,muros,44,215,23,sin declarar,8,8.7935
+muros/piso,piso,44,208,muros,45,214,16,sin declarar,8,8.4959
+muros/piso,piso,60,208,muros,64,219,16,sin declarar,8,17.012
+muros/piso,piso,151,208,muros,154,214,24,avanzar,9,8.7935
+muros/piso,piso,151,208,muros,154,215,24,avanzar,2,8.7934
+muros/piso,piso,40,209,muros,43,215,23,sin declarar,7,8.7935
+muros/piso,piso,40,209,muros,43,216,16,sin declarar,2,8.7935
+muros/piso,piso,44,209,muros,45,214,16,sin declarar,7,6.9995
+muros/piso,piso,60,209,muros,64,219,16,sin declarar,7,15.5157
+muros/piso,piso,151,209,muros,154,215,24,avanzar,7,8.7934
+muros/piso,piso,151,209,muros,154,216,24,avanzar,2,8.7935
+muros/piso,piso,35,210,muros,38,217,23,sin declarar,2,8.7935
+muros/piso,piso,36,210,muros,38,217,23,sin declarar,8,8.7935
+muros/piso,piso,37,210,muros,39,217,23,sin declarar,8,8.7935
+muros/piso,piso,38,210,muros,39,217,23,sin declarar,1,8.6606
+muros/piso,piso,40,210,muros,43,216,16,sin declarar,10,8.7934
+muros/piso,piso,44,210,muros,45,214,16,sin declarar,5,5.6909
+muros/piso,piso,45,210,muros,45,214,16,sin declarar,1,4.7578
+muros/piso,piso,60,210,muros,64,219,16,sin declarar,8,14.207
+muros/piso,piso,151,210,muros,154,216,24,avanzar,9,8.7935
+muros/piso,piso,151,210,muros,154,217,24,avanzar,2,8.7935
+muros/piso,piso,35,211,muros,38,217,23,sin declarar,9,8.7935
+muros/piso,piso,35,211,muros,38,218,23,sin declarar,1,8.7183
+muros/piso,piso,38,211,muros,39,217,23,sin declarar,8,8.5392
+muros/piso,piso,38,211,muros,41,218,23,sin declarar,1,8.7212
+muros/piso,piso,39,211,muros,41,218,23,sin declarar,8,8.7935
+muros/piso,piso,40,211,muros,42,218,23,sin declarar,8,8.7935
+muros/piso,piso,41,211,muros,43,216,16,sin declarar,8,8.4699
+muros/piso,piso,41,211,muros,42,218,23,sin declarar,1,8.6606
+muros/piso,piso,61,211,muros,64,219,16,sin declarar,8,12.7106
+muros/piso,piso,151,211,muros,154,217,24,avanzar,9,8.7935
+muros/piso,piso,151,211,muros,154,218,24,avanzar,1,8.7183
+muros/piso,piso,34,212,muros,37,219,23,sin declarar,2,8.7935
+muros/piso,piso,35,212,muros,38,218,23,sin declarar,8,8.7935
+muros/piso,piso,35,212,muros,37,219,23,sin declarar,7,8.7935
+muros/piso,piso,35,212,muros,38,219,16,sin declarar,1,8.7935
+muros/piso,piso,38,212,muros,39,217,23,sin declarar,7,7.0457
+muros/piso,piso,38,212,muros,41,218,23,sin declarar,8,8.7935
+muros/piso,piso,38,212,muros,41,219,16,sin declarar,2,8.7934
+muros/piso,piso,41,212,muros,43,216,16,sin declarar,7,6.9735
+muros/piso,piso,41,212,muros,42,218,23,sin declarar,7,8.6606
+muros/piso,piso,61,212,muros,64,219,16,sin declarar,7,11.2171
+muros/piso,piso,151,212,muros,154,218,24,avanzar,8,8.7935
+muros/piso,piso,151,212,muros,154,219,24,avanzar,2,8.7935
+muros/piso,piso,19,213,muros,21,220,23,sin declarar,8,8.7935
+muros/piso,piso,20,213,muros,22,220,23,sin declarar,8,8.7935
+muros/piso,piso,21,213,muros,23,220,23,sin declarar,8,8.7935
+muros/piso,piso,22,213,muros,24,220,23,sin declarar,8,8.7935
+muros/piso,piso,23,213,muros,25,220,23,sin declarar,8,8.7935
+muros/piso,piso,24,213,muros,26,220,23,sin declarar,8,8.7935
+muros/piso,piso,25,213,muros,27,220,23,sin declarar,8,8.7935
+muros/piso,piso,26,213,muros,28,220,23,sin declarar,8,8.7935
+muros/piso,piso,27,213,muros,29,220,23,sin declarar,8,8.7935
+muros/piso,piso,28,213,muros,30,220,23,sin declarar,8,8.7935
+muros/piso,piso,29,213,muros,31,220,23,sin declarar,8,8.7935
+muros/piso,piso,30,213,muros,32,220,23,sin declarar,8,8.7935
+muros/piso,piso,31,213,muros,33,220,23,sin declarar,8,8.7935
+muros/piso,piso,32,213,muros,34,220,23,sin declarar,8,8.7935
+muros/piso,piso,33,213,muros,35,220,23,sin declarar,8,8.7935
+muros/piso,piso,34,213,muros,37,219,23,sin declarar,9,8.7935
+muros/piso,piso,34,213,muros,36,220,23,sin declarar,8,8.7935
+muros/piso,piso,38,213,muros,39,217,23,sin declarar,5,5.7342
+muros/piso,piso,38,213,muros,41,219,16,sin declarar,7,8.7935
+muros/piso,piso,41,213,muros,43,216,16,sin declarar,6,5.6649
+muros/piso,piso,41,213,muros,42,218,23,sin declarar,8,7.3635
+muros/piso,piso,52,213,muros,55,220,16,sin declarar,2,8.7935
+muros/piso,piso,53,213,muros,55,220,16,sin declarar,8,8.7935
+muros/piso,piso,54,213,muros,56,220,16,sin declarar,8,8.7935
+muros/piso,piso,55,213,muros,57,220,16,sin declarar,8,8.7935
+muros/piso,piso,56,213,muros,58,220,16,sin declarar,8,8.7935
+muros/piso,piso,57,213,muros,59,220,16,sin declarar,8,8.7935
+muros/piso,piso,58,213,muros,60,220,16,sin declarar,8,8.7935
+muros/piso,piso,59,213,muros,61,220,16,sin declarar,8,8.7935
+muros/piso,piso,60,213,muros,62,220,16,sin declarar,8,8.7935
+muros/piso,piso,61,213,muros,64,219,16,sin declarar,7,9.9056
+muros/piso,piso,61,213,muros,63,220,16,sin declarar,8,8.7935
+muros/piso,piso,99,213,muros,102,220,9,captura,2,8.7934
+muros/piso,piso,100,213,muros,102,220,9,captura,8,8.7935
+muros/piso,piso,101,213,muros,103,220,9,captura,8,8.7935
+muros/piso,piso,126,213,muros,128,220,9,captura,8,8.7935
+muros/piso,piso,127,213,muros,129,220,9,captura,8,8.7935
+muros/piso,piso,128,213,muros,129,220,9,captura,1,8.6606
+muros/piso,piso,133,213,muros,136,220,24,avanzar,2,8.7934
+muros/piso,piso,134,213,muros,136,220,24,avanzar,8,8.7935
+muros/piso,piso,135,213,muros,137,220,24,avanzar,8,8.7935
+muros/piso,piso,136,213,muros,138,220,24,avanzar,8,8.7935
+muros/piso,piso,137,213,muros,139,220,24,avanzar,8,8.7935
+muros/piso,piso,138,213,muros,140,220,24,avanzar,8,8.7935
+muros/piso,piso,139,213,muros,141,220,24,avanzar,8,8.7935
+muros/piso,piso,140,213,muros,142,220,24,avanzar,8,8.7935
+muros/piso,piso,141,213,muros,143,220,24,avanzar,8,8.7935
+muros/piso,piso,142,213,muros,144,220,24,avanzar,8,8.7935
+muros/piso,piso,143,213,muros,145,220,24,avanzar,8,8.7935
+muros/piso,piso,144,213,muros,146,220,24,avanzar,8,8.7935
+muros/piso,piso,145,213,muros,147,220,24,avanzar,8,8.7935
+muros/piso,piso,146,213,muros,148,220,24,avanzar,8,8.7935
+muros/piso,piso,147,213,muros,149,220,24,avanzar,8,8.7935
+muros/piso,piso,148,213,muros,150,220,24,avanzar,8,8.7935
+muros/piso,piso,149,213,muros,151,220,24,avanzar,8,8.7935
+muros/piso,piso,150,213,muros,152,220,24,avanzar,8,8.7935
+muros/piso,piso,151,213,muros,154,219,24,avanzar,9,8.7935
+muros/piso,piso,151,213,muros,153,220,24,avanzar,8,8.7935
+muros/piso,piso,41,214,muros,42,218,23,sin declarar,6,5.87
+muros/piso,piso,42,214,muros,42,218,23,sin declarar,1,4.7463
+muros/piso,piso,52,214,muros,55,220,16,sin declarar,7,8.7935
+muros/piso,piso,52,214,muros,55,221,16,sin declarar,2,8.7935
+muros/piso,piso,99,214,muros,102,220,9,captura,7,8.7935
+muros/piso,piso,99,214,muros,102,221,-1,sin sala,2,8.7935
+muros/piso,piso,128,214,muros,129,220,9,captura,7,8.5826
+muros/piso,piso,133,214,muros,136,220,24,avanzar,7,8.7934
+muros/piso,piso,133,214,muros,136,221,24,avanzar,2,8.7934
+muros/piso,piso,52,215,muros,55,221,16,sin declarar,9,8.7935
+muros/piso,piso,52,215,muros,55,222,16,sin declarar,2,8.7934
+muros/piso,piso,99,215,muros,102,221,-1,sin sala,9,8.7935
+muros/piso,piso,99,215,muros,102,222,-1,sin sala,2,8.7935
+muros/piso,piso,128,215,muros,129,220,9,captura,8,7.2769
+muros/piso,piso,133,215,muros,136,221,24,avanzar,9,8.7935
+muros/piso,piso,133,215,muros,136,222,24,avanzar,2,8.7935
+muros/piso,piso,52,216,muros,55,222,16,sin declarar,8,8.7935
+muros/piso,piso,52,216,muros,55,223,16,sin declarar,1,8.7183
+muros/piso,piso,99,216,muros,102,222,-1,sin sala,8,8.7935
+muros/piso,piso,99,216,muros,102,223,-1,sin sala,1,8.7183
+muros/piso,piso,128,216,muros,129,220,9,captura,5,5.7776
+muros/piso,piso,129,216,muros,129,220,9,captura,1,4.8445
+muros/piso,piso,129,216,muros,131,223,24,avanzar,8,8.7935
+muros/piso,piso,130,216,muros,132,223,24,avanzar,8,8.7935
+muros/piso,piso,131,216,muros,133,223,24,avanzar,8,8.7935
+muros/piso,piso,132,216,muros,134,223,24,avanzar,8,8.7935
+muros/piso,piso,133,216,muros,136,222,24,avanzar,8,8.7935
+muros/piso,piso,133,216,muros,135,223,24,avanzar,8,8.7935
+muros/piso,piso,52,217,muros,55,223,16,sin declarar,9,8.7934
+muros/piso,piso,52,217,muros,55,224,16,sin declarar,2,8.7934
+muros/piso,piso,99,217,muros,102,223,-1,sin sala,9,8.7935
+muros/piso,piso,99,217,muros,102,224,-1,sin sala,2,8.7935
+muros/piso,piso,43,218,muros,45,225,16,sin declarar,8,8.7935
+muros/piso,piso,44,218,muros,46,225,16,sin declarar,8,8.7935
+muros/piso,piso,45,218,muros,47,225,16,sin declarar,8,8.7935
+muros/piso,piso,46,218,muros,48,225,16,sin declarar,8,8.7935
+muros/piso,piso,47,218,muros,49,225,16,sin declarar,8,8.7935
+muros/piso,piso,48,218,muros,50,225,16,sin declarar,8,8.7935
+muros/piso,piso,49,218,muros,51,225,16,sin declarar,8,8.7935
+muros/piso,piso,50,218,muros,52,225,16,sin declarar,8,8.7935
+muros/piso,piso,51,218,muros,53,225,16,sin declarar,8,8.7935
+muros/piso,piso,52,218,muros,55,224,16,sin declarar,8,8.7934
+muros/piso,piso,52,218,muros,54,225,16,sin declarar,8,8.7935
+muros/piso,piso,70,218,muros,72,225,-1,sin sala,8,8.7935
+muros/piso,piso,71,218,muros,73,225,-1,sin sala,8,8.7935
+muros/piso,piso,72,218,muros,74,225,-1,sin sala,8,8.7935
+muros/piso,piso,73,218,muros,75,225,-1,sin sala,8,8.7935
+muros/piso,piso,74,218,muros,76,225,-1,sin sala,8,8.7935
+muros/piso,piso,75,218,muros,77,225,-1,sin sala,8,8.7935
+muros/piso,piso,76,218,muros,78,225,-1,sin sala,8,8.7935
+muros/piso,piso,77,218,muros,79,225,-1,sin sala,8,8.7935
+muros/piso,piso,78,218,muros,80,225,-1,sin sala,8,8.7935
+muros/piso,piso,79,218,muros,81,225,-1,sin sala,8,8.7935
+muros/piso,piso,80,218,muros,82,225,-1,sin sala,8,8.7935
+muros/piso,piso,81,218,muros,83,225,-1,sin sala,8,8.7935
+muros/piso,piso,82,218,muros,84,225,-1,sin sala,8,8.7935
+muros/piso,piso,83,218,muros,85,225,-1,sin sala,8,8.7935
+muros/piso,piso,84,218,muros,86,225,-1,sin sala,8,8.7935
+muros/piso,piso,85,218,muros,87,225,-1,sin sala,8,8.7935
+muros/piso,piso,86,218,muros,88,225,-1,sin sala,8,8.7935
+muros/piso,piso,87,218,muros,89,225,-1,sin sala,8,8.7935
+muros/piso,piso,88,218,muros,90,225,-1,sin sala,8,8.7935
+muros/piso,piso,89,218,muros,91,225,-1,sin sala,8,8.7935
+muros/piso,piso,90,218,muros,92,225,-1,sin sala,8,8.7935
+muros/piso,piso,91,218,muros,93,225,-1,sin sala,8,8.7935
+muros/piso,piso,92,218,muros,94,225,-1,sin sala,8,8.7935
+muros/piso,piso,93,218,muros,95,225,-1,sin sala,8,8.7935
+muros/piso,piso,94,218,muros,96,225,-1,sin sala,8,8.7935
+muros/piso,piso,95,218,muros,97,225,-1,sin sala,8,8.7935
+muros/piso,piso,96,218,muros,98,225,-1,sin sala,8,8.7935
+muros/piso,piso,97,218,muros,99,225,-1,sin sala,8,8.7935
+muros/piso,piso,98,218,muros,100,225,-1,sin sala,8,8.7935
+muros/piso,piso,99,218,muros,102,224,-1,sin sala,8,8.7935
+muros/piso,piso,99,218,muros,101,225,-1,sin sala,8,8.7935
+muros/pilares,muros,70,5,pilares,74,16.6,0,avanzar,2,11.4251
+muros/pilares,muros,70,6,pilares,74,16.6,0,avanzar,2,10.3418
+muros/pilares,muros,70,7,pilares,74,16.6,0,avanzar,3,9.2557
+muros/muros,muros,48,8,muros,49,13,0,avanzar,18,5.9364
+muros/pilares,muros,48,8,pilares,47,11,0,avanzar,11,6.5893
+muros/pilares,muros,68,8,pilares,74,16.6,0,avanzar,24,11.5031
+muros/pilares,muros,69,8,pilares,74,16.6,0,avanzar,17,8.2099
+muros/pilares,muros,70,8,pilares,74,16.6,0,avanzar,10,7.6264
+muros/muros,muros,129,8,muros,132,14,0,avanzar,2,8.3832
+muros/muros,muros,129,8,muros,132,15,0,avanzar,2,8.6461
+muros/muros,muros,130,8,muros,132,13,0,avanzar,12,6.8869
+muros/muros,muros,130,8,muros,132,14,0,avanzar,9,8.0828
+muros/pilares,muros,130,8,pilares,135,11,0,avanzar,23,7.0689
+muros/muros,muros,131,8,muros,132,13,0,avanzar,5,5.6533
+muros/muros,muros,131,8,muros,133,13,0,avanzar,3,5.6505
+muros/pilares,muros,131,8,pilares,135,11,0,avanzar,13,7.0717
+muros/muros,muros,132,8,muros,133,13,0,avanzar,2,5.6505
+muros/pilares,muros,132,8,pilares,135,11,0,avanzar,5,5.3125
+muros/pilares,muros,49,13,pilares,47,11,0,avanzar,5,5.8151
+muros/pilares,muros,49,14,pilares,47,11,0,avanzar,2,6.2427
+muros/pilares,muros,71,14,pilares,74,16.6,0,avanzar,1,5.0871
+muros/pilares,muros,105,14,pilares,108,16.6,0,avanzar,5,5.0871
+muros/pilares,muros,42,29,pilares,47,31,17,captura,2,5.6013
+muros/pilares,muros,43,29,pilares,47,31,17,captura,4,5.6013
+muros/pilares,muros,136,29,pilares,141,31,18,captura,2,5.6013
+muros/pilares,muros,137,29,pilares,141,31,18,captura,4,5.6013
+muros/pilares,muros,151,29,pilares,155.5,31,18,captura,7,5.6042
+muros/pilares,muros,63,32,pilares,61,31,0,avanzar,2,4.8532
+muros/pilares,muros,131,32,pilares,128.5,31,0,avanzar,5,4.8532
+muros/pilares,muros,25,33,pilares,26.5,44.5,17,captura,2,11.2374
+muros/pilares,muros,63,33,pilares,61,31,17,captura,3,5.7891
+muros/pilares,muros,131,33,pilares,128.5,31,18,captura,21,6.4304
+muros/pilares,muros,25,34,pilares,26.5,44.5,17,captura,2,10.1512
+muros/muros,muros,64,34,muros,67,40,17,captura,1,8.4439
+muros/muros,muros,64,34,muros,67,41,17,captura,1,8.6317
+muros/pilares,muros,64,34,pilares,61,31,17,captura,24,6.4218
+muros/muros,muros,65,34,muros,67,39,17,captura,12,6.9504
+muros/muros,muros,65,34,muros,67,40,17,captura,10,8.3312
+muros/muros,muros,66,34,muros,67,39,17,captura,3,5.714
+muros/pilares,muros,106,34,pilares,111,37,3,captura,3,5.7516
+muros/pilares,muros,25,35,pilares,26.5,44.5,17,captura,3,9.065
+muros/pilares,muros,25,36,pilares,26.5,44.5,17,captura,2,7.4357
+muros/pilares,muros,156,36,pilares,155.5,31,18,captura,6,6.1647
+muros/pilares,muros,25,37,pilares,26.5,44.5,17,captura,2,6.3495
+muros/pilares,muros,156,37,pilares,155.5,31,18,captura,11,7.661
+muros/pilares,muros,156,38,pilares,155.5,31,18,captura,4,8.2215
+muros/pilares,muros,111,42,pilares,111,37,3,captura,5,6.182
+muros/pilares,muros,170,42,pilares,175,43.5,18,captura,2,4.9803
+muros/pilares,muros,171,42,pilares,175,43.5,18,captura,7,4.9803
+muros/pilares,muros,111,43,pilares,111,37,3,captura,2,6.4795
+muros/pilares,muros,176,48,pilares,175,43.5,18,captura,5,5.5002
+muros/pilares,muros,176,49,pilares,175,43.5,18,captura,11,6.9966
+muros/pilares,muros,176,50,pilares,175,43.5,18,captura,10,8.3052
+muros/pilares,muros,176,51,pilares,175,43.5,18,captura,3,8.753
+muros/pilares,muros,5,58,pilares,7,70,17,captura,1,11.4858
+muros/pilares,muros,5,59,pilares,7,70,17,captura,2,10.9427
+muros/pilares,muros,5,60,pilares,7,70,17,captura,3,9.8565
+muros/pilares,muros,5,61,pilares,7,70,17,captura,2,8.2272
+muros/pilares,muros,5,62,pilares,7,70,17,captura,3,7.1411
+muros/pilares,muros,5,63,pilares,7,70,17,captura,2,5.5118
+muros/muros,muros,70,64,muros,75,77,3,captura,1,17.4222
+muros/muros,muros,70,65,muros,74,77,3,captura,3,16.8791
+muros/muros,muros,70,66,muros,74,77,3,captura,3,15.2499
+muros/muros,muros,70,67,muros,74,77,3,captura,2,13.6206
+muros/muros,muros,70,68,muros,73,77,3,captura,3,12.5344
+muros/muros,muros,114,68,muros,118,81,18,captura,1,17.0554
+muros/muros,muros,114,68,muros,119,81,18,captura,1,17.5985
+muros/muros,muros,70,69,muros,73,77,3,captura,2,10.9052
+muros/muros,muros,114,69,muros,118,81,18,captura,2,16.5123
+muros/muros,muros,68,70,muros,71,77,3,captura,5,9.0766
+muros/muros,muros,69,70,muros,71,77,3,captura,7,9.0794
+muros/muros,muros,69,70,muros,72,77,3,captura,1,9.0794
+muros/muros,muros,70,70,muros,72,77,3,captura,7,9.0794
+muros/muros,muros,70,70,muros,73,77,3,captura,3,9.819
+muros/muros,muros,111,70,muros,113,77,18,captura,7,9.0794
+muros/muros,muros,111,70,muros,114,77,18,captura,1,9.0794
+muros/muros,muros,112,70,muros,114,77,18,captura,8,9.0794
+muros/muros,muros,113,70,muros,114,77,18,captura,29,8.9466
+muros/muros,muros,113,70,muros,116,81,18,captura,6,14.0713
+muros/muros,muros,113,70,muros,117,81,18,captura,2,14.0713
+muros/muros,muros,114,70,muros,117,81,18,captura,6,14.0713
+muros/muros,muros,114,70,muros,118,81,18,captura,5,15.4261
+muros/muros,muros,67,71,muros,69,79,-1,sin sala,6,9.8507
+muros/muros,muros,67,71,muros,70,79,4,mostrar,2,9.8507
+muros/muros,muros,68,71,muros,71,77,3,captura,6,9.0794
+muros/muros,muros,68,71,muros,71,78,4,mostrar,10,9.7756
+muros/muros,muros,68,71,muros,70,79,4,mostrar,6,9.8507
+muros/muros,muros,6,73,muros,9,81,17,captura,3,11.0843
+muros/pilares,muros,168,73,pilares,172.5,87,11,avanzar,8,14.0684
+muros/pilares,muros,169,73,pilares,172.5,87,11,avanzar,8,14.0713
+muros/muros,muros,170,73,muros,172,80,-1,sin sala,1,8.519
+muros/pilares,muros,170,73,pilares,172.5,87,11,avanzar,12,20.4352
+muros/muros,muros,171,73,muros,173,80,-1,sin sala,8,8.519
+muros/pilares,muros,171,73,pilares,172.5,87,11,avanzar,39,19.8922
+muros/muros,muros,172,73,muros,173,80,-1,sin sala,2,8.4901
+muros/pilares,muros,172,73,pilares,172.5,87,11,avanzar,12,15.5474
+muros/muros,muros,2,74,muros,4,84,-1,sin sala,1,12.7684
+muros/muros,muros,4,74,muros,7,81,17,captura,5,9.0794
+muros/muros,muros,5,74,muros,7,81,17,captura,7,9.0794
+muros/muros,muros,5,74,muros,8,81,17,captura,1,9.0766
+muros/muros,muros,6,74,muros,8,81,17,captura,7,9.0766
+muros/muros,muros,6,74,muros,9,81,17,captura,2,9.455
+muros/pilares,muros,167,74,pilares,172.5,87,11,avanzar,2,13.6957
+muros/muros,muros,4,75,muros,7,81,17,captura,6,9.0794
+muros/pilares,muros,166,75,pilares,172.5,87,11,avanzar,6,12.0116
+muros/pilares,muros,167,75,pilares,172.5,87,11,avanzar,10,12.6095
+muros/pilares,muros,166,76,pilares,172.5,87,11,avanzar,11,12.0116
+muros/muros,muros,4,77,muros,7,84,-1,sin sala,1,9.0794
+muros/muros,muros,114,77,muros,116,81,18,captura,2,5.1103
+muros/pilares,muros,166,77,pilares,172.5,87,11,avanzar,10,12.0116
+muros/muros,muros,3,78,muros,5,85,-1,sin sala,6,9.0766
+muros/muros,muros,4,78,muros,7,84,-1,sin sala,1,9.0766
+muros/muros,muros,4,78,muros,7,85,5,mostrar,4,9.0794
+muros/pilares,muros,71,78,pilares,71,76,4,mostrar,8,8.5364
+muros/pilares,muros,72,78,pilares,71,76,4,mostrar,8,8.5364
+muros/pilares,muros,73,78,pilares,71,76,4,mostrar,8,8.5364
+muros/pilares,muros,74,78,pilares,71,76,4,mostrar,20,8.4815
+muros/pilares,muros,109,78,pilares,111,76,6,mostrar,22,8.4237
+muros/pilares,muros,110,78,pilares,111,76,6,mostrar,2,8.5364
+muros/pilares,muros,166,78,pilares,172.5,87,11,avanzar,10,12.0116
+muros/muros,muros,4,79,muros,7,85,5,mostrar,7,9.0766
+muros/pilares,muros,4,79,pilares,8,87,5,mostrar,5,6.1993
+muros/pilares,muros,70,79,pilares,71,76,4,mostrar,21,8.7848
+muros/pilares,muros,166,79,pilares,172.5,87,11,avanzar,11,12.0116
+muros/pilares,muros,166,80,pilares,172.5,87,11,avanzar,9,12.0116
+muros/pilares,muros,172,80,pilares,172.5,87,11,avanzar,10,12.1878
+muros/pilares,muros,9,81,pilares,7,70,17,captura,3,13.3433
+muros/pilares,muros,10,81,pilares,7,70,17,captura,8,13.3462
+muros/pilares,muros,11,81,pilares,7,70,17,captura,8,14.6981
+muros/pilares,muros,12,81,pilares,7,70,17,captura,5,17.4136
+muros/pilares,muros,33,81,pilares,30.5,81,17,captura,3,5.5927
+escaleras/muros,muros,42,81,escaleras,38,68,17,captura,8,17.4222
+escaleras/muros,muros,42,81,escaleras,37,69,17,captura,1,17.0034
+escaleras/muros,muros,42,81,escaleras,38,69,17,captura,7,17.0785
+escaleras/muros,muros,42,81,escaleras,38,70,17,captura,2,16.6596
+escaleras/muros,muros,43,81,escaleras,39,68,17,captura,8,17.4251
+escaleras/muros,muros,44,81,escaleras,39,68,17,captura,1,17.5985
+muros/pilares,muros,111,81,pilares,111,76,6,mostrar,6,11.9567
+muros/pilares,muros,137,81,pilares,134.5,81,18,captura,3,5.5927
+escaleras/muros,muros,147,81,escaleras,143,68,18,captura,8,17.4251
+escaleras/muros,muros,147,81,escaleras,142,69,18,captura,1,17.0034
+escaleras/muros,muros,147,81,escaleras,143,69,18,captura,7,17.0785
+escaleras/muros,muros,147,81,escaleras,143,70,18,captura,1,16.6567
+escaleras/muros,muros,148,81,escaleras,144,68,18,captura,8,17.4222
+escaleras/muros,muros,149,81,escaleras,145,68,18,captura,8,17.4222
+escaleras/muros,muros,150,81,escaleras,145,68,18,captura,1,17.6013
+muros/pilares,muros,166,81,pilares,172.5,87,11,avanzar,7,12.0087
+muros/pilares,muros,167,81,pilares,172.5,87,11,avanzar,9,11.8036
+muros/pilares,muros,168,81,pilares,172.5,87,11,avanzar,54,10.6567
+muros/pilares,muros,172,81,pilares,172.5,87,11,avanzar,3,12.1531
+muros/pilares,muros,33,82,pilares,30.5,81,12,avanzar,2,6.6789
+escaleras/muros,muros,42,82,escaleras,38,70,12,avanzar,6,16.7318
+escaleras/muros,muros,42,82,escaleras,38,71,12,avanzar,4,16.3852
+muros/pilares,muros,111,82,pilares,111,76,6,mostrar,10,11.9567
+muros/pilares,muros,137,82,pilares,134.5,81,13,avanzar,2,6.6789
+muros/pilares,muros,33,83,pilares,30.5,81,12,avanzar,3,8.3081
+escaleras/muros,muros,42,83,escaleras,38,71,12,avanzar,3,16.3881
+escaleras/muros,muros,42,83,escaleras,38,72,12,avanzar,8,16.0443
+muros/pilares,muros,111,83,pilares,111,76,6,mostrar,11,11.9596
+muros/pilares,muros,137,83,pilares,134.5,81,13,avanzar,3,8.3081
+muros/pilares,muros,33,84,pilares,30.5,81,12,avanzar,27,8.7386
+escaleras/muros,muros,42,84,escaleras,38,73,12,avanzar,8,15.6976
+escaleras/muros,muros,42,84,escaleras,38,74,12,avanzar,1,15.2759
+muros/pilares,muros,111,84,pilares,111,76,6,mostrar,9,11.9567
+muros/pilares,muros,137,84,pilares,134.5,81,13,avanzar,27,8.7386
+muros/pilares,muros,9,85,pilares,8,87,5,mostrar,3,5.7487
+muros/pilares,muros,25,85,pilares,29.5,87,5,mostrar,9,5.6793
+muros/pilares,muros,26,85,pilares,29.5,87,5,mostrar,1,5.6793
+muros/muros,muros,31,85,muros,33,88,12,avanzar,1,4.1858
+muros/muros,muros,31,85,muros,33,89,12,avanzar,9,5.4974
+muros/muros,muros,31,85,muros,33,90,12,avanzar,11,6.9909
+muros/muros,muros,31,85,muros,33,91,12,avanzar,2,7.2537
+muros/pilares,muros,31,85,pilares,29.5,87,5,mostrar,1,5.2056
+muros/muros,muros,32,85,muros,33,88,12,avanzar,3,4.0761
+escaleras/muros,muros,42,85,escaleras,38,74,12,avanzar,7,15.351
+escaleras/muros,muros,42,85,escaleras,38,75,12,avanzar,4,15.0072
+muros/pilares,muros,48,85,pilares,46.5,87,5,mostrar,3,5.2056
+muros/pilares,muros,58,85,pilares,63,87,5,mostrar,7,5.662
+muros/pilares,muros,59,85,pilares,63,87,5,mostrar,5,5.662
+muros/pilares,muros,111,85,pilares,111,76,6,mostrar,3,11.9596
+muros/pilares,muros,112,85,pilares,117,87,6,mostrar,7,5.662
+muros/pilares,muros,113,85,pilares,117,87,6,mostrar,5,5.662
+muros/pilares,muros,118,85,pilares,117,87,6,mostrar,7,5.7458
+muros/pilares,muros,127,85,pilares,132,87,6,mostrar,8,5.6793
+muros/pilares,muros,128,85,pilares,132,87,6,mostrar,5,5.6793
+muros/muros,muros,133,85,muros,135,89,6,mostrar,3,5.194
+muros/pilares,muros,133,85,pilares,132,87,6,mostrar,3,5.2056
+muros/pilares,muros,150,85,pilares,148.5,87,6,mostrar,4,5.2056
+muros/muros,muros,154,85,muros,157,92,11,avanzar,2,8.675
+muros/muros,muros,155,85,muros,157,91,11,avanzar,9,8.2995
+muros/muros,muros,155,85,muros,157,92,11,avanzar,1,8.3746
+escaleras/muros,muros,42,86,escaleras,38,75,12,avanzar,3,15.0072
+escaleras/muros,muros,42,86,escaleras,38,76,12,avanzar,8,14.6635
+escaleras/muros,muros,42,87,escaleras,38,77,12,avanzar,8,14.3168
+escaleras/muros,muros,42,87,escaleras,38,78,12,avanzar,1,13.8979
+escaleras/muros,muros,42,88,escaleras,38,78,12,avanzar,6,13.973
+escaleras/muros,muros,42,88,escaleras,38,79,12,avanzar,5,13.6264
+escaleras/muros,muros,146,88,escaleras,142,78,6,mostrar,4,13.973
+escaleras/muros,muros,146,88,escaleras,142,79,6,mostrar,5,13.6264
+escaleras/muros,muros,42,89,escaleras,38,79,12,avanzar,3,13.6264
+escaleras/muros,muros,42,89,escaleras,38,80,12,avanzar,6,13.2797
+muros/pilares,muros,135,89,pilares,132,87,6,mostrar,2,6.1589
+escaleras/muros,muros,146,89,escaleras,142,79,6,mostrar,3,13.6235
+escaleras/muros,muros,146,89,escaleras,142,80,6,mostrar,6,13.2797
+escaleras/muros,muros,42,90,escaleras,38,80,5,mostrar,2,13.2797
+escaleras/muros,muros,42,90,escaleras,38,81,5,mostrar,4,12.8609
+escaleras/muros,muros,42,90,escaleras,39,81,5,mostrar,4,12.936
+escaleras/muros,muros,42,90,escaleras,39,82,5,mostrar,5,12.5142
+escaleras/muros,muros,42,90,escaleras,39,83,5,mostrar,6,11.3442
+escaleras/muros,muros,42,90,escaleras,39,84,5,mostrar,6,9.8796
+escaleras/muros,muros,42,90,escaleras,40,85,5,mostrar,5,8.4092
+escaleras/muros,muros,42,90,escaleras,40,86,5,mostrar,6,7.1295
+escaleras/muros,muros,42,90,escaleras,40,87,5,mostrar,3,5.6649
+muros/pilares,muros,135,90,pilares,132,87,6,mostrar,11,6.4218
+escaleras/muros,muros,146,90,escaleras,142,80,6,mostrar,2,13.2797
+escaleras/muros,muros,146,90,escaleras,142,81,6,mostrar,4,12.8609
+escaleras/muros,muros,146,90,escaleras,143,81,6,mostrar,4,12.936
+escaleras/muros,muros,146,90,escaleras,143,82,6,mostrar,1,12.5142
+muros/pilares,muros,33,91,pilares,29.5,87,12,avanzar,7,8.4786
+muros/pilares,muros,135,91,pilares,132,87,6,mostrar,9,6.3091
+escaleras/muros,muros,146,91,escaleras,143,82,6,mostrar,6,12.5922
+escaleras/muros,muros,146,91,escaleras,143,83,6,mostrar,3,12.1704
+muros/pilares,muros,33,92,pilares,29.5,87,12,avanzar,11,8.5306
+muros/pilares,muros,65,92,pilares,63,87,5,mostrar,6,6.1415
+muros/pilares,muros,135,92,pilares,132,87,6,mostrar,11,6.3611
+escaleras/muros,muros,146,92,escaleras,143,83,6,mostrar,5,12.2455
+escaleras/muros,muros,146,92,escaleras,143,84,6,mostrar,6,11.8989
+muros/pilares,muros,33,93,pilares,29.5,87,5,mostrar,14,8.5855
+muros/pilares,muros,65,93,pilares,63,87,5,mostrar,11,7.739
+muros/pilares,muros,135,93,pilares,132,87,6,mostrar,16,7.7882
+escaleras/muros,muros,146,93,escaleras,143,84,6,mostrar,2,11.9018
+escaleras/muros,muros,146,93,escaleras,143,85,6,mostrar,6,11.5551
+escaleras/muros,muros,146,93,escaleras,143,86,6,mostrar,7,11.2114
+escaleras/muros,muros,146,93,escaleras,143,87,6,mostrar,6,9.9085
+escaleras/muros,muros,146,93,escaleras,143,88,6,mostrar,1,8.4381
+escaleras/muros,muros,146,93,escaleras,144,88,6,mostrar,5,8.2533
+escaleras/muros,muros,146,93,escaleras,144,89,6,mostrar,5,6.9706
+escaleras/muros,muros,146,93,escaleras,144,90,6,mostrar,6,5.6938
+muros/pilares,muros,65,94,pilares,63,87,5,mostrar,7,8.6721
+escaleras/muros,muros,23,106,escaleras,24,109,205,sin declarar,1,4.2725
+muros/muros,muros,84,106,muros,87,112,5,mostrar,8,8.7934
+muros/muros,muros,84,106,muros,87,113,5,mostrar,2,8.7935
+muros/muros,muros,87,106,muros,88,111,6,mostrar,6,7.1266
+muros/muros,muros,87,106,muros,90,114,6,mostrar,3,10.2898
+muros/muros,muros,88,106,muros,90,114,6,mostrar,5,10.2898
+muros/muros,muros,131,106,muros,132,111,11,avanzar,2,7.1266
+muros/muros,muros,84,107,muros,87,113,5,mostrar,10,8.7934
+muros/muros,muros,89,107,muros,91,114,6,mostrar,8,8.7935
+muros/muros,muros,90,107,muros,92,114,6,mostrar,8,8.7935
+muros/muros,muros,91,107,muros,92,114,6,mostrar,1,8.6606
+muros/muros,muros,84,108,muros,87,113,5,mostrar,1,8.4468
+muros/muros,muros,85,108,muros,87,113,5,mostrar,6,8.2619
+muros/muros,muros,91,108,muros,92,114,6,mostrar,7,8.6606
+muros/muros,muros,85,109,muros,87,113,5,mostrar,8,7.1411
+muros/muros,muros,91,109,muros,92,114,6,mostrar,8,7.3577
+muros/muros,muros,85,110,muros,87,113,5,mostrar,8,5.6447
+muros/muros,muros,91,110,muros,92,114,6,mostrar,6,5.8613
+muros/muros,muros,92,110,muros,92,114,6,mostrar,2,4.7405
+escaleras/muros,muros,32,111,escaleras,31,106,5,mostrar,15,7.1266
+escaleras/muros,muros,32,111,escaleras,31,107,5,mostrar,14,5.818
+escaleras/muros,muros,32,112,escaleras,29,106,5,mostrar,8,8.7935
+escaleras/muros,muros,32,113,escaleras,29,106,5,mostrar,11,9.8247
+muros/muros,muros,87,113,muros,89,116,5,mostrar,1,4.2263
+muros/muros,muros,87,113,muros,89,117,5,mostrar,9,5.5349
+muros/muros,muros,87,113,muros,89,118,5,mostrar,11,7.0284
+muros/muros,muros,87,113,muros,89,119,5,mostrar,9,8.3399
+muros/muros,muros,87,113,muros,89,120,5,mostrar,1,8.4121
+muros/muros,muros,88,113,muros,89,116,5,mostrar,2,4.1136
+escaleras/muros,muros,32,114,escaleras,29,106,5,mostrar,1,10.0125
+escaleras/muros,muros,32,114,escaleras,29,107,5,mostrar,8,10.2898
+escaleras/muros,muros,32,115,escaleras,29,107,5,mostrar,11,11.2142
+escaleras/muros,muros,32,116,escaleras,29,107,5,mostrar,3,11.5898
+escaleras/muros,muros,32,116,escaleras,29,108,5,mostrar,8,11.7862
+escaleras/muros,muros,32,117,escaleras,29,108,5,mostrar,9,12.6038
+escaleras/muros,muros,32,118,escaleras,28,108,5,mostrar,1,12.9793
+escaleras/muros,muros,32,118,escaleras,29,108,5,mostrar,2,12.8666
+escaleras/muros,muros,32,118,escaleras,28,109,5,mostrar,8,13.2797
+escaleras/muros,muros,32,119,escaleras,28,109,5,mostrar,9,13.9933
+escaleras/muros,muros,32,120,escaleras,28,109,5,mostrar,5,14.6288
+escaleras/muros,muros,32,120,escaleras,28,110,5,mostrar,6,14.7761
+escaleras/muros,muros,32,121,escaleras,28,110,5,mostrar,9,15.3857
+escaleras/muros,muros,32,122,escaleras,28,110,5,mostrar,6,16.131
+escaleras/muros,muros,32,122,escaleras,28,111,5,mostrar,5,16.2725
+escaleras/muros,muros,32,123,escaleras,28,111,5,mostrar,10,16.7752
+muros/muros,muros,128,123,muros,131,130,11,avanzar,1,8.7732
+escaleras/muros,muros,32,124,escaleras,27,111,5,mostrar,2,17.5234
+escaleras/muros,muros,32,124,escaleras,28,111,5,mostrar,3,17.2258
+escaleras/muros,muros,32,124,escaleras,27,112,5,mostrar,5,17.766
+muros/muros,muros,128,124,muros,130,130,11,avanzar,3,8.2301
+escaleras/muros,muros,32,125,escaleras,27,112,5,mostrar,6,17.7689
+muros/muros,muros,128,125,muros,130,130,11,avanzar,1,6.6009
+muros/muros,muros,85,126,muros,87,130,-1,sin sala,1,7.0631
+muros/muros,muros,85,129,muros,87,134,19,captura,9,7.0226
+muros/muros,muros,84,130,muros,87,136,19,captura,1,8.415
+muros/muros,muros,84,130,muros,87,137,19,captura,1,8.6028
+muros/muros,muros,85,130,muros,87,135,19,captura,9,7.2999
+muros/muros,muros,85,130,muros,87,136,19,captura,10,8.3024
+muros/pilares,muros,135,131,pilares,140,134,20,captura,13,6.9995
+muros/pilares,muros,136,131,pilares,140,134,20,captura,7,6.9966
+muros/muros,muros,144,132,muros,147,138,11,avanzar,2,8.3919
+muros/muros,muros,144,132,muros,147,139,11,avanzar,2,8.6519
+muros/muros,muros,145,132,muros,147,137,11,avanzar,7,6.8926
+muros/muros,muros,145,132,muros,147,138,11,avanzar,9,8.0915
+muros/muros,muros,89,161,muros,92,168,20,captura,1,8.6779
+muros/muros,muros,89,162,muros,91,168,20,captura,3,8.1348
+muros/muros,muros,89,163,muros,91,168,20,captura,2,6.5055
+muros/pilares,muros,33,171,pilares,34,184,19,captura,3,13.5455
+muros/muros,muros,92,171,muros,96,184,20,captura,1,17.1825
+muros/muros,muros,92,171,muros,97,184,20,captura,1,17.7256
+muros/pilares,muros,32,172,pilares,34,184,19,captura,8,12.0116
+muros/pilares,muros,33,172,pilares,34,184,19,captura,21,13.5484
+muros/muros,muros,92,172,muros,95,182,20,captura,16,13.5484
+muros/muros,muros,92,172,muros,96,184,20,captura,2,16.6394
+muros/pilares,muros,33,173,pilares,34,184,19,captura,8,13.5455
+muros/muros,muros,92,173,muros,95,182,20,captura,2,12.2051
+muros/pilares,muros,111,173,pilares,108.5,170.5,-1,sin sala,6,6.6991
+muros/muros,muros,112,173,muros,114,181,24,avanzar,5,9.9374
+muros/muros,muros,112,173,muros,115,181,24,avanzar,3,9.9374
+muros/muros,muros,113,173,muros,115,181,24,avanzar,11,9.9374
+muros/pilares,muros,33,174,pilares,34,184,19,captura,11,13.5484
+muros/muros,muros,92,174,muros,95,182,20,captura,3,11.1189
+muros/muros,muros,111,174,muros,114,181,24,avanzar,2,9.8103
+muros/muros,muros,111,174,muros,115,187,24,avanzar,4,17.8902
+muros/pilares,muros,111,174,pilares,108.5,170.5,24,avanzar,3,6.7713
+muros/pilares,muros,33,175,pilares,34,184,19,captura,8,13.5455
+muros/muros,muros,87,175,muros,89,182,-1,sin sala,7,9.0766
+muros/muros,muros,87,175,muros,90,182,-1,sin sala,1,9.0766
+muros/muros,muros,88,175,muros,90,182,-1,sin sala,7,9.0795
+muros/muros,muros,88,175,muros,91,182,-1,sin sala,1,9.0794
+muros/muros,muros,89,175,muros,91,182,-1,sin sala,7,9.0795
+muros/muros,muros,89,175,muros,92,182,-1,sin sala,1,9.0766
+muros/muros,muros,90,175,muros,92,182,-1,sin sala,7,9.0766
+muros/muros,muros,90,175,muros,93,182,20,captura,1,9.0766
+muros/muros,muros,91,175,muros,93,182,20,captura,7,9.0795
+muros/muros,muros,91,175,muros,94,182,20,captura,1,9.0794
+muros/muros,muros,92,175,muros,94,182,20,captura,7,9.0795
+muros/muros,muros,92,175,muros,95,182,20,captura,2,9.4897
+muros/pilares,muros,110,175,pilares,108.5,170.5,20,captura,3,5.5667
+muros/muros,muros,111,175,muros,115,187,24,avanzar,2,16.5932
+muros/muros,muros,33,176,muros,35,182,19,captura,3,8.4035
+muros/pilares,muros,33,176,pilares,34,184,19,captura,12,13.5484
+muros/pilares,muros,110,176,pilares,108.5,170.5,20,captura,10,6.8753
+muros/muros,muros,111,176,muros,115,187,24,avanzar,3,15.5099
+muros/muros,muros,33,177,muros,35,182,19,captura,2,6.7742
+muros/pilares,muros,33,177,pilares,34,184,19,captura,32,13.5455
+muros/pilares,muros,110,177,pilares,108.5,170.5,20,captura,9,8.1839
+muros/muros,muros,111,177,muros,114,187,-1,sin sala,1,12.7944
+muros/muros,muros,111,177,muros,115,187,24,avanzar,2,13.8806
+muros/muros,muros,111,178,muros,114,187,-1,sin sala,2,12.2513
+muros/muros,muros,111,179,muros,114,187,-1,sin sala,3,11.1651
+muros/muros,muros,110,180,muros,112,187,-1,sin sala,1,9.0766
+muros/muros,muros,110,180,muros,113,187,-1,sin sala,1,9.0766
+muros/muros,muros,111,180,muros,113,187,-1,sin sala,7,9.0766
+muros/muros,muros,111,180,muros,114,187,-1,sin sala,2,9.5359
+muros/muros,muros,114,181,muros,115,187,24,avanzar,7,8.5392
+muros/muros,muros,61,182,muros,64,188,23,sin declarar,6,9.0766
+muros/muros,muros,61,182,muros,64,189,23,sin declarar,4,9.0766
+muros/pilares,muros,70,182,pilares,68.5,181,19,captura,8,5.9393
+muros/pilares,muros,71,182,pilares,68.5,181,19,captura,8,5.9393
+muros/pilares,muros,72,182,pilares,68.5,181,19,captura,11,6.2196
+muros/pilares,muros,73,182,pilares,68.5,181,19,captura,2,6.026
+muros/muros,muros,114,182,muros,115,187,24,avanzar,8,7.2277
+muros/muros,muros,61,183,muros,64,189,23,sin declarar,7,9.0794
+muros/muros,muros,61,183,muros,64,190,23,sin declarar,3,9.0794
+muros/pilares,muros,72,183,pilares,68.5,181,-1,sin sala,17,6.1473
+muros/pilares,muros,109,183,pilares,108.5,183,20,captura,2,5.3183
+muros/muros,muros,114,183,muros,115,187,24,avanzar,5,5.7342
+muros/muros,muros,61,184,muros,64,190,23,sin declarar,6,9.0766
+muros/muros,muros,61,184,muros,64,191,23,sin declarar,5,9.0794
+muros/pilares,muros,70,184,pilares,68.5,181,-1,sin sala,19,6.1444
+muros/pilares,muros,71,184,pilares,68.5,181,-1,sin sala,8,6.1444
+muros/pilares,muros,106,184,pilares,108.5,183,20,captura,9,6.0144
+muros/pilares,muros,107,184,pilares,108.5,183,20,captura,8,5.9393
+muros/pilares,muros,108,184,pilares,108.5,183,20,captura,8,5.9364
+muros/pilares,muros,109,184,pilares,108.5,183,-1,sin sala,9,5.9393
+muros/muros,muros,61,185,muros,64,191,23,sin declarar,6,9.0766
+muros/muros,muros,61,185,muros,64,192,23,sin declarar,3,9.0794
+muros/pilares,muros,70,185,pilares,68.5,181,-1,sin sala,9,6.1444
+muros/pilares,muros,106,185,pilares,108.5,183,-1,sin sala,9,6.0144
+muros/muros,muros,61,186,muros,64,192,23,sin declarar,6,9.0766
+muros/muros,muros,61,186,muros,64,193,23,sin declarar,5,9.0794
+muros/pilares,muros,70,186,pilares,68.5,181,25,captura+mostrar,11,6.1444
+muros/pilares,muros,106,186,pilares,108.5,183,25,captura+mostrar,1,6.1444
+muros/muros,muros,107,186,muros,110,193,25,captura+mostrar,1,8.4901
+muros/pilares,muros,107,186,pilares,108.5,183,25,captura+mostrar,8,6.1473
+muros/muros,muros,108,186,muros,110,190,25,captura+mostrar,7,5.5002
+muros/muros,muros,108,186,muros,110,191,25,captura+mostrar,11,6.9937
+muros/muros,muros,108,186,muros,110,192,25,captura+mostrar,9,8.3053
+muros/muros,muros,108,186,muros,110,193,25,captura+mostrar,1,8.3775
+muros/pilares,muros,108,186,pilares,108.5,183,25,captura+mostrar,8,6.1444
+muros/pilares,muros,109,186,pilares,108.5,183,25,captura+mostrar,15,6.1444
+muros/pilares,muros,147,186,pilares,145,184,207,sin declarar,31,6.0433
+muros/muros,muros,59,187,muros,64,200,23,sin declarar,7,18.2946
+muros/muros,muros,59,187,muros,64,201,23,sin declarar,10,19.6004
+muros/muros,muros,59,187,muros,64,202,23,sin declarar,1,19.7882
+muros/muros,muros,60,187,muros,64,197,23,sin declarar,7,13.9933
+muros/muros,muros,60,187,muros,64,198,23,sin declarar,11,15.4897
+muros/muros,muros,60,187,muros,64,199,23,sin declarar,10,16.7983
+muros/muros,muros,60,187,muros,64,200,23,sin declarar,3,17.2489
+muros/muros,muros,61,187,muros,64,193,23,sin declarar,6,9.0766
+muros/muros,muros,61,187,muros,64,194,23,sin declarar,11,9.8825
+muros/muros,muros,61,187,muros,64,195,23,sin declarar,9,11.1882
+muros/muros,muros,61,187,muros,64,196,23,sin declarar,11,12.6875
+muros/muros,muros,61,187,muros,64,197,23,sin declarar,2,12.9475
+muros/pilares,muros,66,187,pilares,68.5,181,-1,sin sala,1,6.1444
+muros/pilares,muros,67,187,pilares,68.5,181,-1,sin sala,8,6.1444
+muros/pilares,muros,68,187,pilares,68.5,181,-1,sin sala,8,6.1444
+muros/pilares,muros,69,187,pilares,68.5,181,25,captura+mostrar,8,6.1444
+muros/pilares,muros,110,187,pilares,108.5,183,25,captura+mostrar,5,6.1444
+muros/pilares,muros,111,187,pilares,108.5,183,-1,sin sala,8,6.1444
+muros/pilares,muros,112,187,pilares,108.5,183,-1,sin sala,7,7.7188
+muros/pilares,muros,4,200,pilares,7.5,202,10,avanzar,3,5.012
+muros/muros,muros,174,202,muros,176,207,-1,sin sala,3,6.8175
+escaleras/muros,muros,115,203,escaleras,117,208,9,captura,1,6.1878
+muros/muros,muros,174,203,muros,176,207,-1,sin sala,2,5.1911
+escaleras/muros,muros,115,204,escaleras,116,208,9,captura,6,4.8589
+escaleras/muros,muros,115,204,escaleras,117,208,9,captura,3,5.6447
+muros/pilares,muros,10,205,pilares,7.5,202,10,avanzar,3,6
+muros/pilares,muros,111,205,pilares,108.5,204,-1,sin sala,1,4.7058
+muros/pilares,muros,111,206,pilares,108.5,204,-1,sin sala,7,6.0116
+muros/pilares,muros,111,207,pilares,108.5,204,9,captura,4,6.0867
+escaleras/muros,muros,157,207,escaleras,154,200,11,avanzar,2,8.7934
+escaleras/muros,muros,157,207,escaleras,154,201,11,avanzar,9,8.7935
+muros/muros,muros,170,207,muros,172,212,11,avanzar,3,6.8637
+muros/pilares,muros,174,207,pilares,172.5,204,11,avanzar,1,3.9172
+muros/pilares,muros,175,207,pilares,172.5,204,-1,sin sala,4,6.0896
+escaleras/muros,muros,154,208,escaleras,151,201,24,avanzar,5,9.1401
+escaleras/muros,muros,154,208,escaleras,152,201,24,avanzar,7,8.9668
+escaleras/muros,muros,154,208,escaleras,151,202,24,avanzar,5,9.1401
+escaleras/muros,muros,155,208,escaleras,153,201,24,avanzar,8,8.7935
+escaleras/muros,muros,156,208,escaleras,154,201,24,avanzar,8,8.7935
+muros/muros,muros,170,208,muros,172,212,11,avanzar,2,5.2345
+muros/pilares,muros,174,208,pilares,172.5,204,11,avanzar,8,4.7434
+escaleras/muros,muros,154,209,escaleras,151,202,24,avanzar,11,9.7959
+muros/muros,muros,170,209,muros,171,212,11,avanzar,2,4.1483
+muros/pilares,muros,174,209,pilares,172.5,204,11,avanzar,11,6.2398
+escaleras/muros,muros,154,210,escaleras,151,202,24,avanzar,8,10.9167
+muros/muros,muros,165,210,muros,167,214,-1,sin sala,9,5.5869
+muros/muros,muros,165,210,muros,167,215,-1,sin sala,19,7.1006
+muros/muros,muros,166,210,muros,167,213,-1,sin sala,1,4.0905
+muros/muros,muros,166,210,muros,167,214,-1,sin sala,2,4.3534
+muros/pilares,muros,174,210,pilares,172.5,204,11,avanzar,11,7.7362
+muros/muros,muros,13,211,muros,15,215,-1,sin sala,1,5.48
+muros/muros,muros,13,211,muros,15,216,-1,sin sala,11,6.9735
+muros/muros,muros,13,211,muros,15,217,-1,sin sala,10,8.3601
+muros/pilares,muros,174,211,pilares,172.5,204,11,avanzar,7,8.7443
+muros/muros,muros,157,212,muros,160,220,-1,sin sala,2,10.6683
+muros/muros,muros,157,213,muros,160,220,-1,sin sala,2,9.5821
+muros/muros,muros,18,214,muros,20,220,23,sin declarar,3,8.4959
+muros/muros,muros,157,214,muros,159,220,-1,sin sala,3,8.4959
+muros/muros,muros,18,215,muros,20,220,23,sin declarar,3,6.8666
+muros/muros,muros,157,215,muros,159,220,-1,sin sala,3,6.8666
+muros/muros,muros,18,216,muros,20,220,23,sin declarar,1,5.2374
+muros/muros,muros,157,216,muros,159,220,-1,sin sala,2,5.2374
+muros/muros,muros,157,217,muros,158,220,-1,sin sala,1,4.1512
+muros/muros,muros,42,219,muros,44,225,16,sin declarar,3,8.3544
+muros/muros,muros,64,219,muros,67,227,-1,sin sala,12,11.1796
+muros/muros,muros,65,219,muros,68,226,-1,sin sala,10,9.871
+muros/muros,muros,65,219,muros,67,227,-1,sin sala,5,9.9461
+muros/muros,muros,65,219,muros,68,227,-1,sin sala,1,9.9461
+muros/muros,muros,66,219,muros,68,226,-1,sin sala,8,8.4497
+muros/muros,muros,67,219,muros,69,225,-1,sin sala,15,8.3746
+muros/muros,muros,67,219,muros,69,226,-1,sin sala,1,8.4497
+muros/muros,muros,68,219,muros,69,225,-1,sin sala,3,6.9533
+muros/muros,muros,69,219,muros,71,225,-1,sin sala,3,8.3544
+muros/muros,muros,41,220,muros,42,225,16,sin declarar,6,5.5407
+muros/muros,muros,41,220,muros,43,225,16,sin declarar,2,5.5407
+muros/muros,muros,42,220,muros,43,225,16,sin declarar,6,5.5407
+muros/muros,muros,42,220,muros,44,225,16,sin declarar,5,6.7251
+muros/muros,muros,64,220,muros,67,228,-1,sin sala,9,11.3211
+muros/muros,muros,69,220,muros,71,225,-1,sin sala,3,6.7251
+escaleras/muros,muros,104,220,escaleras,102,213,9,captura,8,8.7935
+escaleras/muros,muros,105,220,escaleras,103,213,9,captura,8,8.7935
+escaleras/muros,muros,106,220,escaleras,104,213,9,captura,8,8.7935
+escaleras/muros,muros,107,220,escaleras,105,213,9,captura,8,8.7935
+escaleras/muros,muros,108,220,escaleras,106,213,9,captura,8,8.7935
+escaleras/muros,muros,109,220,escaleras,107,213,9,captura,8,8.7935
+escaleras/muros,muros,110,220,escaleras,108,213,9,captura,8,8.7935
+escaleras/muros,muros,111,220,escaleras,109,213,9,captura,8,8.7935
+escaleras/muros,muros,112,220,escaleras,110,213,9,captura,8,8.7935
+escaleras/muros,muros,112,220,escaleras,111,213,9,captura,1,8.6606
+escaleras/muros,muros,112,220,escaleras,111,214,9,captura,4,8.5826
+escaleras/muros,muros,113,220,escaleras,111,214,9,captura,6,7.7737
+escaleras/muros,muros,113,220,escaleras,112,214,9,captura,5,7.7737
+escaleras/muros,muros,113,220,escaleras,112,215,9,captura,3,7.2739
+escaleras/muros,muros,114,220,escaleras,112,214,9,captura,1,7.4242
+escaleras/muros,muros,114,220,escaleras,113,214,9,captura,5,7.7737
+escaleras/muros,muros,114,220,escaleras,112,215,9,captura,5,6.8811
+escaleras/muros,muros,114,220,escaleras,113,215,9,captura,2,7.1728
+escaleras/muros,muros,115,220,escaleras,113,214,9,captura,1,7.3404
+escaleras/muros,muros,115,220,escaleras,114,214,9,captura,5,7.7737
+escaleras/muros,muros,115,220,escaleras,113,215,9,captura,5,6.7973
+escaleras/muros,muros,115,220,escaleras,114,215,9,captura,2,7.2566
+escaleras/muros,muros,116,220,escaleras,114,214,9,captura,1,7.2566
+escaleras/muros,muros,116,220,escaleras,115,214,9,captura,6,7.7737
+escaleras/muros,muros,116,220,escaleras,114,215,9,captura,5,6.754
+escaleras/muros,muros,116,220,escaleras,115,215,9,captura,2,7.1584
+escaleras/muros,muros,117,220,escaleras,115,214,9,captura,1,7.3577
+escaleras/muros,muros,117,220,escaleras,116,214,9,captura,5,7.7737
+escaleras/muros,muros,117,220,escaleras,115,215,9,captura,5,6.8146
+escaleras/muros,muros,117,220,escaleras,116,215,9,captura,2,7.2422
+escaleras/muros,muros,118,220,escaleras,116,214,9,captura,1,7.274
+escaleras/muros,muros,118,220,escaleras,117,214,9,captura,6,7.7737
+escaleras/muros,muros,118,220,escaleras,116,215,9,captura,5,6.754
+escaleras/muros,muros,118,220,escaleras,117,215,9,captura,2,7.1411
+escaleras/muros,muros,119,220,escaleras,117,214,9,captura,1,7.3751
+escaleras/muros,muros,119,220,escaleras,118,214,9,captura,5,7.7737
+escaleras/muros,muros,119,220,escaleras,117,215,9,captura,5,6.832
+escaleras/muros,muros,119,220,escaleras,118,215,9,captura,2,7.2248
+escaleras/muros,muros,120,220,escaleras,118,214,9,captura,1,7.2913
+escaleras/muros,muros,120,220,escaleras,119,214,9,captura,5,7.7737
+escaleras/muros,muros,120,220,escaleras,118,215,9,captura,5,6.754
+escaleras/muros,muros,120,220,escaleras,119,215,9,captura,3,7.3086
+escaleras/muros,muros,121,220,escaleras,119,214,9,captura,1,7.3924
+escaleras/muros,muros,121,220,escaleras,120,214,9,captura,5,7.7737
+escaleras/muros,muros,121,220,escaleras,119,215,9,captura,5,6.8493
+escaleras/muros,muros,121,220,escaleras,120,215,9,captura,2,7.2075
+escaleras/muros,muros,122,220,escaleras,120,214,9,captura,1,7.3086
+escaleras/muros,muros,122,220,escaleras,121,214,9,captura,5,7.7737
+escaleras/muros,muros,122,220,escaleras,120,215,9,captura,5,6.7655
+escaleras/muros,muros,122,220,escaleras,121,215,9,captura,3,7.2913
+escaleras/muros,muros,123,220,escaleras,121,214,9,captura,1,7.4097
+escaleras/muros,muros,123,220,escaleras,122,214,9,captura,2,7.7737
+escaleras/muros,muros,123,220,escaleras,121,215,9,captura,5,6.8666
+escaleras/muros,muros,124,220,escaleras,122,214,9,captura,8,8.4959
+escaleras/muros,muros,125,220,escaleras,123,213,9,captura,8,8.7935
+escaleras/muros,muros,126,220,escaleras,124,213,9,captura,8,8.7935
+escaleras/muros,muros,127,220,escaleras,125,213,9,captura,8,8.7935
+muros/muros,muros,40,221,muros,42,225,16,sin declarar,2,5.0958
+muros/muros,muros,64,221,muros,67,228,-1,sin sala,1,11.246
+muros/muros,muros,64,221,muros,67,229,-1,sin sala,10,11.3211
+muros/muros,muros,69,221,muros,71,225,-1,sin sala,2,5.0958
+muros/muros,muros,64,222,muros,67,230,-1,sin sala,10,11.3211
+muros/muros,muros,64,223,muros,67,230,-1,sin sala,1,11.246
+muros/muros,muros,64,223,muros,67,231,-1,sin sala,9,11.3211
+muros/muros,muros,64,224,muros,67,232,-1,sin sala,10,11.3211
+muros/muros,muros,64,225,muros,67,232,-1,sin sala,1,11.246
+muros/muros,muros,64,225,muros,67,233,-1,sin sala,9,11.3211
+muros/muros,muros,64,226,muros,67,233,-1,sin sala,1,11.246
+muros/muros,muros,64,226,muros,67,234,-1,sin sala,10,11.3211
+muros/muros,muros,64,227,muros,67,235,-1,sin sala,10,11.3211
+muros/muros,muros,64,228,muros,67,235,-1,sin sala,1,11.246
+muros/muros,muros,64,228,muros,67,236,-1,sin sala,9,11.3211
+muros/muros,muros,64,229,muros,67,236,-1,sin sala,7,11.2374
+muros/muros,muros,64,230,muros,67,236,-1,sin sala,7,9.9258
+muros/muros,muros,65,230,muros,67,236,-1,sin sala,1,8.6201
+muros/muros,muros,65,231,muros,67,236,-1,sin sala,7,8.4324
+muros/muros,muros,65,232,muros,67,236,-1,sin sala,8,7.1237
+muros/muros,muros,65,233,muros,67,236,-1,sin sala,8,5.6273
+escaleras/pilares,escaleras,140,70,pilares,148.5,87,6,mostrar,7,19.6668
+escaleras/pilares,escaleras,141,70,pilares,148.5,87,6,mostrar,8,19.6668
+escaleras/pilares,escaleras,142,70,pilares,148.5,87,6,mostrar,8,19.6668
+escaleras/pilares,escaleras,143,70,pilares,148.5,87,6,mostrar,2,19.6668
+escaleras/pilares,escaleras,140,71,pilares,148.5,87,6,mostrar,2,19.2479
+escaleras/pilares,escaleras,141,71,pilares,148.5,87,6,mostrar,4,19.3202
+escaleras/pilares,escaleras,141,72,pilares,148.5,87,6,mostrar,8,18.9735
+escaleras/pilares,escaleras,141,73,pilares,148.5,87,6,mostrar,8,18.6298
+escaleras/pilares,escaleras,141,74,pilares,148.5,87,6,mostrar,9,18.286
+escaleras/pilares,escaleras,141,75,pilares,148.5,87,6,mostrar,6,17.9393
+escaleras/pilares,escaleras,141,76,pilares,148.5,87,6,mostrar,8,17.5956
+escaleras/pilares,escaleras,141,77,pilares,148.5,87,6,mostrar,8,17.2489
+escaleras/pilares,escaleras,141,78,pilares,148.5,87,6,mostrar,3,16.8272
+escaleras/pilares,escaleras,142,78,pilares,148.5,87,6,mostrar,7,16.6972
+pilares/pilares,pilares,155.5,43.5,pilares,155.5,31,18,captura,1,11.2287
+pilares/pilares,pilares,108.5,170.5,pilares,108.5,183,20,captura,9,11.194

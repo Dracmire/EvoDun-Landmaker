@@ -1,0 +1,308 @@
+{
+ "format": "evodun-maqueta-profundidad-pack/0.1",
+ "source": {
+  "p3_manifest_sha256": "d2853ee14d389b0bc67f578e684de1fc6e97d6e9f14ea9eb71380b58975a72bb",
+  "p3_format": "evodun-maqueta-capas-pack/0.1",
+  "row": "fondo",
+  "note": "w read from the P3 pack; the P3 folder is not modified"
+ },
+ "constants": {
+  "hyp": {
+   "Z_NEAR": 84,
+   "KC_PX": 24,
+   "JUMP_LN": 0.04,
+   "SS": 3,
+   "PAD": 40,
+   "KEY_SAMPLE": 60000,
+   "SQ": 4
+  },
+  "provisional": "A1's values (src/s5/depth.js), used as PROV; A1 itself is never called",
+  "zh": {
+   "primary": "the w of the walkable floor / stair cell nearest to the centroid of the room",
+   "control": "the median w of every floor element"
+  }
+ },
+ "poses": [
+  [
+   -1,
+   -1
+  ],
+  [
+   0,
+   -1
+  ],
+  [
+   1,
+   -1
+  ],
+  [
+   -1,
+   0
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   -1.5,
+   0
+  ],
+  [
+   1.5,
+   0
+  ],
+  [
+   0,
+   0.5
+  ],
+  [
+   -1.5,
+   -1
+  ],
+  [
+   1.5,
+   -1
+  ],
+  [
+   -1.5,
+   0.5
+  ],
+  [
+   1.5,
+   0.5
+  ]
+ ],
+ "global": {
+  "wMin": -207.5422,
+  "Kc": 3699.3693,
+  "ZhControl": 184.5982
+ },
+ "deep": {
+  "fragments": 2867914,
+  "visible": 2316830,
+  "hidden": 551084,
+  "tileVisible": 2185614,
+  "winnersAgree": 2185614,
+  "winnersCompared": 2185614,
+  "winnersMismatch": 0,
+  "wMaxErrorWinners": {
+   "piso": 0.00145,
+   "muros": 0.00145,
+   "escaleras": 0.00145
+  },
+  "pillarsVisible": 131216,
+  "pillarsHidden": 27691
+ },
+ "partitions": [
+  {
+   "id": "capa",
+   "name": "by layer (the five that exist)",
+   "method": "layer",
+   "cuts": null,
+   "boxes": 5
+  },
+  {
+   "id": "k3",
+   "name": "K = 3, A1's keys method (Lloyd 1D on the w of the painted pixels, sample stride 39)",
+   "method": "lloyd3",
+   "cuts": [
+    -140.349086,
+    -83.473237
+   ],
+   "boxes": 3
+  },
+  {
+   "id": "huecos3",
+   "name": "natural gaps of the histogram of w, N = 3",
+   "method": "valleys",
+   "cuts": [
+    -185.5,
+    -65.5
+   ],
+   "boxes": 3
+  },
+  {
+   "id": "huecos4",
+   "name": "natural gaps of the histogram of w, N = 4",
+   "method": "valleys",
+   "cuts": [
+    -185.5,
+    -90.5,
+    -65.5
+   ],
+   "boxes": 4
+  },
+  {
+   "id": "huecos6",
+   "name": "natural gaps of the histogram of w, N = 6",
+   "method": "valleys",
+   "cuts": [
+    -185.5,
+    -145.5,
+    -90.5,
+    -65.5,
+    -50.5
+   ],
+   "boxes": 6
+  }
+ ],
+ "rooms": 29,
+ "files": {
+  "cajones/cajones_capa.json": {
+   "bytes": 1184944,
+   "sha256": "6803d95b4ce212d5bff33bf01d915232f7945f3d4e4d7ebcaf33644d6054eac6"
+  },
+  "cajones/cajones_capa_estadisticas.csv": {
+   "bytes": 467,
+   "sha256": "77ccb9c5e5ce7a0ecb108a83e45e4ef485adac601e4bd3fecf01a4effb192189"
+  },
+  "cajones/cajones_capa_residuo.csv": {
+   "bytes": 2136,
+   "sha256": "d21158a2d9b94679fb6879f3cd1c203f735332bf9453be74ccc3e21d3999eb2d"
+  },
+  "cajones/cajones_huecos3.json": {
+   "bytes": 1184997,
+   "sha256": "3ce78ac6159bc3a506bcbff33132fcb1292f06c8ed894ae086288ca1af664afd"
+  },
+  "cajones/cajones_huecos3_estadisticas.csv": {
+   "bytes": 463,
+   "sha256": "f69174602869adcf3d496e52ced897ac5bf6dcb86358c05de8b9e2f63ee1cbae"
+  },
+  "cajones/cajones_huecos3_residuo.csv": {
+   "bytes": 1208,
+   "sha256": "ca4726df0fbbc8ff418b8fc4e89098f5bc78decf96f77773148ffd3de5f90e33"
+  },
+  "cajones/cajones_huecos4.json": {
+   "bytes": 1185072,
+   "sha256": "e1ee8d1d301318e662efc90a912194af470476fb45cf3929d8ac7efdb9cadd62"
+  },
+  "cajones/cajones_huecos4_estadisticas.csv": {
+   "bytes": 594,
+   "sha256": "d7a2256b5cb38c2662d564a926d06d215705ab21566228da91e8600be30a536e"
+  },
+  "cajones/cajones_huecos4_residuo.csv": {
+   "bytes": 1587,
+   "sha256": "ad32d6668d47d328c984fbd89441e5989db4023a6af8da7799f2fac9620de41d"
+  },
+  "cajones/cajones_huecos6.json": {
+   "bytes": 1185235,
+   "sha256": "743b789d532bc386bf6c5e236dbd7b7170bbaa55664390b6bed8269fae7ba490"
+  },
+  "cajones/cajones_huecos6_estadisticas.csv": {
+   "bytes": 839,
+   "sha256": "5fb9c5b1ee04e33ccb856d9146ce32335d77897d382683adfb0f4e287d8733a4"
+  },
+  "cajones/cajones_huecos6_residuo.csv": {
+   "bytes": 2316,
+   "sha256": "8780546ca41256e3f5b51f32ab57be0f0a27019f5755f843bc403b76b1744aa2"
+  },
+  "cajones/cajones_k3.json": {
+   "bytes": 1185026,
+   "sha256": "2eec475395c405f1b439c927ab2a52bc74f04842db73c351585cceb3a6cbcd84"
+  },
+  "cajones/cajones_k3_estadisticas.csv": {
+   "bytes": 501,
+   "sha256": "36cd7ac7b0064c12a1ac2d623ec733ab1d3191d7a43736169d3a4b61e577cf67"
+  },
+  "cajones/cajones_k3_residuo.csv": {
+   "bytes": 1193,
+   "sha256": "ebce71b1bd073e0165c301f22cac87ad9051fcc67b7d8e08b3fbf2950c50ae01"
+  },
+  "cajones/w_rangos.json": {
+   "bytes": 6025,
+   "sha256": "9fd9f6ecdd38c01d6d907bf9bb41b7612209e0cd68d915a43035cc3ddcf2195b"
+  },
+  "cierres/z_pase_vs_w.csv": {
+   "bytes": 302,
+   "sha256": "01c9686603616ac2326f5470d73ec82b52a3484101dae0b1a9ef22d0d5a15d61"
+  },
+  "cierres/z_pase_vs_w.json": {
+   "bytes": 1451,
+   "sha256": "cab73703ecfb3002eb6285d9c7455f395e4aba900e0e6aeed0631590b1e3af14"
+  },
+  "huecos/huecos.csv": {
+   "bytes": 54698,
+   "sha256": "51d02e1335311e476a6082922b8430bbabe580750a6993e8f83abb938f8b987d"
+  },
+  "huecos/huecos.json": {
+   "bytes": 267926,
+   "sha256": "7580358d8832458fde096b35868cf744c2fe9cc385de253b9f3dc562b02df442"
+  },
+  "huecos/mascaras/mask_0_0.5.png": {
+   "bytes": 6695,
+   "sha256": "5139b024d75cbdb91cbb1a3d441e1a4969b3b18b5a14e2405e2dbe0b3a29c0c6"
+  },
+  "huecos/mascaras/mask_0_0.png": {
+   "bytes": 4311,
+   "sha256": "c98f2c19e4736c38a27fae98684643073b699a088cc76cc8aefc9698c59b0dd4"
+  },
+  "huecos/mascaras/mask_0_m1.png": {
+   "bytes": 13112,
+   "sha256": "e39be8d8cd9d2273be90592e74236d25c9d0839cfa78c77bf57ec01e743e4e0f"
+  },
+  "huecos/mascaras/mask_1.5_0.5.png": {
+   "bytes": 13764,
+   "sha256": "031438602f187aa85ac85c644a1c625c6db6fa968130ce2775bdfa353588512b"
+  },
+  "huecos/mascaras/mask_1.5_0.png": {
+   "bytes": 13397,
+   "sha256": "71d5a70817f6d287a8a2f083ee05af7ef18828a8c4cd20f3bed7a50e35f02551"
+  },
+  "huecos/mascaras/mask_1.5_m1.png": {
+   "bytes": 14105,
+   "sha256": "86cb262b723fab8c420e6715ef7b9a8342eb18918d1f05ddd6e463cbf0d7ba12"
+  },
+  "huecos/mascaras/mask_1_0.png": {
+   "bytes": 10536,
+   "sha256": "895c2ff7028bebaa3d607eb40f5f3d44184eff4879523f3222e125455c6b2493"
+  },
+  "huecos/mascaras/mask_1_m1.png": {
+   "bytes": 11356,
+   "sha256": "83126cda9543926aa27d7cec76b34f76ef744b92cd66f2f11df97d882f6b7587"
+  },
+  "huecos/mascaras/mask_m1.5_0.5.png": {
+   "bytes": 18893,
+   "sha256": "1ed159caed87a5089cfdae75e1eacd23e99812f393608c6954613e433163b378"
+  },
+  "huecos/mascaras/mask_m1.5_0.png": {
+   "bytes": 16960,
+   "sha256": "63dc8dd4a85a0c5c50aa5cf9ddd512bfdfd438763bbfc2b793aebc8b663d57d4"
+  },
+  "huecos/mascaras/mask_m1.5_m1.png": {
+   "bytes": 19541,
+   "sha256": "c7c0009d0fd8b30115a5e97eeb7915bb5291491e9605850ec9850f7651c89484"
+  },
+  "huecos/mascaras/mask_m1_0.png": {
+   "bytes": 15256,
+   "sha256": "6566bfedf34796d8bd213b36dadbbf2c81c74cdbbcfc630f25d29524a92e656a"
+  },
+  "huecos/mascaras/mask_m1_m1.png": {
+   "bytes": 18004,
+   "sha256": "93a41255c373472190d92a06f509825fa1e2a8c5a490dfae3afbff3ea8811aa3"
+  },
+  "huecos/no_hay_dato.csv": {
+   "bytes": 19844,
+   "sha256": "9df8c8835fec80573cf5573706e16f91b7464049de88fd8e9459bba6b9a8fc30"
+  },
+  "huecos/sensibilidad_zh.csv": {
+   "bytes": 10205,
+   "sha256": "e13475647f833b3bde942ed266225e72cf4c4c0b577e2268fd24d37713d8e4c8"
+  },
+  "saltos/pliegues.csv": {
+   "bytes": 701,
+   "sha256": "992335033268d64d34ab3746fe7650ade07d30eaa4d70c6159cf7673895a25cc"
+  },
+  "saltos/saltos.json": {
+   "bytes": 3633,
+   "sha256": "9610041bdf9e5432dc364d3e6d73bdf668795542684d3fbd834ad02965650ef5"
+  },
+  "saltos/saltos_pares.csv": {
+   "bytes": 145062,
+   "sha256": "e2a328ae5a046e11c443594f0d25182c8c53b303c72bbfdef0d8164319ad5ef1"
+  }
+ }
+}
