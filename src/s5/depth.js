@@ -3,7 +3,7 @@
    The camera does not move: the pose (tx, ty) in [-1, 1] shifts every pixel by -Kc (1/Z - 1/Zh) (tx, ty), so the hero (a billboard at Zh) stays still and the layers around it slide (Kc = 24 px / max |u - uh|).
    FOUR STEPS, all PURE (nothing is written into the scene, the flat paint or window.EVO but the names below; nothing of the DAC chain is called):
      E.s5.depth.input(sc, fl)       the A1 INPUT of gen25d_a1.py: RGB with the hero billboard, the Z profile (Z - zmin + 84, NaN outside), the normals, the ids, the hero feet and Zh, cropped to the painted box + 40 px
-     E.s5.depth.prepare(inp, o)     the room constants (Kc, zlo, zhi, opacity keys, J / C / discontinuity masks); o.keys overrides the K-means keys (the test feeds the mock's own)
+     E.s5.depth.prepare(inp, o)     the room constants (Kc, zlo, zhi, opacity keys, J / C / discontinuity masks); o.keys overrides the K-means keys (the test feeds the mock's own); o.K = 2, 3 or 4 keys (P5, opt-in, absent = 3 = as before)
      E.s5.depth.fx(rm, tx, ty, kw)  one frame (monolithic) = E.s5.depth.fxGen driven to the end; fxGen is a GENERATOR with a yield point in every long loop, so the viewer can time-slice it (V3 gate, README 1.4)
      E.s5.depth.warp(rm, tx, ty)    the splat alone (cached by pose, 6 entries)
    DEVIATIONS from the mock (all measured in tools/test_scene25d_depth.js and listed in README 1.4): (a) the opacity keys come from a deterministic 1D Lloyd (quantile start) over a strided subsample, not scikit-learn's
@@ -18,6 +18,7 @@
     HERO_EDGE: [30, 20, 10], HERO_BODY: [255, 214, 74], HERO_HEAD: [236, 190, 150], HERO_HEAD_ROWS: 9,
     PAD: 40, CROP: 26, SS: 3, KC_PX: 24,
     KEY_OP: [1.0, 0.6, 0.1], KEY_SAMPLE: 60000,
+    KEY_OP_K: { 2: [1.0, 0.1], 3: [1.0, 0.6, 0.1], 4: [1.0, 0.7, 0.4, 0.1] },   // P5 (PROV): the opacity at the K keys, near .. far; the ends are the 100 % / 10 % of A1, the middle ones are spread evenly (K = 3 is KEY_OP, the one of before)
     WARP_CACHE: 2,               // warped poses kept per room (a pose of room 6 is 33 MB of float planes; the finished frames are kept by the viewer, not here)
     JUMP_LN: 0.04, CREASE_DOT: 0.7,
     BACK: [255, 236, 190], FOG: [186, 196, 214],
@@ -110,6 +111,12 @@
     for (let it = 0; it < 200; it++) { const sum = [0, 0, 0], cnt = [0, 0, 0]; for (let i = 0; i < n; i++) { const v = s[i]; const d0 = Math.abs(v - c[0]), d1 = Math.abs(v - c[1]), d2 = Math.abs(v - c[2]); const k = d0 <= d1 && d0 <= d2 ? 0 : (d1 <= d2 ? 1 : 2); sum[k] += v; cnt[k]++; }
       const nc = c.map((v, k) => cnt[k] ? sum[k] / cnt[k] : v); if (nc.every((v, k) => v === c[k])) break; c = nc; }
     return c.map((v) => 1 / v).sort((a, b) => a - b); };
+  /* P5: K = 2, 3 or 4 on a 1D sample (u): the same Lloyd (start at the quantiles (2 i + 1) / (2 K), ties to the lowest centre, at most 200 iterations); K = 3 gives the keys of kmeans3 bit for bit. The K keys are Z = 1 / centre, ascending. */
+  const kmeansK = (vals, K) => { const s = Float64Array.from(vals).sort(), n = s.length; let c = []; for (let k = 0; k < K; k++) c.push(s[Math.floor((2 * k + 1) * n / (2 * K))]);
+    for (let it = 0; it < 200; it++) { const sum = new Array(K).fill(0), cnt = new Array(K).fill(0); for (let i = 0; i < n; i++) { const v = s[i]; let b = 0, bd = Math.abs(v - c[0]); for (let k = 1; k < K; k++) { const d = Math.abs(v - c[k]); if (d < bd) { bd = d; b = k; } } sum[b] += v; cnt[b]++; }
+      const nc = c.map((v, k) => cnt[k] ? sum[k] / cnt[k] : v); if (nc.every((v, k) => v === c[k])) break; c = nc; }
+    return c.map((v) => 1 / v).sort((a, b) => a - b); };
+  DEP.kmeans3 = kmeans3; DEP.kmeansK = kmeansK;
 
   DEP.prepare = function (inp, o) {
     o = o || {}; const { H, W, prof, ids, nrm } = inp, n = H * W, ss = HYP.SS, uh = 1 / inp.Zh, V = new Uint8Array(n), u = new Float64Array(n); let nV = 0, umax = 0;
@@ -118,7 +125,9 @@
     const fin = new Float32Array(nV); { let k = 0; for (let i = 0; i < n; i++) if (V[i]) fin[k++] = prof[i]; fin.sort(); rm.zlo = pctl(fin, 1); rm.zhi = pctl(fin, 99); }
     const Z = new Float64Array(n), hero = new Uint8Array(n); for (let i = 0; i < n; i++) { Z[i] = V[i] ? prof[i] : rm.zhi; hero[i] = ids[i] === 7 ? 1 : 0; }
     // opacity keys: K = 3 on u of the geometry (not the hero), sorted by Z; near 100 %, middle 60 %, far 10 %
-    if (o.keys) rm.keys = Array.from(o.keys).sort((a, b) => a - b); else { const geo = []; for (let i = 0; i < n; i++) if (V[i] && ids[i] !== 7) geo.push(u[i]); const stride = Math.max(1, Math.ceil(geo.length / HYP.KEY_SAMPLE)), sub = []; for (let i = 0; i < geo.length; i += stride) sub.push(geo[i]); rm.keys = kmeans3(sub); }
+    // P5: K (2, 3 or 4) is OPT-IN: o.K absent = 3 = the keys, the opacities and the bytes of before; the K keys are a Lloyd over the same sample, the opacity at them is KEY_OP_K[K]
+    const K = o.K !== undefined ? o.K : (o.keys ? o.keys.length : 3); if (typeof K !== 'number' || !HYP.KEY_OP_K[K]) throw new Error('E.s5.depth.prepare: K must be 2, 3 or 4, not ' + K); rm.K = K; rm.keyOp = K === 3 ? HYP.KEY_OP : HYP.KEY_OP_K[K];
+    if (o.keys) { if (o.keys.length !== K) throw new Error('E.s5.depth.prepare: ' + o.keys.length + ' keys for K = ' + K); rm.keys = Array.from(o.keys).sort((a, b) => a - b); } else { const geo = []; for (let i = 0; i < n; i++) if (V[i] && ids[i] !== 7) geo.push(u[i]); const stride = Math.max(1, Math.ceil(geo.length / HYP.KEY_SAMPLE)), sub = []; for (let i = 0; i < geo.length; i += stride) sub.push(geo[i]); rm.keys = K === 3 ? kmeans3(sub) : kmeansK(sub, K); }
     // J (depth jumps, flagged on the NEAR pixel), C (creases, both pixels), the discontinuity mask Dm (nearest u instead of bilinear u)
     const lz = new Float64Array(n); for (let i = 0; i < n; i++) lz[i] = Math.log(Z[i]);
     const J = new Uint8Array(n), C = new Uint8Array(n), Dm = new Uint8Array(n), nd = (a, b) => nrm[a * 3] * nrm[b * 3] + nrm[a * 3 + 1] * nrm[b * 3 + 1] + nrm[a * 3 + 2] * nrm[b * 3 + 2];
@@ -198,6 +207,9 @@
       for (const [i, m] of upd) o[i] = m; todo = keep; }
     for (const i of todo) o[i] = Number.isFinite(umin) ? umin : 1e-3; return o; };
   const interp3 = (x, xs, ys) => { if (x <= xs[0]) return ys[0]; if (x >= xs[2]) return ys[2]; const k = x < xs[1] ? 0 : 1; return ys[k] + (ys[k + 1] - ys[k]) * (x - xs[k]) / (xs[k + 1] - xs[k]); };
+  /* P5: the same piecewise-linear interpolation over K keys (clamped at the ends); with K = 3 it is interp3 bit for bit */
+  const interpK = (x, xs, ys) => { const K = xs.length; if (x <= xs[0]) return ys[0]; if (x >= xs[K - 1]) return ys[K - 1]; let k = 0; while (k < K - 2 && x >= xs[k + 1]) k++; return ys[k] + (ys[k + 1] - ys[k]) * (x - xs[k]) / (xs[k + 1] - xs[k]); };
+  DEP.interp3 = interp3; DEP.interpK = interpK;
 
   DEP.fx = function (rm, tx, ty, kw) { const it = DEP.fxGen(rm, tx, ty, kw); let r = it.next(); while (!r.done) r = it.next(); return r.value; };
   DEP.fxGen = function* (rm, tx, ty, kw) {
@@ -217,7 +229,8 @@
       return { w: w2, h: h2, org: [rm.inp.box[2] + CROP, rm.inp.box[0] + CROP], shift: (bx, by) => DEP.shiftOf(rm, bx - rm.inp.box[2], by - rm.inp.box[0], tx, ty), rgba, holesPct: 100 * holes / (w2 * h2), wideHolesPct: 100 * wide / (w2 * h2), heroPx: hp, heroCentroid: hp ? [hx / hp, hy / hp] : null, edgePct: 100 * ed / (w2 * h2) }; };
     if (kw.nofx) return crop(P);
     const cs0 = P.map((a) => Float32Array.from(a)), keys = rm.keys, op = new Float32Array(n), d = new Float32Array(n), span = rm.zhi - rm.zlo;
-    for (let i = 0; i < n; i++) { op[i] = interp3(Zf[i], keys, HYP.KEY_OP); d[i] = Math.min(1, Math.max(0, (Zf[i] - rm.zlo) / span)); }
+    const kOp = rm.keyOp || HYP.KEY_OP, k3 = keys.length === 3;   // P5: K = 3 (or a room prepared before K existed) keeps interp3
+    for (let i = 0; i < n; i++) { op[i] = k3 ? interp3(Zf[i], keys, kOp) : interpK(Zf[i], keys, kOp); d[i] = Math.min(1, Math.max(0, (Zf[i] - rm.zlo) / span)); }
     // V11: the strength of the effect at the FOOT of a wall / pillar face: op x (base + (1 - base) T), T = 1 at the top of the face, 0 at its foot; base 1 (or no T in the input) = the pass as it was
     const bf = typeof kw.base === 'number' && Number.isFinite(kw.base) ? Math.min(1, Math.max(0, kw.base)) : 1;
     if (bf < 1 && w.ht) for (let i = 0; i < n; i++) op[i] *= bf + (1 - bf) * w.ht[i];
