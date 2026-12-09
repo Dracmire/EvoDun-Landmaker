@@ -28,6 +28,10 @@ const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
   ok('G3b two runs give the same muros.json', R.G3b.ok, R.G3b);
   ok('G3c the table of functions = the words of [U] id by id, contradictions a-e registered', R.G3c.ok, R.G3c);
   ok('G3d the 19 junctions are there (5 corridors x 2 + 9 connectors) and h19 - h20 are still not joined', R.G3d.ok, R.G3d);
+  ok('G4a walls, cara, rails and pillars: no null room, room is one of rooms, fn = the function of room (`sin sala` when -1)', R.G4a.ok, R.G4a);
+  ok('G4b the synthetic grids, answers by hand (S before N, rooms, near / dist, rails i / j / adj / none, pillars own / v4 / r1 / r2 / none)', R.G4b.ok, R.G4b);
+  ok('G4c the real pack: 7 091 walls = 2 218 with room + 4 873 without (245 with two rooms), dist histogram, 0 rails null, the 11 ring pillars', R.G4c.ok, R.G4c);
+  ok('G4d nothing else moved: the 25 other files of the pack byte for byte, every other column of muros / rails / pilares equal', R.G4d.ok, R.G4d);
   { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'evo_capas_pack_')), why = [];
     for (const [k, v] of R.B.files) { const f = path.join(PACK, k); if (!fs.existsSync(f)) why.push(k + ' not committed'); else if (sha(fs.readFileSync(f)) !== PK.sha(v)) why.push(k + ' differs'); }
     ok('G2e the committed pack = a fresh build, file by file (sha256)', why.length === 0, why);

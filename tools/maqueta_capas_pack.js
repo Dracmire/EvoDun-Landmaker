@@ -40,8 +40,32 @@ P.matrix = function (T) { const f = (x, y, z) => T.fwd(x, y, z), o = f(0, 0, 0),
 /* the inverse at a known height, from the matrix alone (the 2 x 2 system of u, v), independent of E.s5.xform */
 P.invAtZ = (M, u, v, z) => { const [[a, b, c, o1], [d, e, f, o2]] = M.rows, ru = u - c * z - o1, rv = v - f * z - o2, det = a * e - b * d; return [(ru * e - b * rv) / det, (a * rv - d * ru) / det]; };
 
+/* ---------------------------------------------------------------- ROOM OF THE ELEMENTS THAT HAVE NONE OF THEIR OWN (P3-fix, request of [U] 2026-12-09): walls, cara, rails and the pillars of the ring.
+   A floor cell = clase 1 or 2 (it always has a room: lab >= 0).  cl = d.a.clase (0 empty, 1 floor, 2 stair, 3 wall, 4 cara), lab = the label of every cell, o = test hooks (never used by the real build):
+   o.order (the neighbour order, default S N E W), o.sources (the order of the BFS sources: 'asc' default, 'desc'), o.pillarHigh (a pillar takes the highest room of its step) */
+P.ORDER4 = [[0, 1], [0, -1], [1, 0], [-1, 0]];   // S (0,+1), N (0,-1), E (+1,0), W (-1,0): the same rule as D.rooms of P4
+P.salas = function (cl, lab, Wc, Hc, o) {
+  o = o || {}; const N = Wc * Hc, order = o.order || P.ORDER4, floor = (x, y) => x >= 0 && y >= 0 && x < Wc && y < Hc && (cl[y * Wc + x] === 1 || cl[y * Wc + x] === 2) && lab[y * Wc + x] >= 0, labAt = (x, y) => lab[y * Wc + x];
+  const uniq = (a) => [...new Set(a)].sort((p, q) => p - q);
+  /* walls / cara: the first floor 4-neighbour decides (room); rooms = every distinct room of the four neighbours */
+  const adjacency = (i) => { const x = i % Wc, y = (i - x) / Wc; let room = -1; const all = []; for (const [dx, dy] of order) if (floor(x + dx, y + dy)) { if (room < 0) room = labAt(x + dx, y + dy); all.push(labAt(x + dx, y + dy)); } return { room, rooms: uniq(all) }; };
+  /* a rail sits on the edge of cell i towards its neighbour j (side N S E W = D4); i is the cell whose top it follows */
+  const D4 = [[-1, 0], [1, 0], [0, 1], [0, -1]];
+  const rail = (f, c, side) => { const [dy, dx] = D4[side], i = f * Wc + c, jx = c + dx, jy = f + dy, fi = floor(c, f), fj = floor(jx, jy), rs = uniq([...(fi ? [labAt(c, f)] : []), ...(fj ? [labAt(jx, jy)] : [])]);
+    if (fi) return { room: labAt(c, f), rooms: rs, via: 'i' }; if (fj) return { room: labAt(jx, jy), rooms: rs, via: 'j' };
+    const a = (cl[i] === 3 || cl[i] === 4) ? adjacency(i) : { room: -1, rooms: [] }; return { room: a.room, rooms: a.rooms, via: a.room >= 0 ? 'adj' : 'none' }; };
+  /* a pillar: its own cell when it has a room; else rings: the 4 neighbours, the 8 of radius 1, the 16 of radius 2: the first step with a floor decides, room = the lowest room found there, rooms = all */
+  const pillar = (cx, cy) => { const x = Math.floor(cx), y = Math.floor(cy); if (x >= 0 && y >= 0 && x < Wc && y < Hc && lab[y * Wc + x] >= 0) return { room: lab[y * Wc + x], rooms: [lab[y * Wc + x]], step: 'own' };
+    const steps = [['v4', order.map(([dx, dy]) => [dx, dy])], ['r1', []], ['r2', []]]; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (dx || dy) steps[1][1].push([dx, dy]); for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (Math.max(Math.abs(dx), Math.abs(dy)) === 2) steps[2][1].push([dx, dy]);
+    for (const [name, cells] of steps) { const found = uniq(cells.filter(([dx, dy]) => floor(x + dx, y + dy)).map(([dx, dy]) => labAt(x + dx, y + dy))); if (found.length) return { room: o.pillarHigh ? found[found.length - 1] : found[0], rooms: found, step: name }; } return { room: -1, rooms: [], step: 'none' }; };
+  /* the nearest room of every non-empty cell: multi-source BFS (4-neighbours) from every floor cell in ascending cell order, through every non-empty cell; near = the room of the source that arrived first, dist = steps (1 = contiguous), -1 = not reached */
+  const nearest = () => { const near = new Int32Array(N).fill(-1), dist = new Int32Array(N).fill(-1), q = new Int32Array(N); let h = 0, t = 0, src = []; for (let i = 0; i < N; i++) if ((cl[i] === 1 || cl[i] === 2) && lab[i] >= 0) src.push(i); if (o.sources === 'desc') src.reverse();
+    for (const i of src) { q[t++] = i; near[i] = lab[i]; dist[i] = 0; }
+    while (h < t) { const i = q[h++], x = i % Wc, y = (i - x) / Wc; for (const [dx, dy] of order) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= Wc || yy >= Hc) continue; const j = yy * Wc + xx; if (cl[j] === 0 || dist[j] >= 0) continue; dist[j] = dist[i] + 1; near[j] = near[i]; q[t++] = j; } } return { near, dist }; };
+  return { adjacency, rail, pillar, nearest }; };
+
 /* ---------------------------------------------------------------- build */
-/* ctx = tools/maqueta_capas_checks.js setup(); o = { conv ('fondo'), mutateC (hook on the converted layers, test only) }.  Returns { files: Map(name -> Buffer), manifest, mem } */
+/* ctx = tools/maqueta_capas_checks.js setup(); o = { conv ('fondo'), mutateC (hook on the converted layers, test only), mutateFn, salas (hooks of P.salas), mutateElem (hook on the elements and rails, test only) }.  Returns { files: Map(name -> Buffer), manifest, mem } */
 P.build = async function (ctx, o) {
   o = o || {}; const { E, K, MQ, d, et, S, pack, etq } = ctx, PNT = E.s5.paint, conv = o.conv || 'fondo', C = K.convert(S, conv); if (o.mutateC) o.mutateC(C);
   const T = C.T, F = C.frame, { Wc, Hc, N } = C, { Wp, Hp } = F, order = F.T0.order, M = P.matrix(T), files = new Map(), mem = { C, T, M, Wp, Hp, order, layers: {} };
@@ -51,16 +75,18 @@ P.build = async function (ctx, o) {
   const put = (name, buf) => files.set(name, buf);
   // ---- the elements (columnar)
   const cols = (rows, keys) => Object.fromEntries(keys.map((k) => [k, rows.map((r) => r[k])])), flat8 = (q, f) => (q ? q.flatMap((p) => [f(p[0]), f(p[1])]) : null), cellXY = (i) => [i % Wc, ((i - (i % Wc)) / Wc) | 0];
-  const labOf = et.lab, elem = {};
+  const labOf = et.lab, elem = {}, SA = P.salas(d.a.clase, labOf, Wc, d.Hc, o.salas), NEAR = SA.nearest(), roomFn = (r) => (r >= 0 ? fnOf(r) : 'sin sala'), stat = { muros: { adj: 0, two: 0, none: 0 }, rails: { i: 0, j: 0, adj: 0, none: 0 }, pilares: [] };
   for (const n of P.TILE) elem[n] = C[n].map((e) => { const [x, y] = cellXY(e.i); return { i: e.i, x, y, room: e.lab, fn: fnOf(e.lab), k: e.k, pal: e.pal, ter: e.ter, walk: e.walk ? 1 : 0, seq: keyOfCell(x, y), z: r6(e.z), hs: r6(e.hsz), he: r6(e.hez), u: r6(e.u), v: r6(e.v), w: r6(-e.w), top: flat8(e.top, r3), south: flat8(e.south, r3), east: flat8(e.east, r3) }; });
+  elem.muros = elem.muros.map((e) => { const a = SA.adjacency(e.i), nr = NEAR.near[e.i], ds = NEAR.dist[e.i]; if (a.room >= 0) stat.muros.adj++; else stat.muros.none++; if (a.rooms.length > 1) stat.muros.two++; return { ...e, room: a.room, rooms: a.rooms, fn: roomFn(a.room), near: nr, dist: ds }; });
   elem.etiquetas = C.etiquetas.map((e) => { const [x, y] = cellXY(e.i); return { i: e.i, x, y, room: e.lab, fn: fnOf(e.lab), walk: e.walk ? 1 : 0, z: r6(e.z), u: r6(e.u), v: r6(e.v), w: r6(-e.w) }; });
   const pilSeq = new Map(); for (const q of K.paint(C, { layers: ['pilares'] }).pillars) pilSeq.set(q.id, q.seq);
-  elem.pilares = C.pilares.map((q) => { const g = labOf[Math.floor(q.cy) * Wc + Math.floor(q.cx)]; return { id: q.id, tipo: q.tipo, cx: q.cx, cy: q.cy, hw: q.hw, z_base: q.z_base, alto: q.alto, top: r6(q.top), seq: pilSeq.get(q.id), room: g, fn: fnOf(g), cap: [q.cap[0], q.cap[1], -q.cap[2]].map(r6), base: [q.base[0], q.base[1], -q.base[2]].map(r6), capQuad: flat8(q.capQuad, r3) }; });
-  const rails = C.rails.map((e) => ({ i: e.i, f: e.f, c: e.c, side: e.side, room: e.lab, fn: fnOf(e.lab), z: r6(e.z), h: e.h, a: e.a.map(r6), b: e.b.map(r6), a2: e.a2.map(r6), b2: e.b2.map(r6) }));
-  const KEYS = { piso: ['i', 'x', 'y', 'room', 'fn', 'k', 'pal', 'ter', 'walk', 'seq', 'z', 'hs', 'he', 'u', 'v', 'w', 'top', 'south', 'east'], etiquetas: ['i', 'x', 'y', 'room', 'fn', 'walk', 'z', 'u', 'v', 'w'], pilares: ['id', 'tipo', 'cx', 'cy', 'hw', 'z_base', 'alto', 'top', 'seq', 'room', 'fn', 'cap', 'base', 'capQuad'] };
-  KEYS.muros = KEYS.piso; KEYS.escaleras = KEYS.piso;
-  for (const n of P.LAYERS) { const j = { layer: n, count: elem[n].length, ...cols(elem[n], KEYS[n]) }; if (n === 'muros') { j.rails = cols(rails, ['i', 'f', 'c', 'side', 'room', 'fn', 'z', 'h', 'a', 'b', 'a2', 'b2']); j.railCount = rails.length; } put(`elementos/${n}.json`, Buffer.from(JSON.stringify(j) + '\n')); }
-  mem.elem = elem; mem.rails = rails;
+  elem.pilares = C.pilares.map((q) => { const g = SA.pillar(q.cx, q.cy); stat.pilares.push({ id: q.id, room: g.room, rooms: g.rooms, step: g.step }); return { id: q.id, tipo: q.tipo, cx: q.cx, cy: q.cy, hw: q.hw, z_base: q.z_base, alto: q.alto, top: r6(q.top), seq: pilSeq.get(q.id), room: g.room, rooms: g.rooms, fn: roomFn(g.room), cap: [q.cap[0], q.cap[1], -q.cap[2]].map(r6), base: [q.base[0], q.base[1], -q.base[2]].map(r6), capQuad: flat8(q.capQuad, r3) }; });
+  const rails = C.rails.map((e) => { const a = SA.rail(e.f, e.c, e.side); stat.rails[a.via]++; return { i: e.i, f: e.f, c: e.c, side: e.side, room: a.room, rooms: a.rooms, fn: roomFn(a.room), z: r6(e.z), h: e.h, a: e.a.map(r6), b: e.b.map(r6), a2: e.a2.map(r6), b2: e.b2.map(r6) }; });
+  const KEYS = { piso: ['i', 'x', 'y', 'room', 'fn', 'k', 'pal', 'ter', 'walk', 'seq', 'z', 'hs', 'he', 'u', 'v', 'w', 'top', 'south', 'east'], etiquetas: ['i', 'x', 'y', 'room', 'fn', 'walk', 'z', 'u', 'v', 'w'], pilares: ['id', 'tipo', 'cx', 'cy', 'hw', 'z_base', 'alto', 'top', 'seq', 'room', 'fn', 'cap', 'base', 'capQuad', 'rooms'] };
+  KEYS.muros = [...KEYS.piso, 'rooms', 'near', 'dist']; KEYS.escaleras = KEYS.piso;
+  if (o.mutateElem) o.mutateElem(elem, rails);   // test only
+  for (const n of P.LAYERS) { const j = { layer: n, count: elem[n].length, ...cols(elem[n], KEYS[n]) }; if (n === 'muros') { j.rails = cols(rails, ['i', 'f', 'c', 'side', 'room', 'fn', 'z', 'h', 'a', 'b', 'a2', 'b2', 'rooms']); j.railCount = rails.length; } put(`elementos/${n}.json`, Buffer.from(JSON.stringify(j) + '\n')); }
+  mem.elem = elem; mem.rails = rails; mem.salas = { stat, near: NEAR };
   // ---- the pixel buffers (one scene per layer: the layer ALONE)
   let wmin = Infinity, wmax = -Infinity; const lay = {};
   for (const n of P.PIXEL) { const sc = K.paint(C, { layers: [n] }), fl = MQ.flat(sc), id = new Int32Array(Wp * Hp).fill(-1), face = new Uint8Array(Wp * Hp), seq = new Int32Array(Wp * Hp).fill(-1);
@@ -93,7 +119,8 @@ P.build = async function (ctx, o) {
     frame: { OFF: F.OFF, OX: F.OX, Wp, Hp, PS: T.ps, cellPx: Math.abs(T.uX), heightPx: Math.abs(T.vZ), H_cells: d.H, H_px: d.H * Math.abs(T.vZ), order, box: { r0: box[0], r1: box[1], c0: box[2], c1: box[3] }, viewW: bw, viewH: bh, Wc, Hc },
     w16: { wmin: wmin, step: step, maxError: step / 2, encoding: 'w = wmin + (v - 1) * step, 0 = nothing' },
     precision: { uvwz: '6 decimals', polygons: '3 decimals (max error 5e-4 px)' },
-    layers: Object.fromEntries(P.LAYERS.map((n) => [n, { count: elem[n].length, ...(n === 'muros' ? { rails: rails.length, cara: elem.muros.filter((e) => e.k === 4).length, muro: elem.muros.filter((e) => e.k === 3).length } : {}), elements: `elementos/${n}.json`, ...(P.PIXEL.includes(n) ? { ids: `buffers/${n}_ids.png`, face: `buffers/${n}_face.png`, w: `buffers/${n}_w.png`, sola: `previews/${n}_sola.png`, en_cuadro: `previews/${n}_en_cuadro.png` } : { view: 'vistas/etiquetas_cenital.png', drawn: false }) }])),
+    layers: Object.fromEntries(P.LAYERS.map((n) => [n, { count: elem[n].length, ...(n === 'muros' ? { rails: rails.length, cara: elem.muros.filter((e) => e.k === 4).length, muro: elem.muros.filter((e) => e.k === 3).length } : {}), elements: `elementos/${n}.json`, columns: KEYS[n].concat(n === 'muros' ? ['rails.' + 'rooms'] : []), ...(P.PIXEL.includes(n) ? { ids: `buffers/${n}_ids.png`, face: `buffers/${n}_face.png`, w: `buffers/${n}_w.png`, sola: `previews/${n}_sola.png`, en_cuadro: `previews/${n}_en_cuadro.png` } : { view: 'vistas/etiquetas_cenital.png', drawn: false }) }])),
+    rooms_rule: { note: 'room / fn of the elements without a room of their own (P3-fix): muros and cara = the first floor 4-neighbour in the order S N E W (-1 if none), `rooms` = every distinct room of the four; rails = the floor of cell i, else of the cell across the edge, else the adjacency rule of i; pilares = their own cell, else the first step of v4 / r1 / r2 rings with a floor (room = the lowest of that step, `rooms` = all); fn = the function of room, `sin sala` when room is -1 (`sin declarar` = a room without declared function); `near` / `dist` (muros): the room of the nearest floor cell and the BFS steps (4-neighbours through every non-empty cell, sources in ascending cell order; 1 = contiguous, -1 = not reached): a measure, no threshold, no verdict', counts: { muros: stat.muros, rails: stat.rails, pilares: stat.pilares.map((q) => ({ id: q.id, room: q.room, rooms: q.rooms, step: q.step })).filter((q) => q.step !== 'own') } },
     functions: fnT, views: { cuadro_main: 'vistas/cuadro_main.png', cuadro_main_sha256_pixels: sha(Buffer.from(frameMain.rgba.buffer, frameMain.rgba.byteOffset, frameMain.rgba.byteLength)) }, files: fileSha };
   put('manifest.json', Buffer.from(JSON.stringify(manifest, null, 1) + '\n'));
   return { files, manifest, mem }; };

@@ -74,6 +74,27 @@
   "piso": {
    "count": 27983,
    "elements": "elementos/piso.json",
+   "columns": [
+    "i",
+    "x",
+    "y",
+    "room",
+    "fn",
+    "k",
+    "pal",
+    "ter",
+    "walk",
+    "seq",
+    "z",
+    "hs",
+    "he",
+    "u",
+    "v",
+    "w",
+    "top",
+    "south",
+    "east"
+   ],
    "ids": "buffers/piso_ids.png",
    "face": "buffers/piso_face.png",
    "w": "buffers/piso_w.png",
@@ -83,6 +104,18 @@
   "etiquetas": {
    "count": 29649,
    "elements": "elementos/etiquetas.json",
+   "columns": [
+    "i",
+    "x",
+    "y",
+    "room",
+    "fn",
+    "walk",
+    "z",
+    "u",
+    "v",
+    "w"
+   ],
    "view": "vistas/etiquetas_cenital.png",
    "drawn": false
   },
@@ -92,6 +125,31 @@
    "cara": 643,
    "muro": 6448,
    "elements": "elementos/muros.json",
+   "columns": [
+    "i",
+    "x",
+    "y",
+    "room",
+    "fn",
+    "k",
+    "pal",
+    "ter",
+    "walk",
+    "seq",
+    "z",
+    "hs",
+    "he",
+    "u",
+    "v",
+    "w",
+    "top",
+    "south",
+    "east",
+    "rooms",
+    "near",
+    "dist",
+    "rails.rooms"
+   ],
    "ids": "buffers/muros_ids.png",
    "face": "buffers/muros_face.png",
    "w": "buffers/muros_w.png",
@@ -101,6 +159,27 @@
   "escaleras": {
    "count": 1666,
    "elements": "elementos/escaleras.json",
+   "columns": [
+    "i",
+    "x",
+    "y",
+    "room",
+    "fn",
+    "k",
+    "pal",
+    "ter",
+    "walk",
+    "seq",
+    "z",
+    "hs",
+    "he",
+    "u",
+    "v",
+    "w",
+    "top",
+    "south",
+    "east"
+   ],
    "ids": "buffers/escaleras_ids.png",
    "face": "buffers/escaleras_face.png",
    "w": "buffers/escaleras_w.png",
@@ -110,11 +189,136 @@
   "pilares": {
    "count": 44,
    "elements": "elementos/pilares.json",
+   "columns": [
+    "id",
+    "tipo",
+    "cx",
+    "cy",
+    "hw",
+    "z_base",
+    "alto",
+    "top",
+    "seq",
+    "room",
+    "fn",
+    "cap",
+    "base",
+    "capQuad",
+    "rooms"
+   ],
    "ids": "buffers/pilares_ids.png",
    "face": "buffers/pilares_face.png",
    "w": "buffers/pilares_w.png",
    "sola": "previews/pilares_sola.png",
    "en_cuadro": "previews/pilares_en_cuadro.png"
+  }
+ },
+ "rooms_rule": {
+  "note": "room / fn of the elements without a room of their own (P3-fix): muros and cara = the first floor 4-neighbour in the order S N E W (-1 if none), `rooms` = every distinct room of the four; rails = the floor of cell i, else of the cell across the edge, else the adjacency rule of i; pilares = their own cell, else the first step of v4 / r1 / r2 rings with a floor (room = the lowest of that step, `rooms` = all); fn = the function of room, `sin sala` when room is -1 (`sin declarar` = a room without declared function); `near` / `dist` (muros): the room of the nearest floor cell and the BFS steps (4-neighbours through every non-empty cell, sources in ascending cell order; 1 = contiguous, -1 = not reached): a measure, no threshold, no verdict",
+  "counts": {
+   "muros": {
+    "adj": 2218,
+    "two": 245,
+    "none": 4873
+   },
+   "rails": {
+    "i": 366,
+    "j": 0,
+    "adj": 0,
+    "none": 0
+   },
+   "pilares": [
+    {
+     "id": 2,
+     "room": 3,
+     "rooms": [
+      3
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 4,
+     "room": 3,
+     "rooms": [
+      3
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 26,
+     "room": 20,
+     "rooms": [
+      20
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 27,
+     "room": 19,
+     "rooms": [
+      19,
+      23
+     ],
+     "step": "r2"
+    },
+    {
+     "id": 30,
+     "room": 17,
+     "rooms": [
+      17
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 31,
+     "room": 18,
+     "rooms": [
+      18
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 32,
+     "room": 17,
+     "rooms": [
+      17
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 39,
+     "room": 0,
+     "rooms": [
+      0
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 44,
+     "room": 0,
+     "rooms": [
+      0,
+      18
+     ],
+     "step": "r2"
+    },
+    {
+     "id": 46,
+     "room": 17,
+     "rooms": [
+      17
+     ],
+     "step": "v4"
+    },
+    {
+     "id": 47,
+     "room": 18,
+     "rooms": [
+      18
+     ],
+     "step": "v4"
+    }
+   ]
   }
  },
  "functions": {
@@ -1181,8 +1385,8 @@
   "buffers/piso_w.png": "efcfa503dfb0400dab9ff650ab8a129c222032a700ca6d40fd8974d7ccf40683",
   "elementos/escaleras.json": "8ee209e22086d3a9742b5c6c4d309de04d4cb89e40b90ff03ef161d3a44c634b",
   "elementos/etiquetas.json": "337930a57f9bd4c69e39356ea7787aa03fcbc19a61e2c4744a8bda9ff0c1e5d2",
-  "elementos/muros.json": "17532bd7f1022d9f93b2f4fcbd4cf4fa200e14b29b5cc6514d40e8c95d244614",
-  "elementos/pilares.json": "8ac0595000022b785f2e2f9152199883aedc26f15633e45054216f07ae4dd6e4",
+  "elementos/muros.json": "6ffaf6fb0aa788bbd1de39d8623f167f7a696c3787d41aa7b15948db6cc13afd",
+  "elementos/pilares.json": "3dd4b015b767e124cc43717c93052e3d974003f2eeeed517cb07a8e8878d0b69",
   "elementos/piso.json": "b1ca0132fc88233da96c0b47a0cd5a209fea454a112281cf2348cb2c31035344",
   "previews/escaleras_en_cuadro.png": "447f1f4e4ef0c080b737189b47f4da1163932df6b53a3575a285bc6c0922f06c",
   "previews/escaleras_sola.png": "97acc382180edd6474033421259001f5735c4c5d12114ee99c4506daa6c570a5",
