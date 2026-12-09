@@ -1,0 +1,59 @@
+{
+ "rows": [
+  {
+   "object": "hero (4 cells)",
+   "h": 4,
+   "dZ_pass_today": 11.3462,
+   "dZ_exact_w": 2.6743,
+   "error": 8.6719,
+   "errorPct": 324.2641,
+   "pxAtPose15": 4.2092,
+   "note": "px = Kc |1 / (Z0 + dZ_today) - 1 / (Z0 + dZ_exact)| 1.5 at Z0 = 100, Kc of the whole frame"
+  },
+  {
+   "object": "terrace jump (5.81)",
+   "h": 5.81,
+   "dZ_pass_today": 16.4804,
+   "dZ_exact_w": 3.8845,
+   "error": 12.5959,
+   "errorPct": 324.2641,
+   "pxAtPose15": 5.7762,
+   "note": "px = Kc |1 / (Z0 + dZ_today) - 1 / (Z0 + dZ_exact)| 1.5 at Z0 = 100, Kc of the whole frame"
+  },
+  {
+   "object": "wall (5.81)",
+   "h": 5.81,
+   "dZ_pass_today": 16.4804,
+   "dZ_exact_w": 3.8845,
+   "error": 12.5959,
+   "errorPct": 324.2641,
+   "pxAtPose15": 5.7762,
+   "note": "px = Kc |1 / (Z0 + dZ_today) - 1 / (Z0 + dZ_exact)| 1.5 at Z0 = 100, Kc of the whole frame"
+  },
+  {
+   "object": "pillar (7.77)",
+   "h": 7.77,
+   "dZ_pass_today": 22.04,
+   "dZ_exact_w": 5.1949,
+   "error": 16.8452,
+   "errorPct": 324.2641,
+   "pxAtPose15": 7.2811,
+   "note": "px = Kc |1 / (Z0 + dZ_today) - 1 / (Z0 + dZ_exact)| 1.5 at Z0 = 100, Kc of the whole frame"
+  }
+ ],
+ "claim": {
+  "ZH": 3,
+  "oneOverCos71": 3.071553,
+  "relativeDifferencePct": 2.3296,
+  "claimed": "<= 0.7 %",
+  "holds": false,
+  "heightToGroundGain": {
+   "passToday_row_c": 8.7126,
+   "exact_row_fondo": 0.9455
+  },
+  "groundPerCell": {
+   "passToday_row_c": 0.3256,
+   "exact_row_fondo": 0.7071
+  }
+ }
+}
