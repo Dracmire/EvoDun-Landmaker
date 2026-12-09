@@ -9,6 +9,8 @@ numpy only. Deterministic (zlib level 9, fixed key order). `--check` rebuilds in
 """
 import base64, hashlib, json, pathlib, sys, zlib
 import numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))   # `python3 -I` does not put the script directory on the path
+import maqueta5f_h20_patch as H5
 
 R = pathlib.Path(__file__).resolve().parent.parent
 SRC = R / 'docs/crystallizers/07-stage5/proto_maqueta_5f/vessel_prueba_B_5F.npz'
@@ -27,7 +29,8 @@ def build():
     if sha != SHA:
         sys.exit('STOP: sha256 of the npz is %s, expected %s' % (sha, SHA))
     z = np.load(SRC, allow_pickle=False)
-    pa = np.ascontiguousarray(z['pa_v2']); own = z['own']; cam = z['caminable']
+    pa = np.ascontiguousarray(z['pa_v2'])
+    pm = H5.apply({k: z[k] for k in H5.MATS}); own = pm['own']; cam = pm['caminable']   # the h20 patch (2026-12-09): the 14 new floor cells take own 24 -> label 24; pa_v2 is untouched (-1 there)
     lab = np.ascontiguousarray(np.where(pa >= 0, pa, own))
     b = pa.tobytes()
     ids = sorted(int(v) for v in np.unique(lab[lab >= 0]))

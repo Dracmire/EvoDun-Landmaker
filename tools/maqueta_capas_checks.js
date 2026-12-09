@@ -3,7 +3,7 @@
    Calza per layer (the lecture of [U]'s table, section 4, taken literally):
      piso       every walkable / floor cell lands on its own converted cell (no loss, no duplicate, inverse = identity) and under its own converted centre there is its own tile and its own room label
      etiquetas  each group stays ONE connected set (graph of the converted layers), the pairs of groups that touch are the same pairs with the same number of neighbouring cell pairs, the 19 unions are there, h19-h20 apart, X3 isolated
-     muros      each wall cell keeps being on the border between two labels (or void) exactly as before; the 366 rails cross the same 366 pairs of cells
+     muros      each wall cell keeps being on the border between two labels (or void) exactly as before; the 373 rails cross the same 373 pairs of cells
      escaleras  each stair cell keeps its room neighbours, and the height jump of every connector is the same (z stays vertical in `fondo`)
      pilares    the 44 are on the same ring cell with the same z_base / alto; the % of floor / wall / void under the base, read in the converted layers, is the table's (frame check: more than 4 of 44 off by more than 15 points = STOP)
    The guides G-1 / G-2 / G-3 run tools/maqueta_guias.js on the graph of the original arrays and on the graph of the converted layers: the same code, the same tie-breaks. */
@@ -56,7 +56,7 @@ exports.checks = function (ctx, C, o) {
     for (const e of P) { if (K.recoverCell(T, e, Wc).i === e.i) rec++; const g = gOf(e), k = Math.round(g[0] * 1e6) + ',' + Math.round(g[1] * 1e6); if (seen.has(k)) dup++; seen.add(k);
       if (rasAll.at(g[0], g[1]) === e.i) own++; if (labC[e.i] === lab[e.i] && e.lab === lab[e.i]) labOk++; }
     const walkP = P.filter((e) => e.walk).length, walkS = C.escaleras.filter((e) => e.walk).length;
-    R.piso = { ok: P.length === want.length && ids.size === want.length && want.every((i) => ids.has(i)) && rec === P.length && dup === 0 && own === P.length && labOk === P.length && walkP === 27858 && walkP + walkS === 29524,
+    R.piso = { ok: P.length === want.length && ids.size === want.length && want.every((i) => ids.has(i)) && rec === P.length && dup === 0 && own === P.length && labOk === P.length && walkP === 27872 && walkP + walkS === 29538,
       elements: P.length, expected: want.length, walkable: walkP, walkablePlusStairs: walkP + walkS, recovered: rec, ownCell: own, ownLabel: labOk, duplicates: dup }; }
   /* ------------------------------------------------------------ ETIQUETAS and G-1 */
   { const cnt = new Map(); for (const e of C.etiquetas) cnt.set(e.lab, (cnt.get(e.lab) || 0) + 1); const want = new Map(et.groups.map((g) => [g.id, g.cells]));
@@ -65,7 +65,7 @@ exports.checks = function (ctx, C, o) {
     for (const [c, [a, b]] of Object.entries(exports.CORRIDORS)) for (const x of [a, b]) { if (adj(pc1, +c, x)) structural++; else miss.push(c + '-' + x); }   // a corridor: one union per side
     for (const [c, [a, b]] of Object.entries(exports.CONNECTORS)) { if (adj(pc1, +c, a) && adj(pc1, +c, b)) structural++; else miss.push(c); }                 // a connector: one union, both ends
     const comp1 = G.components(g1), comp0 = G.components(g0), x3 = (G.cellsOf(g1).get(3) || []), x3nb = x3.every((i) => g1.nbrs(i).every((j) => g1.label[j] === 3));
-    R.etiquetas = { ok: eqMap(cnt, want) && C.etiquetas.length === 29649 && connOk && structural === 19 && !adj(pc1, 19, 20) && x3nb,
+    R.etiquetas = { ok: eqMap(cnt, want) && C.etiquetas.length === 29663 && connOk && structural === 19 && !adj(pc1, 19, 20) && x3nb,
       elements: C.etiquetas.length, groups: cnt.size, groupsOneSet: Object.values(conn1).filter((n) => n === 1).length, groupsMoreThanOnePiece: Object.entries(conn1).filter(([g, n]) => n !== 1).map(([g, n]) => g + ':' + n + ' (original ' + conn0[g] + ')'), unionsSides: structural, missing: miss, h19h20Adjacent: adj(pc1, 19, 20), x3Isolated: x3nb, x3Cells: x3.length, components: comp1.slice(0, 3) };
     R.G1 = { ok: eqArr(un1, base.unions) && eqMap(pc1, base.pairCount) && eqArr(comp1, comp0) && !adj(pc1, 19, 20) && structural === 19 && x3nb && R.etiquetas.ok,
       pairs: un1.length, pairsOriginal: base.unions.length, samePairs: eqArr(un1, base.unions), sameCounts: eqMap(pc1, base.pairCount), unions: structural, componentsOriginal: comp0.slice(0, 3), componentsConverted: comp1.slice(0, 3) }; }
@@ -80,7 +80,7 @@ exports.checks = function (ctx, C, o) {
     for (const r of C.rails) { const [dy, dx] = D4[r.side]; railsO.add(key(r.i, (r.f + dy) * Wc + r.c + dx)); }
     for (const r of C.rails) { const a = K.g(T, r.a[0], r.a[1], r.z), b = K.g(T, r.b[0], r.b[1], r.z), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], s = r.side < 2 ? st[1] : st[2], p = rasAll.at(m[0] + s[0] / 2, m[1] + s[1] / 2), q = rasAll.at(m[0] - s[0] / 2, m[1] - s[1] / 2); railsC.add(key(p, q)); }
     const wantRails = new Set(); for (let k = 0; k < d.a.rails.length; k += 3) { const f = d.a.rails[k], c = d.a.rails[k + 1], s = d.a.rails[k + 2], [dy, dx] = D4[s]; wantRails.add(key(f * Wc + c, (f + dy) * Wc + c + dx)); }
-    R.muros = { ok: W.length === wantW.length && W.length === 7091 && rec === W.length && same === wantW.length && b0 === b1 && C.rails.length === 366 && railsC.size === wantRails.size && [...wantRails].every((k) => railsC.has(k)) && [...railsO].every((k) => wantRails.has(k)),
+    R.muros = { ok: W.length === wantW.length && W.length === 7077 && rec === W.length && same === wantW.length && b0 === b1 && C.rails.length === 373 && railsC.size === wantRails.size && [...wantRails].every((k) => railsC.has(k)) && [...railsO].every((k) => wantRails.has(k)),
       elements: W.length, expected: wantW.length, recovered: rec, borderSame: same, borderOriginal: b0, borderConverted: b1, rails: C.rails.length, railPairsOriginal: wantRails.size, railPairsConverted: railsC.size, railPairsEqual: [...wantRails].every((k) => railsC.has(k)) }; }
   /* ------------------------------------------------------------ ESCALERAS */
   { const Sx = C.escaleras, want = []; for (let i = 0; i < N; i++) if (clase[i] === 2) want.push(i); const st = K.steps(T);

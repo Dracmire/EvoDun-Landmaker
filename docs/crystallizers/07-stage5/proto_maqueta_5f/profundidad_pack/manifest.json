@@ -1,7 +1,7 @@
 {
  "format": "evodun-maqueta-profundidad-pack/0.1",
  "source": {
-  "p3_manifest_sha256": "d2853ee14d389b0bc67f578e684de1fc6e97d6e9f14ea9eb71380b58975a72bb",
+  "p3_manifest_sha256": "57b0ebe2f241cc974cee4fab98f1635c8845eac798fdd2b1462f726ec66c603b",
   "p3_format": "evodun-maqueta-capas-pack/0.1",
   "row": "fondo",
   "note": "w read from the P3 pack; the P3 folder is not modified"
@@ -78,24 +78,24 @@
  ],
  "global": {
   "wMin": -207.5422,
-  "Kc": 3699.3693,
-  "ZhControl": 184.5982
+  "Kc": 3699.914,
+  "ZhControl": 184.5657
  },
  "deep": {
-  "fragments": 2867914,
+  "fragments": 2868004,
   "visible": 2316830,
-  "hidden": 551084,
-  "tileVisible": 2185614,
-  "winnersAgree": 2185614,
-  "winnersCompared": 2185614,
+  "hidden": 551174,
+  "tileVisible": 2185133,
+  "winnersAgree": 2185133,
+  "winnersCompared": 2185133,
   "winnersMismatch": 0,
   "wMaxErrorWinners": {
    "piso": 0.00145,
    "muros": 0.00145,
    "escaleras": 0.00145
   },
-  "pillarsVisible": 131216,
-  "pillarsHidden": 27691
+  "pillarsVisible": 131697,
+  "pillarsHidden": 27210
  },
  "partitions": [
   {
@@ -110,8 +110,8 @@
    "name": "K = 3, A1's keys method (Lloyd 1D on the w of the painted pixels, sample stride 39)",
    "method": "lloyd3",
    "cuts": [
-    -140.349086,
-    -83.473237
+    -140.341953,
+    -83.472008
    ],
    "boxes": 3
   },
@@ -142,7 +142,7 @@
    "method": "valleys",
    "cuts": [
     -185.5,
-    -145.5,
+    -138.5,
     -90.5,
     -65.5,
     -50.5
@@ -153,156 +153,156 @@
  "rooms": 29,
  "files": {
   "cajones/cajones_capa.json": {
-   "bytes": 1184944,
-   "sha256": "6803d95b4ce212d5bff33bf01d915232f7945f3d4e4d7ebcaf33644d6054eac6"
+   "bytes": 1185196,
+   "sha256": "1a4c4b1e36de8f43a52fd0a5b9d61b920035fe42ff0c1482e2752513a34150c8"
   },
   "cajones/cajones_capa_estadisticas.csv": {
-   "bytes": 467,
-   "sha256": "77ccb9c5e5ce7a0ecb108a83e45e4ef485adac601e4bd3fecf01a4effb192189"
+   "bytes": 466,
+   "sha256": "e365244b7810b3c336d251dc25fffa9963709f9399a618ef0583bf52d629228b"
   },
   "cajones/cajones_capa_residuo.csv": {
-   "bytes": 2136,
-   "sha256": "d21158a2d9b94679fb6879f3cd1c203f735332bf9453be74ccc3e21d3999eb2d"
+   "bytes": 2142,
+   "sha256": "3a3ee6e169af4465053831734d8c6516c923dbfca6dce166ca681802d6fafc6e"
   },
   "cajones/cajones_huecos3.json": {
-   "bytes": 1184997,
-   "sha256": "3ce78ac6159bc3a506bcbff33132fcb1292f06c8ed894ae086288ca1af664afd"
+   "bytes": 1185249,
+   "sha256": "aad5bd223cf9d28544d73229d2f07ef9dc7108a5519209c7242b8bf49bede0dd"
   },
   "cajones/cajones_huecos3_estadisticas.csv": {
-   "bytes": 463,
-   "sha256": "f69174602869adcf3d496e52ced897ac5bf6dcb86358c05de8b9e2f63ee1cbae"
+   "bytes": 464,
+   "sha256": "9a375acb9e88f42ffa0d429c62f882f3973068dab3ae354aa22f612747beefc9"
   },
   "cajones/cajones_huecos3_residuo.csv": {
-   "bytes": 1208,
-   "sha256": "ca4726df0fbbc8ff418b8fc4e89098f5bc78decf96f77773148ffd3de5f90e33"
+   "bytes": 1204,
+   "sha256": "70f21b03762b7d8dd089d11bd8f18140f062cb63dfbf16ed315b88656916f9ee"
   },
   "cajones/cajones_huecos4.json": {
-   "bytes": 1185072,
-   "sha256": "e1ee8d1d301318e662efc90a912194af470476fb45cf3929d8ac7efdb9cadd62"
+   "bytes": 1185324,
+   "sha256": "a11952a3a16600df92b7be87f39a2956421a67bf15faa777a8a03d2c90060dec"
   },
   "cajones/cajones_huecos4_estadisticas.csv": {
    "bytes": 594,
-   "sha256": "d7a2256b5cb38c2662d564a926d06d215705ab21566228da91e8600be30a536e"
+   "sha256": "f95fce1525063521742f1ccced77678ff846c31c5c0d02143a46c0770b3840da"
   },
   "cajones/cajones_huecos4_residuo.csv": {
-   "bytes": 1587,
-   "sha256": "ad32d6668d47d328c984fbd89441e5989db4023a6af8da7799f2fac9620de41d"
+   "bytes": 1583,
+   "sha256": "06c0ac224a84f8cb3a4fe8f4dfb50e652c15bf76e9c91fd8621dad4eaed61978"
   },
   "cajones/cajones_huecos6.json": {
-   "bytes": 1185235,
-   "sha256": "743b789d532bc386bf6c5e236dbd7b7170bbaa55664390b6bed8269fae7ba490"
+   "bytes": 1185482,
+   "sha256": "b06273a17da0eb157176278b2f30f6dba222a5578aff816bf92e3f773df04535"
   },
   "cajones/cajones_huecos6_estadisticas.csv": {
-   "bytes": 839,
-   "sha256": "5fb9c5b1ee04e33ccb856d9146ce32335d77897d382683adfb0f4e287d8733a4"
+   "bytes": 838,
+   "sha256": "0d74ecc0eeaad9e1673f925cffb1d7a224b960a073a4b53927337722c769add8"
   },
   "cajones/cajones_huecos6_residuo.csv": {
-   "bytes": 2316,
-   "sha256": "8780546ca41256e3f5b51f32ab57be0f0a27019f5755f843bc403b76b1744aa2"
+   "bytes": 2302,
+   "sha256": "7236ab57d1934ea0cbc8e4125514bf30e64534db4eb07d49ec8f857b34d42ed7"
   },
   "cajones/cajones_k3.json": {
-   "bytes": 1185026,
-   "sha256": "2eec475395c405f1b439c927ab2a52bc74f04842db73c351585cceb3a6cbcd84"
+   "bytes": 1185278,
+   "sha256": "3c568736593c17ef2f6eb75caa3ff67a423be462e38f78ed653ecccd91214cde"
   },
   "cajones/cajones_k3_estadisticas.csv": {
    "bytes": 501,
-   "sha256": "36cd7ac7b0064c12a1ac2d623ec733ab1d3191d7a43736169d3a4b61e577cf67"
+   "sha256": "0f98f0981359c6851a202e890fa2756debdd0b032ebe9c44ec7080b65662c9c3"
   },
   "cajones/cajones_k3_residuo.csv": {
-   "bytes": 1193,
-   "sha256": "ebce71b1bd073e0165c301f22cac87ad9051fcc67b7d8e08b3fbf2950c50ae01"
+   "bytes": 1199,
+   "sha256": "c564b4bd9cb523d7d41b79c233b429e9ef7bcfcab0e8e7e57119bcb4e2502acc"
   },
   "cajones/w_rangos.json": {
-   "bytes": 6025,
-   "sha256": "9fd9f6ecdd38c01d6d907bf9bb41b7612209e0cd68d915a43035cc3ddcf2195b"
+   "bytes": 6027,
+   "sha256": "9a09f26be0b4a086deb4aab2923edab481630953f9d82917dff66c99a33563d7"
   },
   "cierres/z_pase_vs_w.csv": {
    "bytes": 302,
-   "sha256": "01c9686603616ac2326f5470d73ec82b52a3484101dae0b1a9ef22d0d5a15d61"
+   "sha256": "490fcb3d1f0cd5264fcbabb194c09f43d5e4531e5f6c7a324156a68f2bb86ee5"
   },
   "cierres/z_pase_vs_w.json": {
    "bytes": 1451,
-   "sha256": "cab73703ecfb3002eb6285d9c7455f395e4aba900e0e6aeed0631590b1e3af14"
+   "sha256": "1ef152a0500063b8bd92c7cee5556225b9c485a1e7064e5e312890f460b2a79f"
   },
   "huecos/huecos.csv": {
-   "bytes": 54698,
-   "sha256": "51d02e1335311e476a6082922b8430bbabe580750a6993e8f83abb938f8b987d"
+   "bytes": 54767,
+   "sha256": "94ee9d32a49ccfde71c83d3d11c0de79abd1c564ae5378549073f40aaf413b73"
   },
   "huecos/huecos.json": {
-   "bytes": 267926,
-   "sha256": "7580358d8832458fde096b35868cf744c2fe9cc385de253b9f3dc562b02df442"
+   "bytes": 268002,
+   "sha256": "4b9a2ea883d9fc4b767d635d47c8bae3986b6bb9c8be12d63718376e25c50384"
   },
   "huecos/mascaras/mask_0_0.5.png": {
-   "bytes": 6695,
-   "sha256": "5139b024d75cbdb91cbb1a3d441e1a4969b3b18b5a14e2405e2dbe0b3a29c0c6"
+   "bytes": 6707,
+   "sha256": "4758f2aa61a77cbbffe5d1af441f555bf408b60476693885a7f73af6e7ed8cbf"
   },
   "huecos/mascaras/mask_0_0.png": {
    "bytes": 4311,
    "sha256": "c98f2c19e4736c38a27fae98684643073b699a088cc76cc8aefc9698c59b0dd4"
   },
   "huecos/mascaras/mask_0_m1.png": {
-   "bytes": 13112,
-   "sha256": "e39be8d8cd9d2273be90592e74236d25c9d0839cfa78c77bf57ec01e743e4e0f"
+   "bytes": 13055,
+   "sha256": "41296fc683dec32a2ac1f56d2fb77d19fb0368e298736b08460a6e64bac248d9"
   },
   "huecos/mascaras/mask_1.5_0.5.png": {
-   "bytes": 13764,
-   "sha256": "031438602f187aa85ac85c644a1c625c6db6fa968130ce2775bdfa353588512b"
+   "bytes": 13790,
+   "sha256": "2df6e66b9a9a90cc6f20428e35b3714f219322cac133237ba9e23b90f12169ed"
   },
   "huecos/mascaras/mask_1.5_0.png": {
-   "bytes": 13397,
-   "sha256": "71d5a70817f6d287a8a2f083ee05af7ef18828a8c4cd20f3bed7a50e35f02551"
+   "bytes": 13413,
+   "sha256": "2b4d82a5bb1e1c3b7fa563e07d35284229be3a0bef87ba772e2f17524d476b16"
   },
   "huecos/mascaras/mask_1.5_m1.png": {
-   "bytes": 14105,
-   "sha256": "86cb262b723fab8c420e6715ef7b9a8342eb18918d1f05ddd6e463cbf0d7ba12"
+   "bytes": 14094,
+   "sha256": "df58d33a66732bca2571351dd951075e0cdb5f31f7e73b85f30a74276ea2f119"
   },
   "huecos/mascaras/mask_1_0.png": {
-   "bytes": 10536,
-   "sha256": "895c2ff7028bebaa3d607eb40f5f3d44184eff4879523f3222e125455c6b2493"
+   "bytes": 10575,
+   "sha256": "94b2e40b0409013d12fe58769fccae2435bec86719d0f90bb93c1afeb6c21291"
   },
   "huecos/mascaras/mask_1_m1.png": {
-   "bytes": 11356,
-   "sha256": "83126cda9543926aa27d7cec76b34f76ef744b92cd66f2f11df97d882f6b7587"
+   "bytes": 11353,
+   "sha256": "d23bb03344d2a7a965f9352154032333c6860de8c372805bdee0189500ed1ed8"
   },
   "huecos/mascaras/mask_m1.5_0.5.png": {
-   "bytes": 18893,
-   "sha256": "1ed159caed87a5089cfdae75e1eacd23e99812f393608c6954613e433163b378"
+   "bytes": 18799,
+   "sha256": "63dc11c9cee8b02c45afdd9e93ee3346fa3b6ec93f08b14bd00ec004964c3381"
   },
   "huecos/mascaras/mask_m1.5_0.png": {
-   "bytes": 16960,
-   "sha256": "63dc8dd4a85a0c5c50aa5cf9ddd512bfdfd438763bbfc2b793aebc8b663d57d4"
+   "bytes": 16916,
+   "sha256": "714dfcb84e3730f0ddd9f2b0c0284810bcc028251773ebf242a8f32998b5dc4d"
   },
   "huecos/mascaras/mask_m1.5_m1.png": {
-   "bytes": 19541,
-   "sha256": "c7c0009d0fd8b30115a5e97eeb7915bb5291491e9605850ec9850f7651c89484"
+   "bytes": 19443,
+   "sha256": "b862293457dc485c1437bcc84a72bd3ab2f79325912773b48545e09d3a3aa96f"
   },
   "huecos/mascaras/mask_m1_0.png": {
-   "bytes": 15256,
-   "sha256": "6566bfedf34796d8bd213b36dadbbf2c81c74cdbbcfc630f25d29524a92e656a"
+   "bytes": 15153,
+   "sha256": "4a33aab4b5d9b5d7cd6d8d3f90adca73c45827f9e7065e4be651c95d981025ab"
   },
   "huecos/mascaras/mask_m1_m1.png": {
-   "bytes": 18004,
-   "sha256": "93a41255c373472190d92a06f509825fa1e2a8c5a490dfae3afbff3ea8811aa3"
+   "bytes": 17857,
+   "sha256": "ccb5fc733411b5c8652242a05820c33f027d11f056b45218c15e05b2a7c9966a"
   },
   "huecos/no_hay_dato.csv": {
    "bytes": 19844,
    "sha256": "9df8c8835fec80573cf5573706e16f91b7464049de88fd8e9459bba6b9a8fc30"
   },
   "huecos/sensibilidad_zh.csv": {
-   "bytes": 10205,
-   "sha256": "e13475647f833b3bde942ed266225e72cf4c4c0b577e2268fd24d37713d8e4c8"
+   "bytes": 10220,
+   "sha256": "b9c0038c5df51f9eb0c0e02dac2a4f04e1bb2f7249a8bbf720f0c68f91d119be"
   },
   "saltos/pliegues.csv": {
    "bytes": 701,
-   "sha256": "992335033268d64d34ab3746fe7650ade07d30eaa4d70c6159cf7673895a25cc"
+   "sha256": "cc186f30e4bfe198b489c584d898ec53dd73e5f40e130122237890fc4c17f49c"
   },
   "saltos/saltos.json": {
    "bytes": 3633,
-   "sha256": "9610041bdf9e5432dc364d3e6d73bdf668795542684d3fbd834ad02965650ef5"
+   "sha256": "b846b2d37081f2856106d73c16b0029edf85bdbf47d02b7836ea1080b353f576"
   },
   "saltos/saltos_pares.csv": {
-   "bytes": 145062,
-   "sha256": "e2a328ae5a046e11c443594f0d25182c8c53b303c72bbfdef0d8164319ad5ef1"
+   "bytes": 144732,
+   "sha256": "8baa2398c6e65073547192216e02229910dc8ca28f35e7f639f21b2dd30081fe"
   }
  }
 }

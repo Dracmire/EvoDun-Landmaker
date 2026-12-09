@@ -499,7 +499,7 @@
    "id": 20,
    "name": "h20",
    "cells": 2668,
-   "px": 121207,
+   "px": 121353,
    "bboxPx": [
     515,
     362
@@ -556,7 +556,7 @@
   {
    "id": 24,
    "name": "h24",
-   "cells": 1076,
+   "cells": 1090,
    "px": 50626,
    "bboxPx": [
     285,
@@ -4313,15 +4313,15 @@
    },
    "screenPx": 182080,
    "same": 111105,
-   "other": 34904,
-   "wall": 36071,
+   "other": 35050,
+   "wall": 35925,
    "pit": 0,
    "void": 0,
    "outside": 0,
    "pct": {
     "same": 61.0199,
-    "other": 19.1696,
-    "wall": 19.8105,
+    "other": 19.2498,
+    "wall": 19.7303,
     "pit": 0,
     "void": 0,
     "outside": 0
@@ -5111,15 +5111,15 @@
    },
    "screenPx": 182080,
    "same": 38988,
-   "other": 73060,
-   "wall": 70032,
+   "other": 73206,
+   "wall": 69886,
    "pit": 0,
    "void": 0,
    "outside": 0,
    "pct": {
     "same": 21.4126,
-    "other": 40.1252,
-    "wall": 38.4622,
+    "other": 40.2054,
+    "wall": 38.382,
     "pit": 0,
     "void": 0,
     "outside": 0
@@ -5149,20 +5149,20 @@
    },
    "screenPx": 93203,
    "same": 27848,
-   "other": 22418,
-   "wall": 42937,
+   "other": 22531,
+   "wall": 42824,
    "pit": 0,
    "void": 0,
    "outside": 0,
    "pct": {
     "same": 29.8789,
-    "other": 24.0529,
-    "wall": 46.0683,
+    "other": 24.1741,
+    "wall": 45.947,
     "pit": 0,
     "void": 0,
     "outside": 0
    },
-   "sumPct": 100.0001,
+   "sumPct": 100,
    "heroPx": 512,
    "heroOverScreen": 0.0055
   },
@@ -5225,20 +5225,20 @@
    },
    "screenPx": 182080,
    "same": 67625,
-   "other": 36513,
-   "wall": 77942,
+   "other": 36619,
+   "wall": 77836,
    "pit": 0,
    "void": 0,
    "outside": 0,
    "pct": {
     "same": 37.1403,
-    "other": 20.0533,
-    "wall": 42.8065,
+    "other": 20.1115,
+    "wall": 42.7482,
     "pit": 0,
     "void": 0,
     "outside": 0
    },
-   "sumPct": 100.0001,
+   "sumPct": 100,
    "heroPx": 512,
    "heroOverScreen": 0.0028
   },
@@ -5339,15 +5339,15 @@
    },
    "screenPx": 182080,
    "same": 42259,
-   "other": 61356,
-   "wall": 78465,
+   "other": 61502,
+   "wall": 78319,
    "pit": 0,
    "void": 0,
    "outside": 0,
    "pct": {
     "same": 23.209,
-    "other": 33.6973,
-    "wall": 43.0937,
+    "other": 33.7775,
+    "wall": 43.0135,
     "pit": 0,
     "void": 0,
     "outside": 0
@@ -7277,20 +7277,20 @@
    },
    "screenPx": 182080,
    "same": 15305,
-   "other": 93345,
-   "wall": 56528,
+   "other": 93486,
+   "wall": 56387,
    "pit": 0,
    "void": 16902,
    "outside": 0,
    "pct": {
     "same": 8.4056,
-    "other": 51.2659,
-    "wall": 31.0457,
+    "other": 51.3434,
+    "wall": 30.9683,
     "pit": 0,
     "void": 9.2827,
     "outside": 0
    },
-   "sumPct": 99.9999,
+   "sumPct": 100,
    "heroPx": 512,
    "heroOverScreen": 0.0028
   },
@@ -7391,15 +7391,15 @@
    },
    "screenPx": 182080,
    "same": 15305,
-   "other": 96541,
-   "wall": 53381,
+   "other": 96687,
+   "wall": 53235,
    "pit": 0,
    "void": 16853,
    "outside": 0,
    "pct": {
     "same": 8.4056,
-    "other": 53.0212,
-    "wall": 29.3173,
+    "other": 53.1014,
+    "wall": 29.2371,
     "pit": 0,
     "void": 9.2558,
     "outside": 0
@@ -9898,13 +9898,13 @@
    "pair": "20-24",
    "a": 20,
    "b": 24,
-   "n": 47,
+   "n": 49,
    "open": 0,
-   "hard": 37,
-   "rail": 10,
+   "hard": 32,
+   "rail": 17,
    "pctOpen": 0,
-   "pctHard": 78.7234,
-   "pctRail": 21.2766,
+   "pctHard": 65.3061,
+   "pctRail": 34.6939,
    "width": {
     "min": 0,
     "median": 1,
@@ -9912,7 +9912,7 @@
    },
    "widthHard": {
     "min": 1,
-    "median": 2,
+    "median": 2.5,
     "max": 6
    },
    "heightCells": {
@@ -10127,7 +10127,7 @@
    "heightH": null
   }
  ],
- "runsTotal": 1455,
+ "runsTotal": 1457,
  "covered": [
   {
    "id": 0,
@@ -10293,11 +10293,11 @@
    "id": 20,
    "name": "h20",
    "cells": 2668,
-   "visible": 120823,
+   "visible": 120966,
    "area": 161464,
-   "zero": 614,
-   "pctCovered": 25.1703,
-   "pctVisible": 74.8297
+   "zero": 608,
+   "pctCovered": 25.0818,
+   "pctVisible": 74.9182
   },
   {
    "id": 23,
@@ -10312,12 +10312,12 @@
   {
    "id": 24,
    "name": "h24",
-   "cells": 1076,
+   "cells": 1090,
    "visible": 50626,
-   "area": 65048,
-   "zero": 216,
-   "pctCovered": 22.1713,
-   "pctVisible": 77.8287
+   "area": 65896,
+   "zero": 230,
+   "pctCovered": 23.1729,
+   "pctVisible": 76.8271
   },
   {
    "id": 25,

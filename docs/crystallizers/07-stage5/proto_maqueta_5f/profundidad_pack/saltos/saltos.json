@@ -1,27 +1,27 @@
 {
  "format": "evodun-maqueta-profundidad-pack/0.1",
  "definition": "two 4-adjacent painted pixels of different elements with |ln Za - ln Zb| > 0.04 (A1 JUMP_LN, PROV); Z from the window of the room of the nearer pixel",
- "total": 2464,
+ "total": 2459,
  "byPair": {
   "pilares/piso": {
-   "pairs": 287,
-   "edges": 2351
+   "pairs": 290,
+   "edges": 2377
   },
   "muros/piso": {
-   "pairs": 1599,
-   "edges": 8309
+   "pairs": 1603,
+   "edges": 8320
   },
   "escaleras/piso": {
    "pairs": 13,
    "edges": 42
   },
   "muros/pilares": {
-   "pairs": 168,
-   "edges": 1381
+   "pairs": 164,
+   "edges": 1376
   },
   "muros/muros": {
-   "pairs": 229,
-   "edges": 1131
+   "pairs": 221,
+   "edges": 1120
   },
   "escaleras/muros": {
    "pairs": 152,
@@ -33,7 +33,7 @@
   },
   "pilares/pilares": {
    "pairs": 2,
-   "edges": 10
+   "edges": 18
   }
  },
  "byPairAndFunction": {
@@ -54,12 +54,12 @@
    "edges": 3492
   },
   "pilares/piso | captura": {
-   "pairs": 151,
-   "edges": 1214
+   "pairs": 154,
+   "edges": 1240
   },
   "muros/piso | sin sala": {
-   "pairs": 84,
-   "edges": 497
+   "pairs": 88,
+   "edges": 508
   },
   "muros/piso | mostrar": {
    "pairs": 120,
@@ -87,23 +87,23 @@
   },
   "muros/pilares | avanzar": {
    "pairs": 50,
-   "edges": 490
+   "edges": 513
   },
   "muros/muros | avanzar": {
-   "pairs": 38,
+   "pairs": 36,
    "edges": 177
   },
   "muros/pilares | captura": {
-   "pairs": 59,
-   "edges": 395
+   "pairs": 56,
+   "edges": 373
   },
   "muros/muros | captura": {
    "pairs": 57,
    "edges": 255
   },
   "muros/muros | sin sala": {
-   "pairs": 69,
-   "edges": 338
+   "pairs": 63,
+   "edges": 327
   },
   "muros/muros | mostrar": {
    "pairs": 29,
@@ -129,13 +129,13 @@
    "pairs": 1,
    "edges": 1
   },
-  "muros/pilares | sin sala": {
-   "pairs": 15,
-   "edges": 121
-  },
   "muros/muros | sin declarar": {
    "pairs": 31,
    "edges": 170
+  },
+  "muros/pilares | sin sala": {
+   "pairs": 14,
+   "edges": 115
   },
   "muros/pilares | captura+mostrar": {
    "pairs": 7,
@@ -155,7 +155,7 @@
   },
   "pilares/pilares | captura": {
    "pairs": 2,
-   "edges": 10
+   "edges": 18
   }
  },
  "creases": {
@@ -166,17 +166,17 @@
   "escaleras/pilares | tapa-cara sur": 2,
   "escaleras/piso | tapa-cara este": 259,
   "escaleras/piso | tapa-cara sur": 439,
-  "muros/muros | tapa-cara este": 11953,
-  "muros/muros | tapa-cara sur": 12936,
-  "muros/pilares | tapa-cara este": 1470,
-  "muros/pilares | tapa-cara sur": 1459,
-  "muros/piso | tapa-cara este": 5374,
-  "muros/piso | tapa-cara sur": 5484,
+  "muros/muros | tapa-cara este": 11869,
+  "muros/muros | tapa-cara sur": 12955,
+  "muros/pilares | tapa-cara este": 1436,
+  "muros/pilares | tapa-cara sur": 1415,
+  "muros/piso | tapa-cara este": 5375,
+  "muros/piso | tapa-cara sur": 5500,
   "pilares/pilares | tapa-cara este": 2362,
-  "pilares/pilares | tapa-cara sur": 1245,
-  "pilares/piso | tapa-cara este": 1226,
-  "pilares/piso | tapa-cara sur": 1181,
-  "piso/piso | tapa-cara este": 1611,
+  "pilares/pilares | tapa-cara sur": 1252,
+  "pilares/piso | tapa-cara este": 1251,
+  "pilares/piso | tapa-cara sur": 1185,
+  "piso/piso | tapa-cara este": 1615,
   "piso/piso | tapa-cara sur": 2585
  }
 }

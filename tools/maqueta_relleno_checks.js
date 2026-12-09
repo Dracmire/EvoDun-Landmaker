@@ -12,7 +12,7 @@
 'use strict';
 const crypto = require('crypto');
 const sha = (a) => crypto.createHash('sha256').update(Buffer.from(a.buffer, a.byteOffset, a.byteLength)).digest('hex');
-exports.ORIGINAL = { fondo: '0aabfe2444a3a6be96755ac34b05443e56d3e40eaa75307ca9270b6d14e7d35d', c: 'bca0fb7a51a22aa87404450a6105cbf3b73133bee7b622641e42edc883d5051b', piso: '23a10c10c6cd68978b709cd1a74ef68f73324fb54e01d9b24f9f38487e6bd424' };   // node frames of E.s5.maqueta.build(d, { conv }) (sha256 of the RGBA of PNT.frame), the code of origin/main
+exports.ORIGINAL = { fondo: 'a31681df4590bf9885dce00d762ecbdc3a7ab23f8d34e194690ff0eeec2307ac', c: 'ad1db8bd0ad288f8923ebfb72d1613196a8dccb55527d406ad65c6f65a693481', piso: 'c9e97988edf6df89768daacaa5a01095ea8db92448a52b3e9a5cbcea671b066a' };   // h20 patch (2026-12-09): before it fondo 0aabfe24.. / c bca0fb7a.. / piso 23a10c10..   // node frames of E.s5.maqueta.build(d, { conv }) (sha256 of the RGBA of PNT.frame), the code of origin/main
 exports.PIECES = [   // the five pieces of README 1.27 / holes.json, in size order: px before, bbox, the expected outcome and why
   { name: 'P1 (167, 83) 839 px: pit of void cells in front of the walls (164..168, 81..83), base 0', px: 839, bbox: [1739, 778, 1782, 808], filled: 0, pit: 839, why: 'under' },
   { name: 'P2 (157, 105) 166 px: slit under the wall (157, 105), base 2.0, beside the stair', px: 166, bbox: [1626, 944, 1633, 966], filled: 24, pit: 142, why: 'under' },

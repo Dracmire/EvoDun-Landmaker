@@ -8,6 +8,8 @@ numpy only. Deterministic (zlib level 9, fixed key order). `--check` rebuilds in
 """
 import base64, csv, hashlib, json, pathlib, sys, zlib
 import numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))   # `python3 -I` does not put the script directory on the path
+import maqueta5f_h20_patch as H5
 
 R = pathlib.Path(__file__).resolve().parent.parent
 SRC = R / 'docs/crystallizers/07-stage5/proto_maqueta_5f/vessel_prueba_B_5F.npz'
@@ -23,9 +25,10 @@ def build():
     if sha != SHA:
         sys.exit('STOP: sha256 of the npz is %s, expected %s' % (sha, SHA))
     z = np.load(SRC, allow_pickle=False)
+    m = H5.apply({k: z[k] for k in MATS})   # the h20 patch (authorised by [U] 2026-12-09, tools/maqueta5f_h20_patch.py): the npz itself is untouched
     mats = {}
     for k in MATS:
-        a = np.ascontiguousarray(z[k])
+        a = np.ascontiguousarray(m[k])
         b = a.tobytes()
         mats[k] = {'dtype': a.dtype.str, 'shape': list(a.shape), 'md5': hashlib.md5(b).hexdigest(),
                    'zb64': base64.b64encode(zlib.compress(b, 9)).decode()}
@@ -39,12 +42,13 @@ def build():
          'shape': [int(z['clase'].shape[0]), int(z['clase'].shape[1])],
          'origen_xy': [int(v) for v in z['origen_xy']], 'celda_px': int(z['celda_px']), 'unidad_H_celdas': int(z['unidad_H_celdas']),
          'baranda_alto': float(z['baranda_alto']), 'muro_alto': float(z['muro_alto']), 'nota': str(z['nota']),
+         'patch': {'id': H5.PATCH_ID, 'authorised': '[U] 2026-12-09', 'what': 'west flank of the island of h20: 14 wall cells (y 174-180, x 110-111) become floor of h24, 7 railings appended to rails ([174..180, 109, 2])', 'cells': len(H5.CELLS), 'rails_added': len(H5.NEW_RAILS)},
          'matrices': mats, 'pilares': pil}
-    return json.dumps(d, separators=(',', ':')) + '\n', z
+    return json.dumps(d, separators=(',', ':')) + '\n', m
 
 
 if __name__ == '__main__':
-    text, z = build()
+    text, z = build()   # z = the patched arrays
     if '--check' in sys.argv:
         old = OUT.read_text()
         if old != text:
@@ -57,5 +61,5 @@ if __name__ == '__main__':
         d = json.loads(text)
         for k in MATS:
             b = zlib.decompress(base64.b64decode(d['matrices'][k]['zb64']))
-            assert hashlib.md5(b).hexdigest() == d['matrices'][k]['md5'] == hashlib.md5(np.ascontiguousarray(z[k]).tobytes()).hexdigest(), k
+            assert hashlib.md5(b).hexdigest() == d['matrices'][k]['md5'] == hashlib.md5(np.ascontiguousarray(z[k]).tobytes()).hexdigest(), k   # z = the patched arrays
         print('verify ok', {k: d['matrices'][k]['md5'] for k in MATS})

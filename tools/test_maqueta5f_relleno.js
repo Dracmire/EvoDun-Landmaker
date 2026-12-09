@@ -16,7 +16,7 @@ const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
   const ctx = await X.setup(), { K, MQ, d } = ctx; lap('setup');
   /* ---------------------------------------------------------------- G1 */
   ok('G1 sha256 of the npz', sha(fs.readFileSync(path.join(DIR, 'vessel_prueba_B_5F.npz'))) === 'f977a8b800bbaf94c6ff0ecd033d00bb865b6a138eba5aa3ef75a6c6ed1f5f86');
-  { const same = (f) => { try { const o = cp.execFileSync('git', ['show', 'origin/main:' + f], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }); return Buffer.compare(o, fs.readFileSync(path.join(ROOT, f))) === 0; } catch (e) { return null; } };
+  { const same = (f) => require('./maqueta5f_h20_patch.js').guard(ROOT, f);   // origin/main, or the pinned sha256 for the files the h20 patch changes
     for (const f of ['data/proto_maqueta_5f.json', 'data/proto_maqueta_5f_etiquetas.json', 'src/s5/maqueta.js', 'tools/derive_maqueta5f.py', 'docs/crystallizers/07-stage5/proto_maqueta_5f/vessel_prueba_B_5F.npz', 'docs/crystallizers/07-stage5/proto_maqueta_5f/pilares_v46.csv']) { const r = same(f); ok(`G1 ${f} is byte for byte as in origin/main` + (r === null ? ' (git cannot say here: skipped)' : ''), r !== false); } }
   /* ---------------------------------------------------------------- the checks */
   const R = Y.run(ctx, {}); lap('checks (fill, independent march, five pieces, idempotence)');

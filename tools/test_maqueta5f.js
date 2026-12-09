@@ -1,6 +1,7 @@
 /* STAGE 5 (mode 7), "PROTO MAQUETA 5F": the tests of src/s5/maqueta.js and of data/proto_maqueta_5f.json.
-   G1 (identical data): the sha256 of the source npz, the md5 of every matrix of the npz (read here with a zip + npy parser of our own, no numpy) = the md5 stored in the pack = the md5 of the bytes the viewer decodes; class counts
-      8214 / 27983 / 1666 / 6448 / 643; the 44 pillars (26 simple / 12 medio / 6 doble) = the table of the request (Apendice A, tools/ pilares csv); the committed JSON = a fresh build of tools/derive_maqueta5f.py (--check).
+   G1 (identical data): the sha256 of the source npz, the md5 of every matrix of the npz (read here with a zip + npy parser of our own, no numpy) with the h20 PATCH applied (tools/maqueta5f_h20_patch.js, [U] 2026-12-09: the
+      west flank of the island of h20, 14 wall cells -> floor of h24 + 7 railings) = the md5 stored in the pack = the md5 of the bytes the viewer decodes (`face` is not touched by the patch: npz = pack); class counts
+      8214 / 27997 / 1666 / 6434 / 643 (before the patch 8214 / 27983 / 1666 / 6448 / 643); the 44 pillars (26 simple / 12 medio / 6 doble) = the table of the request (Apendice A, tools/ pilares csv); the committed JSON = a fresh build of tools/derive_maqueta5f.py (--check).
    PARITY of the painter: the id buffer (tid, face, area, OFF, Hp, Wp) of `E.s5.maqueta.paint` = the one of `E.s5.scene.build` on the same class / height arrays, byte for byte, for the 5 DAC rooms, the rows c / fondo / piso.
    PILLARS: the 44 pillars are drawn in every row (pixels of class 5 per pillar), in painter order; colours of class 5 = the ones of E.s5.paint for a class-5 tile; the maqueta scene has no effect of the DAC scene (no talud, plates, relief, rails).
    `node tools/test_maqueta5f.js` (the parity part builds the DAC3 window of the fixture: a few seconds). */
@@ -25,12 +26,17 @@ function readNpz(buf) {
   const MATS = ['clase', 'altura', 'soporte', 'caminable', 'nivel', 'own', 'face', 'rails'];
   global.window = global; const vm = require('vm');
   for (const f of ['png', 'fields', 'shape', 'tech', 'rooms', 'roomtypes', 's3/ns', 's3/shape', 's3/rooms', 's3/roomtypes', 's3/pocket', 'stage', 'orient', 's5/ns', 's5/xform', 's5/scene', 's5/paint', 's5/maqueta']) vm.runInThisContext(fs.readFileSync(path.join(ROOT, `src/${f}.js`), 'utf8'), { filename: `src/${f}.js` });
-  const E = window.EVO, MQ = E.s5.maqueta, d = await MQ.load(pack);
-  const rows = {}; for (const k of MATS) rows[k] = { npz: md5(npz[k].bytes), pack: pack.matrices[k].md5, viewer: md5(d.raw[k]), dtype: npz[k].dtype === pack.matrices[k].dtype, shape: JSON.stringify(npz[k].shape) === JSON.stringify(pack.matrices[k].shape) };
-  for (const k of MATS) console.log(`  md5 ${k.padEnd(9)} npz ${rows[k].npz}  pack ${rows[k].pack}  viewer ${rows[k].viewer}`);
-  for (const k of MATS) ok(`G1 md5 of ${k}: npz = pack = viewer (same dtype and shape)`, rows[k].npz === rows[k].pack && rows[k].pack === rows[k].viewer && rows[k].dtype && rows[k].shape, rows[k]);
+  const E = window.EVO, MQ = E.s5.maqueta, d = await MQ.load(pack), H20 = require('./maqueta5f_h20_patch.js'), npzP = H20.apply(npz);
+  const rows = {}; for (const k of MATS) rows[k] = { npz: md5(npzP[k].bytes), npzRaw: md5(npz[k].bytes), pack: pack.matrices[k].md5, viewer: md5(d.raw[k]), dtype: npzP[k].dtype === pack.matrices[k].dtype, shape: JSON.stringify(npzP[k].shape) === JSON.stringify(pack.matrices[k].shape) };
+  for (const k of MATS) console.log(`  md5 ${k.padEnd(9)} npz+h20 ${rows[k].npz}  pack ${rows[k].pack}  viewer ${rows[k].viewer}`);
+  for (const k of MATS) ok(`G1 md5 of ${k}: npz + h20 patch = pack = viewer (same dtype and shape)`, rows[k].npz === rows[k].pack && rows[k].pack === rows[k].viewer && rows[k].dtype && rows[k].shape, rows[k]);
+  ok('G1 the h20 patch changes exactly the 14 cells x 110-111, y 174-180 (clase, altura, soporte, caminable, nivel, own; face and the rest of the npz untouched) and appends 7 railings; the 366 old rails are identical', (() => {
+    const W = 182, N = 247 * W, SZ = { clase: 1, altura: 4, soporte: 4, caminable: 1, nivel: 8, own: 8, face: 8 }, set = new Set(H20.CELLS.map(([y, x]) => y * W + x)), res = {};
+    for (const k of Object.keys(SZ)) { const a = npz[k].bytes, b = npzP[k].bytes; let n = 0, outside = 0; for (let i = 0; i < N; i++) { const same = a.compare(b, i * SZ[k], (i + 1) * SZ[k], i * SZ[k], (i + 1) * SZ[k]) === 0; if (!same) { n++; if (!set.has(i)) outside++; } } res[k] = { n, outside }; }
+    const r0 = npz.rails.bytes, r1 = npzP.rails.bytes; res.rails = { old: r0.length / 24, new: r1.length / 24, prefix: r1.subarray(0, r0.length).equals(r0), added: Array.from({ length: 7 }, (_, i) => [0, 1, 2].map((j) => Number(r1.readBigInt64LE(r0.length + (i * 3 + j) * 8))).join()).join(' ') };
+    return ['clase', 'altura', 'soporte', 'caminable', 'nivel', 'own'].every((k) => res[k].n === 14 && res[k].outside === 0) && res.face.n === 0 && res.rails.old === 366 && res.rails.new === 373 && res.rails.prefix && res.rails.added === '174,109,2 175,109,2 176,109,2 177,109,2 178,109,2 179,109,2 180,109,2' ? true : res; })() === true);
   const cnt = [0, 0, 0, 0, 0]; for (const v of d.a.clase) cnt[v]++; console.log('  class counts', JSON.stringify(cnt));
-  ok('G1 class counts 8214 / 27983 / 1666 / 6448 / 643', cnt.join() === '8214,27983,1666,6448,643', cnt);
+  ok('G1 class counts 8214 / 27997 / 1666 / 6434 / 643 (h20 patch: +14 floor, -14 wall)', cnt.join() === '8214,27997,1666,6434,643', cnt);
   const pil = d.pilares, by = { simple: 0, medio: 0, doble: 0 }; for (const p of pil) by[p.tipo]++;
   ok('G1 44 pillars, 26 simple / 12 medio / 6 doble, ids 13, 28 and 36 absent', pil.length === 44 && by.simple === 26 && by.medio === 12 && by.doble === 6 && ![13, 28, 36].some((i) => pil.some((p) => p.id === i)), by);
   const csv = fs.readFileSync(path.join(DIR, 'pilares_v46.csv'), 'utf8').trim().split('\n').slice(1).map((l) => l.split(','));
@@ -40,7 +46,7 @@ function readNpz(buf) {
   ok('G1 the committed JSON = a fresh build of tools/derive_maqueta5f.py (--check)', (() => { try { cp.execFileSync('python3', [path.join(__dirname, 'derive_maqueta5f.py'), '--check'], { stdio: 'pipe' }); return true; } catch (e) { return String(e.stderr || e.message); } })() === true);
   lap('G1');
   /* ---------------------------------------------------------------- classes */
-  for (const cara of MQ.CARA_MODES) { const cl = MQ.classes(d, { cara }), c = cl.count; ok(`classes (cara = ${cara}): floors ${c[1] + c[2]} = 27983, stairs ${c[3]}, walls + cara`, c[1] + c[2] === 27983 && (cara === 'omitir' ? c[3] === 1666 && c[4] === 6448 : cara === 'rampa' ? c[3] === 1666 + 643 && c[4] === 6448 : c[3] === 1666 && c[4] === 6448 + 643), c); }
+  for (const cara of MQ.CARA_MODES) { const cl = MQ.classes(d, { cara }), c = cl.count; ok(`classes (cara = ${cara}): floors ${c[1] + c[2]} = 27997, stairs ${c[3]}, walls + cara`, c[1] + c[2] === 27997 && (cara === 'omitir' ? c[3] === 1666 && c[4] === 6434 : cara === 'rampa' ? c[3] === 1666 + 643 && c[4] === 6434 : c[3] === 1666 && c[4] === 6434 + 643), c); }
   /* ---------------------------------------------------------------- the maqueta scene, the three rows */
   const FR = {};
   for (const conv of ['c', 'fondo', 'piso']) { const t1 = Date.now(), sc = MQ.build(d, { conv }), fl = MQ.flat(sc), px = MQ.pixelsByClass(fl); FR[conv] = { sc, fl, px, ms: Date.now() - t1 };
@@ -48,7 +54,7 @@ function readNpz(buf) {
     const hidden = sc.pillars.filter((q) => !fl.pillarPx[q.id]).map((q) => q.id); console.log(`  row ${conv}: pillars fully hidden behind a wall in front of them: ${JSON.stringify(hidden)}`);
     ok(`row ${conv}: the 44 pillars are built and painted in order (${fl.pillarStats.cap} caps, ${fl.pillarStats.south} south shafts); at most 2 are fully covered by the wall in front`, sc.pillars.length === 44 && fl.pillarStats.cap === 44 && alive >= 42, { alive, hidden });
     ok(`row ${conv}: no effect of the DAC scene (no talud / plates / relief / rails / roomTint / under)`, !sc.talud && !sc.plates && !sc.relief && !sc.rails && !sc.roomTint && !sc.paint.under && !sc.paint.rail);
-    ok(`row ${conv}: every floor / stair tile has area in the id buffer (29649 = 27983 + 1666)`, sc.visibility.tiles === 29649, sc.visibility); }
+    ok(`row ${conv}: every floor / stair tile has area in the id buffer (29663 = 27997 + 1666)`, sc.visibility.tiles === 29663, sc.visibility); }
   const h1 = (sc) => sha(Buffer.concat([Buffer.from(sc.paint.tid.buffer), Buffer.from(sc.paint.face.buffer)]));
   ok('deterministic: two builds give the same id buffer', h1(MQ.build(d, { conv: 'fondo' })) === h1(FR.fondo.sc));
   /* the colours of a class-5 pixel of the overlay = the ones E.s5.paint gives to a class-5 tile */
