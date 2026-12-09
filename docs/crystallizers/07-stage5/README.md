@@ -595,6 +595,68 @@ CHANGED EXPECTATIONS (announced one by one, on purpose): `tools/ui/test_maqueta5
 G4 MUTATIONS (`tools/test_maqueta5f_relleno_mut.js`): (a) fill every unpainted pixel of the bounding box -> G3a (and G3c, G3d) red; (b) copy the left neighbour -> G3c, G3d red; (c) the inverse one cell off -> G3c, G3d red; (d1) the farthest solid in the fill -> does NOT turn red: every hole ray meets ONE solid, so the farthest is the nearest (0 of 48 rays have two); (d2) the farthest solid in the ray that reproduces the painter -> `painter` red (it is this check, over 2.3 M pixels, that holds the "nearest" rule); (e) the fill applied to the original example -> G1o red. PHASE B2 (they run with the pit; all red where they must): (B2-a) the pit in the whole bounding box -> G3a; (B2-b) the pit also on the 592 not enclosed px -> G3a, G3b; (B2-c) the pit with the colour of the wall front -> G3e; (B2-d) the pit before looking for a surface (covers the 24 px of the cara) -> G3a, G3b, G3c, G3d; (B2-e) the pit applied to the original example -> G1o.
 FILES (new): `tools/maqueta_relleno_checks.js`, `tools/test_maqueta5f_relleno.js` (17 checks), `tools/test_maqueta5f_relleno_mut.js`, `tools/measure_maqueta5f_relleno.js`, `docs/crystallizers/07-stage5/proto_maqueta_5f/relleno/` (before | after | changed at 1:1 and 4x of the five pieces, the three frames, `relleno.json`). Shared files touched: `src/ui.js` (3 lines), `tools/ui/test_maqueta5f_capas_ui.js`, `src/s5/maqueta_capas.js`, generated `dist/viewer.html`.
 KNOWN LIMITS: the pillars are not part of the surface of the ray (no hole pixel is under one: a pillar polygon would have painted it); the filled colour of the 24 px is the painter's foot tone for an east face whose neighbour is higher (the painter has no gradient for a face it does not draw); no manifest block; nothing is exported to Unity.
+### 1.29 Proto maqueta 5F, the pauta measured: scale and occupation, visibility of the walls (branch `stage5-pauta-p2`, base main `086a4c5` = PR #166; request "medir la pauta ... con la imagen de control «Modelo 1 solo»", [U] 2026-12-08 17:14)
+P2 is READ-ONLY and MEASURES, it decides nothing: no threshold, no "ok / bad", nothing of `src/`, `data/`, `dist/` or `index.html` changes (`git diff origin/main --stat` has only `tools/`, `docs/`, `CLAUDE.md`); no example, switch or control is added. It is measured on the frame of the example `proto_maqueta_5f_capas` as drawn in main (row `fondo`, with the fill and the pit; sha256 `46f7cfa2...389c` = the frame of origin/main): 1885 x 1845 px, 8 px per cell and per height unit.
+WHAT WAS MEASURED (`node tools/measure_maqueta5f_pauta.js`, library `tools/maqueta_pauta.js`; outputs in `proto_maqueta_5f/pauta/`: `pauta.json`, `groups.csv`, `occupancy.csv` (174 rows = 29 groups x centro / pegado x 3 f), `scale.csv`, `pairs.csv` (62 pairs), `covered.csv`, the control image and the captures):
+- HERO H = 4 cells = 32 px (the frame scale, read from `T`: |vZ| = 8 px per unit x `d.H` 4). Marker 16 x 32 px (the width, 2 cells, is MINE and PROV; it only changes `hero_px / screen_px`).
+- GROUP = the walkable cells (floor and stairs) with the same `pa_v2` label (29 groups; the corridor and connector labels 2xx / 1xx are groups too). DISTANCE = Chebyshev (8 neighbours) to the nearest cell that is not of the group (another group, wall, void, outside the map). "centro" = the cell with the greatest distance (ties: lowest index); "pegado" = of the cells at distance 1, the nearest to "centro" (ties: lowest index), with the side(s) that are not of the group (N S E W: what is there; "diagonal only" when the four neighbours are of the group: Y11). WIDTH (H) = (2 x the greatest distance - 1) cells / 4.
+- SCREEN = 16:9, height = round(32 / f) px, centred on the body of the hero (feet - H / 2; feet = the centre of the top of the cell), f = 0.10 / 0.14 / 0.19 (PROV): 569 x 320, 407 x 229, 299 x 168 px. SIX CLASSES of every pixel (they add up to the screen, integer px and %): same = floor / stair of the hero's group (painter classes 1, 2, 3); other = floor / stair of another group; wall = wall, cara, pillar (classes 4, 5); pit = class 7 (the pit plane of phase B2); void = unpainted INSIDE the frame; outside = outside the frame (separate, NOT void: 5 of the 174 screens leave the frame: X0 centro f 0.10, X0 pegado at the three f, Y10 pegado f 0.10). Screens per ambience = the bbox of its floor / stair pixels / the screen, wide and tall.
+- RUN (1.2a) = along a row or a column, a walkable cell of A, k wall cells (painter class 3 or 4, the cara included), a walkable cell of B (B != A), 0 <= k <= 6 (the cap; the pairs are read in both directions of a row / column and normalised to a < b). k = the WIDTH; k = 0 is a contact: OPEN when the edge has no rail, CLOSED BY A RAIL when it has (the CALZA counts the open ones). HEIGHT of a run = the greatest `z - soporte` of its wall cells (the cara is 1 cell); in H = cells / 4. Pillars are not wall cells of a run (they stand on a floor cell; they only count as `wall` in the screen and in COVERED).
+- COVERED (1.2b) per group = 1 - (visible pixels of the top face of its walkable cells in the frame) / (the projected area of those cells without occlusion, `sc.paint.area`), and the number of cells with 0 visible pixels.
+FIGURES (the groups [U] named; the biggest group in floor pixels is Y11, 180112 px, so it is also the "group with most pixels"; all the rest are in the CSVs):
+| group | cells | width (H) | centro (x y) | pegado (x y), the wall at | screens w x h at f 0.10 / 0.14 / 0.19 | covered % | cells 0 px |
+|---|---|---|---|---|---|---|---|
+| Y10 | 2330 | 6.25 | 18 125 | 6 125, W: void / not walkable | 0.6661 x 2.425 / 0.9312 x 3.3886 / 1.2676 x 4.619 | 11.4053 | 236 |
+| Y11 | 3239 | 6.25 | 160 120 | 156 108, diagonal only | 0.8278 x 2.9969 / 1.1572 x 4.1878 / 1.5753 x 5.7083 | 11.0976 | 316 |
+| X4 | 1046 | 6.25 | 83 91 | 83 79, N: wall | 0.6995 x 0.7063 / 0.9779 x 0.9869 / 1.3311 x 1.3452 | 0.2516 | 2 |
+| X5 | 2029 | 6.75 | 46 107 | 33 107, W: wall | 1.0721 x 1.0844 / 1.4988 x 1.5153 / 2.0401 x 2.0655 | 5.9339 | 98 |
+| X6 | 1418 | 4.75 | 118 95 | 118 86, N: wall | 1.0545 x 1.1844 / 1.4742 x 1.655 / 2.0067 x 2.256 | 13.5767 | 156 |
+
+OCCUPATION, % of the screen (same | other | wall | pit | void | outside):
+| group | pos | f | screen px | same | other | wall | pit | void | outside |
+|---|---|---|---|---|---|---|---|---|---|
+| X4 | centro | 0.1 | 569x320 | 34.6776 | 34.6293 | 30.6931 | 0 | 0 | 0 |
+| X4 | centro | 0.14 | 407x229 | 62.9948 | 7.3667 | 29.6385 | 0 | 0 | 0 |
+| X4 | centro | 0.19 | 299x168 | 82.4176 | 0.1234 | 17.459 | 0 | 0 | 0 |
+| X4 | pegado | 0.1 | 569x320 | 25.3691 | 43.5391 | 31.0918 | 0 | 0 | 0 |
+| X4 | pegado | 0.14 | 407x229 | 34.103 | 30.1761 | 35.721 | 0 | 0 | 0 |
+| X4 | pegado | 0.19 | 299x168 | 37.3387 | 19.7066 | 42.9547 | 0 | 0 | 0 |
+| X5 | centro | 0.1 | 569x320 | 65.2911 | 21.306 | 13.4029 | 0 | 0 | 0 |
+| X5 | centro | 0.14 | 407x229 | 80.0961 | 10.0061 | 9.8978 | 0 | 0 | 0 |
+| X5 | centro | 0.19 | 299x168 | 94.3622 | 1.4373 | 4.2005 | 0 | 0 | 0 |
+| X5 | pegado | 0.1 | 569x320 | 58.9571 | 16.3758 | 14.6282 | 0 | 10.039 | 0 |
+| X5 | pegado | 0.14 | 407x229 | 77.2733 | 16.3814 | 6.0653 | 0 | 0.28 | 0 |
+| X5 | pegado | 0.19 | 299x168 | 83.2617 | 12.3806 | 4.3578 | 0 | 0 | 0 |
+| X6 | centro | 0.1 | 569x320 | 29.1899 | 35.8397 | 34.8523 | 0.1181 | 0 | 0 |
+| X6 | centro | 0.14 | 407x229 | 38.5363 | 33.6642 | 27.7384 | 0.0612 | 0 | 0 |
+| X6 | centro | 0.19 | 299x168 | 57.9431 | 26.3915 | 15.6653 | 0 | 0 | 0 |
+| X6 | pegado | 0.1 | 569x320 | 21.3697 | 47.2809 | 31.3494 | 0 | 0 | 0 |
+| X6 | pegado | 0.14 | 407x229 | 23.7868 | 36.9763 | 39.2369 | 0 | 0 | 0 |
+| X6 | pegado | 0.19 | 299x168 | 27.7492 | 21.1638 | 51.087 | 0 | 0 | 0 |
+| Y10 | centro | 0.1 | 569x320 | 29.0301 | 24.9775 | 13.1777 | 0 | 32.8147 | 0 |
+| Y10 | centro | 0.14 | 407x229 | 43.6413 | 15.5864 | 14.2528 | 0 | 26.5195 | 0 |
+| Y10 | centro | 0.19 | 299x168 | 62.1078 | 6.2669 | 13.3182 | 0 | 18.3071 | 0 |
+| Y10 | pegado | 0.1 | 569x320 | 29.0301 | 12.2183 | 9.0652 | 0 | 45.9957 | 3.6907 |
+| Y10 | pegado | 0.14 | 407x229 | 43.6413 | 1.8551 | 4.3969 | 0 | 50.1068 | 0 |
+| Y10 | pegado | 0.19 | 299x168 | 49.5859 | 0 | 0 | 0 | 50.4141 | 0 |
+| Y11 | centro | 0.1 | 569x320 | 43.0278 | 9.308 | 18.3859 | 0.1637 | 29.1147 | 0 |
+| Y11 | centro | 0.14 | 407x229 | 63.4486 | 2.6383 | 12.8354 | 0.2328 | 20.8448 | 0 |
+| Y11 | centro | 0.19 | 299x168 | 84.6433 | 0.7645 | 4.3379 | 0 | 10.2544 | 0 |
+| Y11 | pegado | 0.1 | 569x320 | 38.6533 | 18.5545 | 18.951 | 0.3087 | 23.5325 | 0 |
+| Y11 | pegado | 0.14 | 407x229 | 54.7536 | 14.5403 | 17.4866 | 0.3197 | 12.8998 | 0 |
+| Y11 | pegado | 0.19 | 299x168 | 65.3408 | 13.5332 | 18.3309 | 0.5932 | 2.2018 | 0 |
+
+TABLE 1.2a of X4 - X5 - X6 (marked as asked; open contacts = the CALZA, 31 pairs, every count equal, `tools/maqueta_pauta_checks.js` G3e):
+| pair | n | open | % open | hard | % hard | rail | width min/med/max | height cells | height H |
+|---|---|---|---|---|---|---|---|---|---|
+| X4-X5 | 32 | 6 | 18.75 | 26 | 81.25 | 0 | 0/4/5 | 1/5.81/5.81 | 0.25/1.4525/1.4525 |
+| X5-X6 | 15 | 0 | 0 | 15 | 100 | 0 | 2/4/4 | 5.81/5.81/5.81 | 1.4525/1.4525/1.4525 |
+| X4-X6 | 37 | 30 | 81.0811 | 7 | 18.9189 | 0 | 0/0/5 | 1/1/1 | 0.25/0.25/0.25 |
+
+READING THE FIGURES, WITHOUT A VERDICT (among the five groups named): "same" is above 50 % in both positions at f 0.14 for X5 (80 / 77) and Y11 (63 / 55) and below 50 % for X4 (63 / 34), X6 (39 / 24) and Y10 (44 / 44); the "pegado" screens of X4 and X6 are mostly other + wall at every f (X4 f 0.19: 37 same / 20 other / 43 wall); void is in the screens of Y10 (pegado 46-50 %), Y11 (2-29 %) and X5 pegado f 0.10 (10 %); the walls of the three pairs of the table are 1.45 H (5.81 cells) tall, or 0.25 H (1 cell, the cara) in X4-X6 and the 1-cell runs of X4-X5; of the 62 pairs, 31 have open contacts (= the CALZA) and the other 31 are separated by walls only (k 1-6). Runs wider than 6 cells are not paired (the cap of the request): how many pairs would exist without it was not measured outside the synthetic test.
+THE CONTROL AND THE CAPTURES (measurement captures, not controls, not in the viewer; `tools/maqueta_pauta_shots.py`): `modelo1_solo.png` = the whole frame as drawn today ("Modelo 1 solo": no decision layers, no overlay) at scale 1/2 (978 x 922 with the bar column), and beside it a bar that is H at that scale (16 px = 32 px at 1:1); `cap_<group>_<centro|pegado>.png` for Y10, Y11, X4, X5, X6 (Y11 is also the biggest): a crop of the frame at 1:1 with the three screens as rectangles (red f 0.10, yellow 0.14, cyan 0.19) and the 32 px hero marker (white), the dark violet area is outside the frame; `tabla_X4_X5_X6.png`.
+TESTS (G1-G5 of the request): `tools/test_maqueta5f_pauta.js` (20 checks: G1 originals intact + the frame of origin/main, G3a-h, the committed outputs = a fresh run byte for byte) and `tools/test_maqueta5f_pauta_mut.js`: (a) outside counted as void -> G3c; (b) run cap unlimited -> G3d; (c) hero of 16 px -> G3g (and G3a); (d) the row `piso` -> G3f and G1f (and G3a, G3g); (e) the frame without the pit -> G3f (and G1f). The checks live in `tools/maqueta_pauta_checks.js` (the synthetic map with the answers by hand: gaps 0, 1, 2, 3, a gap of 8 that does not pair, heights 2-7, a rail, a column, a reversed run).
+KNOWN LIMITS (said, not fixed): the marker width (16 px), the three f and the 16:9 are PROV; distance is Chebyshev, a Euclidean one would move "centro" on some groups; a screen is a rectangle of the frame, not a camera: it does not know what the game would show outside the maqueta; "same" counts only floor / stair pixels, so a wall in front of the floor of the group is `wall`.
 
 ## 2. Goal
 
