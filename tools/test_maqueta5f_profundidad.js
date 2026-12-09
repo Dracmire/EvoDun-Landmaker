@@ -4,8 +4,8 @@
    `node tools/test_maqueta5f_profundidad.js`. The mutations that must turn it red are in tools/test_maqueta5f_profundidad_mut.js. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'docs/crystallizers/07-stage5/proto_maqueta_5f'), PACK3 = path.join(DIR, 'capas_pack'), OUT = path.join(DIR, 'profundidad_pack'), X = require('./maqueta_capas_checks.js'), Y = require('./maqueta_profundidad_checks.js'), M = require('./measure_maqueta5f_profundidad.js');
-const sha = (b) => crypto.createHash('sha256').update(b).digest('hex'), BASE_P3 = 'eda79e7';
-const FIXED = { 'docs/crystallizers/07-stage5/proto_maqueta_5f/capas_pack/manifest.json': 'dedeb66f70954adf05b5fbb2a0f64d2d0d3ec3354e0ea61659eb63c49fa519c1', 'data/proto_maqueta_5f.json': 'cf4267bae3599b5fdddbcb9d7178a6bfa8308a562afbf0ebde38acb6f6d7624a', 'data/proto_maqueta_5f_etiquetas.json': '55e95fdb6a1db96d8f9e74f1649eddaca47ada29c17d05dc286b6c59b45ade71',
+const sha = (b) => crypto.createHash('sha256').update(b).digest('hex'), BASE_P3 = 'd06eb35';
+const FIXED = { 'docs/crystallizers/07-stage5/proto_maqueta_5f/capas_pack/manifest.json': 'd2853ee14d389b0bc67f578e684de1fc6e97d6e9f14ea9eb71380b58975a72bb', 'data/proto_maqueta_5f.json': 'cf4267bae3599b5fdddbcb9d7178a6bfa8308a562afbf0ebde38acb6f6d7624a', 'data/proto_maqueta_5f_etiquetas.json': '55e95fdb6a1db96d8f9e74f1649eddaca47ada29c17d05dc286b6c59b45ade71',
   'src/s5/maqueta.js': '5929b9ad92ab723c95863e5a5f142a6399eecc1814ce2b5f38f1dcfc59f5e0e1', 'src/s5/maqueta_capas.js': 'edea209d1eb2b9d06e9f08fb7c190c601baaddcfec2292fd932482703ccfe70e', 'docs/crystallizers/07-stage5/proto_maqueta_5f/vessel_prueba_B_5F.npz': 'f977a8b800bbaf94c6ff0ecd033d00bb865b6a138eba5aa3ef75a6c6ed1f5f86' };
 (async () => {
   let pass = 0, fail = 0; const ok = (name, cond, extra) => { if (cond) { pass++; console.log('PASS ' + name); } else { fail++; console.log('FAIL ' + name, extra === undefined ? '' : JSON.stringify(extra).slice(0, 1500)); } };
@@ -18,6 +18,7 @@ const FIXED = { 'docs/crystallizers/07-stage5/proto_maqueta_5f/capas_pack/manife
   const R = await Y.run(ctx, { determinism: true }); lap('checks (two builds)');
   for (const k of Y.KEYS) { const r = Object.assign({}, R[k]); console.log(`  ${k}: ${JSON.stringify(r).slice(0, 700)}`); }
   ok('G1 the frame the pack gives = the frame of main (sha256 of the pixels) and the P3 manifest the folder cites is the committed one', R.G1v.ok, R.G1v);
+  ok('G1 the room of every wall READ from the pack = the rule P4 derived before (7 091 values: 2 218 with room, 4 873 without), no pillar without room', R.G1r.ok, R.G1r);
   ok('G2a every partition gives EVERY element of the P3 pack a cajon (the column is in the cajones file)', R.G2a.ok, R.G2a);
   ok('G2b every partition covers every painted pixel exactly once and the union of its cajones = the fused frame of P3 (tid, face, seq, pillar, Z), byte for byte against a clean row fondo', R.G2b.ok, R.G2b);
   ok('G2c the w of the cajones = the w of the pack: every element lies in the interval of w that the FILE gives for its cajon', R.G2c.ok, R.G2c);

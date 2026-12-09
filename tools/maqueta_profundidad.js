@@ -49,12 +49,16 @@ D.classify = function (unc, W, H, sq) {
   return out; };
 
 /* ---------------------------------------------------------------- the elements of the pack: flat views (layer code, index, element id, w, room) */
-/* rd = PK.read(...). Rooms of walls: the P3 pack stores room -1 on a wall (the label buffer has no label on a wall); for P4 a wall takes the room of the floor cell 4-adjacent to it (south first, then north, east, west; the smallest id of the rest), else -1. */
+/* rd = PK.read(...). Room of every element = the one the P3 pack carries (since the P3-fix the walls, cara, rails and ring pillars have it too: adjacency S N E W, -1 = touches no floor; `D.wallRoomsDerived` re-derives the wall rule as a check). */
 D.rooms = function (rd, ctx) {
-  const lab = ctx.et.lab, cl = ctx.d.a.clase, Wc = ctx.d.Wc, Hc = ctx.d.Hc, N = Wc * Hc, room = { piso: new Int16Array(N).fill(-1), muros: new Int16Array(N).fill(-1), escaleras: new Int16Array(N).fill(-1), pilares: null };
-  for (const n of ['piso', 'escaleras']) { const c = rd.elements[n]; for (let k = 0; k < c.i.length; k++) room[n][c.i[k]] = c.room[k]; }
-  const c = rd.elements.muros; for (let k = 0; k < c.i.length; k++) { const i = c.i[k], x = i % Wc, y = (i - x) / Wc; let r = -1; for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= Wc || yy >= Hc) continue; const j = yy * Wc + xx; if ((cl[j] === 1 || cl[j] === 2) && lab[j] >= 0) { r = lab[j]; break; } } room.muros[i] = r; }
+  const Wc = ctx.d.Wc, Hc = ctx.d.Hc, N = Wc * Hc, room = { piso: new Int16Array(N).fill(-1), muros: new Int16Array(N).fill(-1), escaleras: new Int16Array(N).fill(-1), pilares: null };
+  for (const n of ['piso', 'escaleras', 'muros']) { const c = rd.elements[n]; for (let k = 0; k < c.i.length; k++) room[n][c.i[k]] = c.room[k]; }   // the room of every wall is READ from the pack (P3-fix: adjacency S N E W, -1 = touches no floor)
   const pc = rd.elements.pilares; room.pilares = new Map(pc.id.map((id, k) => [id, pc.room[k]])); return room; };
+/* the rule the P3-fix wrote into the pack, derived again here ONLY as a check (P4 used it before the pack carried the room): the room of the first 4-neighbour that is floor, in the order S N E W, -1 if none */
+D.wallRoomsDerived = function (rd, ctx) {
+  const lab = ctx.et.lab, cl = ctx.d.a.clase, Wc = ctx.d.Wc, Hc = ctx.d.Hc, out = new Map(), c = rd.elements.muros;
+  for (let k = 0; k < c.i.length; k++) { const i = c.i[k], x = i % Wc, y = (i - x) / Wc; let r = -1; for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= Wc || yy >= Hc) continue; const j = yy * Wc + xx; if ((cl[j] === 1 || cl[j] === 2) && lab[j] >= 0) { r = lab[j]; break; } } out.set(i, r); }
+  return out; };
 
 /* ---------------------------------------------------------------- the deep fragments (visible + hidden) of the three tile layers: the polygons and the order of K.paint, w from the plane of the face */
 D.fragments = function (ctx, C, rdLayerPil, Wp, Hp) {

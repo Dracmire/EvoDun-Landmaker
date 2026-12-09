@@ -1,7 +1,7 @@
 {
  "format": "evodun-maqueta-profundidad-pack/0.1",
  "source": {
-  "p3_manifest_sha256": "dedeb66f70954adf05b5fbb2a0f64d2d0d3ec3354e0ea61659eb63c49fa519c1",
+  "p3_manifest_sha256": "d2853ee14d389b0bc67f578e684de1fc6e97d6e9f14ea9eb71380b58975a72bb",
   "p3_format": "evodun-maqueta-capas-pack/0.1",
   "row": "fondo",
   "note": "w read from the P3 pack; the P3 folder is not modified"
@@ -213,8 +213,8 @@
    "sha256": "ebce71b1bd073e0165c301f22cac87ad9051fcc67b7d8e08b3fbf2950c50ae01"
   },
   "cajones/w_rangos.json": {
-   "bytes": 6026,
-   "sha256": "29837545a244b187f0530e931b1638677bbc1f67f93fb0e51ed2bbfd8c5c3957"
+   "bytes": 6025,
+   "sha256": "9fd9f6ecdd38c01d6d907bf9bb41b7612209e0cd68d915a43035cc3ddcf2195b"
   },
   "cierres/z_pase_vs_w.csv": {
    "bytes": 302,
@@ -225,84 +225,84 @@
    "sha256": "cab73703ecfb3002eb6285d9c7455f395e4aba900e0e6aeed0631590b1e3af14"
   },
   "huecos/huecos.csv": {
-   "bytes": 54616,
-   "sha256": "8a44701ca0cbf4564c83a0ec3db5b4a54dafdb9d16c4438e445f9043fd1513ce"
+   "bytes": 54698,
+   "sha256": "51d02e1335311e476a6082922b8430bbabe580750a6993e8f83abb938f8b987d"
   },
   "huecos/huecos.json": {
-   "bytes": 267850,
-   "sha256": "f61c03d1e174ae1bbbd1193665c02a9271365b7d6b3c23e001ac25fd3a14877d"
+   "bytes": 267926,
+   "sha256": "7580358d8832458fde096b35868cf744c2fe9cc385de253b9f3dc562b02df442"
   },
   "huecos/mascaras/mask_0_0.5.png": {
-   "bytes": 6748,
-   "sha256": "5af707c6373ed40b5365939fa58097a74d9966ff220e4ea08412484c6f5031ca"
+   "bytes": 6695,
+   "sha256": "5139b024d75cbdb91cbb1a3d441e1a4969b3b18b5a14e2405e2dbe0b3a29c0c6"
   },
   "huecos/mascaras/mask_0_0.png": {
    "bytes": 4311,
    "sha256": "c98f2c19e4736c38a27fae98684643073b699a088cc76cc8aefc9698c59b0dd4"
   },
   "huecos/mascaras/mask_0_m1.png": {
-   "bytes": 13123,
-   "sha256": "f3f55ce9f4dc9387b0a94b03f49c4c462537a708bd9388359e3aa4acce524abc"
+   "bytes": 13112,
+   "sha256": "e39be8d8cd9d2273be90592e74236d25c9d0839cfa78c77bf57ec01e743e4e0f"
   },
   "huecos/mascaras/mask_1.5_0.5.png": {
-   "bytes": 13399,
-   "sha256": "fd044845608e5a6ad0d71a2b55b539830e9e523ec30a349491d20ab77855e6ad"
+   "bytes": 13764,
+   "sha256": "031438602f187aa85ac85c644a1c625c6db6fa968130ce2775bdfa353588512b"
   },
   "huecos/mascaras/mask_1.5_0.png": {
-   "bytes": 13184,
-   "sha256": "cc82a4f1ba0e047d31f2b49eecf8bb676149d1a3245840c47fb6f6e525aedf37"
+   "bytes": 13397,
+   "sha256": "71d5a70817f6d287a8a2f083ee05af7ef18828a8c4cd20f3bed7a50e35f02551"
   },
   "huecos/mascaras/mask_1.5_m1.png": {
-   "bytes": 13746,
-   "sha256": "fd20282f1583737f662d7fc4daf7096f38c4e300cf0abead144de17c340849f9"
+   "bytes": 14105,
+   "sha256": "86cb262b723fab8c420e6715ef7b9a8342eb18918d1f05ddd6e463cbf0d7ba12"
   },
   "huecos/mascaras/mask_1_0.png": {
-   "bytes": 10326,
-   "sha256": "b81b63ab4e9789e2b2b9bbfee6e65b8069e8a8ec8b3eb24f46a144b58521da67"
+   "bytes": 10536,
+   "sha256": "895c2ff7028bebaa3d607eb40f5f3d44184eff4879523f3222e125455c6b2493"
   },
   "huecos/mascaras/mask_1_m1.png": {
-   "bytes": 11209,
-   "sha256": "db1ca25292ae057dbb57b4ce4838a9527a4bcfeb72287296da77ff6716ac6923"
+   "bytes": 11356,
+   "sha256": "83126cda9543926aa27d7cec76b34f76ef744b92cd66f2f11df97d882f6b7587"
   },
   "huecos/mascaras/mask_m1.5_0.5.png": {
-   "bytes": 18505,
-   "sha256": "06d2323084dade3d9966ded58c1024b837c402d3fe48a64b9ecfc0a08e73a794"
+   "bytes": 18893,
+   "sha256": "1ed159caed87a5089cfdae75e1eacd23e99812f393608c6954613e433163b378"
   },
   "huecos/mascaras/mask_m1.5_0.png": {
-   "bytes": 16490,
-   "sha256": "9a63d11c563ebea8c4a25d75af018ef06b0b2c0f80ca70d98053fe13c47e31a3"
+   "bytes": 16960,
+   "sha256": "63dc8dd4a85a0c5c50aa5cf9ddd512bfdfd438763bbfc2b793aebc8b663d57d4"
   },
   "huecos/mascaras/mask_m1.5_m1.png": {
-   "bytes": 19153,
-   "sha256": "d8f0c7b75dc9ee0921e8843421da02371f9127b1b7509085c7ac2c8cb0a83da8"
+   "bytes": 19541,
+   "sha256": "c7c0009d0fd8b30115a5e97eeb7915bb5291491e9605850ec9850f7651c89484"
   },
   "huecos/mascaras/mask_m1_0.png": {
-   "bytes": 14954,
-   "sha256": "964499a2b0fe54dbbda173fc70de9b0efde3a23df9916655b1af5aad8a7fe400"
+   "bytes": 15256,
+   "sha256": "6566bfedf34796d8bd213b36dadbbf2c81c74cdbbcfc630f25d29524a92e656a"
   },
   "huecos/mascaras/mask_m1_m1.png": {
-   "bytes": 17773,
-   "sha256": "1653bb8e5dad2d42f9daa2958eecd06ac1c664fb9ddf0746bae207f4f3c739bc"
+   "bytes": 18004,
+   "sha256": "93a41255c373472190d92a06f509825fa1e2a8c5a490dfae3afbff3ea8811aa3"
   },
   "huecos/no_hay_dato.csv": {
-   "bytes": 20355,
-   "sha256": "509e10bc51ca27ebbc9ad9dc67048fd4238b5e1d7b7e1b2eaf08d1ba01058b96"
+   "bytes": 19844,
+   "sha256": "9df8c8835fec80573cf5573706e16f91b7464049de88fd8e9459bba6b9a8fc30"
   },
   "huecos/sensibilidad_zh.csv": {
-   "bytes": 10206,
-   "sha256": "e837faeec8b63be269ca9917b60b027f97dfb9f9cb97a5aff01eab5ff07ca3f5"
+   "bytes": 10205,
+   "sha256": "e13475647f833b3bde942ed266225e72cf4c4c0b577e2268fd24d37713d8e4c8"
   },
   "saltos/pliegues.csv": {
    "bytes": 701,
    "sha256": "992335033268d64d34ab3746fe7650ade07d30eaa4d70c6159cf7673895a25cc"
   },
   "saltos/saltos.json": {
-   "bytes": 3699,
-   "sha256": "19d010e857efa08c272995e9b0541c89f4b96e0f00447581d42413c8a47fe5db"
+   "bytes": 3633,
+   "sha256": "9610041bdf9e5432dc364d3e6d73bdf668795542684d3fbd834ad02965650ef5"
   },
   "saltos/saltos_pares.csv": {
-   "bytes": 144729,
-   "sha256": "a8eb353e0b2459cb2f691ff611a51980b24d0bd640f7fd48a185d27f2a3f636c"
+   "bytes": 145062,
+   "sha256": "e2a328ae5a046e11c443594f0d25182c8c53b303c72bbfdef0d8164319ad5ef1"
   }
  }
 }

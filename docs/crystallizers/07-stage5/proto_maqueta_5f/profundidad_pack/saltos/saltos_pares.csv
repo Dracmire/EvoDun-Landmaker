@@ -2,7 +2,7 @@ pair,layer_a,x_a,y_a,layer_b,x_b,y_b,room,fn,edge_px,max_dw
 pilares/piso,piso,102,6,pilares,108,16.6,0,avanzar,11,11.7285
 pilares/piso,piso,102,7,pilares,108,16.6,0,avanzar,11,11.7256
 pilares/piso,piso,102,8,pilares,108,16.6,0,avanzar,9,11.7285
-muros/piso,piso,48,9,muros,49,13,0,avanzar,5,5.8989
+muros/piso,piso,48,9,muros,49,13,0,avanzar,3,5.8989
 pilares/piso,piso,68,9,pilares,74,16.6,0,avanzar,11,11.7285
 pilares/piso,piso,102,9,pilares,108,16.6,0,avanzar,11,11.7256
 muros/piso,piso,129,9,muros,132,15,0,avanzar,9,8.7934
@@ -14,7 +14,6 @@ muros/piso,piso,129,10,muros,132,17,0,avanzar,2,8.7934
 pilares/piso,piso,68,11,pilares,74,16.6,0,avanzar,9,11.7285
 pilares/piso,piso,69,11,pilares,74,16.6,0,avanzar,10,11.5176
 pilares/piso,piso,102,11,pilares,108,16.6,0,avanzar,9,11.7256
-muros/piso,piso,103,11,muros,105,14,0,avanzar,1,4.5527
 pilares/piso,piso,103,11,pilares,108,16.6,0,avanzar,10,11.5205
 muros/piso,piso,129,11,muros,132,17,0,avanzar,9,8.7935
 muros/piso,piso,129,11,muros,132,18,0,avanzar,2,8.7934
@@ -24,7 +23,6 @@ muros/piso,piso,129,13,muros,132,19,0,avanzar,9,8.7935
 muros/piso,piso,129,13,muros,132,20,0,avanzar,2,8.7935
 muros/piso,piso,129,14,muros,132,20,0,avanzar,7,8.7934
 muros/piso,piso,129,14,muros,132,21,0,avanzar,2,8.7935
-pilares/piso,piso,105,15,pilares,108,16.6,0,avanzar,1,4.4661
 muros/piso,piso,129,15,muros,132,21,0,avanzar,9,8.7935
 muros/piso,piso,129,15,muros,132,22,0,avanzar,2,8.7935
 muros/piso,piso,129,16,muros,132,22,0,avanzar,8,8.7935
@@ -40,13 +38,13 @@ pilares/piso,piso,58,19,pilares,61,31,0,avanzar,8,11.7285
 pilares/piso,piso,59,19,pilares,61,31,0,avanzar,8,11.7285
 pilares/piso,piso,60,19,pilares,61,31,0,avanzar,8,11.7256
 pilares/piso,piso,61,19,pilares,61,31,0,avanzar,3,11.8729
-pilares/piso,piso,109,19,pilares,115,31,-1,sin sala,8,11.7256
-pilares/piso,piso,110,19,pilares,115,31,-1,sin sala,8,11.7285
-pilares/piso,piso,111,19,pilares,115,31,-1,sin sala,8,11.7285
-pilares/piso,piso,112,19,pilares,115,31,-1,sin sala,8,11.7256
-pilares/piso,piso,113,19,pilares,115,31,-1,sin sala,8,11.7285
-pilares/piso,piso,114,19,pilares,115,31,-1,sin sala,8,11.7285
-pilares/piso,piso,115,19,pilares,115,31,-1,sin sala,3,11.8758
+pilares/piso,piso,109,19,pilares,115,31,0,avanzar,8,11.7256
+pilares/piso,piso,110,19,pilares,115,31,0,avanzar,8,11.7285
+pilares/piso,piso,111,19,pilares,115,31,0,avanzar,8,11.7285
+pilares/piso,piso,112,19,pilares,115,31,0,avanzar,8,11.7256
+pilares/piso,piso,113,19,pilares,115,31,0,avanzar,8,11.7285
+pilares/piso,piso,114,19,pilares,115,31,0,avanzar,8,11.7285
+pilares/piso,piso,115,19,pilares,115,31,0,avanzar,3,11.8758
 pilares/piso,piso,122,19,pilares,128.5,31,0,avanzar,4,11.7256
 pilares/piso,piso,123,19,pilares,128.5,31,0,avanzar,8,11.7285
 pilares/piso,piso,124,19,pilares,128.5,31,0,avanzar,8,11.7285
@@ -58,24 +56,24 @@ muros/piso,piso,129,19,muros,132,25,0,avanzar,7,8.7935
 muros/piso,piso,129,19,muros,132,26,0,avanzar,2,8.7934
 pilares/piso,piso,55,20,pilares,61,31,0,avanzar,10,11.7256
 pilares/piso,piso,61,20,pilares,61,31,0,avanzar,11,11.9104
-pilares/piso,piso,109,20,pilares,115,31,-1,sin sala,10,11.7285
-pilares/piso,piso,115,20,pilares,115,31,-1,sin sala,11,11.9133
+pilares/piso,piso,109,20,pilares,115,31,0,avanzar,10,11.7285
+pilares/piso,piso,115,20,pilares,115,31,0,avanzar,11,11.9133
 pilares/piso,piso,122,20,pilares,128.5,31,0,avanzar,10,11.7285
 pilares/piso,piso,128,20,pilares,128.5,31,0,avanzar,11,11.9133
 muros/piso,piso,129,20,muros,132,26,0,avanzar,9,8.7935
 muros/piso,piso,129,20,muros,132,27,0,avanzar,2,8.7935
 pilares/piso,piso,55,21,pilares,61,31,0,avanzar,10,11.7285
 pilares/piso,piso,61,21,pilares,61,31,0,avanzar,9,11.8584
-pilares/piso,piso,109,21,pilares,115,31,-1,sin sala,10,11.7285
-pilares/piso,piso,115,21,pilares,115,31,-1,sin sala,9,11.8556
+pilares/piso,piso,109,21,pilares,115,31,0,avanzar,10,11.7285
+pilares/piso,piso,115,21,pilares,115,31,0,avanzar,9,11.8556
 pilares/piso,piso,122,21,pilares,128.5,31,0,avanzar,10,11.7256
 pilares/piso,piso,128,21,pilares,128.5,31,0,avanzar,9,11.8584
 muros/piso,piso,129,21,muros,132,27,0,avanzar,8,8.7935
 muros/piso,piso,129,21,muros,132,28,0,avanzar,1,8.7212
 pilares/piso,piso,55,22,pilares,61,31,0,avanzar,10,11.7285
 pilares/piso,piso,61,22,pilares,61,31,0,avanzar,11,11.974
-pilares/piso,piso,109,22,pilares,115,31,-1,sin sala,10,11.7256
-pilares/piso,piso,115,22,pilares,115,31,-1,sin sala,11,11.974
+pilares/piso,piso,109,22,pilares,115,31,0,avanzar,10,11.7256
+pilares/piso,piso,115,22,pilares,115,31,0,avanzar,11,11.974
 pilares/piso,piso,122,22,pilares,128.5,31,0,avanzar,10,11.7285
 pilares/piso,piso,128,22,pilares,128.5,31,0,avanzar,11,11.974
 muros/piso,piso,129,22,muros,132,28,0,avanzar,9,8.7934
@@ -89,9 +87,9 @@ muros/piso,piso,67,23,muros,69,30,0,avanzar,8,8.7935
 muros/piso,piso,68,23,muros,69,30,0,avanzar,2,8.6635
 muros/piso,piso,108,23,muros,111,30,0,avanzar,3,8.7934
 muros/piso,piso,109,23,muros,111,30,0,avanzar,2,8.7935
-pilares/piso,piso,109,23,pilares,115,31,-1,sin sala,9,11.7256
+pilares/piso,piso,109,23,pilares,115,31,0,avanzar,9,11.7256
 muros/piso,piso,115,23,muros,117,30,0,avanzar,5,8.7935
-pilares/piso,piso,115,23,pilares,115,31,-1,sin sala,8,11.9538
+pilares/piso,piso,115,23,pilares,115,31,0,avanzar,8,11.9538
 muros/piso,piso,116,23,muros,117,30,0,avanzar,2,8.6635
 pilares/piso,piso,122,23,pilares,128.5,31,0,avanzar,11,11.7285
 pilares/piso,piso,128,23,pilares,128.5,31,0,avanzar,11,11.9538
@@ -225,7 +223,7 @@ muros/piso,piso,107,27,muros,109,34,3,captura,7,8.7935
 muros/piso,piso,107,27,muros,110,34,3,captura,1,8.7935
 muros/piso,piso,108,27,muros,111,33,0,avanzar,10,8.7935
 muros/piso,piso,108,27,muros,110,34,3,captura,7,8.7935
-muros/piso,piso,117,27,muros,117,30,0,avanzar,3,4.3592
+muros/piso,piso,117,27,muros,117,30,0,avanzar,1,4.3592
 muros/piso,piso,123,27,muros,126,33,104,sin declarar,11,8.7935
 muros/piso,piso,55,28,muros,58,33,103,sin declarar,1,8.4237
 muros/piso,piso,56,28,muros,58,33,103,sin declarar,6,8.2359
@@ -249,11 +247,14 @@ pilares/piso,piso,149,34,pilares,155.5,43.5,18,captura,11,11.7285
 pilares/piso,piso,26,35,pilares,26.5,44.5,17,captura,10,11.9624
 muros/piso,piso,64,35,muros,67,41,17,captura,8,8.7935
 muros/piso,piso,64,35,muros,67,42,17,captura,2,8.7934
-pilares/piso,piso,72,35,pilares,71,37,3,captura,8,6.156
+pilares/piso,piso,72,35,pilares,71,37,3,captura,7,6.156
+pilares/piso,piso,106,35,pilares,111,37,3,captura,10,5.9133
 pilares/piso,piso,149,35,pilares,155.5,43.5,18,captura,9,11.7285
 pilares/piso,piso,26,36,pilares,26.5,44.5,17,captura,11,11.9047
 muros/piso,piso,64,36,muros,67,42,17,captura,9,8.7935
 muros/piso,piso,64,36,muros,67,43,17,captura,2,8.7934
+pilares/piso,piso,106,36,pilares,111,37,3,captura,1,5.5205
+pilares/piso,piso,107,36,pilares,111,37,3,captura,6,5.5205
 pilares/piso,piso,149,36,pilares,155.5,43.5,18,captura,11,11.7285
 pilares/piso,piso,26,37,pilares,26.5,44.5,17,captura,9,11.8729
 muros/piso,piso,64,37,muros,67,43,17,captura,7,8.7934
@@ -720,12 +721,20 @@ muros/piso,piso,62,72,muros,67,84,-1,sin sala,4,17.7689
 muros/piso,piso,62,72,muros,67,85,-1,sin sala,6,17.7689
 muros/piso,piso,135,72,muros,137,81,18,captura,7,12.8233
 muros/piso,piso,31,73,muros,33,81,17,captura,7,11.5147
+pilares/piso,piso,31,73,pilares,30.5,81,17,captura,3,5.9162
+pilares/piso,piso,32,73,pilares,30.5,81,17,captura,2,5.9942
 muros/piso,piso,62,73,muros,64,81,17,captura,4,11.5147
 muros/piso,piso,62,73,muros,67,85,-1,sin sala,5,17.7689
 muros/piso,piso,62,73,muros,66,86,-1,sin sala,3,17.7689
 muros/piso,piso,135,73,muros,137,81,18,captura,7,11.5147
+pilares/piso,piso,135,73,pilares,134.5,81,18,captura,3,5.9133
+pilares/piso,piso,136,73,pilares,134.5,81,18,captura,2,5.9942
+pilares/piso,piso,32,74,pilares,30.5,81,17,captura,10,6.0318
+pilares/piso,piso,136,74,pilares,134.5,81,18,captura,10,6.0318
 muros/piso,piso,32,75,muros,33,81,17,captura,3,7.7766
+pilares/piso,piso,32,75,pilares,30.5,81,17,captura,6,5.9971
 muros/piso,piso,136,75,muros,137,81,18,captura,3,7.7766
+pilares/piso,piso,136,75,pilares,134.5,81,18,captura,6,5.9971
 muros/piso,piso,32,76,muros,33,81,17,captura,7,7.2133
 escaleras/piso,piso,32,76,escaleras,34,80,12,avanzar,2,4.5903
 muros/piso,piso,136,76,muros,137,81,18,captura,7,7.2133
@@ -1228,8 +1237,7 @@ muros/piso,piso,46,164,muros,49,171,23,sin declarar,2,8.7934
 muros/piso,piso,53,164,muros,54,169,19,captura,7,7.04
 muros/piso,piso,84,164,muros,87,170,19,captura,8,8.7935
 muros/piso,piso,84,164,muros,87,171,19,captura,2,8.7935
-muros/piso,piso,91,164,muros,92,168,20,captura,6,5.9538
-muros/piso,piso,92,164,muros,92,168,20,captura,1,4.8329
+muros/piso,piso,91,164,muros,92,168,20,captura,3,5.9538
 pilares/piso,piso,102,164,pilares,108.5,170.5,20,captura,9,11.7285
 muros/piso,piso,108,164,muros,110,171,20,captura,1,8.7935
 muros/piso,piso,108,164,muros,111,171,20,captura,1,8.7934
@@ -1274,46 +1282,45 @@ pilares/piso,piso,104,165,pilares,108.5,170.5,20,captura,9,10.1685
 muros/piso,piso,122,165,muros,123,171,20,captura,8,8.4439
 muros/piso,piso,144,165,muros,147,171,11,avanzar,9,8.7935
 muros/piso,piso,144,165,muros,147,172,11,avanzar,2,8.7934
-pilares/piso,piso,26,166,pilares,34,184,-1,sin sala,12,20.701
-pilares/piso,piso,27,166,pilares,34,184,-1,sin sala,8,20.701
-pilares/piso,piso,28,166,pilares,34,184,-1,sin sala,8,20.701
+pilares/piso,piso,26,166,pilares,34,184,19,captura,12,20.701
+pilares/piso,piso,27,166,pilares,34,184,19,captura,8,20.701
+pilares/piso,piso,28,166,pilares,34,184,19,captura,8,20.701
 muros/piso,piso,29,166,muros,32,172,10,avanzar,3,8.7212
-pilares/piso,piso,29,166,pilares,34,184,-1,sin sala,8,20.701
+pilares/piso,piso,29,166,pilares,34,184,19,captura,8,20.701
 muros/piso,piso,47,166,muros,49,171,23,sin declarar,7,8.3977
 muros/piso,piso,84,166,muros,87,172,19,captura,7,8.7934
 muros/piso,piso,84,166,muros,87,173,19,captura,2,8.7934
 pilares/piso,piso,104,166,pilares,108.5,170.5,20,captura,4,8.6692
 pilares/piso,piso,105,166,pilares,108.5,170.5,20,captura,5,7.869
 muros/piso,piso,122,166,muros,123,171,20,captura,7,6.9504
-pilares/piso,piso,137,166,pilares,145,184,-1,sin sala,12,20.701
-pilares/piso,piso,138,166,pilares,145,184,-1,sin sala,8,20.701
-pilares/piso,piso,139,166,pilares,145,184,-1,sin sala,8,20.701
-pilares/piso,piso,140,166,pilares,145,184,-1,sin sala,8,20.701
-pilares/piso,piso,141,166,pilares,145,184,-1,sin sala,8,20.701
-pilares/piso,piso,142,166,pilares,145,184,-1,sin sala,8,20.701
-pilares/piso,piso,143,166,pilares,145,184,-1,sin sala,6,20.8628
+pilares/piso,piso,137,166,pilares,145,184,20,captura,12,20.701
+pilares/piso,piso,138,166,pilares,145,184,20,captura,8,20.701
+pilares/piso,piso,139,166,pilares,145,184,20,captura,8,20.701
+pilares/piso,piso,140,166,pilares,145,184,20,captura,8,20.701
+pilares/piso,piso,141,166,pilares,145,184,20,captura,8,20.701
+pilares/piso,piso,142,166,pilares,145,184,20,captura,8,20.701
+pilares/piso,piso,143,166,pilares,145,184,20,captura,6,20.8628
 muros/piso,piso,144,166,muros,147,172,11,avanzar,7,8.7935
 muros/piso,piso,144,166,muros,147,173,11,avanzar,2,8.7935
-pilares/piso,piso,26,167,pilares,34,184,-1,sin sala,11,20.701
+pilares/piso,piso,26,167,pilares,34,184,19,captura,11,20.701
 muros/piso,piso,47,167,muros,49,171,23,sin declarar,7,7.0862
 muros/piso,piso,84,167,muros,87,173,19,captura,9,8.7934
 muros/piso,piso,84,167,muros,87,174,19,captura,2,8.7935
 pilares/piso,piso,105,167,pilares,108.5,170.5,20,captura,8,7.1064
-muros/piso,piso,122,167,muros,123,171,20,captura,5,5.6389
-muros/piso,piso,123,167,muros,123,171,20,captura,2,4.7087
-pilares/piso,piso,137,167,pilares,145,184,-1,sin sala,11,20.701
-pilares/piso,piso,143,167,pilares,145,184,-1,sin sala,10,20.8454
+muros/piso,piso,122,167,muros,123,171,20,captura,3,5.6389
+pilares/piso,piso,137,167,pilares,145,184,20,captura,11,20.701
+pilares/piso,piso,143,167,pilares,145,184,20,captura,10,20.8454
 muros/piso,piso,144,167,muros,147,173,11,avanzar,9,8.7935
 muros/piso,piso,144,167,muros,147,174,11,avanzar,2,8.7935
-pilares/piso,piso,26,168,pilares,34,184,-1,sin sala,9,20.701
+pilares/piso,piso,26,168,pilares,34,184,19,captura,9,20.701
 muros/piso,piso,84,168,muros,87,174,19,captura,8,8.7935
 muros/piso,piso,84,168,muros,87,175,19,captura,1,8.7212
-pilares/piso,piso,105,168,pilares,108.5,170.5,20,captura,6,5.6129
-pilares/piso,piso,137,168,pilares,145,184,-1,sin sala,9,20.701
-pilares/piso,piso,143,168,pilares,145,184,-1,sin sala,10,20.9437
+pilares/piso,piso,105,168,pilares,108.5,170.5,20,captura,2,5.6129
+pilares/piso,piso,137,168,pilares,145,184,20,captura,9,20.701
+pilares/piso,piso,143,168,pilares,145,184,20,captura,10,20.9437
 muros/piso,piso,144,168,muros,147,174,11,avanzar,8,8.7935
 muros/piso,piso,144,168,muros,147,175,11,avanzar,1,8.7183
-pilares/piso,piso,26,169,pilares,34,184,-1,sin sala,11,20.701
+pilares/piso,piso,26,169,pilares,34,184,19,captura,11,20.701
 pilares/piso,piso,62,169,pilares,68.5,181,19,captura,4,11.7256
 pilares/piso,piso,63,169,pilares,68.5,181,19,captura,8,11.7256
 pilares/piso,piso,64,169,pilares,68.5,181,19,captura,8,11.7285
@@ -1361,20 +1368,20 @@ muros/piso,piso,84,169,muros,89,182,-1,sin sala,1,17.766
 muros/piso,piso,104,169,muros,109,182,20,captura,7,17.7689
 muros/piso,piso,105,169,muros,109,182,20,captura,7,17.7689
 muros/piso,piso,106,169,muros,109,182,20,captura,4,17.636
-pilares/piso,piso,137,169,pilares,145,184,-1,sin sala,11,20.701
-pilares/piso,piso,143,169,pilares,145,184,-1,sin sala,11,20.9234
+pilares/piso,piso,137,169,pilares,145,184,20,captura,11,20.701
+pilares/piso,piso,143,169,pilares,145,184,20,captura,11,20.9234
 muros/piso,piso,144,169,muros,147,175,11,avanzar,9,8.7935
 muros/piso,piso,144,169,muros,147,176,11,avanzar,2,8.7935
-pilares/piso,piso,26,170,pilares,34,184,-1,sin sala,9,20.701
+pilares/piso,piso,26,170,pilares,34,184,19,captura,9,20.701
 pilares/piso,piso,62,170,pilares,68.5,181,19,captura,10,11.7285
 muros/piso,piso,104,170,muros,109,182,20,captura,5,17.7689
 muros/piso,piso,104,170,muros,109,183,20,captura,4,17.766
 muros/piso,piso,106,170,muros,109,182,20,captura,7,17.0871
-pilares/piso,piso,137,170,pilares,145,184,-1,sin sala,9,20.701
-pilares/piso,piso,143,170,pilares,145,184,-1,sin sala,9,20.8859
+pilares/piso,piso,137,170,pilares,145,184,20,captura,9,20.701
+pilares/piso,piso,143,170,pilares,145,184,20,captura,9,20.8859
 muros/piso,piso,144,170,muros,147,176,11,avanzar,8,8.7935
 muros/piso,piso,144,170,muros,147,177,11,avanzar,1,8.7183
-pilares/piso,piso,26,171,pilares,34,184,-1,sin sala,11,20.701
+pilares/piso,piso,26,171,pilares,34,184,19,captura,11,20.701
 pilares/piso,piso,62,171,pilares,68.5,181,19,captura,11,11.7285
 muros/piso,piso,93,171,muros,97,184,20,captura,7,17.7689
 muros/piso,piso,93,171,muros,98,184,20,captura,1,17.766
@@ -1402,27 +1409,27 @@ muros/piso,piso,104,171,muros,109,183,20,captura,5,17.7689
 muros/piso,piso,104,171,muros,108,184,20,captura,7,17.766
 muros/piso,piso,106,171,muros,109,182,20,captura,6,15.7785
 pilares/piso,piso,106,171,pilares,108.5,183,20,captura,2,11.7256
-pilares/piso,piso,137,171,pilares,145,184,-1,sin sala,11,20.701
-pilares/piso,piso,143,171,pilares,145,184,-1,sin sala,11,20.8339
+pilares/piso,piso,137,171,pilares,145,184,20,captura,11,20.701
+pilares/piso,piso,143,171,pilares,145,184,20,captura,11,20.8339
 muros/piso,piso,144,171,muros,147,177,11,avanzar,9,8.7934
 muros/piso,piso,144,171,muros,147,178,11,avanzar,2,8.7934
-pilares/piso,piso,26,172,pilares,34,184,-1,sin sala,10,20.701
-pilares/piso,piso,27,172,pilares,34,184,-1,sin sala,10,19.9326
-pilares/piso,piso,28,172,pilares,34,184,-1,sin sala,2,18.3438
+pilares/piso,piso,26,172,pilares,34,184,19,captura,10,20.701
+pilares/piso,piso,27,172,pilares,34,184,19,captura,10,19.9326
+pilares/piso,piso,28,172,pilares,34,184,19,captura,2,18.3438
 pilares/piso,piso,62,172,pilares,68.5,181,19,captura,10,11.7256
-pilares/piso,piso,137,172,pilares,145,184,-1,sin sala,10,20.701
-pilares/piso,piso,138,172,pilares,145,184,-1,sin sala,10,19.9326
-pilares/piso,piso,139,172,pilares,145,184,-1,sin sala,2,18.3438
-pilares/piso,piso,143,172,pilares,145,184,-1,sin sala,9,20.7992
+pilares/piso,piso,137,172,pilares,145,184,20,captura,10,20.701
+pilares/piso,piso,138,172,pilares,145,184,20,captura,10,19.9326
+pilares/piso,piso,139,172,pilares,145,184,20,captura,2,18.3438
+pilares/piso,piso,143,172,pilares,145,184,20,captura,9,20.7992
 muros/piso,piso,144,172,muros,147,178,11,avanzar,9,8.7934
 muros/piso,piso,144,172,muros,147,179,11,avanzar,2,8.7934
-pilares/piso,piso,28,173,pilares,34,184,-1,sin sala,9,17.9855
+pilares/piso,piso,28,173,pilares,34,184,19,captura,9,17.9855
 pilares/piso,piso,62,173,pilares,68.5,181,19,captura,10,11.7285
-pilares/piso,piso,139,173,pilares,145,184,-1,sin sala,9,17.9884
-pilares/piso,piso,143,173,pilares,145,184,-1,sin sala,7,13.5166
+pilares/piso,piso,139,173,pilares,145,184,20,captura,9,17.9884
+pilares/piso,piso,143,173,pilares,145,184,20,captura,7,13.5166
 muros/piso,piso,144,173,muros,147,179,11,avanzar,8,8.7935
 muros/piso,piso,144,173,muros,147,180,11,avanzar,1,8.7212
-pilares/piso,piso,28,174,pilares,34,184,-1,sin sala,8,16.2898
+pilares/piso,piso,28,174,pilares,34,184,19,captura,8,16.2898
 muros/piso,piso,52,174,muros,55,182,19,captura,12,11.038
 muros/piso,piso,53,174,muros,55,182,19,captura,4,11.038
 muros/piso,piso,53,174,muros,56,182,19,captura,4,11.038
@@ -1436,13 +1443,13 @@ muros/piso,piso,62,174,muros,66,187,-1,sin sala,6,17.7689
 pilares/piso,piso,62,174,pilares,68.5,181,19,captura,5,11.7285
 muros/piso,piso,113,174,muros,115,181,24,avanzar,4,9.8479
 muros/piso,piso,114,174,muros,115,181,24,avanzar,4,9.1026
-pilares/piso,piso,139,174,pilares,145,184,-1,sin sala,8,16.2898
-pilares/piso,piso,143,174,pilares,145,184,-1,sin sala,4,12.208
+pilares/piso,piso,139,174,pilares,145,184,20,captura,8,16.2898
+pilares/piso,piso,143,174,pilares,145,184,20,captura,4,12.208
 muros/piso,piso,144,174,muros,147,180,11,avanzar,9,8.7935
 muros/piso,piso,144,174,muros,147,181,11,avanzar,2,8.7935
-pilares/piso,piso,144,174,pilares,145,184,-1,sin sala,4,11.4598
-pilares/piso,piso,28,175,pilares,34,184,-1,sin sala,2,14.7963
-pilares/piso,piso,29,175,pilares,34,184,-1,sin sala,5,14.4208
+pilares/piso,piso,144,174,pilares,145,184,20,captura,4,11.4598
+pilares/piso,piso,28,175,pilares,34,184,19,captura,2,14.7963
+pilares/piso,piso,29,175,pilares,34,184,19,captura,5,14.4208
 muros/piso,piso,34,175,muros,35,182,19,captura,1,8.6606
 muros/piso,piso,52,175,muros,55,182,19,captura,3,11.038
 muros/piso,piso,52,175,muros,55,183,23,sin declarar,7,11.038
@@ -1454,12 +1461,12 @@ muros/piso,piso,59,175,muros,61,182,19,captura,7,8.7935
 muros/piso,piso,59,175,muros,64,187,-1,sin sala,5,17.766
 muros/piso,piso,59,175,muros,64,188,23,sin declarar,3,17.7689
 muros/piso,piso,114,175,muros,115,181,24,avanzar,7,8.3544
-pilares/piso,piso,139,175,pilares,145,184,-1,sin sala,2,14.7935
-pilares/piso,piso,140,175,pilares,145,184,-1,sin sala,5,14.4208
+pilares/piso,piso,139,175,pilares,145,184,20,captura,2,14.7935
+pilares/piso,piso,140,175,pilares,145,184,20,captura,5,14.4208
 muros/piso,piso,144,175,muros,147,181,11,avanzar,8,8.7935
 muros/piso,piso,144,175,muros,147,182,11,avanzar,1,8.7183
-pilares/piso,piso,144,175,pilares,145,184,-1,sin sala,7,10.7116
-pilares/piso,piso,29,176,pilares,34,184,-1,sin sala,8,13.4848
+pilares/piso,piso,144,175,pilares,145,184,20,captura,7,10.7116
+pilares/piso,piso,29,176,pilares,34,184,19,captura,8,13.4848
 muros/piso,piso,34,176,muros,35,182,19,captura,8,8.6606
 muros/piso,piso,52,176,muros,55,183,23,sin declarar,2,10.9629
 muros/piso,piso,52,176,muros,55,184,23,sin declarar,8,11.038
@@ -1468,11 +1475,11 @@ muros/piso,piso,121,176,muros,124,184,24,avanzar,12,11.038
 muros/piso,piso,122,176,muros,124,184,24,avanzar,4,11.038
 muros/piso,piso,122,176,muros,125,184,20,captura,4,11.038
 muros/piso,piso,123,176,muros,125,184,20,captura,4,11.0352
-pilares/piso,piso,140,176,pilares,145,184,-1,sin sala,8,13.4848
+pilares/piso,piso,140,176,pilares,145,184,20,captura,8,13.4848
 muros/piso,piso,144,176,muros,147,182,11,avanzar,10,8.7935
 muros/piso,piso,144,176,muros,147,183,11,avanzar,1,8.7183
-pilares/piso,piso,144,176,pilares,145,184,-1,sin sala,8,9.4059
-pilares/piso,piso,29,177,pilares,34,184,-1,sin sala,7,11.9913
+pilares/piso,piso,144,176,pilares,145,184,20,captura,8,9.4059
+pilares/piso,piso,29,177,pilares,34,184,19,captura,7,11.9913
 muros/piso,piso,34,177,muros,35,182,19,captura,6,7.1786
 muros/piso,piso,34,177,muros,36,184,23,sin declarar,3,8.7935
 muros/piso,piso,35,177,muros,37,184,23,sin declarar,8,8.7935
@@ -1509,12 +1516,12 @@ muros/piso,piso,137,177,muros,139,184,24,avanzar,8,8.7935
 muros/piso,piso,138,177,muros,140,184,24,avanzar,8,8.7935
 muros/piso,piso,139,177,muros,141,184,20,captura,8,8.7935
 muros/piso,piso,140,177,muros,142,184,20,captura,7,8.7935
-pilares/piso,piso,140,177,pilares,145,184,-1,sin sala,6,11.9913
+pilares/piso,piso,140,177,pilares,145,184,20,captura,6,11.9913
 muros/piso,piso,144,177,muros,147,183,11,avanzar,6,8.7935
-pilares/piso,piso,144,177,pilares,145,184,-1,sin sala,4,7.9066
+pilares/piso,piso,144,177,pilares,145,184,20,captura,4,7.9066
 muros/piso,piso,29,178,muros,32,184,10,avanzar,6,8.7935
 muros/piso,piso,29,178,muros,32,185,10,avanzar,1,8.7212
-pilares/piso,piso,29,178,pilares,34,184,-1,sin sala,3,10.6798
+pilares/piso,piso,29,178,pilares,34,184,19,captura,3,10.6798
 muros/piso,piso,47,178,muros,48,184,23,sin declarar,8,8.5826
 muros/piso,piso,52,178,muros,55,185,23,sin declarar,2,10.9629
 muros/piso,piso,52,178,muros,55,186,23,sin declarar,9,11.038
@@ -1895,7 +1902,7 @@ muros/pilares,muros,70,5,pilares,74,16.6,0,avanzar,2,11.4251
 muros/pilares,muros,70,6,pilares,74,16.6,0,avanzar,2,10.3418
 muros/pilares,muros,70,7,pilares,74,16.6,0,avanzar,3,9.2557
 muros/muros,muros,48,8,muros,49,13,0,avanzar,18,5.9364
-muros/pilares,muros,48,8,pilares,47,11,0,avanzar,12,6.5893
+muros/pilares,muros,48,8,pilares,47,11,0,avanzar,11,6.5893
 muros/pilares,muros,68,8,pilares,74,16.6,0,avanzar,24,11.5031
 muros/pilares,muros,69,8,pilares,74,16.6,0,avanzar,17,8.2099
 muros/pilares,muros,70,8,pilares,74,16.6,0,avanzar,10,7.6264
@@ -1903,20 +1910,23 @@ muros/muros,muros,129,8,muros,132,14,0,avanzar,2,8.3832
 muros/muros,muros,129,8,muros,132,15,0,avanzar,2,8.6461
 muros/muros,muros,130,8,muros,132,13,0,avanzar,12,6.8869
 muros/muros,muros,130,8,muros,132,14,0,avanzar,9,8.0828
+muros/pilares,muros,130,8,pilares,135,11,0,avanzar,23,7.0689
 muros/muros,muros,131,8,muros,132,13,0,avanzar,5,5.6533
 muros/muros,muros,131,8,muros,133,13,0,avanzar,3,5.6505
+muros/pilares,muros,131,8,pilares,135,11,0,avanzar,13,7.0717
 muros/muros,muros,132,8,muros,133,13,0,avanzar,2,5.6505
-muros/pilares,muros,49,13,pilares,47,11,0,avanzar,7,5.8151
-muros/pilares,muros,49,14,pilares,47,11,0,avanzar,3,6.2427
-muros/pilares,muros,71,14,pilares,74,16.6,0,avanzar,7,5.0871
-muros/pilares,muros,76,14,pilares,74,16.6,0,avanzar,2,4.5094
-muros/pilares,muros,105,14,pilares,108,16.6,0,avanzar,27,5.0871
-muros/pilares,muros,110,14,pilares,108,16.6,0,avanzar,2,4.5065
+muros/pilares,muros,132,8,pilares,135,11,0,avanzar,5,5.3125
+muros/pilares,muros,49,13,pilares,47,11,0,avanzar,5,5.8151
+muros/pilares,muros,49,14,pilares,47,11,0,avanzar,2,6.2427
+muros/pilares,muros,71,14,pilares,74,16.6,0,avanzar,1,5.0871
+muros/pilares,muros,105,14,pilares,108,16.6,0,avanzar,5,5.0871
+muros/pilares,muros,42,29,pilares,47,31,17,captura,2,5.6013
+muros/pilares,muros,43,29,pilares,47,31,17,captura,4,5.6013
 muros/pilares,muros,136,29,pilares,141,31,18,captura,2,5.6013
 muros/pilares,muros,137,29,pilares,141,31,18,captura,4,5.6013
 muros/pilares,muros,151,29,pilares,155.5,31,18,captura,7,5.6042
-muros/pilares,muros,63,32,pilares,61,31,0,avanzar,4,4.8532
-muros/pilares,muros,131,32,pilares,128.5,31,0,avanzar,7,4.8532
+muros/pilares,muros,63,32,pilares,61,31,0,avanzar,2,4.8532
+muros/pilares,muros,131,32,pilares,128.5,31,0,avanzar,5,4.8532
 muros/pilares,muros,25,33,pilares,26.5,44.5,17,captura,2,11.2374
 muros/pilares,muros,63,33,pilares,61,31,17,captura,3,5.7891
 muros/pilares,muros,131,33,pilares,128.5,31,18,captura,21,6.4304
@@ -1927,6 +1937,7 @@ muros/pilares,muros,64,34,pilares,61,31,17,captura,24,6.4218
 muros/muros,muros,65,34,muros,67,39,17,captura,12,6.9504
 muros/muros,muros,65,34,muros,67,40,17,captura,10,8.3312
 muros/muros,muros,66,34,muros,67,39,17,captura,3,5.714
+muros/pilares,muros,106,34,pilares,111,37,3,captura,3,5.7516
 muros/pilares,muros,25,35,pilares,26.5,44.5,17,captura,3,9.065
 muros/pilares,muros,25,36,pilares,26.5,44.5,17,captura,2,7.4357
 muros/pilares,muros,156,36,pilares,155.5,31,18,captura,6,6.1647
@@ -2184,10 +2195,8 @@ muros/muros,muros,84,130,muros,87,136,19,captura,1,8.415
 muros/muros,muros,84,130,muros,87,137,19,captura,1,8.6028
 muros/muros,muros,85,130,muros,87,135,19,captura,9,7.2999
 muros/muros,muros,85,130,muros,87,136,19,captura,10,8.3024
-muros/pilares,muros,135,131,pilares,140,134,20,captura,18,6.9995
-muros/pilares,muros,136,131,pilares,140,134,20,captura,12,6.9966
-muros/pilares,muros,137,131,pilares,140,134,20,captura,3,5.4685
-muros/pilares,muros,141,132,pilares,140,134,20,captura,3,5.5233
+muros/pilares,muros,135,131,pilares,140,134,20,captura,13,6.9995
+muros/pilares,muros,136,131,pilares,140,134,20,captura,7,6.9966
 muros/muros,muros,144,132,muros,147,138,11,avanzar,2,8.3919
 muros/muros,muros,144,132,muros,147,139,11,avanzar,2,8.6519
 muros/muros,muros,145,132,muros,147,137,11,avanzar,7,6.8926
@@ -2195,26 +2204,25 @@ muros/muros,muros,145,132,muros,147,138,11,avanzar,9,8.0915
 muros/muros,muros,89,161,muros,92,168,20,captura,1,8.6779
 muros/muros,muros,89,162,muros,91,168,20,captura,3,8.1348
 muros/muros,muros,89,163,muros,91,168,20,captura,2,6.5055
-muros/muros,muros,89,164,muros,91,168,20,captura,2,5.4194
-muros/pilares,muros,33,171,pilares,34,184,-1,sin sala,3,13.5455
+muros/pilares,muros,33,171,pilares,34,184,19,captura,3,13.5455
 muros/muros,muros,92,171,muros,96,184,20,captura,1,17.1825
 muros/muros,muros,92,171,muros,97,184,20,captura,1,17.7256
-muros/pilares,muros,32,172,pilares,34,184,-1,sin sala,8,12.0116
-muros/pilares,muros,33,172,pilares,34,184,-1,sin sala,21,13.5484
+muros/pilares,muros,32,172,pilares,34,184,19,captura,8,12.0116
+muros/pilares,muros,33,172,pilares,34,184,19,captura,21,13.5484
 muros/muros,muros,92,172,muros,95,182,20,captura,16,13.5484
 muros/muros,muros,92,172,muros,96,184,20,captura,2,16.6394
-muros/pilares,muros,33,173,pilares,34,184,-1,sin sala,8,13.5455
+muros/pilares,muros,33,173,pilares,34,184,19,captura,8,13.5455
 muros/muros,muros,92,173,muros,95,182,20,captura,2,12.2051
 muros/pilares,muros,111,173,pilares,108.5,170.5,-1,sin sala,6,6.6991
 muros/muros,muros,112,173,muros,114,181,24,avanzar,5,9.9374
 muros/muros,muros,112,173,muros,115,181,24,avanzar,3,9.9374
 muros/muros,muros,113,173,muros,115,181,24,avanzar,11,9.9374
-muros/pilares,muros,33,174,pilares,34,184,-1,sin sala,11,13.5484
+muros/pilares,muros,33,174,pilares,34,184,19,captura,11,13.5484
 muros/muros,muros,92,174,muros,95,182,20,captura,3,11.1189
 muros/muros,muros,111,174,muros,114,181,24,avanzar,2,9.8103
 muros/muros,muros,111,174,muros,115,187,24,avanzar,4,17.8902
 muros/pilares,muros,111,174,pilares,108.5,170.5,24,avanzar,3,6.7713
-muros/pilares,muros,33,175,pilares,34,184,-1,sin sala,8,13.5455
+muros/pilares,muros,33,175,pilares,34,184,19,captura,8,13.5455
 muros/muros,muros,87,175,muros,89,182,-1,sin sala,7,9.0766
 muros/muros,muros,87,175,muros,90,182,-1,sin sala,1,9.0766
 muros/muros,muros,88,175,muros,90,182,-1,sin sala,7,9.0795
@@ -2227,14 +2235,14 @@ muros/muros,muros,91,175,muros,93,182,20,captura,7,9.0795
 muros/muros,muros,91,175,muros,94,182,20,captura,1,9.0794
 muros/muros,muros,92,175,muros,94,182,20,captura,7,9.0795
 muros/muros,muros,92,175,muros,95,182,20,captura,2,9.4897
-muros/pilares,muros,110,175,pilares,108.5,170.5,20,captura,9,5.5667
+muros/pilares,muros,110,175,pilares,108.5,170.5,20,captura,3,5.5667
 muros/muros,muros,111,175,muros,115,187,24,avanzar,2,16.5932
 muros/muros,muros,33,176,muros,35,182,19,captura,3,8.4035
-muros/pilares,muros,33,176,pilares,34,184,-1,sin sala,12,13.5484
+muros/pilares,muros,33,176,pilares,34,184,19,captura,12,13.5484
 muros/pilares,muros,110,176,pilares,108.5,170.5,20,captura,10,6.8753
 muros/muros,muros,111,176,muros,115,187,24,avanzar,3,15.5099
 muros/muros,muros,33,177,muros,35,182,19,captura,2,6.7742
-muros/pilares,muros,33,177,pilares,34,184,-1,sin sala,32,13.5455
+muros/pilares,muros,33,177,pilares,34,184,19,captura,32,13.5455
 muros/pilares,muros,110,177,pilares,108.5,170.5,20,captura,9,8.1839
 muros/muros,muros,111,177,muros,114,187,-1,sin sala,1,12.7944
 muros/muros,muros,111,177,muros,115,187,24,avanzar,2,13.8806
@@ -2251,7 +2259,6 @@ muros/pilares,muros,70,182,pilares,68.5,181,19,captura,8,5.9393
 muros/pilares,muros,71,182,pilares,68.5,181,19,captura,8,5.9393
 muros/pilares,muros,72,182,pilares,68.5,181,19,captura,11,6.2196
 muros/pilares,muros,73,182,pilares,68.5,181,19,captura,2,6.026
-muros/pilares,muros,109,182,pilares,108.5,183,20,captura,1,4.2321
 muros/muros,muros,114,182,muros,115,187,24,avanzar,8,7.2277
 muros/muros,muros,61,183,muros,64,189,23,sin declarar,7,9.0794
 muros/muros,muros,61,183,muros,64,190,23,sin declarar,3,9.0794

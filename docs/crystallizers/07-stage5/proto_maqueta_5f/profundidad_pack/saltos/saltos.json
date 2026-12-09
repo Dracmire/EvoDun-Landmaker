@@ -1,27 +1,27 @@
 {
  "format": "evodun-maqueta-profundidad-pack/0.1",
  "definition": "two 4-adjacent painted pixels of different elements with |ln Za - ln Zb| > 0.04 (A1 JUMP_LN, PROV); Z from the window of the room of the nearer pixel",
- "total": 2457,
+ "total": 2464,
  "byPair": {
   "pilares/piso": {
-   "pairs": 277,
-   "edges": 2298
+   "pairs": 287,
+   "edges": 2351
   },
   "muros/piso": {
-   "pairs": 1602,
-   "edges": 8322
+   "pairs": 1599,
+   "edges": 8309
   },
   "escaleras/piso": {
    "pairs": 13,
    "edges": 42
   },
   "muros/pilares": {
-   "pairs": 167,
-   "edges": 1394
+   "pairs": 168,
+   "edges": 1381
   },
   "muros/muros": {
-   "pairs": 230,
-   "edges": 1133
+   "pairs": 229,
+   "edges": 1131
   },
   "escaleras/muros": {
    "pairs": 152,
@@ -38,28 +38,24 @@
  },
  "byPairAndFunction": {
   "pilares/piso | avanzar": {
-   "pairs": 103,
-   "edges": 863
+   "pairs": 117,
+   "edges": 991
   },
   "muros/piso | avanzar": {
-   "pairs": 456,
-   "edges": 2494
-  },
-  "pilares/piso | sin sala": {
-   "pairs": 67,
-   "edges": 543
+   "pairs": 455,
+   "edges": 2489
   },
   "muros/piso | sin declarar": {
    "pairs": 183,
    "edges": 1133
   },
   "muros/piso | captura": {
-   "pairs": 748,
-   "edges": 3500
+   "pairs": 746,
+   "edges": 3492
   },
   "pilares/piso | captura": {
-   "pairs": 88,
-   "edges": 746
+   "pairs": 151,
+   "edges": 1214
   },
   "muros/piso | sin sala": {
    "pairs": 84,
@@ -90,20 +86,20 @@
    "edges": 23
   },
   "muros/pilares | avanzar": {
-   "pairs": 49,
-   "edges": 489
+   "pairs": 50,
+   "edges": 490
   },
   "muros/muros | avanzar": {
    "pairs": 38,
    "edges": 177
   },
   "muros/pilares | captura": {
-   "pairs": 51,
-   "edges": 306
+   "pairs": 59,
+   "edges": 395
   },
   "muros/muros | captura": {
-   "pairs": 58,
-   "edges": 257
+   "pairs": 57,
+   "edges": 255
   },
   "muros/muros | sin sala": {
    "pairs": 69,
@@ -134,8 +130,8 @@
    "edges": 1
   },
   "muros/pilares | sin sala": {
-   "pairs": 23,
-   "edges": 224
+   "pairs": 15,
+   "edges": 121
   },
   "muros/muros | sin declarar": {
    "pairs": 31,
