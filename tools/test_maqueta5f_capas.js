@@ -18,28 +18,28 @@ function readNpz(buf) {   // a zip of .npy files -> { name: { dtype, shape, byte
   const t0 = Date.now(), lap = (s) => console.log(`  [${((Date.now() - t0) / 1000).toFixed(1)} s] ${s}`);
   const ctx = await X.setup(), { K, MQ, d, et, S, etq } = ctx; lap('setup (modules, data, split, graph of the originals)');
   /* ---------------------------------------------------------------- G1 */
-  const npzBytes = fs.readFileSync(path.join(DIR, 'vessel_prueba_B_5F.npz')), npz = readNpz(npzBytes);
+  const npzBytes = fs.readFileSync(path.join(DIR, 'vessel_prueba_B_5F.npz')), npz = readNpz(npzBytes), npzP = require('./maqueta5f_h20_patch.js').apply(npz);   // npzP = the 8 pack matrices of the npz with the h20 patch ([U] 2026-12-09)
   ok('G1 sha256 of the npz', sha(npzBytes) === 'f977a8b800bbaf94c6ff0ecd033d00bb865b6a138eba5aa3ef75a6c6ed1f5f86' && etq.source.sha256 === sha(npzBytes));
-  for (const k of ['clase', 'altura', 'soporte', 'caminable', 'nivel', 'own', 'face', 'rails']) ok(`G1 md5 of ${k}: npz = maqueta pack = viewer`, md5(npz[k].bytes) === ctx.pack.matrices[k].md5 && md5(d.raw[k]) === md5(npz[k].bytes));
+  for (const k of ['clase', 'altura', 'soporte', 'caminable', 'nivel', 'own', 'face', 'rails']) ok(`G1 md5 of ${k}: npz + h20 patch = maqueta pack = viewer`, md5(npzP[k].bytes) === ctx.pack.matrices[k].md5 && md5(d.raw[k]) === md5(npzP[k].bytes));
   ok('G1 md5 of pa_v2: npz = label pack = viewer', md5(npz.pa_v2.bytes) === etq.pa_v2.md5 && md5(et.raw) === md5(npz.pa_v2.bytes), { npz: md5(npz.pa_v2.bytes), pack: etq.pa_v2.md5 });
   { const b = new BigInt64Array(et.lab.length); for (let i = 0; i < b.length; i++) b[i] = BigInt(et.lab[i]); ok('G1 md5 of lab (where(pa_v2 >= 0, pa_v2, own)) = the one stored by the derivation', md5(Buffer.from(b.buffer)) === etq.lab.md5, { got: md5(Buffer.from(b.buffer)), want: etq.lab.md5 }); }
-  ok('G1 every walkable cell has a label (pa_v2 < 0 cells take own: 3764)', etq.lab.walkable_without_label === 0 && etq.lab.walkable_label_from_own === 3764 && etq.lab.walkable_cells === 29524 && d.a.caminable.every((v, i) => !v || et.lab[i] >= 0));
+  ok('G1 every walkable cell has a label (pa_v2 < 0 cells take own: 3778)', etq.lab.walkable_without_label === 0 && etq.lab.walkable_label_from_own === 3778 && etq.lab.walkable_cells === 29538 && d.a.caminable.every((v, i) => !v || et.lab[i] >= 0));
   ok('G1 the committed label JSON = a fresh build (tools/derive_maqueta5f_capas.py --check)', (() => { try { cp.execFileSync('python3', ['-I', path.join(__dirname, 'derive_maqueta5f_capas.py'), '--check'], { stdio: 'pipe' }); return true; } catch (e) { return false; } })());
-  { const same = (f) => { try { const o = cp.execFileSync('git', ['show', 'origin/main:' + f], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }); return Buffer.compare(o, fs.readFileSync(path.join(ROOT, f))) === 0; } catch (e) { return null; } };
+  { const same = (f) => require('./maqueta5f_h20_patch.js').guard(ROOT, f);   // origin/main, or the pinned sha256 for the files the h20 patch changes
     for (const f of ['data/proto_maqueta_5f.json', 'src/s5/maqueta.js', 'tools/derive_maqueta5f.py', 'docs/crystallizers/07-stage5/proto_maqueta_5f/vessel_prueba_B_5F.npz', 'docs/crystallizers/07-stage5/proto_maqueta_5f/pilares_v46.csv']) { const r = same(f); if (r === null) console.log('SKIP G1 ' + f + ' = origin/main (git cannot read origin/main here)'); else ok(`G1 ${f} is byte for byte the one of origin/main`, r); } }
   lap('G1');
   /* ---------------------------------------------------------------- the layers */
   const nL = Object.fromEntries(Object.entries(S.L).map(([k, v]) => [k, v.length])); console.log('  layers (normal coordinates)', JSON.stringify(nL));
-  ok('the five layers: piso 27983, etiquetas 29649, muros 7091 (6448 wall + 643 cara) + 366 rails, escaleras 1666, pilares 44', nL.piso === 27983 && nL.etiquetas === 29649 && nL.muros === 7091 && nL.rails === 366 && nL.escaleras === 1666 && nL.pilares === 44, nL);
+  ok('the five layers: piso 27997, etiquetas 29663, muros 7077 (6434 wall + 643 cara) + 373 rails, escaleras 1666, pilares 44', nL.piso === 27997 && nL.etiquetas === 29663 && nL.muros === 7077 && nL.rails === 373 && nL.escaleras === 1666 && nL.pilares === 44, nL);
   const C = K.convert(S, 'fondo'); lap('convert (five layers through T.fwd)');
   const R = X.checks(ctx, C); lap('checks');
   const show = (k) => { const v = { ...R[k] }; delete v.rows; delete v.table; return JSON.stringify(v).slice(0, 700); };
   for (const k of ['fila', 'inversa', 'piso', 'etiquetas', 'muros', 'escaleras', 'pilares', 'G1', 'G2', 'G3']) console.log(`  ${k}: ${show(k)}`);
   ok('the layers are converted with the row fondo (Cavalier 71, back plane true: X [1,0], Y [-cos71, sin71], Z [0,-1])', R.fila.ok, R.fila);
   ok('6.1 the inverse (fwd -> invAtZ / inv) over every element of the five layers: max error < 1e-6', R.inversa.ok, R.inversa);
-  ok('calza PISO: 27983 floor cells, none lost or duplicated, each on its own converted cell, own label; 29524 walkable with the stairs', R.piso.ok, R.piso);
+  ok('calza PISO: 27997 floor cells, none lost or duplicated, each on its own converted cell, own label; 29538 walkable with the stairs', R.piso.ok, R.piso);
   ok('calza ETIQUETAS: groups keep their connectivity, the same touching pairs with the same counts, the 19 unions, h19-h20 apart, X3 isolated', R.etiquetas.ok, R.etiquetas);
-  ok('calza MUROS: 7091 wall cells keep their border (871), the 366 rails cross the same 366 pairs of cells', R.muros.ok, R.muros);
+  ok('calza MUROS: 7077 wall cells keep their border (873), the 373 rails cross the same 373 pairs of cells', R.muros.ok, R.muros);
   ok('calza ESCALERAS: 1666 stair cells keep their room neighbours, the jump of every group that has stairs (5 corridors + 4 connectors) is the same', R.escaleras.ok, R.escaleras);
   ok('calza PILARES: 44 on the same ring cell, same z_base / alto, z stays vertical; the frame check (> 4 of 44 off by > 15 points = STOP) holds', R.pilares.ok, { ...R.pilares, rows: undefined });
   ok('G-1 rooms: the same 31 touching pairs (counts included), the 19 unions, X3 isolated, h19 and h20 not joined', R.G1.ok, R.G1);
@@ -53,7 +53,7 @@ function readNpz(buf) {   // a zip of .npy files -> { name: { dtype, shape, byte
     const fa = MQ.flat(sc), fb = MQ.flat(ref); ok('PARITY the coloured frame (flat paint + pillars) = the one of the maqueta, byte for byte', eq(fa.rgb, fb.rgb) && eq(fa.face, fb.face) && fa.painted === fb.painted, { painted: [fa.painted, fb.painted] });
     lap(`paint + parity (${Date.now() - t1} ms)`); }
   /* a layer alone paints only its own tiles */
-  for (const [name, n] of [['piso', 27983], ['muros', 7091], ['escaleras', 1666]]) { const sc = K.paint(C, { layers: [name] }); let tiles = 0; for (let i = 0; i < sc.CL.length; i++) if (sc.CL[i]) tiles++; ok(`a layer alone: ${name} paints ${n} tiles and no pillar`, tiles === n && sc.pillars.length === 0, { tiles }); }
+  for (const [name, n] of [['piso', 27997], ['muros', 7077], ['escaleras', 1666]]) { const sc = K.paint(C, { layers: [name] }); let tiles = 0; for (let i = 0; i < sc.CL.length; i++) if (sc.CL[i]) tiles++; ok(`a layer alone: ${name} paints ${n} tiles and no pillar`, tiles === n && sc.pillars.length === 0, { tiles }); }
   { const sc = K.paint(C, { layers: ['pilares'] }), px = MQ.pixelsByClass(MQ.flat(sc)); ok('a layer alone: pilares paints the 44 pillars and nothing else (class 5 only)', sc.pillars.length === 44 && px[5] > 0 && px[1] + px[2] + px[3] + px[4] === 0, px); }
   console.log(`\n${pass} passed, ${fail} failed (${((Date.now() - t0) / 1000).toFixed(1)} s)`); process.exit(fail ? 1 : 0);
 })();

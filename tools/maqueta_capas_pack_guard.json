@@ -1,1 +1,86 @@
-{"columns":{"muros":{"layer":"d997bb70f03d43b9","count":"5e1febd65aa22808","i":"002acabf31e62033","x":"6aef3d25ee234c21","y":"be1faf0a1c51acb6","k":"95878be51c4fa980","pal":"9a61aef3fc39fe7e","ter":"5d80527e5a4ac5ba","walk":"5d80527e5a4ac5ba","seq":"002acabf31e62033","z":"29e551bb656de293","hs":"840c2b4b6541ff9f","he":"8955b11d1d3c20d2","u":"0f3639807fb9a35d","v":"f48551ae3e369e8b","w":"349bb6782800d830","top":"86ec3c643fe484ca","south":"9246949cc647bb26","east":"502a165f21dd0c2d","railCount":"600b4cdf20cc06a7"},"pilares":{"layer":"f6c774e358d1e111","count":"71ee45a3c0db9a98","id":"3e6723319de84024","tipo":"52cf1144c8de5956","cx":"e1b9a0b40be13c78","cy":"b613e44623a7fd5a","hw":"63208ea7a4d4ff52","z_base":"ad54498b37bb3bdc","alto":"2e786d30157e7eea","top":"a0f4516d20339eef","seq":"3205e462bfa464aa","cap":"af8d46a716d95f58","base":"9e12805216a439c4","capQuad":"8db0056f658728ca"},"rails":{"i":"554b6b3efd58dad8","f":"e89cc3f01d556bf4","c":"83b6c943e23d7cb9","side":"77fc9f063193eee6","z":"42733aa66b819882","h":"44430e56fab4121f","a":"185f52881d008aa7","b":"93605831c1498086","a2":"e051de433354477a","b2":"c9cbcaa5b72a326f"}},"files":{"buffers/escaleras_face.png":"2afc5e444f449d63b801ffb482445ccc83539a97b95189258c8bded79eb0a1e9","buffers/escaleras_ids.png":"f2c35cb07be8267f6a6e9df9b0cf46269b0c51f016d2662bafa93dd5fb13023f","buffers/escaleras_w.png":"59837ca3269f1d582aeaf4905930a8162b11329edd02002b5492ec1313110f16","buffers/muros_face.png":"52bcfcc950d24e446705820addc8f6a2a916e91fe83236e52bd753dd7e599078","buffers/muros_ids.png":"2e1243049a27a3545c3934903d5dde3939f156eb97f6686781cd75ca2a045e9b","buffers/muros_w.png":"28e6321c91ddafb1ee6e06ee344e882542b01626a92bc651b6e452ad39e0b9d9","buffers/pilares_face.png":"b0acdd81702b6cdad1235de757ab9e0b1da3a318d0ce7238a33a3836ca41beca","buffers/pilares_ids.png":"cf3e160f92a3d6889e93f878947ed2fc07a0e1b07fed5137d12770d682f36723","buffers/pilares_w.png":"acad6bebf752afcc49191f36457bbd0c40e037443fe55de18a969d417aa12771","buffers/piso_face.png":"86e65545c75335feeca237274016e4b9e8d5e93974066afcbd0068a2b8ac9003","buffers/piso_ids.png":"60af4b865660b2180ccf69b72d03db3485845d3405bd077906bd5669309b0589","buffers/piso_w.png":"efcfa503dfb0400dab9ff650ab8a129c222032a700ca6d40fd8974d7ccf40683","elementos/escaleras.json":"8ee209e22086d3a9742b5c6c4d309de04d4cb89e40b90ff03ef161d3a44c634b","elementos/etiquetas.json":"337930a57f9bd4c69e39356ea7787aa03fcbc19a61e2c4744a8bda9ff0c1e5d2","elementos/piso.json":"b1ca0132fc88233da96c0b47a0cd5a209fea454a112281cf2348cb2c31035344","previews/escaleras_en_cuadro.png":"447f1f4e4ef0c080b737189b47f4da1163932df6b53a3575a285bc6c0922f06c","previews/escaleras_sola.png":"97acc382180edd6474033421259001f5735c4c5d12114ee99c4506daa6c570a5","previews/muros_en_cuadro.png":"c97778c88807832d172bff856e72fe89d3a5f8ea43a9a2d42677c883e3b8e6a8","previews/muros_sola.png":"82dd7da7e3fafe92905084fc32ae10ebaa04876b8fa09b214abe99353170e4bc","previews/pilares_en_cuadro.png":"ce885847e2deadf2af7e1c936203628c3ae5d794cbb8f91816d4d8e4c7a34445","previews/pilares_sola.png":"2f0c3d58015479d5a54c452994e9f11c8667f90e4f56250096ccf37d33b83a4e","previews/piso_en_cuadro.png":"152d20ef68b3f6eb1a7f9d202ee4a46b804b77911a68bb39b9d7ba1c7a450cbb","previews/piso_sola.png":"fbcd8f08ff69412c9f0cce2a309a89832df13718496a32b1084253fe48550e29","vistas/cuadro_main.png":"7b1c9a8e1e0ba956e08ce75c41aead9a42e959e7ddc363d7004b3a7c296be7c5","vistas/etiquetas_cenital.png":"f56985b0c579922231bb345db89882f8942a76471d6f5756ac2641076e709d54"},"old":{"manifestSha":"dedeb66f70954adf05b5fbb2a0f64d2d0d3ec3354e0ea61659eb63c49fa519c1"}}
+{
+ "files": {
+  "buffers/escaleras_face.png": "2afc5e444f449d63b801ffb482445ccc83539a97b95189258c8bded79eb0a1e9",
+  "buffers/escaleras_ids.png": "f2c35cb07be8267f6a6e9df9b0cf46269b0c51f016d2662bafa93dd5fb13023f",
+  "buffers/escaleras_w.png": "59837ca3269f1d582aeaf4905930a8162b11329edd02002b5492ec1313110f16",
+  "buffers/muros_face.png": "96be132c7d6d6330a8ad25b7bcc3874f57b4e40979ca3dce0c194202ae1547cb",
+  "buffers/muros_ids.png": "d11cc34778056d1e3c36447aae1b084fcee3ddaa7c647f579f44c08e71264e3a",
+  "buffers/muros_w.png": "a971d6ecaf3357cc21a85a6c829a14089959a4960383095ecf1a71f6035ff659",
+  "buffers/pilares_face.png": "b0acdd81702b6cdad1235de757ab9e0b1da3a318d0ce7238a33a3836ca41beca",
+  "buffers/pilares_ids.png": "cf3e160f92a3d6889e93f878947ed2fc07a0e1b07fed5137d12770d682f36723",
+  "buffers/pilares_w.png": "acad6bebf752afcc49191f36457bbd0c40e037443fe55de18a969d417aa12771",
+  "buffers/piso_face.png": "900a327071caeb460aa354eac35686d5d6a0b69fd8f4d0827da00891d093cc00",
+  "buffers/piso_ids.png": "a5d7e6349be36a066ba5d4248f8ab58bdeeed147f1af534acd7f5f7f2edb8a9c",
+  "buffers/piso_w.png": "b23e46a3a271c54be97f22484fa4c5e9ae7f6a7d7640b7b60238fa900f42be0a",
+  "elementos/escaleras.json": "8ee209e22086d3a9742b5c6c4d309de04d4cb89e40b90ff03ef161d3a44c634b",
+  "elementos/etiquetas.json": "4cfad52c15a513107d47df8491809f8a436e96e21abefdee31eb1b30799dcd34",
+  "elementos/piso.json": "782820cfce3caea10932eff0c3e691e41aff22a1f28b4614cc35c344443cf5d7",
+  "previews/escaleras_en_cuadro.png": "447f1f4e4ef0c080b737189b47f4da1163932df6b53a3575a285bc6c0922f06c",
+  "previews/escaleras_sola.png": "97acc382180edd6474033421259001f5735c4c5d12114ee99c4506daa6c570a5",
+  "previews/muros_en_cuadro.png": "0da674bd0d4b233e5d90d7473a5123d47a77de7dc486763237ed7a5c0554003f",
+  "previews/muros_sola.png": "bd2368aabc84b9f7b16995987e719ba21229c44e6ac936ecece7f81a2348a51c",
+  "previews/pilares_en_cuadro.png": "c16d31807a45eff75842979ceea01c2a90cce225d26aa89a7bdf57ab570cee1e",
+  "previews/pilares_sola.png": "2f0c3d58015479d5a54c452994e9f11c8667f90e4f56250096ccf37d33b83a4e",
+  "previews/piso_en_cuadro.png": "d46a7629a1c88ebb8ef27a6ad47bb8003a07defe2fe88949a105dd972c129088",
+  "previews/piso_sola.png": "c2cb3e2ad11e3b67573c1b565b1a4cbbe651d3e76777d6358d8767e8a1265b83",
+  "vistas/cuadro_main.png": "7ae6a0b22a6f3b26b1f2f1d8442b1b5b1084768010862c0bfddb396747f58420",
+  "vistas/etiquetas_cenital.png": "272d9e993237fff68154842f3cb5a0777ec0b9298150ae30367a3bebe69519bb"
+ },
+ "columns": {
+  "muros": {
+   "layer": "d997bb70f03d43b9",
+   "count": "5c8315e9eb0175dc",
+   "i": "205bd1dd3c2bf948",
+   "x": "beb2a8807970831c",
+   "y": "f1323568f977b92d",
+   "k": "2ffe987a113e72cb",
+   "pal": "86f947c04128f47c",
+   "ter": "8133fd798322574f",
+   "walk": "8133fd798322574f",
+   "seq": "205bd1dd3c2bf948",
+   "z": "70c696c67fbdc2ec",
+   "hs": "0fa3dbc5d60d8e53",
+   "he": "41e0cb513505db8d",
+   "u": "ccd56cf3f704c9bc",
+   "v": "43637ce672dbf14e",
+   "w": "3fa71266222e5663",
+   "top": "7ab0a6a657cc5f55",
+   "south": "2f01b51f21958fd6",
+   "east": "c4fc6d1fde97d009",
+   "railCount": "e52d08747b9d7a6d"
+  },
+  "pilares": {
+   "layer": "f6c774e358d1e111",
+   "count": "71ee45a3c0db9a98",
+   "id": "3e6723319de84024",
+   "tipo": "52cf1144c8de5956",
+   "cx": "e1b9a0b40be13c78",
+   "cy": "b613e44623a7fd5a",
+   "hw": "63208ea7a4d4ff52",
+   "z_base": "ad54498b37bb3bdc",
+   "alto": "2e786d30157e7eea",
+   "top": "a0f4516d20339eef",
+   "seq": "3205e462bfa464aa",
+   "cap": "af8d46a716d95f58",
+   "base": "9e12805216a439c4",
+   "capQuad": "8db0056f658728ca"
+  },
+  "rails": {
+   "i": "655faa48ba67ba39",
+   "f": "2c99565a32028c6c",
+   "c": "6ab41af9573fc373",
+   "side": "7e87d274e5923f67",
+   "z": "34e27d15c09453bc",
+   "h": "1b1fe3953e5c2a2d",
+   "a": "756fd580554712f5",
+   "b": "18171ba567f487bc",
+   "a2": "3bf4daedf6ba1100",
+   "b2": "74c3752af60b54c3"
+  }
+ },
+ "old": {
+  "manifestSha": "57b0ebe2f241cc974cee4fab98f1635c8845eac798fdd2b1462f726ec66c603b",
+  "note": "re-pinned after the h20 patch of 2026-12-09 (west railing of the island of h20, [U]); before it: the pack of the P3-fix, manifest sha in manifestSha. 15 of the 25 files and the muros / rails columns changed on purpose, see README 07-stage5 1.32",
+  "manifestShaBeforeH20": "dedeb66f70954adf05b5fbb2a0f64d2d0d3ec3354e0ea61659eb63c49fa519c1"
+ }
+}

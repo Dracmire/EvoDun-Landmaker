@@ -7,7 +7,7 @@
    "dZ_exact_w": 2.6743,
    "error": 8.6719,
    "errorPct": 324.2641,
-   "pxAtPose15": 4.2092,
+   "pxAtPose15": 4.2098,
    "note": "px = Kc |1 / (Z0 + dZ_today) - 1 / (Z0 + dZ_exact)| 1.5 at Z0 = 100, Kc of the whole frame"
   },
   {
@@ -17,7 +17,7 @@
    "dZ_exact_w": 3.8845,
    "error": 12.5959,
    "errorPct": 324.2641,
-   "pxAtPose15": 5.7762,
+   "pxAtPose15": 5.7771,
    "note": "px = Kc |1 / (Z0 + dZ_today) - 1 / (Z0 + dZ_exact)| 1.5 at Z0 = 100, Kc of the whole frame"
   },
   {
@@ -27,7 +27,7 @@
    "dZ_exact_w": 3.8845,
    "error": 12.5959,
    "errorPct": 324.2641,
-   "pxAtPose15": 5.7762,
+   "pxAtPose15": 5.7771,
    "note": "px = Kc |1 / (Z0 + dZ_today) - 1 / (Z0 + dZ_exact)| 1.5 at Z0 = 100, Kc of the whole frame"
   },
   {
@@ -37,7 +37,7 @@
    "dZ_exact_w": 5.1949,
    "error": 16.8452,
    "errorPct": 324.2641,
-   "pxAtPose15": 7.2811,
+   "pxAtPose15": 7.2822,
    "note": "px = Kc |1 / (Z0 + dZ_today) - 1 / (Z0 + dZ_exact)| 1.5 at Z0 = 100, Kc of the whole frame"
   }
  ],

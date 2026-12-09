@@ -1,4 +1,4 @@
 box,w_lo,w_hi,elements,pixels,pct_pixels,w_min,w_max,w_median,pct_fragments_hidden,layers
 c0,,-185.5,1743,148098,6.3923,-207.0613,-185.5486,-193.2967,5.6142,piso:95 etiquetas:95 muros:1552 pilares:1
-c1,-185.5,-65.5,50679,1685892,72.7672,-185.4988,-65.5048,-121.5964,19.299,piso:21598 etiquetas:23184 muros:4284 escaleras:1586 pilares:27
+c1,-185.5,-65.5,50693,1685892,72.7672,-185.4988,-65.5048,-121.6129,19.3025,piso:21612 etiquetas:23198 muros:4270 escaleras:1586 pilares:27
 c2,-65.5,,14011,482840,20.8405,-65.4925,-18.6554,-47.3181,22.3665,piso:6290 etiquetas:6370 muros:1255 escaleras:80 pilares:16

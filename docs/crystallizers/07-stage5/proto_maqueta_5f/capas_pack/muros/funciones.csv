@@ -19,7 +19,7 @@ id,name,kind,cells,in_pa_v2,fn,status,sources,notes
 19,h19,room,2585,1,captura,declarado,hubCaptura,a
 20,h20,room,2674,1,captura,declarado,hubCaptura+captura,
 23,h23,room,1014,1,,sin declarar,,d
-24,h24,room,1076,1,avanzar,declarado,avanzar,
+24,h24,room,1090,1,avanzar,declarado,avanzar,
 25,h25,room,1248,1,captura+mostrar,declarado,hubCaptura+mostrar+captura,b
 103,X0-h17,connector,56,1,,sin declarar,,d
 104,X0-h18,connector,56,1,,sin declarar,,d

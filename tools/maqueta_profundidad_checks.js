@@ -1,7 +1,7 @@
 /* STAGE 5, 5F maqueta, P4: the CHECKS of the depth pack (tools/measure_maqueta5f_profundidad.js, tools/maqueta_profundidad.js) as a function of the context and of the options, so that tools/test_maqueta5f_profundidad.js runs them as they are and
    tools/test_maqueta5f_profundidad_mut.js runs them again on a measure broken on purpose (o: shift {flip, byZ}, zhOther, mutateCut, conv + packFiles, rooms; none is used by the real run).
      G1v  the fused frame the pack sees = the frame of main (sha256 of the `cuadro_main` of P3) and the P3 manifest sha is the one the folder cites
-     G1r  the room of every wall READ from the pack = the rule P4 used to derive (first 4-neighbour floor, S N E W, else -1): the same 7 091 values; no wall and no pillar of the pack without a room entry (-1 only where no floor touches)
+     G1r  the room of every wall READ from the pack = the rule P4 used to derive (first 4-neighbour floor, S N E W, else -1): the same 7 077 values (7 091 before the h20 patch); no wall and no pillar of the pack without a room entry (-1 only where no floor touches)
      G2a  every partition covers EVERY ELEMENT exactly once (the column of the file: a valid cajon of every element of the P3 pack)
      G2b  every partition covers EVERY PAINTED PIXEL exactly once and the union of its cajones = the fused frame of P3, byte for byte (tid, face, seq, Z, pillar ownership), against a reference built from a clean row `fondo`
      G2c  the w of the cajones = the w of the pack: every element lies in the interval of w that the FILE gives for its cajon (the layer partition: in its own layer)
@@ -49,7 +49,7 @@ exports.run = async function (ctx, o) {
     R.G1v = { ok: sha(buf) === exports.FRAME && rd.manifest.views.cuadro_main_sha256_pixels === exports.FRAME && B.manifest.source.p3_manifest_sha256 === M.sha((o.packFiles || PK.readDir(M.P3)).get('manifest.json')), hash: sha(buf) }; }
   // G1r: the room the pack gives the walls = the rule P4 derived before the P3-fix put it in the pack
   { const der = D.wallRoomsDerived(rd, ctx), c = rd.elements.muros; let bad = 0, withRoom = 0, none = 0; for (let k = 0; k < c.i.length; k++) { if (c.room[k] !== der.get(c.i[k])) bad++; if (c.room[k] >= 0) withRoom++; else none++; }
-    R.G1r = { ok: bad === 0 && c.i.length === 7091 && withRoom === 2218 && none === 4873 && rd.elements.pilares.room.every((r) => r >= 0), differ: bad, walls: c.i.length, withRoom, withoutRoom: none }; }
+    R.G1r = { ok: bad === 0 && c.i.length === 7077 && withRoom === 2206 && none === 4871 && rd.elements.pilares.room.every((r) => r >= 0), differ: bad, walls: c.i.length, withRoom, withoutRoom: none }; }
   // the cajones read back from the FILES
   const cj = {}; for (const [k, v] of B.files) { const m = /^cajones\/cajones_(.+)\.json$/.exec(k); if (m) cj[m[1]] = JSON.parse(v.toString()); }
   const idToK = mem.idToK, boxPx = (c) => { const out = new Int16Array(n).fill(-1); for (let p = 0; p < n; p++) if (face[p]) { const nm = D.LNAME[lay[p]], k = idToK[nm].get(eid[p]); out[p] = c.elements[nm].box[k]; } return out; };

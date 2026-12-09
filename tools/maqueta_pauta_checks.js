@@ -12,7 +12,7 @@
 'use strict';
 const crypto = require('crypto'), P = require('./maqueta_pauta.js'), M = require('./measure_maqueta5f_pauta.js'), X = require('./maqueta_capas_checks.js');
 const sha = (a) => crypto.createHash('sha256').update(Buffer.from(a.buffer, a.byteOffset, a.byteLength)).digest('hex');
-exports.FRAME = '46f7cfa24c9f683112451b62dfda05557e905d9c08246d490f65d92bb408389c';   // the frame of the capas example (fondo, fill and pit), the same on origin/main 086a4c5
+exports.FRAME = 'e7e349b857a93327906e59c173070981404f59f920b38560a8cc5090ae6918b7';   // h20 patch (2026-12-09), before it 46f7cfa24c9f6831..   // the frame of the capas example (fondo, fill and pit), the same on origin/main 086a4c5
 exports.HERO_PX = 32;
 
 /* the synthetic map (30 x 16 cells; every row of runs is alone in its row, the rows between are void, so the columns do not read them) */

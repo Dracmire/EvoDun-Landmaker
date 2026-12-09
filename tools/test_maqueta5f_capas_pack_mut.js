@@ -7,7 +7,7 @@
    P3-fix (room and function of walls, cara, rails and pillars):
    (f) the neighbour order N before S                    -> G4b (the synthetic grid answers by hand)
    (g) the BFS sources in descending cell order          -> G4b (near of a wall touching several rooms)
-   (h) `rooms` loses its second room                     -> G4c (245 walls with two rooms)
+   (h) `rooms` loses its second room                     -> G4c (247 walls with two rooms)
    (i) a ring pillar takes the highest room of its step  -> G4b and G4c
    (j) rail cells moved two columns                      -> G4c (the rails read on d.a.rails)
    No mutation of a hypothesis constant. `node tools/test_maqueta5f_capas_pack_mut.js`. */

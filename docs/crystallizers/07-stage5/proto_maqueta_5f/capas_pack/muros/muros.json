@@ -2,7 +2,7 @@
  "meta": {
   "Wc": 182,
   "Hc": 247,
-  "walls": 6448,
+  "walls": 6434,
   "cara": 643,
   "pillars": 44,
   "definitions": "tools/maqueta_muros.js",
@@ -321,7 +321,7 @@
     "id": 24,
     "name": "h24",
     "kind": "room",
-    "cells": 1076,
+    "cells": 1090,
     "inPaV2": true,
     "fn": [
      "avanzar"
@@ -542,15 +542,15 @@
   ]
  },
  "thickness": {
-  "cells": 6448,
+  "cells": 6434,
   "tables": {
    "byClass": {
     "interior": {
-     "cells": 2507,
+     "cells": 2493,
      "hist": {
       "1": 195,
-      "2": 290,
-      "3": 322,
+      "2": 276,
+      "3": 328,
       "4": 464,
       "5": 502,
       "6": 462,
@@ -559,25 +559,24 @@
       "10": 15,
       "12": 10,
       "13": 22,
-      "14": 7,
+      "14": 1,
       "15": 6,
       "17": 14,
       "19": 15,
       "20": 12,
       "21": 12,
       "24": 1,
-      "27": 22,
+      "27": 28,
       "28": 10,
       "29": 20,
       "32": 4,
-      "37": 6,
       "41": 20,
       "48": 8,
       "51": 3,
       "54": 6,
       "61": 3
      },
-     "n": 2507,
+     "n": 2493,
      "min": 1,
      "median": 4,
      "max": 61
@@ -947,22 +946,20 @@
      "max": 3
     },
     "20|interior": {
-     "cells": 501,
+     "cells": 481,
      "hist": {
       "1": 68,
-      "2": 43,
-      "3": 210,
+      "2": 29,
+      "3": 216,
       "4": 1,
       "5": 25,
       "6": 90,
       "7": 13,
-      "14": 6,
       "19": 15,
-      "37": 6,
       "41": 18,
       "54": 6
      },
-     "n": 501,
+     "n": 481,
      "min": 1,
      "median": 3,
      "max": 54
@@ -1017,21 +1014,21 @@
      "max": 29
     },
     "24|interior": {
-     "cells": 246,
+     "cells": 244,
      "hist": {
       "1": 17,
-      "2": 17,
-      "3": 36,
+      "2": 3,
+      "3": 42,
       "4": 1,
       "6": 132,
       "7": 14,
       "14": 1,
       "17": 12,
       "24": 1,
-      "27": 12,
+      "27": 18,
       "61": 3
      },
-     "n": 246,
+     "n": 244,
      "min": 1,
      "median": 6,
      "max": 61
@@ -1144,13 +1141,12 @@
     "9|interior": {
      "cells": 18,
      "hist": {
-      "27": 12,
-      "37": 6
+      "27": 18
      },
      "n": 18,
      "min": 27,
      "median": 27,
-     "max": 37
+     "max": 27
     }
    },
    "byPair": {
@@ -1243,21 +1239,21 @@
      "max": 24
     },
     "interior | avanzar / captura": {
-     "cells": 434,
+     "cells": 432,
      "hist": {
       "1": 114,
-      "2": 157,
-      "3": 74,
+      "2": 143,
+      "3": 80,
       "4": 15,
       "5": 8,
       "6": 6,
       "7": 22,
       "20": 12,
       "21": 12,
-      "27": 12,
+      "27": 18,
       "41": 2
      },
-     "n": 434,
+     "n": 432,
      "min": 1,
      "median": 2,
      "max": 41
@@ -1303,19 +1299,17 @@
      "max": 61
     },
     "interior | captura / captura": {
-     "cells": 524,
+     "cells": 512,
      "hist": {
       "1": 3,
       "2": 22,
       "3": 108,
       "4": 284,
       "6": 84,
-      "14": 6,
-      "37": 6,
       "48": 8,
       "51": 3
      },
-     "n": 524,
+     "n": 512,
      "min": 1,
      "median": 4,
      "max": 51
@@ -1415,9 +1409,9 @@
   }
  },
  "faceHeight": {
-  "wallsWithSouthFace": 1354,
-  "visible": 1131,
-  "pctVisible": 83.53,
+  "wallsWithSouthFace": 1356,
+  "visible": 1133,
+  "pctVisible": 83.55,
   "byKindAndFunction": {
    "cara | avanzar": {
     "south": 17,
@@ -1489,23 +1483,23 @@
     }
    },
    "muro | avanzar": {
-    "south": 92,
-    "visible": 89,
-    "pctVisible": 96.74,
+    "south": 94,
+    "visible": 91,
+    "pctVisible": 96.81,
     "heightCells": {
-     "n": 92,
+     "n": 94,
      "min": 5.81,
      "median": 5.81,
      "max": 11.81
     },
     "heightPx": {
-     "n": 92,
+     "n": 94,
      "min": 46.48,
      "median": 46.48,
      "max": 94.48
     },
     "visRows": {
-     "n": 89,
+     "n": 91,
      "min": 3,
      "median": 46,
      "max": 95
@@ -3050,15 +3044,15 @@
   }
  },
  "elbows": {
-  "elbows": 140,
-  "bulk": 6074,
-  "elbowsTouch": 42,
-  "elbowsOverlap": 27,
+  "elbows": 142,
+  "bulk": 6058,
+  "elbowsTouch": 44,
+  "elbowsOverlap": 29,
   "byFunction": {
    "bulk | avanzar": {
-    "n": 366,
-    "touch": 95,
-    "overlap": 66
+    "n": 359,
+    "touch": 93,
+    "overlap": 65
    },
    "bulk | avanzar / captura": {
     "n": 13,
@@ -3076,9 +3070,9 @@
     "overlap": 2
    },
    "bulk | captura": {
-    "n": 816,
-    "touch": 223,
-    "overlap": 183
+    "n": 807,
+    "touch": 219,
+    "overlap": 180
    },
    "bulk | captura / sin declarar": {
     "n": 3,
@@ -3111,9 +3105,9 @@
     "overlap": 6
    },
    "elbow | avanzar / captura": {
-    "n": 7,
-    "touch": 4,
-    "overlap": 4
+    "n": 9,
+    "touch": 6,
+    "overlap": 6
    },
    "elbow | avanzar / mostrar": {
     "n": 2,
