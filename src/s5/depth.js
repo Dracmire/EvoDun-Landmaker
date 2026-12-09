@@ -245,7 +245,9 @@
     for (let i = 0; i < n; i++) { const dk = 1 - op[i] * (1 - kw.dark_max) * (1 - Math.min(1, Math.max(0, hero[i]))), we = Math.min(1, Math.max(0, ext[i]));
       for (let c = 0; c < 3; c++) { const v = P[c][i] * dk; P[c][i] = v * (1 - we) + cs0[c][i] * we; } }                    // the empty exterior stays as it is
     mark('dark');
-    if (kw.edges) for (let i = 0; i < n; i++) { const we = Math.min(1, Math.max(0, ext[i])), e = Math.min(0.85, Math.max(0, kw.kj * Math.min(1, Math.max(0, jmp[i])) + kw.kc * Math.min(1, Math.max(0, crs[i])))) * (kw.efloor + (1 - kw.efloor) * op[i]) * (1 - we);
+    // P5b: kw.edgeK (opt-in, 0-1; absent or 1 = the lines of before, byte for byte) scales the dark J / C lines; 0 skips the block (the silhouette is not outlined)
+    const ek = typeof kw.edgeK === 'number' && Number.isFinite(kw.edgeK) ? Math.min(1, Math.max(0, kw.edgeK)) : 1, ekj = kw.kj * ek, ekc = kw.kc * ek;
+    if (kw.edges && ek > 0) for (let i = 0; i < n; i++) { const we = Math.min(1, Math.max(0, ext[i])), e = Math.min(0.85, Math.max(0, ekj * Math.min(1, Math.max(0, jmp[i])) + ekc * Math.min(1, Math.max(0, crs[i])))) * (kw.efloor + (1 - kw.efloor) * op[i]) * (1 - we);
       P[0][i] *= 1 - e; P[1][i] *= 1 - e; P[2][i] *= 1 - e; }
     mark('edges');
     if (kw.ao > 0) {                                                                      // AO only from Z jumps: occluders nearer than the pixel by > 4 % (ln Z), in bands of 3 %

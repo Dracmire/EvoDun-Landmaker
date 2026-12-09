@@ -100,6 +100,30 @@
     return { w: w2, h: h2, rgba, org: [inp.box[2] + C, inp.box[0] + C] };
   };
 
+  /* P5b "FLOOR STILL": the structure pixels the relief projection (E.s5.project, V17b) moves, for the frame the panel shows. The projection itself is E.s5.project, unchanged (the DAC route is byte for byte); this builds what its `prepare` builds for a DAC scene.
+       The maqueta is ONE camera of the same table as the DAC (E.s5.xform row `fondo`, 71 degrees, ps = 1: a cell is a tile of 8 px, so h in cells and q in tiles are the units the law uses), so for the tiles (walls, cliff faces, caras) `PR.prepare` runs as it is
+       on the scene of the frame (scF) and its flat (flatF): the height of a face pixel is the painter's fraction `ht` of the drop to the tile in front / beside, the foot position q is read back from the camera inverse (measured against T.inv: <= 0.06 cell).
+       WHAT `prepare` CANNOT DO FOR THE MAQUETA, and this does: (1) the PILLARS (their pixels carry no `ht`, and `tid` is the tile under the footprint): h = z - z_base and q = (x, y) read back from the pixel by the 3 x 3 inverse of the camera (u, v, w = -Z) -> (x, y, z), exact up to float32 Z;
+       (2) the pixels the fill ADDED to the frame (K.fill: the structural pit, face 4, and the few cara pixels) have no height: they are not structure (h = 0, they never move and are never covered by the fill of a lean). Nothing is invented: a pixel without a height is a floor.
+     Returns the object of `prepare` (+ `maq: { pillarPx, pitPx, filledPx }`); a room without a hero tile returns n = 0 (no pivot, the layer is the static frame). */
+  MD.projSrc = function (cx, room, inp, base) {
+    const PR = E.project; if (!PR) throw new Error('E.s5.maqueta.depthin.projSrc: src/s5/project.js is not loaded');
+    const fl = cx.flatF, fU = cx.flatU, sc = cx.scF, T = cx.T, Wp = fl.Wp, { w, h: fh, org } = base, CROP = DEP.HYP.CROP, n0 = fl.face.length;
+    if (!inp.heroTile) { const e = PR.prepare(sc, { ...fl, face: new Uint8Array(n0) }, base, { inp: { ...inp, heroTile: [0, 0] } }); return { ...e, n: 0, maq: { pillarPx: 0, pitPx: 0, filledPx: 0 } }; }
+    const face2 = Uint8Array.from(fl.face); let pit = 0, filled = 0;
+    for (let p = 0; p < n0; p++) { if (!face2[p]) continue; if (fl.pid[p]) face2[p] = 0; else if (!fU.face[p]) { if (fl.face[p] === 4) pit++; else filled++; face2[p] = 0; } }   // the pillars are added below; the pixels the fill added have no height
+    const e = PR.prepare(sc, { ...fl, face: face2 }, base, { inp }), pil = sc.pillars, fx = [], fy = [], qx = [], qy = [], hs = [], kd = [];
+    for (let y = 0; y < fh; y++) for (let x = 0; x < w; x++) { const bp = (y + org[1]) * Wp + x + org[0], pid = fl.pid[bp]; if (!pid || !fl.face[bp] || pid > pil.length) continue; if (inp.ids[(y + CROP) * inp.W + x + CROP] === 7) continue;
+      const q = pil[pid - 1], v = T.inv(x + org[0] + 0.5, y + org[1] + 0.5, -fl.Z[bp]), z = Math.min(q.top, Math.max(q.z_base, v[2])), hh = z - q.z_base; if (!(hh > 1e-6)) continue;
+      fx.push(x); fy.push(y); qx.push(v[0]); qy.push(v[1]); hs.push(hh); kd.push(fl.face[bp] === 1 ? 1 : fl.face[bp] === 2 ? 2 : 3); }
+    const m = fx.length, n = e.n + m, cat = (A, B, C) => { const o = new C(n); o.set(A, 0); o.set(B, e.n); return o; };
+    const FX = cat(e.fx, Int32Array.from(fx), Int32Array), FY = cat(e.fy, Int32Array.from(fy), Int32Array), QX = cat(e.qx, Float32Array.from(qx), Float32Array), QY = cat(e.qy, Float32Array.from(qy), Float32Array), H = cat(e.h, Float32Array.from(hs), Float32Array), KD = cat(e.kind, Uint8Array.from(kd), Uint8Array);
+    const ord = new Uint32Array(n); for (let i = 0; i < n; i++) ord[i] = i; ord.sort((a, b) => H[a] - H[b] || a - b);
+    const str = e.str; for (let i = e.n; i < n; i++) str[FY[i] * w + FX[i]] = 1;
+    const kinds = { cap: e.kinds.cap, front: e.kinds.front, side: e.kinds.side, rail: e.kinds.rail }; for (const k of kd) { if (k === 1) kinds.cap++; else if (k === 2) kinds.front++; else kinds.side++; }
+    return { n, fx: FX, fy: FY, qx: QX, qy: QY, h: H, kind: KD, ord, str, prot: e.prot, kinds, hero: e.hero, maq: { pillarPx: m, pitPx: pit, filledPx: filled } };
+  };
+
   /* what a terrace jump of `h` cells moves at a pose: the shift in px of a point of w-height h above the pivot, A1's law m = -Kc (1 / Z - 1 / Zh) with Z = Z0 + dZ (dZ = h gz g): the figure the request asks for (P4 gives 1.36 and 5.8 px at pose 1.5, Z0 = 100) */
   MD.jumpShift = function (T, h, g, pose, Z0, Kc) { const dz = Math.abs(T.w(0, 0, h) - T.w(0, 0, 0)) * g, u = (z) => 1 / z; return Math.abs(-Kc * (u(Z0 + dz) - u(Z0))) * Math.abs(pose); };
 

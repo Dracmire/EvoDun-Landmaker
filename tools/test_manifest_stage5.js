@@ -20,6 +20,10 @@ ok('stage and stage5 can sit in one block (each its own object)', (() => { const
 const cases = [[{ terraceH: 0.5 }, 'stage5.terraceH'], [{ terraceH: 5 }, 'stage5.terraceH'], [{ terraceH: '2' }, 'stage5.terraceH'], [{ subFrac: 0.01 }, 'stage5.subFrac'], [{ subFrac: 0.5 }, 'stage5.subFrac'], [{ exag: 0.9 }, 'stage5.exag'], [{ exag: 3.5 }, 'stage5.exag'], [{ exag: null }, 'stage5.exag'], [{ depth: 'yes' }, 'stage5.depth'], [{ depth: 1 }, 'stage5.depth'], [{ depth: null }, 'stage5.depth'], [{ halo: -1.1 }, 'stage5.halo'], [{ halo: 1.1 }, 'stage5.halo'], [{ halo: '0.4' }, 'stage5.halo'], [{ halo: null }, 'stage5.halo'],
   [{ guide: 'no' }, 'stage5.guide'], [{ guide: 0 }, 'stage5.guide'], [{ guide: null }, 'stage5.guide']];
 for (const [g, key] of cases) { const m = err({ stage5: g }); ok(`stage5 ${JSON.stringify(g)} is rejected naming ${key}`, new RegExp('viewer\\.' + key.replace('.', '\\.')).test(m), m); }
+// EDGE LINES (P5b): `depthEdge` 0-1, optional (the viewer writes it only when it is not 0)
+for (const g of [{ depthEdge: 0 }, { depthEdge: 0.5 }, { depthEdge: 1 }, { depth: true, depthEdge: 0.25 }])
+  ok(`stage5 ${JSON.stringify(g)}: depthEdge survives a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));
+for (const g of [{ depthEdge: 2 }, { depthEdge: -0.1 }, { depthEdge: 'x' }, { depthEdge: null }]) { const m = err({ stage5: g }); ok(`stage5 ${JSON.stringify(g)} is rejected naming stage5.depthEdge`, /viewer\.stage5\.depthEdge/.test(m), m); }
 // TALUD (V7): one more optional boolean (since [U] 2026-12-01 13:28 the talud is ON by default: the viewer writes talud: false only when it is off)
 for (const g of [{ talud: true }, { talud: false }, { depth: true, talud: true }, { relief: false, talud: true }])
   ok(`stage5 ${JSON.stringify(g)}: talud is optional and survives a round trip`, JSON.stringify(rt({ mode: 'stage5', stage5: g }).viewer.stage5) === JSON.stringify(g));

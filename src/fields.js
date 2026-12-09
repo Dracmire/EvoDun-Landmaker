@@ -310,6 +310,7 @@
         if (g.projReach !== undefined && !(typeof g.projReach === 'number' && g.projReach >= 4 && g.projReach <= 40)) bad('projReach (a number from 4 to 40: tiles from the hero where the projection saturates)');
         if (g.effect !== undefined && g.effect !== 'parallax' && g.effect !== 'shadows') bad('effect (\'parallax\' or \'shadows\': the depth effect; written only for \'shadows\')');
         if (g.still !== undefined && typeof g.still !== 'boolean') bad('still (a boolean: false = the parallax of V3-V16, absent / true = the still scene of V17)');
+        if (g.depthEdge !== undefined && !(typeof g.depthEdge === 'number' && g.depthEdge >= 0 && g.depthEdge <= 1)) bad('depthEdge (a number from 0 to 1: the strength of the dark line around the silhouettes of the depth pass; absent = 0, no line)');
         if (g.baseFx !== undefined && !(typeof g.baseFx === 'number' && g.baseFx >= 0 && g.baseFx <= 1)) bad('baseFx (a number from 0 to 1: the strength of the depth pass at the foot of the walls and pillars)');
         if (g.guide !== undefined && typeof g.guide !== 'boolean') bad('guide (true or false: the route, the marks and the hero over the scene)');
         if (g.tech !== undefined && g.tech !== 'box' && g.tech !== 'A' && g.tech !== 'B' && g.tech !== 'C') bad("tech ('box', 'A', 'B' or 'C': the technique that chooses the 3D model of Cam 9; written only when it is not Box)");

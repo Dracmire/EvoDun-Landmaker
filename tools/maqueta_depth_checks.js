@@ -8,7 +8,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), PD = path.join(ROOT, 'docs/crystallizers/07-stage5/proto_maqueta_5f/profundidad_pack/huecos/huecos.json');
-const FILES = ['png', 'fields', 'shape', 'tech', 'rooms', 'roomtypes', 's3/ns', 's3/shape', 's3/rooms', 's3/roomtypes', 's3/pocket', 'stage', 'orient', 's5/ns', 's5/xform', 's5/scene', 's5/paint', 's5/maqueta', 's5/maqueta_capas', 's5/depth', 's5/maqueta_depth'];
+const FILES = ['png', 'fields', 'shape', 'tech', 'rooms', 'roomtypes', 's3/ns', 's3/shape', 's3/rooms', 's3/roomtypes', 's3/pocket', 'stage', 'orient', 's5/ns', 's5/xform', 's5/scene', 's5/paint', 's5/maqueta', 's5/maqueta_capas', 's5/depth', 's5/still', 's5/project', 's5/depthview', 's5/maqueta_depth'];   // P5b: the same order as tools/build.py (the relief projection and the scheduler are needed by the edge / floor-still tests)
 exports.KEYS = ['K1', 'K2', 'K3', 'K4', 'K5', 'I1', 'I2', 'I3', 'I4', 'I5', 'G1', 'G2', 'P1', 'X0'];
 exports.P4 = () => JSON.parse(fs.readFileSync(PD, 'utf8'));
 exports.HOLE_POSES = [[1.5, 0], [-1.5, -1]];
