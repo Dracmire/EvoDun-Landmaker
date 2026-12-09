@@ -14,7 +14,8 @@
     SLICE_MS: 16,                          // one slice of the generator: one display frame (the browser spaces the timers by 4 ms after a few, so a slice of 10 ms would spend a third of the time waiting)
     KW: { core: 0.55, bl: [8, 24], ao: 0.8, ao_s: 10, fog: 0.5, edges: true, fast: true },   // a1_run.py + the fast blurs of the page (README 1.4); `light` is the slider (D7)
     LIGHT: 0.4,                            // the backlight of the mock, the default of the slider
-    FRAMES_MAX: 6                          // finished frames kept per scene = the grid
+    FRAMES_MAX: 6,                         // finished frames kept per scene = the grid
+    MAQ_STATES: 4                          // P5: the prepared windows of the maqueta kept (room x K x gain), the last used ones: a state holds up to 12 frames of one window
   };
   const GRID = DV.GRID = [[0, 0], [-1, 0], [1, 0], [0, -1], [-1, -1], [1, -1]];            // base first: it is what the page shows before the pointer moves
   const poseKey = (tx, ty) => tx + ',' + ty;
@@ -34,6 +35,10 @@
     const stateOf = (sc, flat, hero, hsc) => { const hk = (hero ? hero[0] + ',' + hero[1] : '') + (hsc && hsc !== 1 ? '|s' + hsc : ''), cur = sceneState.get(sc); let s = cur && cur.hk === hk ? cur : null;
       if (!s) { const D = NS.depth, inp = D.input(sc, flat, hero || (hsc && hsc !== 1) ? Object.assign({}, hero ? { heroTile: hero } : null, hsc && hsc !== 1 ? { heroScale: hsc } : null) : null); s = { sc, hk, rm: D.prepare(inp), frames: new Map(), lastKey: '', stat: new Map(), lay: new Map(), flat }; sceneState.set(sc, s); }
       return s; };
+    // P5 (the 5F maqueta): the A1 input is not read from a DAC scene but GIVEN by the page, one state per `maq.key` (room x K x gain); `maq = { key, K, input() }` (input builds the A1 input of the window, once). Same pass, same frames, same scheduler.
+    const maqStates = new Map();
+    const maqState = (maq) => { let s = maqStates.get(maq.key); if (s) { maqStates.delete(maq.key); } else { s = { sc: maq.key, hk: maq.key, rm: NS.depth.prepare(maq.input(), { K: maq.K }), frames: new Map(), lastKey: '', stat: new Map(), lay: new Map(), flat: null, maq: true }; }
+      maqStates.set(maq.key, s); while (maqStates.size > HYP.MAQ_STATES) maqStates.delete(maqStates.keys().next().value); return s; };
     const fkey = (tx, ty, light, base) => poseKey(tx, ty) + '|' + light + (base < 1 ? '|b' + base : '');   // V11: base 1 keeps the key of before
     const kwOf = (light, base) => Object.assign({}, HYP.KW, { light }, base < 1 ? { base } : null);
     const skey = (base) => 'still' + (base < 1 ? '|b' + base : ''), needFill = () => !!want && !!want.proj && NS.project.HYP.FILL === 'clean', ready = (s, base) => s.stat.has(skey(base)) && (!needFill() || s.stat.has(skey(base) + '|fill'));   // V17b: the fill frame (no edges, no AO) is a second static job, only when asked   // V17: the static layer is the pass at the centre pose without halo: one per scene and base
@@ -58,7 +63,7 @@
     const kick = () => { if (!timer && !disposed) timer = setTimeout(step, 0); };
     return {
       request(sc, flat, tx, ty, light, hero, opts) {
-        const s = stateOf(sc, flat, hero, opts && typeof opts.heroScale === 'number' ? opts.heroScale : 1); light = light === undefined ? HYP.LIGHT : light;
+        const s = opts && opts.maq ? maqState(opts.maq) : stateOf(sc, flat, hero, opts && typeof opts.heroScale === 'number' ? opts.heroScale : 1); light = light === undefined ? HYP.LIGHT : light;
         const base = opts && typeof opts.base === 'number' && Number.isFinite(opts.base) ? Math.min(1, Math.max(0, opts.base)) : 1;   // V11: the strength of the effect at the foot of the walls (1 = as before)
         const still = !!(opts && opts.still);                                                                                    // V17 STILL SCENE (opt-in): the frame = the static layer + the pose layer (E.s5.still); `light` is the signed halo
         const proj = still && NS.still.HYP.MODEL !== 'shadow';                                                                    // V17b: the relief projection is the model of the still scene (MODEL 'shadow' = the V17 shadow and edge, a test flag)
@@ -79,6 +84,7 @@
         kick(); return fr; },
       status() { const s = want && want.state; if (want && want.still) { const ok = ready(s, want.base); return { busy: !!job, key: job ? 'still' : null, lastMs: s.last ? s.last.ms : 0, frames: s.stat.size + s.lay.size, ready: ok ? 1 : 0, warps: s.rm._cache.size, exact: ok, still: true }; } return { busy: !!job || (!!want && !!pickNext()), key: job ? poseKey(job.tx, job.ty) : null, lastMs: s && s.last ? s.last.ms : 0, frames: s ? s.frames.size : 0, ready: s ? GRID.filter(([tx, ty]) => s.frames.has(fkey(tx, ty, want.light, want.base))).length : 0, warps: s ? s.rm._cache.size : 0, exact: !!s && s.frames.has(fkey(want.tx, want.ty, want.light, want.base)) }; },
       pending() { if (want && want.still) return !ready(want.state, want.base); return !!want && !want.state.frames.has(fkey(want.tx, want.ty, want.light, want.base)); },   // the pose the pointer is on is not ready yet (the prefetch of the rest of the grid does not count): what a test or the harness waits for
+      room() { return want && want.state ? want.state.rm : null; },                                                                  // P5: the prepared room of the state the last request asked for (the page reads its Zh, Kc and keys for the info line)
       cancel() { job = null; want = null; if (timer) { clearTimeout(timer); timer = 0; } },
       dispose() { disposed = true; this.cancel(); }
     };

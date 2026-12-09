@@ -1,6 +1,6 @@
 /* STAGE 5 (mode 7), "PROTO MAQUETA 5F, CONVERSION BY LAYERS" in the viewer (example `proto_maqueta_5f_capas`, src/s5/maqueta_capas.js drawn by src/ui.js):
    (1) mode 7 offers the example next to "Proto maqueta 5F"; the stats say 182 x 247 cells, 44 pillars, the caption and the info line speak of the five converted layers;
-   (2) it offers no control of its own: only the Cam 9 button and Reset view (no other camera, technique, Compare, no viewer selector: it is the row fondo);
+   (2) it offers only the Cam 9 button, Reset view and (P5) the depth pass with its controls (Depth pass, Halo, Depth window, Depth keys, Height gain); no other camera, technique, Compare, no viewer selector: it is the row fondo;
    (3) the canvas is what node makes: the frame of the page = the frame of K.paint(K.convert(K.split(...))) in node = the frame of the example "Proto maqueta 5F" in the row fondo (the layers lose nothing);
    (4) the example "Proto maqueta 5F" is untouched: the canvas of its rows fondo and c after visiting the new one equals the one before; click / wheel / pan as there; no effect of the DAC scene;
    (5) the chain example gives the DAC3 scene and all controls back. No page error.
@@ -27,7 +27,7 @@ const ROOT = path.join(__dirname, '../..');
   ok('(1) Cam 9, one panel, the stats say 182 x 247 cells, 44 pillars, row fondo', S0.preset === 's5' && S0.ex === 'proto_maqueta_5f_capas' && S0.panels === 1 && S0.s5.cells.join() === '182,247' && S0.s5.pillars === 44 && S0.s5.conv === 'fondo' && S0.s5.painted > 2000000, S0);
   ok('(1) the caption and the info line speak of the five converted layers (27997 floor, 29663 labels, 7077 walls + 373 rails, 1666 stair cells, 44 pillars)', /capas \(fondo\)/.test(S0.cap) && /27997/.test(S0.cap) && /29663/.test(S0.cap) && /7077/.test(S0.cap) && /373/.test(S0.cap) && /1666/.test(S0.cap) && /capas/.test(S0.info) && !/Shrine/.test(S0.info), { cap: S0.cap, info: S0.info.slice(0, 300) });
   const vis = await visible();
-  ok('(2) the only controls offered are Cam 9 and Reset view', JSON.stringify(vis.sort()) === JSON.stringify(['cams', 'reset']), vis);
+  ok('(2) the only controls offered are Cam 9, Reset view and the depth pass of P5 (Depth pass, Halo, Depth window, Depth keys, Height gain)', JSON.stringify(vis.sort()) === JSON.stringify(['cams', 'reset', 's5Depth', 's5DepthG', 's5DepthK', 's5DepthRoom', 's5Light']), vis);   // CHANGED ON PURPOSE (P5): the example offers the depth pass and its four controls, before it offered only Cam 9 and Reset view
   const bar = await ev(() => ({ cams: [...document.querySelectorAll('#presets button')].filter((b) => b.offsetWidth).map((b) => b.dataset.id), techs: [...document.querySelectorAll('#techs button')].filter((b) => b.offsetWidth).length, compare: !!document.querySelector('#compare') && !!document.querySelector('#compare').offsetWidth }));
   ok('(2) no other camera, no technique, no Compare', bar.cams.join() === 's5' && bar.techs === 0 && !bar.compare, bar);
   /* (3) the same pixels as node, and as the maqueta example */
