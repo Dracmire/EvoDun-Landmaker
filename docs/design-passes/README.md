@@ -18,7 +18,7 @@ Notes:
 - Historical record: not code, not a source of truth for the current design (that is `CLAUDE.md`
   and `docs/crystallizers/`).
 
-221 docs, v2 to v226.
+269 docs, v2 to v274.
 
 | Pass | Created | Title |
 |---|---|---|
@@ -243,3 +243,51 @@ Notes:
 | [v224](next_crystallizer_design_pass_v224.md) | 2026-11-11 | Design pass v224 — [U] pregunta «¿qué hago con #90?» y pasa el informe del commit `83fba6b` (2026-11-11, ~03:57) |
 | [v225](next_crystallizer_design_pass_v225.md) | 2026-11-11 | Design pass v225 — #90 mergeado; A-OK parcial de [U]; «commit» del documento de estado; la sala del trono se cierra (... |
 | [v226](next_crystallizer_design_pass_v226.md) | 2026-11-11 | Design pass v226 — reflexión sobre la sala del trono: qué aprendimos y por qué mejoró (2026-11-11, ~05:10) |
+| [v227](next_crystallizer_design_pass_v227.md) | 2026-11-11 | Design pass v227 — A-OK completo definido, DAC dentro de M4, Paso 0 de M6 propuesto (2026-11-11, ~05:50) |
+| [v228](next_crystallizer_design_pass_v228.md) | 2026-11-11 | Design pass v228 — DAC aparcado, go a M6 y pedido del Paso 0 (2026-11-11, ~06:00) |
+| [v229](next_crystallizer_design_pass_v229.md) | 2026-11-11 | Design pass v229 — Revisión del Paso 0 de M6 (informe de CC, 11 nov ~13:30) |
+| [v230](next_crystallizer_design_pass_v230.md) | 2026-11-11 | Design pass v230 — Método de M6 replanteado por [U]: topología → cerramiento → verticalidad → POI (2026-11-11, ~14:20) |
+| [v231](next_crystallizer_design_pass_v231.md) | 2026-11-11 | Design pass v231 — Sombras como calcomanías, pase estructura / prop, POI primero y Paso 1 de M6 (2026-11-11, ~14:40) |
+| [v232](next_crystallizer_design_pass_v232.md) | 2026-11-11 | Design pass v232 — Revisión del PR #91 («POI primero») y la atribución en GitHub (2026-11-11, ~15:20) |
+| [v233](next_crystallizer_design_pass_v233.md) | 2026-11-11 | Design pass v233 — Revisión del Paso 1 de M6 (trono reconstruido desde el original) (2026-11-11, ~16:50) |
+| [v234](next_crystallizer_design_pass_v234.md) | 2026-11-11 | Design pass v234 — Revisión del Paso 1b de M6 (luz, cerramiento, pilares) (2026-11-11, ~17:10) |
+| [v235](next_crystallizer_design_pass_v235.md) | 2026-11-12 | Design pass v235 — Mapa ciego identificado (Torre de Najimi) y decisión sobre la tarima del POI (2026-11-11, ~21:30) |
+| [v236](next_crystallizer_design_pass_v236.md) | 2026-11-12 | Design pass v236 — Tomas del remake del piso 2 y correspondencia con el hack (2026-11-11, ~21:50) |
+| [v237](next_crystallizer_design_pass_v237.md) | 2026-11-12 | Design pass v237 — Recorte del piso 2 en el repo (PR #92) y Paso 2 apuntando a su ruta (2026-11-11, ~21:45) |
+| [v238](next_crystallizer_design_pass_v238.md) | 2026-11-12 | Design pass v238 — Revisión del Paso 2, Parte A (ablación del POI, tarima, S4b con 6 H); la Parte B no corrió (2026-1... |
+| [v239](next_crystallizer_design_pass_v239.md) | 2026-11-12 | Design pass v239 — Revisión del Paso 2, Parte B (Najimi, piso 2, a ciegas) (2026-11-11, 22:25) |
+| [v240](next_crystallizer_design_pass_v240.md) | 2026-11-12 | Design pass v240 — Reparos de [U] al Paso 3a: tomas al repo, prompt reescrito, galerías en X y fondo (2026-11-11, 22:45) |
+| [v241](next_crystallizer_design_pass_v241.md) | 2026-11-12 | Design pass v241 — Revisión del Paso 3a (comparación contra el remake, Najimi piso 2) (2026-11-11, 23:10) |
+| [v242](next_crystallizer_design_pass_v242.md) | 2026-11-12 | Design pass v242 — Aclaración de [U]: Najimi es composición de primer plano y fondo; el 3b se retira (2026-11-11, 23:55) |
+| [v243](next_crystallizer_design_pass_v243.md) | 2026-11-12 | Design pass v243 — Dungeon ≠ sala de trono; lectura de 1:49 mostrada a [U] (2026-11-12, 00:10) |
+| [v244](next_crystallizer_design_pass_v244.md) | 2026-11-12 | Design pass v244 — La escena es azul + verde; el rojo es overlay (2026-11-12, 00:55) |
+| [v245](next_crystallizer_design_pass_v245.md) | 2026-11-12 | Design pass v245 — Suelo plano primero, overlays de borde después; 3b reescrito (2026-11-12, 01:25) |
+| [v246](next_crystallizer_design_pass_v246.md) | 2026-11-12 | Design pass v246 — Informe de CC del Paso 3b y revisión de [R] (2026-11-12, 01:45) |
+| [v247](next_crystallizer_design_pass_v247.md) | 2026-11-12 | Design pass v247 — Informe de CC del Paso 3c (tránsito) y revisión de [R] (2026-11-12, 02:20) |
+| [v248](next_crystallizer_design_pass_v248.md) | 2026-11-12 | Design pass v248 — Informe de CC del Paso 3d y revisión de [R] (2026-11-12, 02:40) |
+| [v249](next_crystallizer_design_pass_v249.md) | 2026-11-12 | Design pass v249 — Informe de CC del Paso 3e (la sombra es suelo) y revisión de [R] (2026-11-12, 03:05) |
+| [v250](next_crystallizer_design_pass_v250.md) | 2026-11-12 | Design pass v250 — D1 respondida; dónde están las hojas; prompt del 3f (2026-11-12, 02:45) |
+| [v251](next_crystallizer_design_pass_v251.md) | 2026-11-12 | Design pass v251 — hojas p3e vistas; veredicto del verde; ajuste del prompt 3f (2026-11-12, 07:50) |
+| [v252](next_crystallizer_design_pass_v252.md) | 2026-11-12 | Design pass v252 — informe de CC del Paso 3f (el borde, intento 7) revisado por [R] (2026-11-12, 08:40) |
+| [v253](next_crystallizer_design_pass_v253.md) | 2026-11-12 | Design pass v253 — decisión de [U] sobre el héroe tapado; aclaración de la pregunta del rojo (2026-11-12, 09:15) |
+| [v254](next_crystallizer_design_pass_v254.md) | 2026-11-12 | Design pass v254 — hojas p3f vistas; prompt 3g (el marco) (2026-11-12, 09:50) |
+| [v255](next_crystallizer_design_pass_v255.md) | 2026-11-12 | Design pass v255 — informe de CC del Paso 3g (el marco) revisado por [R] (2026-11-12, 10:15) |
+| [v256](next_crystallizer_design_pass_v256.md) | 2026-11-12 | Design pass v256 — [U] rechaza las hojas del 3g; contaminación del protocolo ciego (2026-11-12, 10:20) |
+| [v257](next_crystallizer_design_pass_v257.md) | 2026-11-12 | Design pass v257 — corrección de rumbo: zonas primero, el rojo solo decora bordes (2026-11-12, 10:45) |
+| [v258](next_crystallizer_design_pass_v258.md) | 2026-11-12 | Design pass v258 — «commit» de la corrección de rumbo; la prueba ciega se reestructura (2026-11-12, ~11:10) |
+| [v259](next_crystallizer_design_pass_v259.md) | 2026-11-12 | Design pass v259 — respuesta de [U] a las tres confirmaciones de v258: el rojo no es clase, piso 3 confirmado, Ancla... |
+| [v260](next_crystallizer_design_pass_v260.md) | 2026-11-12 | Design pass v260 — el modelo de escena pasa a Metodología; el criterio del Ancla va como sugerencia; el rojo tiene un... |
+| [v261](next_crystallizer_design_pass_v261.md) | 2026-11-12 | Design pass v261 — topología de e202 (piso 2): zonas G0 / T / G1, escalera en el paso y tótems como overlay (2026-11-... |
+| [v262](next_crystallizer_design_pass_v262.md) | 2026-11-12 | Design pass v262 — [U] verifica la lectura de e202: dragón = pared maciza, escaleras laterales con baranda, el remake... |
+| [v263](next_crystallizer_design_pass_v263.md) | 2026-11-12 | Design pass v263 — fotogramas de [U]: el grupo cruza por la escalera norte del dragón; v2 corregida (v3); fuente de v... |
+| [v264](next_crystallizer_design_pass_v264.md) | 2026-11-12 | Design pass v264 — el dragón: base azul + estatua roja; desenfoque del fondo y FOV (hipótesis de [U]); cómo seguir (2... |
+| [v265](next_crystallizer_design_pass_v265.md) | 2026-11-12 | Design pass v265 — «detente y reflexiona»: qué prueba lleva a HD-2D; el diagnóstico de [U] (2026-11-12, ~13:20) |
+| [v266](next_crystallizer_design_pass_v266.md) | 2026-11-12 | Design pass v266 — «procede»: reglas v0 de plano y prompt 4a para CC (2026-11-12, ~13:40) |
+| [v267](next_crystallizer_design_pass_v267.md) | 2026-11-12 | Design pass v267 — informe de CC del paso 4a: la regla de plano halla el paso de e202 con largo 5; errores de [R] en... |
+| [v268](next_crystallizer_design_pass_v268.md) | 2026-11-12 | Design pass v268 — lectura de [R] de las hojas del 4a; qué falta en las hojas; 4b ampliado (2026-11-12, ~15:10) |
+| [v269](next_crystallizer_design_pass_v269.md) | 2026-11-12 | Design pass v269 — veredicto de [U] sobre el 4a; contexto de los dos ajustes del 4b; D1; pase 4c con el terreno del r... |
+| [v270](next_crystallizer_design_pass_v270.md) | 2026-11-12 | Design pass v270 — [U] aporta el mapa completo del remake (4F); 4c actualizado; orden de ejecución; estado de los PR... |
+| [v271](next_crystallizer_design_pass_v271.md) | 2026-11-12 | Design pass v271 — informe y hojas del 4c de [CC]: terreno del remake dado a mano en 7 habitaciones; lectura de [R];... |
+| [v272](next_crystallizer_design_pass_v272.md) | 2026-11-12 | Design pass v272 — crítica de [U] a los renders del 4c; plan: 4d = solo cámara, 4e = reparar datos (2026-11-12, ~18:30) |
+| [v273](next_crystallizer_design_pass_v273.md) | 2026-11-12 | Design pass v273 — [U]: «más que la cámara, es la verticalidad»; tomas = recortes de YouTube; 4d versión 2 (2026-11-1... |
+| [v274](next_crystallizer_design_pass_v274.md) | 2026-11-12 | Design pass v274 — informe del 4d v2 de [CC]; diagnóstico del sesgo de escala del héroe; pantalla completa medida; 4d... |
