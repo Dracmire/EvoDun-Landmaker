@@ -1,0 +1,36 @@
+{
+ "format": "evodun-maqueta-cierre-3d/0.1",
+ "note": "The photo of the 3D that the painting (P7) sits on. Regenerate only with an explicit instruction of [U] (a change of the 3D).",
+ "files": {
+  "data/proto_maqueta_5f.json": "0e8799026e6fb9f922d3d14d14d90e46bfadaf13d31a1fe4153101d938b7242b",
+  "data/proto_maqueta_5f_etiquetas.json": "ecf28c48aa86e24b83e870472fc7334f21e88c0a393b419ea69104037fea58b7",
+  "docs/crystallizers/07-stage5/proto_maqueta_5f/vessel_prueba_B_5F.npz": "f977a8b800bbaf94c6ff0ecd033d00bb865b6a138eba5aa3ef75a6c6ed1f5f86",
+  "docs/crystallizers/07-stage5/proto_maqueta_5f/pilares_v46.csv": "4a4e0d6a562b7098caa4b21591e9ca20c7f36ffaa5e5e2e622167cc0a6dac022",
+  "src/s5/maqueta.js": "5929b9ad92ab723c95863e5a5f142a6399eecc1814ce2b5f38f1dcfc59f5e0e1",
+  "src/s5/maqueta_capas.js": "edea209d1eb2b9d06e9f08fb7c190c601baaddcfec2292fd932482703ccfe70e",
+  "src/s5/maqueta_depth.js": "9db1d7f998597ba53556c11bd69670c960bfcb03f16ce0a05f514d6cdaf83761"
+ },
+ "packs": {
+  "capas_pack": {
+   "manifest": "57b0ebe2f241cc974cee4fab98f1635c8845eac798fdd2b1462f726ec66c603b",
+   "files": 27,
+   "listedFilesMatch": true
+  },
+  "profundidad_pack": {
+   "manifest": "908f1400a3104d5fc1ac8a37deeea4195800a4a26a3f9ffa3220d7462cfd9a89",
+   "files": 38,
+   "listedFilesMatch": true
+  }
+ },
+ "frame": {
+  "w": 2105,
+  "h": 2067,
+  "flatF_rgb": "4cdfff07f1d59660e669a56511444dcab7bd03b9198079b56cd2ab5f583a4264",
+  "flatU_rgb": "698829090d22ed4d845a1e0bb487395cc4b5c52c35e40173ebc289157ad2b20f"
+ },
+ "canvas": {
+  "proto_maqueta_5f_capas": "1220x767:c2e697ac7217cf1953b7a026ac0d77ef32fb8741ef6f76d10cf3de094b5c030f",
+  "proto_maqueta_5f_fondo": "1220x767:b60b3c0be13806114e525f6698ea9ff905c9feba315d498dbb13c1d59dc6d73b",
+  "errors": 0
+ }
+}
