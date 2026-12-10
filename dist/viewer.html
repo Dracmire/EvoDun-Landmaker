@@ -13,6 +13,7 @@ select,button{font:inherit;color:var(--fg);background:#2a2543;border:1px solid v
 button{cursor:pointer}
 button.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
 .row{display:flex;flex-wrap:wrap;gap:6px}
+#ptLayers{display:block;max-height:360px;overflow:auto}#ptLayers details{margin:2px 0}#ptLayers summary{cursor:pointer;font-weight:600}.ptr{display:flex;gap:4px;align-items:center;font-size:11px}.ptr .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptr i{opacity:.6}.ptr input[type=range]{width:64px}.ptr output{width:24px;text-align:right}.ptr button{padding:0 4px;font-size:10px}#ptPresets button.on{outline:1px solid #8cf}#ptProgress{font-size:11px;opacity:.8}
 .sl{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center;margin:3px 0}
 .sl input{grid-column:1/3;width:100%;accent-color:var(--acc)}
 .sl output{color:var(--mut);font-variant-numeric:tabular-nums}
@@ -9554,6 +9555,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     s5Cam9: { ok: (c) => c.s5Cam9, text: 'use Cam 9 in Stage 5 (the depth pass shades the 2.5D scene)' },
     s5ConvC: { ok: (c) => c.s5ConvC, text: 'replaced by Plates in Cavalier 71 (Cam 9: the lean of the floor steps exists only in the row of Stage 5 of V1-V13, which the page does not offer)' },
     s5StillOn: { ok: (c) => c.s5StillOn, text: 'turn on the Depth pass and choose "Projected shadows" as the Depth effect in Stage 5 (Cam 9), or tick Floor still on the maqueta example' },
+    s5MaqPintura: { ok: (c) => c.s5MaqPintura, text: 'choose the example "Proto maqueta 5F \u00b7 pintura (capas)" in Stage 5 (Cam 9; the painted layers and the depth layers of the maqueta)' },
     s5MaqCapas: { ok: (c) => c.s5MaqCapas, text: 'choose the example "Proto maqueta 5F \u00b7 capas (fondo)" in Stage 5 (Cam 9; the depth pass on a window of the maqueta)' },
     s5DepthOn: { ok: (c) => c.s5DepthOn, text: 'turn on the Depth pass in Stage 5 (Cam 9; the halo is its backlight)' },
     s5ReliefOn: { ok: (c) => c.s5ReliefOn, text: 'turn on Relief in Stage 5 (Cam 9; the treads are a tone of its stair slope)' },
@@ -9668,6 +9670,9 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     e('s5DepthRoom', '#s5DepthRoom', '3 Stage', ALL, ['s5Cam9', 's5MaqCapas', 's5DepthOn'], 'Depth window (Stage 5, P5): the room of the 5F maqueta the depth pass is shown on. The panel shows the window of that room (its pixels + 40 px on every side, the window P4 measured) of the frame of the example Proto maqueta 5F \u00b7 capas, not the whole frame; the pivot (what stays still) is the walkable cell nearest to the centre of the room. Off (Depth pass) = the whole frame as before. Session state: it is not saved in the manifest.'),
     e('s5DepthK', '#s5DepthK', '3 Stage', ALL, ['s5Cam9', 's5MaqCapas', 's5DepthOn'], 'Depth keys (Stage 5, P5): K = 2, 3 or 4 opacity keys. The pass fits K keys to the depths of the window (a 1D k-means) and gives each its opacity (100 % near .. 10 % far). K changes how the layers are darkened, the weight of the edge lines, the occluders of the ambient occlusion and the backlight; it does NOT change how far a point moves with the pose. 3 = the pass of V3 byte for byte. Session state.'),
     e('s5DepthG', '#s-s5DepthG', '3 Stage', ALL, ['s5Cam9', 's5MaqCapas', 's5DepthOn'], 'Height gain (depth) (Stage 5, P5): the w of the maqueta frame is exact (one camera); this multiplies ONLY its height term before the pass, so a terrace moves more with the pose. 1 = the exact w (the default); 4.24 = what the DAC pass does today with its height gain (3 sqrt(2) times the exact one: +324 %, README 07-stage5 1.31 4.1). Recomputes the window. Session state.'),
+    e('ptPresets', '#ptPresets button', '3 Stage', ALL, ['s5Cam9', 's5MaqPintura'], 'Layer presets (Stage 5, P7): "Modelo 1 solo (control 4d)" = the flat fused frame of the maqueta, no painting; "Pintura" = the painted stack (87 layers: floor, stairs, walls with their rails, pillars); "Pintura + profundidad" = the painted stack with the depth layers of the chosen combination on top of their painted layers; "Solo esta capa" = only the layer chosen with the "solo" of a row. Session state, not in the manifest.'),
+    e('ptDepth', '#ptDepth input', '3 Stage', ALL, ['s5Cam9', 's5MaqPintura'], 'Depth (Stage 5, P7): none / Sutil (K 2) / Base (K 3) / Marcado (K 4, height gain 3 sqrt 2, edge lines 0.5). One combination of the A1 depth pass at pose (0, 0), turned into RGBA layers that sit on the painted layers (computed when chosen: three whole-frame passes, sliced).'),
+    e('ptLayers', '#ptLayers input, #ptLayers button', '3 Stage', ALL, ['s5Cam9', 's5MaqPintura'], 'Layers (Stage 5, P7): the stack as a layer panel: eye = visible, opacity 0-100, the blend mode is read only (normal), "solo" shows one layer. Folders: the four classes of painted layers and the depth layers of the chosen combination. The composite is made with canvas globalAlpha / globalCompositeOperation in the stack order.', { keep: true }),
     e('s5Guide', '#t-s5Guide', '3 Stage', ALL, ['s5Cam9'], 'Guide (Stage 5, V4): over the 2.5D scene of Cam 9, the route of the incursion (the DAC3 route from the stake to the goal, dashed and fainter where the floor is hidden behind a wall), the entry and the exit of the room, and the hero (a click on a tile puts it there; with a mark mode on, the click places the stake or an objective). Off = the scene of V2 / V3 without any of it. The chain strip above the panel is not part of it.'),
     e('s5Flow', '#t-s5Flow', '3 Stage', ALL, [], 'Flow marks (Stage 5, V9; ON by default): reads the room graph of the whole map and the route of the incursion and shows (1) the ROLE of each room from the direction the route crosses it (X across the view, Z along its depth, Hub when there is no dominant direction; the camera is fixed), (2) the PROGRESS POINTS: rooms where several branches converge (3 neighbours or more), numbered in route order, (3) the FALSE ENTRANCES of each room (the doors the route does not use) and where each one leads: a dead end, a detour that rejoins the route ahead or behind, a shortcut or a loop. In the chain strip (role, step, false count; the tooltip has the full text), in the info line and, in Cam 9, as door marks on the floor (a colour per lead; a white ring = another door between rooms the route does cross). Reads the shape and writes nothing into it. Off = the strip, the info line and Cam 9 of V8.'),
     e('s5PillarRule', '#t-s5PillarRule', '3 Stage', ALL, ['s5Cam9'], 'Pillar rule (Stage 5, V10; ON by default, to confirm; [U] 2026-12-02 00:45 "procede" after the measure on the union of 27, 20, 17, 6, 5: 236 pillars on 581 ring tiles, 129 of them touching another one, pillars 20.2 % of the painted pixels against walls 23.8 %): the candidates of the mock rule (ends of straight wall runs, every <= 12 cells, gate jambs) are KEPT by priority, the jambs of a gate first, then the corners ("the corner commands"), then the rest, and only while the free space between the edges of two kept pillars is at least the spacing. A pillar that is not kept goes back to being the wall it replaced: floor, ring, stairs and route do not change. Off = the pillars of the mock. Another scene, so the depth frames are computed again. Every number is PROV (README 1.11).'),
@@ -9952,7 +9957,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
       purpose: 'Stage 5 (the 2.5D pass): a chain of rooms of the DAC data as a Stage window with a hero, to be drawn as sprites with the measures of a fixed 71 degree camera. Cam 9 draws the 2.5D scene of the hero\'s room (V1 geometry, V2 camera and painter, V3 depth pass: parallax, fog, AO, edges, backlight); V4: the route of the chain, the hero and the chain strip over it.', banner: '2.5D crystallizer (Stage 5): in construction (V4: Cam 9, the depth pass, the route, the hero and the chain strip; the manifest block is next)',
       examples: [], // the example of the chain is built below from the one of mode 3 (it needs its fields)
       camera: 's5', cameras: CAMS.concat(['s5']), tech: 'box', techs: ['box', 'A', 'B', 'C'], compare: true, compareDefault: false, // V18b: the four techniques for Cam 1-8 (Cam 9 is the flat 2.5D painter and ignores them); Compare (2x2) is an option, off at entry. Cam 9 // Cam 9 (V2) is the 2.5D camera: only this mode offers it, and it is the default; Cam 1-8 show the terrain of the same window as before
-      main: ['stageTerraces', 'tilesPerH', 'heroFrac', 'vScale', 'stageUnits', 's5TerH', 's5SubF', 's5Exag', 'stageReset', 'stageFollow', 's5Depth', 's5Light', 's5DepthEdge', 's5DepthRoom', 's5DepthK', 's5DepthG', 's5DepthStill', 's5Effect', 's5ProjK', 's5ProjReach', 's5ProjMode', 's5BaseFx', 's5Guide', 's5Conv', 's5Union', 's5Flow', 's5PillarRule', 's5PillarGap', 's5Plates', 's5PlateRim', 's5PlateTone', 's5PlateShadow', 's5StairFit', 's5Direct', 's5RoomTint', 's5RoomTintK', 's5Relief', 's5Treads', 's5TreadsN', 's5Rails', 's5RailW', 's5StairLen', 's5Talud', 's5TaludOverlap', 's5TaludWall', 's5TaludSub', 's5TaludSubK', 's5TaludPillar', 'curvesPreset', 'wallPass', 'wallExtrude', 'stageWindow', 'stagePrev', 'stageNext'], advanced: ['roomBorders', 'roomTint', 'nowalk'], slice: [], fixed: [], terrain: 'folded',
+      main: ['stageTerraces', 'tilesPerH', 'heroFrac', 'vScale', 'stageUnits', 's5TerH', 's5SubF', 's5Exag', 'stageReset', 'stageFollow', 's5Depth', 's5Light', 's5DepthEdge', 's5DepthRoom', 's5DepthK', 's5DepthG', 's5DepthStill', 'ptPresets', 'ptDepth', 'ptLayers', 's5Effect', 's5ProjK', 's5ProjReach', 's5ProjMode', 's5BaseFx', 's5Guide', 's5Conv', 's5Union', 's5Flow', 's5PillarRule', 's5PillarGap', 's5Plates', 's5PlateRim', 's5PlateTone', 's5PlateShadow', 's5StairFit', 's5Direct', 's5RoomTint', 's5RoomTintK', 's5Relief', 's5Treads', 's5TreadsN', 's5Rails', 's5RailW', 's5StairLen', 's5Talud', 's5TaludOverlap', 's5TaludWall', 's5TaludSub', 's5TaludSubK', 's5TaludPillar', 'curvesPreset', 'wallPass', 'wallExtrude', 'stageWindow', 'stagePrev', 'stageNext'], advanced: ['roomBorders', 'roomTint', 'nowalk'], slice: [], fixed: [], terrain: 'folded',
       /* PR 1b (user, 2026-11-30: "there is no HD2D yet"; only what can be applied to a 2.5D pass stays in the UI; the audit is in docs/crystallizers/07-stage5/README.md "Controls of PR 1b"):
          OFFERED = the terrain (folded), the rooms of the DAC chain (the window, its display aids), the hero scale and the vertical scale of the camera (vScale), the shared dress (the extrusions that decorate the walls).
          NOT OFFERED, they do not apply: the HD2D composition rules of the Stage (orientation, planes, props, framing, height treatment, border, edge style: their switches also start OFF in this mode's example, a hidden switch must not stay on), the controls of the techniques A and C that this mode does not offer
@@ -10086,6 +10091,9 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     /* STAGE 5, PROTO MAQUETA 5F, CONVERSION BY LAYERS (request of [U] 2026-12-08): the same maqueta split in five layers (floor, room labels, walls + rails, stairs, pillars), each converted ON ITS OWN to the row fondo (Cavalier 71, back plane true) and painted from the converted layers
        (src/s5/maqueta_capas.js; the layers fit, tools/test_maqueta5f_capas.js). A new sample next to Proto maqueta 5F, which is untouched; only the row fondo, so it offers no control of its own but the DEPTH PASS (P5, request of [U] 2026-12-09: the Depth pass switch, the Halo, the window room, the K keys and the height gain; `only` lists them, the cameras and the reset stay). */
     MODES.find((m) => m.id === 'stage5').examples.push({ id: 'proto_maqueta_5f_capas', label: 'Proto maqueta 5F · capas (fondo)', src: 'shrine_pier', maqueta: true, capas: true, only: ['s5Depth', 's5Light', 's5DepthEdge', 's5DepthRoom', 's5DepthK', 's5DepthG', 's5DepthStill', 's5ProjK', 's5ProjReach', 's5ProjMode'], cam: 's5', stake: null, objectives: [] });
+    /* PROTO MAQUETA 5F, PAINTING BY LAYERS (request of [U] 2026-12-09 22:50, P7; src/s5/maqueta_pintura.js, maqueta_pintura_prof.js, maqueta_pintura_view.js; the pack and its FREEZE.json: docs/crystallizers/07-stage5/proto_maqueta_5f/pintura_pack/): the capas example painted as a stack of layers (87, in the painter's order of the maqueta) with three combinations of the depth pass as layers on top of them,
+       shown as a layer panel. It offers only its own panel (presets, the depth radio, the layer list); the live depth pass of P5 is NOT offered here. In construction. */
+    MODES.find((m) => m.id === 'stage5').examples.push({ id: 'proto_maqueta_5f_pintura', label: 'Proto maqueta 5F · pintura (capas)', src: 'shrine_pier', maqueta: true, capas: true, pintura: true, only: ['ptPresets', 'ptDepth', 'ptLayers'], cam: 's5', stake: null, objectives: [] });
     stg.examples.push({ id: 'images', label: 'Your images (PNG + roles)', images: true, stageHero: true, stageZones: true, tech: 'box', orient: true, planes: true, props: true, stairs: { style: 0, tread: 1, preferFill: true }, display: { roomBorders: false, nowalk: false, gateMarks: false, rampLines: false, veil: false, border: false, markers: false, edgeWarn: false } }); // M2b: the window of the Stage on the ZONES of a PNG (role `zone`), the levels from the role `elevation`; the loader of the images appears with this example
     const forest = (v, label, terraces, subs) => ({ id: 'forest_' + v.toLowerCase(), label, src: 'forest_' + v.toLowerCase(), stageHero: true, stageZones: true, tech: 'box', orient: true, planes: true, props: true, terraces, subs, stairs: { style: 0, tread: 1, preferFill: true }, display: { roomBorders: false, nowalk: false, gateMarks: false, rampLines: false, veil: false, border: false, markers: false, edgeWarn: false } }); // M3a: Forest, the old map of the game with the zones of v53 (a built-in source: PNGs of docs/crystallizers/03-stage/refs/dq3/forest_plains/annotated/), terraces and sub-terraces per variant
     stg.examples.push(forest('A', 'Forest A (v53)', 2, 6), forest('B', 'Forest B (amplified relief)', 4, 3));
@@ -12221,6 +12229,403 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
   };
 })(window.EVO);
 
+/* STAGE 5 (mode 7), 5F maqueta, P7 "PAINTING BY LAYERS" (request of [U] 2026-12-09 22:50, "el pase de pinturas debe ser hecho por capas, y despues superpuestos como si fueran capas photoshop"; README of 07-stage5 section 1.36).
+   PURE AND READ-ONLY: it reads the converted layers of E.s5.maqueta.capas (C), the union scene (K.paint) and the fill (K.fill); it writes none of them. It does NOT import or read the depth pass (src/s5/depth.js), the depth buffer Z or the camera's `w`:
+   the paint of a layer is a function of the IDENTITY, the FACE, the HEIGHT, the TERRACE and the SUB-LEVEL of its own elements and of the position of the pixel inside its own face (tests B-G3c, B-G3d). The depth layers live in src/s5/maqueta_pintura_prof.js.
+   WHAT IT BUILDS
+     ELEMENTS   every cell of piso / escaleras / muros (the P3 layers), the 373 rails (they travel with the walls), the 44 pillars of v4.6, the pixels K.fill added (they belong to the element the ray hit) and the structural pit (a pseudo element of the floor).
+                Each element has a painter order `ov` (the tile key of the painter; a rail goes after its cell, a pillar after the tiles of its key: the rule of E.s5.maqueta.flat) and the polygons it covers (the SAME polygons, in the same order, as K.paint / E.s5.maqueta.flat).
+     FOOTPRINT  the FULL footprint of a layer = every pixel its elements cover, also where another layer covers them (P7 B2).
+     GROUPS     the P3 layers are split into connected groups (4-connected cells of a class; every pillar alone) only as much as the painter order needs: groups are the nodes of the graph "A below B" (B in front of A at some pixel), the graph is cut
+                (a group of a cycle is split in two by painter order) until it has no cycle, a topological order is taken (it stays in a class while it can) and consecutive groups of one class are merged into ONE layer (a merge of neighbours in the order is exact).
+     STACKS     `stack(ctx, 'flat')` = the layers with the colours of the fused flat frame (E.s5.maqueta.flat of a scene with only that layer's tiles): their composite is the fused frame byte for byte (B-G2). `stack(ctx, 'paint')` = the painted layers (PT.MAT);
+                their composite is F_pint, the colour of the element each pixel sees (B3), computed independently by `paintFrame` (one buffer, elements in painter order).
+   EVERY NUMBER OF PT.MAT AND PT.COMBOS IS PROVISIONAL (it is [U]'s eye that decides). FORBIDDEN in a painted layer (decision of [U] in P5b): contact shadow, AO, halo, fog, distance darkening, silhouette outline.
+   FROZEN (P7, 2026-12-10): see docs/crystallizers/07-stage5/proto_maqueta_5f/pintura_pack/FREEZE.json. Changing a number here needs the explicit instruction of [U], in a PR of its own that updates that file. */
+(function (E0) {
+  const E = E0.s5; if (!E || !E.maqueta || !E.maqueta.capas || !E.paint || !E.scene) throw new Error('src/s5/maqueta_pintura.js must be loaded after src/s5/maqueta_capas.js');
+  const M = E.maqueta, K = M.capas, SC = E.scene, PNT = E.paint, HYP = SC.HYP, PT = M.pintura = {};
+  PT.LAYERS = ['piso', 'escaleras', 'muros', 'pilares'];                       // the classes, in the order a tie is broken
+  const RANK = { piso: 0, escaleras: 1, muros: 2, pilares: 3 };
+  const NAME = { piso: 'Piso', escaleras: 'Escaleras', muros: 'Muros y barandas', pilares: 'Pilares' };
+
+  /* ------------------------------------------------------------------------------------------------------------------------------ constants (PROV) */
+  PT.MAT = {
+    TERR: 0.15,                                  // luma step per terrace of the floors: 1 + TERR (ter - 2) (= E.s5.paint RELIEF.TERR, checked by the test)
+    CHECK: [0.94, 1.0],                          // the 8 px checker of the floor / stair tops: tile (x + y) % 2
+    SUB: 0.08,                                   // tone of the sub-level: 1 + SUB * (2 rank / (n - 1) - 1) over the distinct heights of a terrace
+    RAMP: { 1: [0.92, 0.98, 1.08], 2: [1, 1, 1], 3: [1.08, 1.0, 0.90] },   // N8: the cold -> warm colour ramp per terrace (luma kept: each triplet is divided by its luma)
+    FRONT: [0.92, 0.30], LATERAL: 0.70,          // the tone of a front face from its top to its foot (as E.s5.paint) and the factor of the east face
+    TREAD: { PER_TILE: 3, LIP: 0.10, LIP_W: 0.15, RISER: 0.18, RISER_W: 0.28 },   // = PNT.TREAD
+    WALL: { CAP: [120, 110, 134], HI: [152, 128, 116], LO: [70, 58, 64], LIP_PX: 2, LIP_K: 1.18, CARA: [0.96, 0.98, 1.04] },
+    RAIL: { BAR_PX: 2, POST_PX: 2, BAR: [208, 194, 178], POST: [152, 140, 130] },
+    PILLAR: { CAP: [158, 150, 168], HI: [172, 148, 128], LO: [86, 72, 70], CAPITAL: 0.10, CAPITAL_K: 1.12, BASE: 0.06, BASE_K: 0.72 }
+  };
+  /* the three combinations of the depth layers (PROV, deterministic, pose (0, 0), the whole frame; the other constants of the pass are those of E.s5.depth HYP.KW, listed in `KW` and checked by the test) */
+  PT.COMBOS = [
+    { id: 'c1_sutil', nombre: 'Sutil', K: 2, g: 1, edgeK: 0 },
+    { id: 'c2_base', nombre: 'Base', K: 3, g: 1, edgeK: 0 },
+    { id: 'c3_marcado', nombre: 'Marcado', K: 4, g: 4.242640687119286, edgeK: 0.5 }     // g = 3 sqrt(2): the height gain that makes the maqueta's w answer like the DAC pass (README 1.31)
+  ];
+  PT.KW = { light: 0.4, core: 0.55, bl: [8, 24], ao: 0.8, ao_s: 10, fog: 0.5, edges: true, fast: true, kj: 0.65, kc: 0.45, efloor: 0.35, dark_max: 0.5 };
+
+  /* ------------------------------------------------------------------------------------------------------------------------------ the context */
+  /* PT.create(C, scU, fill): C = K.convert, scU = K.paint(C) (the union, no fill), fill = K.fill(C, scU, { after: false }). Reads only. */
+  PT.create = function (C, scU, fill) {
+    const { Wc, Hc, N } = C, { Wp, Hp } = scU.paint, order = C.frame.conv !== 'c' ? C.frame.T0.order : { x: 1, y: 1 };
+    return { C, scU, fill, Wc, Hc, N, Wp, Hp, n: Wp * Hp, T: C.T, order, keyOf: (x, y) => (order.y > 0 ? y : Hc - 1 - y) * Wc + (order.x > 0 ? x : Wc - 1 - x) };
+  };
+
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const loc = (pts, u, v) => { const e1x = pts[1][0] - pts[0][0], e1y = pts[1][1] - pts[0][1], e2x = pts[3][0] - pts[0][0], e2y = pts[3][1] - pts[0][1], dx = u - pts[0][0], dy = v - pts[0][1], det = e1x * e2y - e1y * e2x;
+    if (!det) return [0.5, 0.5]; return [clamp01((dx * e2y - dy * e2x) / det), clamp01((e1x * dy - e1y * dx) / det)]; };   // (s, t) inside a parallelogram: s along p0 -> p1, t along p0 -> p3
+
+  /* ------------------------------------------------------------------------------------------------------------------------------ elements */
+  PT.elements = function (ctx) {
+    const { C, scU, fill, Wc, T } = ctx, P = (a, b, z) => T.fwd(a, b, z), els = [], fillBy = new Map();
+    for (const f of fill.filled) { let l = fillBy.get(f.i); if (!l) fillBy.set(f.i, l = []); l.push(f); }
+    // the sub-level of a floor: the rank of its height among the distinct heights of its terrace
+    const hts = { 1: new Set(), 2: new Set(), 3: new Set() }; for (const e of C.piso) hts[e.ter].add(e.z);
+    const rankOf = {}; for (const t of [1, 2, 3]) { const a = [...hts[t]].sort((p, q) => p - q), m = new Map(); a.forEach((h, k) => m.set(h, a.length > 1 ? k / (a.length - 1) : 0.5)); rankOf[t] = m; }
+    for (const layer of ['piso', 'escaleras', 'muros']) for (const e of C[layer]) {
+      const x = e.i % Wc, y = (e.i - x) / Wc, key = ctx.keyOf(x, y), polys = [{ pts: e.top, face: 1 }], east = e.east ? { pts: e.east, face: 3 } : null, south = e.south ? { pts: e.south, face: 2 } : null;
+      if (e.hez < e.hsz) { if (east) polys.push(east); if (south) polys.push(south); } else { if (south) polys.push(south); if (east) polys.push(east); }
+      els.push({ kind: 'cell', layer, i: e.i, x, y, e, key, ov: key * 4, polys, extra: fillBy.get(e.i) || null, sub: layer === 'piso' ? rankOf[e.ter].get(e.z) : 0.5 }); }
+    C.rails.forEach((r, k) => { const x = r.i % Wc, y = (r.i - x) / Wc, key = ctx.keyOf(x, y), h = C.d.baranda_alto, a = [r.a[0], r.a[1]], b = [r.b[0], r.b[1]], a2 = [r.a2[0], r.a2[1]], b2 = [r.b2[0], r.b2[1]], MR = PT.MAT.RAIL, pb = MR.BAR_PX, pp = MR.POST_PX;
+      const polys = [{ pts: [a2, b2, [b2[0], b2[1] + pb], [a2[0], a2[1] + pb]], face: 2, rail: 'bar' }, { pts: [a2, [a2[0] + pp, a2[1]], [a[0] + pp, a[1]], a], face: 2, rail: 'post' }, { pts: [[b2[0] - pp, b2[1]], b2, b, [b[0] - pp, b[1]]], face: 2, rail: 'post' }];
+      els.push({ kind: 'rail', layer: 'muros', i: r.i, x, y, r, h, key, ov: key * 4 + 1 + k * 1e-4, polys, extra: null }); });
+    scU.pillars.forEach((q, rank) => { const { cx, cy, hw, top, z_base: zb, pbase } = q, polys = [], wAt = (z) => { const u = (top - z) / HYP.PILLAR_H; return hw * (pbase + (1 - pbase) * Math.max(0, 1 - u / SC.TALUD.PILLAR_FLARE) ** 2); };
+      polys.push({ pts: [P(cx - hw, cy - hw, top), P(cx + hw, cy - hw, top), P(cx + hw, cy + hw, top), P(cx - hw, cy + hw, top)].map((p) => [p[0], p[1]]), face: 1 });
+      const dz = 1 / HYP.CELL, WEST = scU.sideDir === -1, visS = scU.conv === 'c' ? true : T.vis(0, 1), visE = scU.conv === 'c' ? false : (T.vis(1, 0) || T.vis(-1, 0));
+      const bands = (quad, f) => { for (let zt = top; zt > zb + 1e-9; zt -= dz) { const zl = Math.max(zb, zt - dz), wt = wAt(zt), wl = wAt(zl); polys.push({ pts: quad(zt, zl, wt, wl).map((p) => [p[0], p[1]]), face: f, band: clamp01((top - (zt + zl) / 2) / Math.max(top - zb, 1e-6)) }); } };
+      if (visS && top - zb > 1e-6) bands((zt, zl, wt, wl) => [P(cx - wt, cy + wt, zt), P(cx + wt, cy + wt, zt), P(cx + wl, cy + wl, zl), P(cx - wl, cy + wl, zl)], 2);
+      if (visE && top - zb > 1e-6) bands(WEST ? (zt, zl, wt, wl) => [P(cx - wt, cy - wt, zt), P(cx - wt, cy + wt, zt), P(cx - wl, cy + wl, zl), P(cx - wl, cy - wl, zl)] : (zt, zl, wt, wl) => [P(cx + wt, cy - wt, zt), P(cx + wt, cy + wt, zt), P(cx + wl, cy + wl, zl), P(cx + wl, cy - wl, zl)], 3);
+      els.push({ kind: 'pillar', layer: 'pilares', q, id: q.id, key: q.seq, ov: q.seq * 4 + 2 + rank * 1e-4, polys, extra: null }); });
+    if (fill.pit.length) els.push({ kind: 'pit', layer: 'piso', ov: -1, key: -1, polys: [], px: fill.pit.map((q) => q.p), extra: null });
+    return els;
+  };
+
+  /* the pixels of an element: cb(p, polygon (or the one of the face the fill hit, or null), face), in the painter's drawing order of the element (the last call of a pixel wins) */
+  const visit = (ctx, el, cb) => {
+    const { Hp, Wp } = ctx;
+    if (el.kind === 'pit') { for (const p of el.px) cb(p, null, 4); return; }
+    for (const pl of el.polys) SC.polyRows(pl.pts, Hp, Wp, (r, c) => cb(r * Wp + c, pl, pl.face));
+    if (el.extra) for (const f of el.extra) cb(f.p, el.polys.find((pl) => pl.face === f.face) || null, f.face);
+  };
+  PT.visit = visit; PT.footprint = (ctx, els, ids) => footprint(ctx, els, ids);
+
+  /* ------------------------------------------------------------------------------------------------------------------------------ groups, order, layers */
+  const components = (ctx, els, layer, pred) => {   // 4-connected groups of the cell elements of a class (the rails by their cell; a cell may carry several rails)
+    const { Wc } = ctx, byCell = new Map(); els.forEach((el, k) => { if (el.layer === layer && pred(el)) { let l = byCell.get(el.i); if (!l) byCell.set(el.i, l = []); l.push(k); } });
+    const seen = new Set(), out = [];
+    for (const i0 of [...byCell.keys()].sort((a, b) => a - b)) { if (seen.has(i0)) continue; const st = [i0], g = []; seen.add(i0);
+      while (st.length) { const i = st.pop(); g.push(...byCell.get(i)); const x = i % Wc; for (const j of [i - 1, i + 1, i - Wc, i + Wc]) { if (j < 0 || (j === i - 1 && x === 0) || (j === i + 1 && x === Wc - 1)) continue; if (byCell.has(j) && !seen.has(j)) { seen.add(j); st.push(j); } } }
+      out.push(g.sort((a, b) => els[a].ov - els[b].ov)); }
+    return out;
+  };
+  const bboxOf = (ctx, els, ids) => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const k of ids) { const el = els[k]; for (const pl of el.polys) for (const q of pl.pts) { if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }
+      if (el.kind === 'pit') for (const p of el.px) { const r = (p / ctx.Wp) | 0, c = p - r * ctx.Wp; if (c < x0) x0 = c; if (c + 1 > x1) x1 = c + 1; if (r < y0) y0 = r; if (r + 1 > y1) y1 = r + 1; }
+      if (el.extra) for (const f of el.extra) { const r = (f.p / ctx.Wp) | 0, c = f.p - r * ctx.Wp; if (c < x0) x0 = c; if (c + 1 > x1) x1 = c + 1; if (r < y0) y0 = r; if (r + 1 > y1) y1 = r + 1; } }
+    x0 = Math.max(0, Math.floor(x0) - 1); y0 = Math.max(0, Math.floor(y0) - 1); x1 = Math.min(ctx.Wp, Math.ceil(x1) + 2); y1 = Math.min(ctx.Hp, Math.ceil(y1) + 2); return { x0, y0, w: x1 - x0, h: y1 - y0 }; };
+
+  /* the footprint of a group as { p: Int32Array, ov: Float64Array } (one entry per pixel: the largest painter order of its elements there) */
+  const footprint = (ctx, els, ids) => {
+    const bb = bboxOf(ctx, els, ids), loc0 = new Float64Array(bb.w * bb.h).fill(-Infinity), Wp = ctx.Wp; let cnt = 0;
+    for (const k of ids) { const el = els[k], ov = el.ov; visit(ctx, el, (p, pl, f) => { const r = (p / Wp) | 0, c = p - r * Wp, q = (r - bb.y0) * bb.w + (c - bb.x0); if (loc0[q] === -Infinity) cnt++; if (ov > loc0[q]) loc0[q] = ov; }); }
+    const P = new Int32Array(cnt), O = new Float64Array(cnt); let m = 0;
+    for (let q = 0; q < loc0.length; q++) if (loc0[q] > -Infinity) { const r = (q / bb.w | 0) + bb.y0, c = (q % bb.w) + bb.x0; P[m] = r * Wp + c; O[m] = loc0[q]; m++; }
+    return { p: P, ov: O };
+  };
+
+  const edgesOf = (ctx, groups, els) => {   // adj: Map a -> Map b -> pixels, "b is drawn above a"
+    const n = ctx.n, G = groups.length, fps = groups.map((g) => footprint(ctx, els, g.ids)), cnt = new Uint8Array(n); let tot = 0;
+    for (const f of fps) for (let k = 0; k < f.p.length; k++) { if (cnt[f.p[k]] < 255) cnt[f.p[k]]++; tot++; }
+    const off = new Int32Array(n + 1); for (let p = 0; p < n; p++) off[p + 1] = off[p] + cnt[p];
+    const gi = new Int16Array(off[n]), ov = new Float64Array(off[n]), fillp = new Int32Array(n);
+    fps.forEach((f, g) => { for (let k = 0; k < f.p.length; k++) { const p = f.p[k], q = off[p] + fillp[p]++; gi[q] = g; ov[q] = f.ov[k]; } });
+    const adj = new Map(), add = (a, b) => { let m = adj.get(a); if (!m) adj.set(a, m = new Map()); m.set(b, (m.get(b) || 0) + 1); };
+    for (let p = 0; p < n; p++) { const a = off[p], b = off[p + 1]; if (b - a < 2) continue; for (let i = a; i < b; i++) for (let j = i + 1; j < b; j++) { if (gi[i] === gi[j]) continue; if (ov[i] < ov[j]) add(gi[i], gi[j]); else add(gi[j], gi[i]); } }
+    return { adj, G };
+  };
+  const sccs = (G, adj) => {
+    let idx = 0; const I = new Int32Array(G).fill(-1), Lo = new Int32Array(G), on = new Uint8Array(G), stk = [], out = [];
+    const go = (v) => { I[v] = Lo[v] = idx++; stk.push(v); on[v] = 1; for (const w of (adj.get(v) || new Map()).keys()) { if (I[w] < 0) { go(w); Lo[v] = Math.min(Lo[v], Lo[w]); } else if (on[w]) Lo[v] = Math.min(Lo[v], I[w]); }
+      if (Lo[v] === I[v]) { const c = []; let w; do { w = stk.pop(); on[w] = 0; c.push(w); } while (w !== v); out.push(c); } };
+    for (let v = 0; v < G; v++) if (I[v] < 0) go(v);
+    return out.filter((c) => c.length > 1);
+  };
+
+  /* PT.groups(ctx, els): the groups, split until the graph of the painter order has no cycle, and the layers (topological order, consecutive groups of one class merged).
+     Returns { groups, layers: [{ cls, ids (element indices), groups }], rounds, inversions: [{ a, b, pixels, ... }] } */
+  PT.groups = function (ctx, els) {
+    let groups = []; for (const layer of ['piso', 'escaleras', 'muros']) { const comps = components(ctx, els, layer, (el) => el.kind === 'cell'); comps.forEach((ids) => groups.push({ cls: layer, ids }));
+      if (layer === 'muros') components(ctx, els, layer, (el) => el.kind === 'rail').forEach((ids) => groups.push({ cls: layer, ids, rails: true })); }
+    const pit = els.findIndex((el) => el.kind === 'pit'); if (pit >= 0) groups.push({ cls: 'piso', ids: [pit] });
+    els.forEach((el, k) => { if (el.kind === 'pillar') groups.push({ cls: 'pilares', ids: [k] }); });
+    const first = groups.length; let rounds = 0, adj, cyc;
+    for (;;) { const R = edgesOf(ctx, groups, els); adj = R.adj; cyc = sccs(groups.length, adj); if (!cyc.length) break; rounds++;
+      const cut = new Set(); for (const c of cyc) for (const g of c) if (groups[g].ids.length > 1) cut.add(g);
+      if (!cut.size) throw new Error('E.s5.maqueta.pintura.groups: a cycle of single elements (the painter order is not a total order)');
+      const next = []; groups.forEach((g, k) => { if (!cut.has(k)) { next.push(g); return; } const ids = g.ids.slice().sort((a, b) => els[a].ov - els[b].ov), h = ids.length >> 1; next.push({ ...g, ids: ids.slice(0, h) }, { ...g, ids: ids.slice(h) }); });
+      groups = next; }
+    // topological order (Kahn); it keeps the class of the last group while a ready group of it exists, else the lowest class
+    const G = groups.length, indeg = new Int32Array(G); for (const m of adj.values()) for (const b of m.keys()) indeg[b]++;
+    const minOv = groups.map((g) => Math.min(...g.ids.map((k) => els[k].ov))), ready = []; for (let g = 0; g < G; g++) if (!indeg[g]) ready.push(g);
+    const seq = []; let cur = null, bestKey = null;
+    const keyOfG = (g) => [groups[g].cls === cur ? 0 : 1, RANK[groups[g].cls], minOv[g]], less = (p, q) => { for (let i = 0; i < 3; i++) if (p[i] !== q[i]) return p[i] < q[i]; return false; };
+    while (ready.length) { let best = 0; for (let i = 1; i < ready.length; i++) if (less(keyOfG(ready[i]), keyOfG(ready[best]))) best = i;
+      const g = ready.splice(best, 1)[0]; seq.push(g); cur = groups[g].cls; for (const b of (adj.get(g) || new Map()).keys()) if (--indeg[b] === 0) ready.push(b); }
+    if (seq.length !== G) throw new Error('E.s5.maqueta.pintura.groups: the order has a cycle');
+    const layers = []; for (const g of seq) { const last = layers[layers.length - 1]; if (last && last.cls === groups[g].cls) { last.groups.push(g); last.ids.push(...groups[g].ids); } else layers.push({ cls: groups[g].cls, groups: [g], ids: groups[g].ids.slice() }); }
+    const per = {}; for (const l of layers) per[l.cls] = (per[l.cls] || 0) + 1; const seen = {};
+    for (const l of layers) { l.ids.sort((a, b) => els[a].ov - els[b].ov); seen[l.cls] = (seen[l.cls] || 0) + 1; l.id = per[l.cls] > 1 ? l.cls + '_' + seen[l.cls] : l.cls; l.nombre = NAME[l.cls] + (per[l.cls] > 1 ? ' ' + seen[l.cls] : ''); }
+    return { groups, layers, rounds, initial: first, edges: adj };
+  };
+
+  /* inversions of the FIXED class order (piso, escaleras, muros, pilares) by painter order (B1: the numbers that say why the layers are split): per pair of classes, the pixels both cover and the pixels where the class below is in front */
+  PT.inversions = function (ctx, els) {
+    const byCls = {}; for (const c of PT.LAYERS) byCls[c] = els.map((e, k) => (e.layer === c ? k : -1)).filter((k) => k >= 0);
+    const F = {}; for (const c of PT.LAYERS) F[c] = footprint(ctx, els, byCls[c]); const n = ctx.n, M1 = {}; const res = [];
+    for (const c of PT.LAYERS) { const a = new Float64Array(n).fill(-Infinity); for (let k = 0; k < F[c].p.length; k++) a[F[c].p[k]] = F[c].ov[k]; M1[c] = a; }
+    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) { const A = M1[PT.LAYERS[i]], B = M1[PT.LAYERS[j]]; let both = 0, inv = 0; for (let p = 0; p < n; p++) if (A[p] > -Infinity && B[p] > -Infinity) { both++; if (A[p] > B[p]) inv++; } res.push({ below: PT.LAYERS[i], above: PT.LAYERS[j], overlap: both, inversions: inv }); }
+    return res;
+  };
+
+  /* ------------------------------------------------------------------------------------------------------------------------------ painted colours */
+  const MAT = PT.MAT, mul = (c, k) => [c[0] * k, c[1] * k, c[2] * k], lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const luma = (c) => 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2], RAMPN = {}; for (const t of [1, 2, 3]) { const r = MAT.RAMP[t], l = luma(r); RAMPN[t] = [r[0] / l, r[1] / l, r[2] / l]; }
+  const front = (c, t) => mul(c, MAT.FRONT[0] - (MAT.FRONT[0] - MAT.FRONT[1]) * t);
+  /* the colour of a pixel: el = the element, pl = its polygon (null for the pit), face (1 top, 2 south, 3 east, 4 pit), u / v = the pixel centre. Only (identity, face, height, terrace, sub-level) and the place inside the face are read. */
+  PT.colour = function (ctx, el, pl, face, u, v) {
+    if (el.kind === 'pit') return K.PIT.RGB;
+    const [s, t] = pl ? loc(pl.pts, u, v) : [0.5, 0.5];
+    if (el.kind === 'pillar') { const Pm = MAT.PILLAR; if (face === 1) return Pm.CAP;
+      let c = lerp(Pm.HI, Pm.LO, pl.band); if (pl.band < Pm.CAPITAL) c = mul(c, Pm.CAPITAL_K); else if (pl.band > 1 - Pm.BASE) c = mul(c, Pm.BASE_K); return face === 3 ? mul(c, MAT.LATERAL) : c; }
+    if (el.kind === 'rail') return pl.rail === 'bar' ? MAT.RAIL.BAR : MAT.RAIL.POST;
+    const e = el.e, ly = el.layer, lat = face === 3 ? MAT.LATERAL : 1;
+    if (ly === 'muros') { const W = MAT.WALL, tint = e.k === 4 ? W.CARA : [1, 1, 1];
+      if (face === 1) return [W.CAP[0] * tint[0], W.CAP[1] * tint[1], W.CAP[2] * tint[2]];
+      const lenPx = pl ? Math.hypot(pl.pts[3][0] - pl.pts[0][0], pl.pts[3][1] - pl.pts[0][1]) : 8; let c = lerp(W.HI, W.LO, t); c = [c[0] * tint[0], c[1] * tint[1], c[2] * tint[2]]; if (t * lenPx < W.LIP_PX) c = mul(c, W.LIP_K); return mul(c, lat); }
+    if (ly === 'escaleras') { const base = PNT.PAL[3];
+      if (face === 1) { let k = MAT.CHECK[(el.x + el.y) & 1]; const Tr = MAT.TREAD, a = e.hez < e.hsz ? s : t, f = (a * Tr.PER_TILE) % 1; if (f >= 1 - Tr.RISER_W) k *= 1 - Tr.RISER; else if (f >= 1 - Tr.RISER_W - Tr.LIP_W) k *= 1 + Tr.LIP; return mul(base[0], k); }
+      return mul(front(base[1], t), lat); }
+    // piso
+    const ter = e.ter, luma0 = 1 + MAT.TERR * (ter - 2), sub = 1 + MAT.SUB * (2 * el.sub - 1), rp = RAMPN[ter], pal = PNT.PAL[2];
+    if (face === 1) { const k = MAT.CHECK[(el.x + el.y) & 1] * luma0 * sub; return [Math.min(255, pal[0][0] * k * rp[0]), Math.min(255, pal[0][1] * k * rp[1]), Math.min(255, pal[0][2] * k * rp[2])]; }
+    const c = front(pal[1], t); return [c[0] * luma0 * rp[0] * lat, c[1] * luma0 * rp[1] * lat, c[2] * luma0 * rp[2] * lat];
+  };
+
+  /* ------------------------------------------------------------------------------------------------------------------------------ rasters */
+  const BG = PNT.BG;
+  /* F_pint: the colour of the element each pixel sees, by painter order, in ONE buffer (it does not use the layers). { rgb: Uint8ClampedArray(n * 3), seen: Int32Array (element index, -1 = nothing), face } */
+  PT.paintFrame = function (ctx, els) {
+    const { n, Wp } = ctx, rgb = new Uint8ClampedArray(n * 3), seen = new Int32Array(n).fill(-1), face = new Uint8Array(n); for (let p = 0; p < n; p++) { rgb[p * 3] = BG[0]; rgb[p * 3 + 1] = BG[1]; rgb[p * 3 + 2] = BG[2]; }
+    const order = els.map((el, k) => k).sort((a, b) => els[a].ov - els[b].ov || a - b);
+    for (const k of order) { const el = els[k]; visit(ctx, el, (p, pl, f) => { const r = (p / Wp) | 0, c = p - r * Wp, col = PT.colour(ctx, el, pl, f, c + 0.5, r + 0.5); rgb[p * 3] = col[0]; rgb[p * 3 + 1] = col[1]; rgb[p * 3 + 2] = col[2]; seen[p] = k; face[p] = f; }); }
+    return { rgb, seen, face };
+  };
+
+  const cropOf = (ctx, els, ids) => bboxOf(ctx, els, ids);
+  /* a layer raster: RGBA (alpha 0 / 255) cropped to the bbox of the layer. mode 'paint' = PT.colour; 'flat' = the colours of E.s5.maqueta.flat of a scene with only the tiles (and pillars) of the layer */
+  PT.rasterLayer = function (ctx, els, layer, mode) {
+    const bb = cropOf(ctx, els, layer.ids.filter((k) => mode === 'paint' || els[k].kind !== 'rail')), { Wp, Hp, n } = ctx; if (bb.w <= 0 || bb.h <= 0) return { x0: 0, y0: 0, w: 0, h: 0, rgba: new Uint8ClampedArray(0), face: new Uint8Array(0), count: 0 };
+    const rgba = new Uint8ClampedArray(bb.w * bb.h * 4), face = new Uint8Array(bb.w * bb.h), ids = layer.ids.filter((k) => mode === 'paint' || els[k].kind !== 'rail');
+    if (mode === 'paint') {
+      for (const k of ids) { const el = els[k]; visit(ctx, el, (p, pl, f) => { const r = (p / Wp) | 0, c = p - r * Wp, q = (r - bb.y0) * bb.w + (c - bb.x0), col = PT.colour(ctx, el, pl, f, c + 0.5, r + 0.5); rgba[q * 4] = col[0]; rgba[q * 4 + 1] = col[1]; rgba[q * 4 + 2] = col[2]; rgba[q * 4 + 3] = 255; face[q] = f; }); }
+    } else {
+      const tid = new Int32Array(n).fill(-1), fc = new Uint8Array(n), seq = new Int32Array(n).fill(-1), pil = [], pitPx = [];
+      for (const k of ids) { const el = els[k]; if (el.kind === 'pillar') { pil.push(el.q); continue; } if (el.kind === 'pit') { for (const q of ctx.fill.pit) pitPx.push(q); continue; }
+        visit(ctx, el, (p, pl, f) => { tid[p] = el.i; fc[p] = f; seq[p] = el.key; }); }
+      const sc = Object.assign({}, ctx.scU, { paint: { tid, face: fc, area: ctx.scU.paint.area, OFF: ctx.scU.paint.OFF, Hp, Wp, seq }, pillars: pil, pitPx, filled: true });
+      if (pitPx.length) K.dig(sc); const fl = M.flat(sc);
+      for (let y = 0; y < bb.h; y++) for (let x = 0; x < bb.w; x++) { const p = (y + bb.y0) * Wp + x + bb.x0, q = y * bb.w + x; if (!fl.face[p]) continue; rgba[q * 4] = Math.floor(fl.rgb[p * 3]); rgba[q * 4 + 1] = Math.floor(fl.rgb[p * 3 + 1]); rgba[q * 4 + 2] = Math.floor(fl.rgb[p * 3 + 2]); rgba[q * 4 + 3] = 255; face[q] = fl.face[p]; }
+    }
+    let count = 0; for (let q = 0; q < face.length; q++) if (rgba[q * 4 + 3]) count++;
+    return { x0: bb.x0, y0: bb.y0, w: bb.w, h: bb.h, rgba, face, count };
+  };
+
+  /* PT.stack(ctx, mode, plan): the layers of the stack, bottom to top. plan = PT.groups(...) (computed once per ctx and cached). */
+  PT.stack = function (ctx, mode, plan) {
+    const els = ctx._els || (ctx._els = PT.elements(ctx)); plan = plan || ctx._plan || (ctx._plan = PT.groups(ctx, els));
+    const layers = plan.layers.map((l, k) => { const rs = PT.rasterLayer(ctx, els, l, mode); let nr = 0, np = 0; for (const id of l.ids) { if (els[id].kind === 'rail') nr++; else if (els[id].kind === 'pillar') np++; }
+      let wl = 0; return { id: l.id, nombre: l.nombre, clase: l.cls, grupo: NAME[l.cls], tipo: 'pintura', modo: 'normal', opacidad: 100, visible: true, orden: k, elems: l.ids.length, rails: nr, pillars: np, ...rs, bbox: [rs.x0, rs.y0, rs.x0 + rs.w, rs.y0 + rs.h] }; });
+    return { layers, plan, els, mode, Wp: ctx.Wp, Hp: ctx.Hp };
+  };
+
+  /* the integer compositor of the NORMAL mode, over the background (the one canvas `source-over` does, within 1 level for the partial alphas): { rgb: Uint8ClampedArray(n * 3), owner: Int16Array (the last layer with alpha > 0, -1 = none) }.
+     opts[k] = { visible, opacidad } per layer (default visible, 100) */
+  PT.compose = function (ctx, layers, opts, times) {
+    const { n, Wp } = ctx, rgb = new Uint8ClampedArray(n * 3), owner = new Int16Array(n).fill(-1); for (let p = 0; p < n; p++) { rgb[p * 3] = BG[0]; rgb[p * 3 + 1] = BG[1]; rgb[p * 3 + 2] = BG[2]; }
+    layers.forEach((L, k) => { const o = opts && opts[k], t0 = times ? performance.now() : 0; if (o && o.visible === false) return; const op = o && o.opacidad != null ? o.opacidad / 100 : 1;
+      for (let y = 0; y < L.h; y++) for (let x = 0; x < L.w; x++) { const q = (y * L.w + x) * 4, a0 = L.rgba[q + 3]; if (!a0) continue; const p = (y + L.y0) * Wp + x + L.x0, a = a0 * op;
+        if (a >= 255) { rgb[p * 3] = L.rgba[q]; rgb[p * 3 + 1] = L.rgba[q + 1]; rgb[p * 3 + 2] = L.rgba[q + 2]; } else for (let c = 0; c < 3; c++) rgb[p * 3 + c] = Math.round((L.rgba[q + c] * a + rgb[p * 3 + c] * (255 - a)) / 255);
+        if (a > 0) owner[p] = k; }
+      if (times) times[k] = performance.now() - t0; });
+    return { rgb, owner };
+  };
+
+  /* the fused frame the panel shows, as full-frame RGB bytes (what the flat stack must give) */
+  PT.fusedFrame = function (ctx) {
+    const fl = M.flat(ctx.fill.scene), { n } = ctx, rgb = new Uint8ClampedArray(n * 3);
+    for (let p = 0; p < n; p++) { const on = fl.face[p] !== 0; rgb[p * 3] = on ? Math.floor(fl.rgb[p * 3]) : BG[0]; rgb[p * 3 + 1] = on ? Math.floor(fl.rgb[p * 3 + 1]) : BG[1]; rgb[p * 3 + 2] = on ? Math.floor(fl.rgb[p * 3 + 2]) : BG[2]; }
+    return rgb;
+  };
+})(window.EVO);
+
+/* STAGE 5 (mode 7), 5F maqueta, P7 "DEPTH LAYERS" (request of [U] 2026-12-09 22:50: "el deep que diseñamos creas 2 o 3 combinaciones y las conviertes en una capa de profundidad ... en algunos casos puedes crear varias capas entre las capas pintadas"; README of 07-stage5 section 1.36).
+   The painted stack (src/s5/maqueta_pintura.js, pure, it never reads the depth pass) goes through the A1 pass (E.s5.depth, unchanged) over the WHOLE frame at pose (0, 0), and the effect is turned into RGBA layers that sit on the painted layers.
+   THIS FILE reads the pass (that is why it is a second file: B-G3c forbids the painting module from importing depth.js, Z or w). It writes nothing of the maqueta, its layers or its packs.
+   THE INPUT. The window of the pass is the whole frame (Wp x Hp, padded by the pass's own CROP on every side): the depth buffer of the fused flat frame (+ the rails, whose plane is read back from the camera), the normals, the ids, and the COLOURS of the painted frame F_pint. The keys of the opacity (K of them) and w_min are computed ONCE over the whole frame
+   (they do not depend on a room); there is no hero (the pivot Zh only moves the pose, and at pose (0, 0) nothing moves: two different Zh give the same frame, B-G4d). The height gain g multiplies only the height term of w (as E.s5.maqueta.depthin does).
+   THE DECOMPOSITION. The pass is linear in colour up to the rounding: out = a F + b per pixel (a = (1 - haze) x the darkening x the lines x the AO, b = FOG haze x the same factor) plus a spatial term (the 3x resample of the splat and the depth blur mix neighbours). a and b come from two PROBES of the same pass on the same
+   geometry (every painted pixel 0, then 255; the background keeps its colour): b = out(0), a = (out(255) - out(0)) / 255. They depend on the geometry only, never on the painting. A pixel becomes
+     - the AFFINE layer of its placement: normal, alpha = 1 - a (8 bit), colour C = b / alpha, where the composite over F_pint is within 1 level of the pass;
+     - else a pixel of the "Ajuste (no exacto)" layer of its placement: alpha 255 and the colour the pass gives (the part the affine terms do not explain: the depth blur and the resample at the edges). It is BAKED from the painting, declared, never hidden.
+   PLACEMENT: one depth layer per painted layer, immediately above it, with alpha ONLY on the pixels that painted layer sees in the stack. Empty layers are not emitted. */
+(function (E0) {
+  const E = E0.s5; if (!E || !E.maqueta || !E.maqueta.pintura || !E.depth) throw new Error('src/s5/maqueta_pintura_prof.js must be loaded after src/s5/maqueta_pintura.js and src/s5/depth.js');
+  const M = E.maqueta, PT = M.pintura, DEP = E.depth, PTP = PT.prof = {};
+  const ID_OF_CLS = { 1: 1, 2: 1, 3: 3, 4: 5, 5: 8, 6: 6, 7: 1 };   // = E.s5.maqueta.depthin
+  const CROP = DEP.HYP.CROP;
+
+  /* the geometry of the whole frame: { W, H, prof, nrm, ids, painted (Uint8 per frame pixel), wmin, gain } for the painted frame `fp` (PT.paintFrame) */
+  PTP.geometry = function (ctx, fp, g) {
+    g = g == null ? 1 : g; const { Wp, Hp, n, T } = ctx, els = ctx._els, fl = M.flat(ctx.fill.scene), W = Wp + 2 * CROP, H = Hp + 2 * CROP, m = W * H, east = ctx.scU.sideDir === -1 ? -1 : 1, gz = T.M[2][2];
+    const prof = new Float32Array(m).fill(NaN), ids = new Uint8Array(m), nrm = new Float32Array(m * 3), painted = new Uint8Array(n), wv = new Float64Array(m).fill(NaN); let wmin = Infinity;
+    for (let y = 0; y < Hp; y++) for (let x = 0; x < Wp; x++) { const p = y * Wp + x, q = (y + CROP) * W + x + CROP, k = fp.seen[p]; if (k < 0) continue; const el = els[k]; painted[p] = 1; let w, z, id, nx = 0, ny = 0, nz = 0;
+      if (el.kind === 'rail') { const side = el.r.side, ps = side < 2 ? el.r.f + side : el.r.c + (side === 2 ? 1 : 0);   // N S E W: the plane of the edge the rail stands on
+        if (side < 2) { const a = T.invAtY(x + 0.5, y + 0.5, ps); z = a[1]; w = -T.w(a[0], ps, z); ny = -1; } else { const a = T.invAtX(x + 0.5, y + 0.5, ps); z = a[1]; w = -T.w(ps, a[0], z); nx = east; }
+        id = 5; }
+      else { w = fl.Z[p]; id = ID_OF_CLS[fl.cls[p]] || 1; const f = fl.face[p]; if (f === 2) ny = -1; else if (f === 3) nx = east; else nz = 1; z = g === 1 ? 0 : T.inv(x + 0.5, y + 0.5, -w)[2]; }
+      if (g !== 1) w -= (g - 1) * gz * z; wv[q] = w; if (w < wmin) wmin = w; ids[q] = id; nrm[q * 3] = nx; nrm[q * 3 + 1] = ny; nrm[q * 3 + 2] = nz; }
+    for (let q = 0; q < m; q++) if (ids[q]) prof[q] = wv[q] - wmin + DEP.HYP.Z_NEAR;
+    return { W, H, prof, nrm, ids, painted, wmin, gain: g };
+  };
+  /* the A1 input for a colour source: rgb(p) -> [r, g, b] of a frame pixel (the painted frame, or a probe); the background outside the painted pixels */
+  PTP.input = function (ctx, geo, rgbOf, Zh) {
+    const { Wp, Hp } = ctx, { W, H } = geo, rgb = new Float32Array(W * H * 3), BG = DEP.HYP.BG;
+    for (let q = 0; q < W * H; q++) { rgb[q * 3] = BG[0]; rgb[q * 3 + 1] = BG[1]; rgb[q * 3 + 2] = BG[2]; }
+    for (let y = 0; y < Hp; y++) for (let x = 0; x < Wp; x++) { const p = y * Wp + x; if (!geo.painted[p]) continue; const q = (y + CROP) * W + x + CROP, c = rgbOf(p); rgb[q * 3] = c[0]; rgb[q * 3 + 1] = c[1]; rgb[q * 3 + 2] = c[2]; }
+    return { H, W, rgb, prof: geo.prof, nrm: geo.nrm, ids: geo.ids, heroFeet: [0, 0], Zh: Zh == null ? 120 : Zh, zNear: DEP.HYP.Z_NEAR, heroTile: null, heroVisible: 0, box: [-CROP, Hp + CROP, -CROP, Wp + CROP], routeIndex: -1, heroOwn: true, ht: null };
+  };
+  PTP.kw = (combo) => Object.assign({}, DEP.KW0, PT.KW, { edgeK: combo.edgeK });
+
+  /* one pass of A1 at pose (0, 0) over the whole frame (a generator: it yields while it works, so a page can slice it). Returns the frame as full-frame RGB bytes. */
+  PTP.pass = function* (ctx, geo, combo, rgbOf, o) {
+    o = o || {}; const rm = DEP.prepare(PTP.input(ctx, geo, rgbOf, o.Zh), { K: combo.K }); yield { phase: 'prepare' };
+    const r = yield* DEP.fxGen(rm, 0, 0, PTP.kw(combo)), n = ctx.n, rgb = new Uint8ClampedArray(n * 3); for (let p = 0; p < n; p++) { rgb[p * 3] = r.rgba[p * 4]; rgb[p * 3 + 1] = r.rgba[p * 4 + 1]; rgb[p * 3 + 2] = r.rgba[p * 4 + 2]; }
+    return { rgb, keys: rm.keys.slice(), holesPct: r.holesPct, wideHolesPct: r.wideHolesPct, edgePct: r.edgePct, zlo: rm.zlo, zhi: rm.zhi };
+  };
+
+  /* PTP.combo(ctx, fp, combo): the pass on F_pint and the two probes of the SAME combination. Returns { Y, Yb, Yw, info } (full-frame RGB bytes). A generator. */
+  PTP.combo = function* (ctx, fp, combo, o) {
+    const geo = (o && o.geo) || PTP.geometry(ctx, fp, combo.g), black = () => [0, 0, 0], white = () => [255, 255, 255], F = fp.rgb;
+    const real = yield* PTP.pass(ctx, geo, combo, (p) => [F[p * 3], F[p * 3 + 1], F[p * 3 + 2]], o); yield { phase: 'real' };
+    const bl = yield* PTP.pass(ctx, geo, combo, black, o); yield { phase: 'black' };
+    const wh = yield* PTP.pass(ctx, geo, combo, white, o); yield { phase: 'white' };
+    return { Y: real.rgb, Yb: bl.rgb, Yw: wh.rgb, geo, info: { keys: real.keys, holesPct: real.holesPct, wideHolesPct: real.wideHolesPct, edgePct: real.edgePct, zlo: real.zlo, zhi: real.zhi, wmin: geo.wmin, gain: combo.g } };
+  };
+  PTP.drain = (gen) => { let r = gen.next(); while (!r.done) r = gen.next(); return r.value; };
+
+  /* PTP.decompose(ctx, painted, fp, res, combo): the depth layers of ONE combination. `painted` = the painted layers of PT.stack(ctx, 'paint'); owner = the layer each pixel shows (PT.compose).
+     Returns { layers: [{ id, nombre, tipo 'profundidad', modo 'normal', capa (the painted layer it sits on), ajuste, rgba cropped, bbox ... }], stats } */
+  PTP.decompose = function (ctx, painted, fp, res, combo, owner) {
+    const { n, Wp } = ctx, F = fp.rgb, Y = res.Y, Yb = res.Yb, Yw = res.Yw, L = painted.length, st = { painted: 0, affine: 0, ajuste: 0, noEffect: 0, clipped: 0, maxErr: 0, errGt1: 0, maxErrAfter: 0 };
+    const aff = Array.from({ length: L }, () => []), adj = Array.from({ length: L }, () => []), A = new Uint8Array(n), Cc = new Uint8Array(n * 3);
+    for (let p = 0; p < n; p++) { const k = owner[p]; if (k < 0 || !res.geo.painted[p]) continue; st.painted++;
+      let am = 0; for (let c = 0; c < 3; c++) am += (Yw[p * 3 + c] - Yb[p * 3 + c]) / 255; am /= 3; let a8 = Math.round(255 * (1 - am)); a8 = a8 < 0 ? 0 : a8 > 255 ? 255 : a8;
+      let err = 0; const comp = [0, 0, 0];
+      if (a8 > 0) { for (let c = 0; c < 3; c++) { let v = Yb[p * 3 + c] * 255 / a8; if (v > 255) { v = 255; st.clipped++; } Cc[p * 3 + c] = Math.round(v); } A[p] = a8; }
+      for (let c = 0; c < 3; c++) { comp[c] = a8 > 0 ? Math.round((Cc[p * 3 + c] * a8 + F[p * 3 + c] * (255 - a8)) / 255) : F[p * 3 + c]; const e = Math.abs(comp[c] - Y[p * 3 + c]); if (e > err) err = e; }
+      if (err > st.maxErr) st.maxErr = err; if (a8 > 0) { aff[k].push(p); st.affine++; } else st.noEffect++;
+      if (err > 1) { adj[k].push(p); st.ajuste++; st.errGt1++; } }
+    const out = [], build = (list, k, kind) => { if (!list.length) return; let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1; for (const p of list) { const y = (p / Wp) | 0, x = p - y * Wp; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      const w = x1 - x0 + 1, h = y1 - y0 + 1, rgba = new Uint8ClampedArray(w * h * 4);
+      for (const p of list) { const y = (p / Wp) | 0, x = p - y * Wp, q = ((y - y0) * w + x - x0) * 4; if (kind === 'ajuste') { rgba[q] = Y[p * 3]; rgba[q + 1] = Y[p * 3 + 1]; rgba[q + 2] = Y[p * 3 + 2]; rgba[q + 3] = 255; } else { rgba[q] = Cc[p * 3]; rgba[q + 1] = Cc[p * 3 + 1]; rgba[q + 2] = Cc[p * 3 + 2]; rgba[q + 3] = A[p]; } }
+      const P = painted[k]; out.push({ id: 'prof_' + combo.id + '_' + P.id + (kind === 'ajuste' ? '_ajuste' : ''), nombre: 'Prof. ' + combo.nombre + ' · ' + P.nombre + (kind === 'ajuste' ? ' (ajuste, no exacto)' : ''), clase: P.clase, grupo: 'Profundidad ' + combo.nombre, tipo: 'profundidad', combo: combo.id, capa: P.id, capaIndex: k, ajuste: kind === 'ajuste', modo: 'normal', opacidad: 100, visible: true, x0, y0, w, h, rgba, count: list.length, bbox: [x0, y0, x0 + w, y0 + h] }); };
+    for (let k = 0; k < L; k++) { build(aff[k], k, 'afin'); build(adj[k], k, 'ajuste'); }
+    return { layers: out, stats: st };
+  };
+})(window.EVO);
+
+/* STAGE 5 (mode 7), 5F maqueta, P7 B5 "THE LAYER PANEL" (request of [U] 2026-12-09 22:50: "el pase de pinturas debe ser hecho por capas, y despues superpuestos como si fueran capas photoshop"): the viewer side of src/s5/maqueta_pintura.js (the painted stack) and
+   src/s5/maqueta_pintura_prof.js (the depth layers). Page only (canvas, document); it adds NOTHING to the layers: it asks the two modules for them (the same code the Node export runs), turns every layer into a canvas and composes them with `globalAlpha` /
+   `globalCompositeOperation` in the stack order, as a layer panel does. Session state only (no manifest key). The live depth pass of P5 is not used here: the depth layers are the converted combinations (c1_sutil, c2_base, c3_marcado).
+   WORK IS LAZY AND SLICED: nothing is computed until the example is on the panel; the elements, groups and the painted stack are one job (a few seconds, the groups are one block), each depth combination is another (three whole-frame passes of A1, a generator
+   sliced to 14 ms per turn) started only when it is chosen; `progress` says what is running. Presets: "Modelo 1 solo" = the flat fused frame (control 4d), "Pintura", "Pintura + profundidad", "Solo esta capa". */
+(function (E0) {
+  const E = E0.s5; if (!E || !E.maqueta || !E.maqueta.pintura || !E.maqueta.pintura.prof) throw new Error('src/s5/maqueta_pintura_view.js must be loaded after src/s5/maqueta_pintura_prof.js');
+  const M = E.maqueta, PT = M.pintura, PTP = PT.prof, V = PT.view = {}, MODE = { normal: 'source-over', multiply: 'multiply', screen: 'screen' }, BGC = 'rgb(' + E.paint.BG.join(',') + ')';
+  V.PRESETS = [{ id: 'modelo1', label: 'Modelo 1 solo (control 4d)', tip: 'The flat fused frame of the maqueta (the model 1 colours), no painted layer, no depth layer: the control of the painting.' },
+    { id: 'pintura', label: 'Pintura', tip: 'The painted stack: every painted layer on, no depth layer.' },
+    { id: 'profundidad', label: 'Pintura + profundidad', tip: 'The painted stack with the depth layers of the chosen combination (Base when none is chosen).' },
+    { id: 'solo', label: 'Solo esta capa', tip: 'Only the layer chosen in the list (click the "solo" of a row).' }];
+  V.COMBOS = [{ id: 'none', label: 'ninguna' }].concat(PT.COMBOS.map((c) => ({ id: c.id, label: c.nombre })));
+
+  /* V.create(C, scU, F): the state of one panel. Nothing is computed yet. */
+  V.create = function (C, scU, F) {
+    return { ctx: PT.create(C, scU, F), C, scU, F, phase: 'idle', progress: '', error: null, ready: false, layers: [], byId: new Map(), combos: {}, combo: 'none', preset: 'pintura', solo: null, opts: {}, version: 0, compKey: '', comp: null, fused: null, listeners: [], ms: {}, job: null, passMs: {} };
+  };
+  const notify = (s) => { s.version++; for (const f of s.listeners) f(s); };
+  const canvasOf = (L) => { const cv = document.createElement('canvas'); cv.width = Math.max(1, L.w); cv.height = Math.max(1, L.h); if (L.w && L.h) cv.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(L.rgba.buffer, L.rgba.byteOffset, L.rgba.length), L.w, L.h), 0, 0); return cv; };
+  const opt = (s, id) => s.opts[id] || (s.opts[id] = { visible: true, opacidad: 100 });
+  const sliced = (gen, budget, done, fail) => { const step = () => { const t = performance.now(); try { let r; do { r = gen.next(); } while (!r.done && performance.now() - t < budget); if (r.done) done(r.value); else setTimeout(step, 0); } catch (e) { fail(e); } }; setTimeout(step, 0); };
+
+  /* the jobs, one at a time (a queue of generators) */
+  function* baseJob(s) {
+    const ctx = s.ctx; let t = performance.now(); s.progress = 'elementos de la pintura…'; yield; ctx._els = PT.elements(ctx); s.ms.elements = performance.now() - t; t = performance.now(); s.progress = 'agrupando en capas (orden del pintor)…'; yield;
+    ctx._plan = PT.groups(ctx, ctx._els); s.ms.groups = performance.now() - t; t = performance.now(); s.progress = 'pintando las capas…'; yield;
+    s.fp = PT.paintFrame(ctx, ctx._els); const st = PT.stack(ctx, 'paint', ctx._plan); s.stack = st; s.paintComp = PT.compose(ctx, st.layers); s.ms.paint = performance.now() - t; t = performance.now(); yield;
+    s.layers = st.layers.map((L) => { L.canvas = canvasOf(L); s.byId.set(L.id, L); return L; }); s.fused = (() => { const rgb = PT.fusedFrame(ctx), cv = document.createElement('canvas'); cv.width = ctx.Wp; cv.height = ctx.Hp; const g = cv.getContext('2d'), im = g.createImageData(ctx.Wp, ctx.Hp);
+      for (let p = 0; p < ctx.n; p++) { im.data[p * 4] = rgb[p * 3]; im.data[p * 4 + 1] = rgb[p * 3 + 1]; im.data[p * 4 + 2] = rgb[p * 3 + 2]; im.data[p * 4 + 3] = 255; } g.putImageData(im, 0, 0); return cv; })();
+    s.ms.canvases = performance.now() - t; s.ready = true; s.progress = ''; s.phase = 'ready';
+  }
+  function* comboJob(s, id) {
+    const ctx = s.ctx, combo = PT.COMBOS.find((c) => c.id === id), slot = s.combos[id] = { status: 'running', layers: [], info: null, ms: {} }; let t = performance.now(); s.progress = 'profundidad ' + combo.nombre + ': geometría del cuadro…'; yield;
+    const gen = PTP.combo(ctx, s.fp, combo); let r = gen.next(); while (!r.done) { s.progress = 'profundidad ' + combo.nombre + ': pase A1 ' + ((r.value && r.value.phase) || '…'); yield; r = gen.next(); }
+    const res = r.value; slot.ms.pass = performance.now() - t; t = performance.now(); s.progress = 'profundidad ' + combo.nombre + ': descomponiendo en capas…'; yield;
+    const dec = PTP.decompose(ctx, s.stack.layers, s.fp, res, combo, s.paintComp.owner); slot.layers = dec.layers; for (const L of dec.layers) { L.canvas = canvasOf(L); s.byId.set(L.id, L); }
+    slot.stats = dec.stats; slot.info = res.info; slot.all = [];
+    s.stack.layers.forEach((P, k) => { slot.all.push(P); for (const d of dec.layers) if (d.capaIndex === k && !d.ajuste) slot.all.push(d); for (const d of dec.layers) if (d.capaIndex === k && d.ajuste) slot.all.push(d); });
+    slot.ms.decompose = performance.now() - t; slot.status = 'ready'; s.progress = '';
+  }
+  /* V.ensure(s, wantCombo): starts what is missing, in order; calls the listeners on every state change */
+  V.ensure = function (s, want) {
+    if (s.job || s.error) return; let gen = null, label = '';
+    if (!s.ready) { gen = baseJob(s); label = 'base'; s.phase = 'base'; } else if (want && want !== 'none' && (!s.combos[want] || s.combos[want].status === 'idle')) { gen = comboJob(s, want); label = want; s.phase = want; }
+    if (!gen) return; s.job = label; const t0 = performance.now(); notify(s);
+    sliced((function* () { for (const _ of gen) { notify(s); yield; } })(), 14, () => { s.job = null; s.passMs[label] = performance.now() - t0; notify(s); V.ensure(s, s.wantCombo); }, (e) => { s.job = null; s.error = String(e && e.message || e); s.progress = ''; if (s.combos[want]) s.combos[want].status = 'error'; notify(s); });
+  };
+  /* the combination the state needs (null = none): the radio, unless the preset shows no depth */
+  V.wanted = (s) => (s.preset === 'modelo1' || s.combo === 'none' ? null : s.combo);
+  /* the layers of the stack now, bottom to top (the painted layers; with a ready combination its depth layers sit right above their painted layer) */
+  V.stackOf = (s, combo) => (combo && combo !== 'none' && s.combos[combo] && s.combos[combo].status === 'ready' ? s.combos[combo].all : s.layers);
+  V.order = (s) => V.stackOf(s, V.wanted(s));
+  const go = (s) => { s.wantCombo = V.wanted(s); V.ensure(s, s.wantCombo); notify(s); };
+  V.setPreset = function (s, id) { s.preset = id; if (id === 'pintura') s.combo = 'none'; else if (id === 'profundidad' && s.combo === 'none') s.combo = 'c2_base'; go(s); };
+  V.setCombo = function (s, id) { s.combo = id; if (id === 'none') { if (s.preset === 'profundidad') s.preset = 'pintura'; } else if (s.preset === 'pintura' || s.preset === 'modelo1') s.preset = 'profundidad'; go(s); };
+  V.setSolo = function (s, id) { s.solo = id; s.preset = 'solo'; go(s); };
+
+  /* the composite canvas (Wp x Hp) of the current state; cached by a key of everything that changes it */
+  V.paint = function (s) {
+    if (!s.ready) return null; const ctx = s.ctx, list = s.preset === 'modelo1' ? [] : V.order(s), key = [s.preset, s.combo, s.solo, list.length, list.map((L) => { const o = opt(s, L.id); return (o.visible ? 1 : 0) + ':' + o.opacidad + ':' + L.modo; }).join(',')].join('|');
+    if (s.comp && s.compKey === key) return s.comp; const cv = s.comp || (s.comp = document.createElement('canvas')); cv.width = ctx.Wp; cv.height = ctx.Hp; const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.imageSmoothingEnabled = false; g.fillStyle = BGC; g.fillRect(0, 0, cv.width, cv.height);
+    if (s.preset === 'modelo1') g.drawImage(s.fused, 0, 0);
+    else for (const L of list) { const o = opt(s, L.id); if (!o.visible || (s.preset === 'solo' && L.id !== s.solo)) continue; if (L.w && L.h) { g.globalAlpha = o.opacidad / 100; g.globalCompositeOperation = MODE[L.modo] || 'source-over'; g.drawImage(L.canvas, L.x0, L.y0); } }
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; s.compKey = key; return cv;
+  };
+  /* V.render(cv, s, view, O): the composite on the panel (fit + zoom + pan, nearest neighbour), the same placement as E.s5.maqueta.depthin.render */
+  V.render = function (cv, s, view) {
+    const t0 = performance.now(); view = view || {}; const dpr = window.devicePixelRatio || 1, pw = cv.clientWidth, ph = cv.clientHeight; if (cv.width !== (pw * dpr | 0) || cv.height !== (ph * dpr | 0)) { cv.width = pw * dpr; cv.height = ph * dpr; }
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); const bg = g.createLinearGradient(0, 0, 0, ph); bg.addColorStop(0, '#2a2540'); bg.addColorStop(1, '#171424'); g.fillStyle = bg; g.fillRect(0, 0, pw, ph);
+    const img = V.paint(s), w = s.ctx.Wp, h = s.ctx.Hp, fit = E.paint.fit(w, h, pw, ph), z = Math.max(0.1, view.zoom || 1), sc = fit.scale * z, x = (pw - w * sc) / 2 + (view.panX || 0), y = (ph - h * sc) / 2 + (view.panY || 0);
+    g.imageSmoothingEnabled = false; g.drawImage(img, Math.round(x), Math.round(y), Math.round(w * sc), Math.round(h * sc)); return { w, h, scale: sc, ms: performance.now() - t0 };
+  };
+  /* the pixels of the composite (RGBA, the frame) for the tests */
+  V.pixels = function (s) { const cv = V.paint(s); return cv.getContext('2d').getImageData(0, 0, cv.width, cv.height); };
+})(window.EVO);
+
 /* UI wiring */
 (function (E) {
   const $ = (s) => document.querySelector(s);
@@ -13239,7 +13644,27 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
   /* PROTO MAQUETA 5F, CONVERSION BY LAYERS (example `proto_maqueta_5f_capas`, src/s5/maqueta_capas.js): the maqueta split in five layers, each converted to the row fondo on its own and painted from the converted layers; the labels travel as a layer (data/proto_maqueta_5f_etiquetas.json) */
   const capasEx = () => !!(curEx() && curEx().capas) && !!E.s5.maqueta.capas && !!window.EVO_MAQUETA_5F_ETIQ;
   const maqLab = () => { if (st.maqL) return st.maqL; const d = maqData(); if (d && !st.maqLP) st.maqLP = E.s5.maqueta.capas.loadLabels(window.EVO_MAQUETA_5F_ETIQ, d).then((l) => { st.maqL = l; invalidate(false); }, (e) => { st.maqErr = String(e && e.message || e); invalidate(false); }); return null; };
-  const capasScene = (d, et) => { if (!st.maqCS) { const K = E.s5.maqueta.capas, S5 = K.split(d, et), C = K.convert(S5, 'fondo'); const scU = K.paint(C), F = K.fill(C, scU, { after: false }); st.maqCS = { sc: F.scene, C, scU, n: { fill: F.filled.length, pit: F.pit.length, voidPx: F.voided.length, piso: C.piso.length, etiquetas: C.etiquetas.length, muros: C.muros.length, rails: C.rails.length, escaleras: C.escaleras.length, pilares: C.pilares.length } }; } return st.maqCS; };
+  const capasScene = (d, et) => { if (!st.maqCS) { const K = E.s5.maqueta.capas, S5 = K.split(d, et), C = K.convert(S5, 'fondo'); const scU = K.paint(C), F = K.fill(C, scU, { after: false }); st.maqCS = { sc: F.scene, C, scU, F, n: { fill: F.filled.length, pit: F.pit.length, voidPx: F.voided.length, piso: C.piso.length, etiquetas: C.etiquetas.length, muros: C.muros.length, rails: C.rails.length, escaleras: C.escaleras.length, pilares: C.pilares.length } }; } return st.maqCS; };
+  /* P7 (the 5F maqueta, example `proto_maqueta_5f_pintura`): the painted stack and its depth layers as a layer panel (src/s5/maqueta_pintura*.js); the state lives in `st.pt` (session only, no manifest key) */
+  const pinEx = () => !!(curEx() && curEx().pintura) && !!E.s5.maqueta.pintura && !!E.s5.maqueta.pintura.view;
+  const ptV = () => E.s5.maqueta.pintura.view;
+  const ptState = (cs) => { if (!st.pt) { st.pt = ptV().create(cs.C, cs.scU, cs.F); st.pt.listeners.push((pv) => { ptRefresh(); if (!pv.job) invalidate(false); }); } return st.pt; };
+  function ptRefresh() { const pv = st.pt, V = pinEx() ? ptV() : null; const pre = $('#ptPresets'), dep = $('#ptDepth'), lay = $('#ptLayers'); if (!pre || !dep || !lay) return;
+    for (const b of pre.querySelectorAll('button')) b.classList.toggle('on', !!pv && pv.preset === b.dataset.pre);
+    for (const r of dep.querySelectorAll('input')) r.checked = !!pv && pv.combo === r.value; const pg = $('#ptProgress'); if (pg) pg.textContent = pv ? (pv.error ? 'error: ' + pv.error : pv.progress) : '';
+    if (!pv || !V || !pv.ready) { if (lay.dataset.sig) { lay.innerHTML = ''; lay.dataset.sig = ''; } return; }
+    const list = V.stackOf(pv, V.wanted(pv)), sig = list.length + '|' + (V.wanted(pv) || '') + '|' + (list[list.length - 1] || {}).id; if (lay.dataset.sig === sig) return; lay.dataset.sig = sig;
+    const row = (L) => { const o = pv.opts[L.id] || { visible: true, opacidad: 100 }; return `<div class="ptr" data-id="${L.id}"><input type="checkbox" data-eye="${L.id}"${o.visible ? ' checked' : ''} title="visible"><span class="n" title="${L.nombre}">${L.nombre}</span><i title="blend mode (read only)">${L.modo}</i><input type="range" min="0" max="100" step="1" value="${o.opacidad}" data-op="${L.id}" title="opacity 0-100"><output>${o.opacidad}</output><button data-solo="${L.id}" title="show only this layer">solo</button></div>`; };
+    const folders = {}, order = []; for (const L of list) { const g = L.grupo; if (!folders[g]) { folders[g] = []; order.push(g); } folders[g].push(L); }
+    st.ptOpen = st.ptOpen || {}; lay.innerHTML = order.reverse().map((g) => `<details data-g="${g}"${st.ptOpen[g] ? ' open' : ''}><summary><input type="checkbox" data-grp="${g}" checked title="eye of the folder"> ${g} (${folders[g].length})</summary>${folders[g].slice().reverse().map(row).join('')}</details>`).join(''); }
+  const ptWire = () => { const pre = $('#ptPresets'), dep = $('#ptDepth'), lay = $('#ptLayers'); if (!pre || pre.dataset.wired) return; pre.dataset.wired = '1'; const V = () => ptV();
+    pre.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b && st.pt) V().setPreset(st.pt, b.dataset.pre); else if (b) { st.ptWant = b.dataset.pre; invalidate(false); } });
+    dep.addEventListener('change', (ev) => { const r = ev.target.closest('input'); if (r && st.pt) V().setCombo(st.pt, r.value); });
+    lay.addEventListener('input', (ev) => { const t = ev.target, pv = st.pt; if (!pv) return; const o = (id) => pv.opts[id] || (pv.opts[id] = { visible: true, opacidad: 100 });
+      if (t.dataset.eye) { o(t.dataset.eye).visible = t.checked; invalidate(false); } else if (t.dataset.op) { o(t.dataset.op).opacidad = +t.value; t.nextElementSibling.textContent = t.value; invalidate(false); }
+      else if (t.dataset.grp) { const d = t.closest('details'); for (const c of d.querySelectorAll('[data-eye]')) { c.checked = t.checked; o(c.dataset.eye).visible = t.checked; } invalidate(false); } });
+    lay.addEventListener('click', (ev) => { const b = ev.target.closest('button[data-solo]'); if (b && st.pt) { ptV().setSolo(st.pt, b.dataset.solo); } });
+    lay.addEventListener('toggle', (ev) => { const d = ev.target; if (d.dataset && d.dataset.g) { st.ptOpen = st.ptOpen || {}; st.ptOpen[d.dataset.g] = d.open; } }, true); };
   /* P5 (the 5F maqueta, example "capas"): the depth pass A1 over the WINDOW of a room of the frame (src/s5/maqueta_depth.js builds the A1 input, E.s5.depthview runs it in time slices). The pose is the pointer's; until it is ready the flat window is shown (the same pixels, no effect).
      Returns true when it painted the panel. K, the room and the height gain are session state (st.s5m), no manifest key; Off (the Depth pass switch) never gets here: the frame of today, pixel for pixel. */
   const maqDepthPaint = (cv, cap, d, et) => {
@@ -13317,6 +13742,10 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
       const gi = lg.querySelector('input'), go = lg.querySelector('output'); gi.value = st.s5m.g; go.textContent = st.s5m.g; gi.addEventListener('input', () => { go.textContent = gi.value; }); gi.addEventListener('change', () => { st.s5m.g = +gi.value; go.textContent = st.s5m.g; invalidate(false); }); sl.appendChild(lg);
       const lsk = document.createElement('label'); lsk.className = 'tg'; lsk.innerHTML = '<input type="checkbox" id="t-s5DepthStill"><span>Floor still (the floor, walls and pillars do not move with the pointer; the structures lean from the hero by their height, the halo only tints the fill)</span>'; if (NO_MODES) lsk.hidden = true;
       const ski = lsk.querySelector('input'); ski.checked = st.s5d.still; ski.addEventListener('change', () => { s5SetStill(ski.checked); }); sl.appendChild(lsk); }   // P5b: the Projected shadows model (V17b) on the maqueta
+    { /* P7: the layer panel of the example `proto_maqueta_5f_pintura` (presets, depth radio, the layer list); filled by ptRefresh() */
+      const pre = document.createElement('div'); pre.id = 'ptPresets'; pre.className = 'row'; if (NO_MODES) pre.hidden = true; pre.innerHTML = E.s5.maqueta.pintura && E.s5.maqueta.pintura.view ? ptV().PRESETS.map((p) => `<button data-pre="${p.id}" title="${p.tip}">${p.label}</button>`).join('') : ''; sl.appendChild(pre);
+      const dep = document.createElement('div'); dep.id = 'ptDepth'; dep.className = 'row'; if (NO_MODES) dep.hidden = true; dep.innerHTML = '<span>Profundidad:</span>' + (E.s5.maqueta.pintura && E.s5.maqueta.pintura.view ? ptV().COMBOS.map((c) => `<label><input type="radio" name="ptDepth" value="${c.id}"${c.id === 'none' ? ' checked' : ''}> ${c.label}</label>`).join('') : '') + '<span id="ptProgress"></span>'; sl.appendChild(dep);
+      const lay = document.createElement('div'); lay.id = 'ptLayers'; lay.className = 'row'; if (NO_MODES) lay.hidden = true; sl.appendChild(lay); }
     { const lef = document.createElement('label'); lef.className = 'sl'; lef.innerHTML = '<span>Depth effect (Parallax: the scene moves with the pointer, V3-V16 \u00b7 Projected shadows: the scene is still and the structures are projected by height from the hero, V17b)</span> <select id="s5Effect"><option value="parallax">Parallax (V3-V16)</option><option value="shadows">Projected shadows (V17b)</option></select>'; if (NO_MODES) lef.hidden = true; const efs = lef.querySelector('select'); efs.value = st.s5d.still ? 'shadows' : 'parallax';
       efs.addEventListener('change', () => { s5SetStill(efs.value === 'shadows'); }); sl.appendChild(lef); } // V17c: Parallax by default; Projected shadows = the still scene of V17 / V17b (the projection by height), an asset of the 2D-HD look
     { const lpk = document.createElement('label'); lpk.className = 'sl'; lpk.innerHTML = '<span>Projection strength (V17b: the relief displacement by height; 0 = none)</span><output id="o-s5ProjK"></output><input type="range" id="s-s5ProjK" min="0" max="1" step="0.05">'; if (NO_MODES) lpk.hidden = true;
@@ -13476,6 +13905,10 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
       if (s5View && maqOn()) { const d = maqData(), cap = f.querySelector('figcaption'); st.s5geo = null; // PROTO MAQUETA 5F: the maqueta's own data through the flat painter (src/s5/maqueta.js); no scene of the DAC3 window, no hero, route or guide
         if (!d) { E.s5.paint.empty(cv); cap.innerHTML = `<b>Proto maqueta 5F</b><span>${st.maqErr || 'decoding the data…'}</span>`; st.s5Stats = null; return; }
         if (capasEx()) { const et = maqLab(); if (!et) { E.s5.paint.empty(cv); cap.innerHTML = `<b>Proto maqueta 5F · capas (fondo)</b><span>${st.maqErr || 'decoding the data…'}</span>`; st.s5Stats = null; return; }
+          if (pinEx()) { const cs = capasScene(d, et), pv = ptState(cs), V = ptV(); ptWire(); if (st.ptWant) { pv.preset = st.ptWant; st.ptWant = null; if (pv.preset === 'pintura') pv.combo = 'none'; else if (pv.preset === 'profundidad' && pv.combo === 'none') pv.combo = 'c2_base'; } pv.wantCombo = V.wanted(pv); V.ensure(pv, pv.wantCombo); ptRefresh();   // P7: the layer panel (the live depth pass of P5 is not used here)
+            if (!pv.ready) { E.s5.paint.empty(cv); cap.innerHTML = `<b>Proto maqueta 5F \u00b7 pintura (capas)</b><span>${pv.error ? 'error: ' + pv.error : (pv.progress || 'preparing the layers\u2026')}</span>`; st.s5Stats = null; return; }
+            const r = V.render(cv, pv, s5v()), slot = pv.combos[V.wanted(pv)], nl = V.order(pv).length; st.s5Stats = { maqueta: true, capas: true, pintura: true, preset: pv.preset, combo: pv.combo, layers: nl, w: r.w, h: r.h, scale: r.scale, ms: r.ms, comboReady: !!(slot && slot.status === 'ready') };
+            cap.innerHTML = `<b>Proto maqueta 5F \u00b7 pintura (capas)</b><span>${V.PRESETS.find((p) => p.id === pv.preset).label} \u00b7 ${pv.layers.length} painted layers${slot && slot.status === 'ready' ? ' + ' + slot.layers.length + ' depth layers (' + pv.combo + ')' : ''}${pv.progress ? ' \u00b7 ' + pv.progress : ''} \u00b7 ${r.w} x ${r.h} px \u00b7 x${+r.scale.toFixed(2)} \u00b7 composite ${r.ms.toFixed(0)} ms</span>`; return; }
           if (s5DepthOn() && E.s5.maqueta.depthin && maqDepthPaint(cv, cap, d, et)) return;   // P5: the depth pass on the window of a room (Off = the frame below, as before)
           const cs = capasScene(d, et), sc = cs.sc, r = E.s5.maqueta.render(cv, sc, s5v(), O); st.s5Stats = { maqueta: true, capas: true, conv: sc.conv, w: r.w, h: r.h, scale: r.scale, painted: r.painted, cached: r.cached, cells: [d.Wc, d.Hc], pillars: sc.pillars.length };
           cap.innerHTML = `<b>Proto maqueta 5F · capas (fondo)</b><span>5 layers converted one by one to Cavalier 71 (back plane): floor ${cs.n.piso} · labels ${cs.n.etiquetas} · walls ${cs.n.muros} (+ ${cs.n.rails} rails) · stairs ${cs.n.escaleras} · pillars ${cs.n.pilares} · ${r.w} x ${r.h} px · x${+r.scale.toFixed(2)} · ${r.painted} painted px · ${r.cached ? 'cached' : r.ms.toFixed(0) + ' ms'}</span>`; return; }
@@ -13649,7 +14082,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
   /* the live state the control requirements are evaluated from (src/controls.js): after every recompute / redraw */
   function controlsCtx() {
     const raw = packs[st.pack] && packs[st.pack].pack, T = S && S.types ? S.types.counts : null, F = (S && S.fields) || {}, any = (a) => !!(a && a.some((v) => v));
-    return { stageWin: stageOn(), s5Cam9: s5ViewOn(), stageUnitsOn: s5ViewOn() && !!st.stageUnits, s5DirectOn: s5ViewOn() && !!st.s5dh.on, s5ConvC: s5ViewOn() && st.s5x.conv === 'c', s5DepthOn: s5ViewOn() && !!st.s5d.on, s5MaqCapas: maqOn() && capasEx(), s5StillOn: s5ViewOn() && !!st.s5d.on && !!st.s5d.still, s5TaludOn: s5ViewOn() && !!st.s5t.on, s5ReliefOn: s5ViewOn() && !!st.s5r.on, s5TreadsOn: s5ViewOn() && !!st.s5r.on && !!st.s5r.treads, s5PillarOn: s5ViewOn() && !!st.s5p.on, s5PlatesOn: s5ViewOn() && !!st.s5pl.on, s5RoomTintOn: s5ViewOn() && !!st.s5c.on, s5RailsOn: s5ViewOn() && !!st.s5r.on && !!st.s5r.rails, s5TaludSubOn: s5ViewOn() && !!st.s5t.on && !!st.s5t.sub, rooms: !!P.rooms, roomsFound: !!(S && S.rooms && !S.roomsNone), cakeRooms: T ? T.cake : 0, ascRooms: T ? T.ascension : 0, dioRooms: T ? T.diorama : 0, cake: !!P.cake, ascWalls: !!P.ascWalls, pocket: !!P.pocket, dacAuto: dacOn(), dacWhole: dacOn() && !sliceSel.rooms.size, dacView: st.dacView, chainOn: !!(S && S.chain), chainView: dacChainOn(), anchors: !!P.anchors,
+    return { stageWin: stageOn(), s5Cam9: s5ViewOn(), stageUnitsOn: s5ViewOn() && !!st.stageUnits, s5DirectOn: s5ViewOn() && !!st.s5dh.on, s5ConvC: s5ViewOn() && st.s5x.conv === 'c', s5DepthOn: s5ViewOn() && !!st.s5d.on, s5MaqCapas: maqOn() && capasEx(), s5MaqPintura: maqOn() && pinEx(), s5StillOn: s5ViewOn() && !!st.s5d.on && !!st.s5d.still, s5TaludOn: s5ViewOn() && !!st.s5t.on, s5ReliefOn: s5ViewOn() && !!st.s5r.on, s5TreadsOn: s5ViewOn() && !!st.s5r.on && !!st.s5r.treads, s5PillarOn: s5ViewOn() && !!st.s5p.on, s5PlatesOn: s5ViewOn() && !!st.s5pl.on, s5RoomTintOn: s5ViewOn() && !!st.s5c.on, s5RailsOn: s5ViewOn() && !!st.s5r.on && !!st.s5r.rails, s5TaludSubOn: s5ViewOn() && !!st.s5t.on && !!st.s5t.sub, rooms: !!P.rooms, roomsFound: !!(S && S.rooms && !S.roomsNone), cakeRooms: T ? T.cake : 0, ascRooms: T ? T.ascension : 0, dioRooms: T ? T.diorama : 0, cake: !!P.cake, ascWalls: !!P.ascWalls, pocket: !!P.pocket, dacAuto: dacOn(), dacWhole: dacOn() && !sliceSel.rooms.size, dacView: st.dacView, chainOn: !!(S && S.chain), chainView: dacChainOn(), anchors: !!P.anchors,
       techs: st.mode === 'compare' ? ALL_TECH : [st.tech], wallPass: P.wallPass, stairW: P.stairW, stairStyle: P.stairStyle, subs: P.subs, climb: P.climb, terraces: P.terraces, slice: !!(S && S.slice), passes: S && S.passes ? S.passes.length : 0,
       packMasks: !!S && (any(S.water) || any(S.waterfall) || any(S.cave)), markers: !!S && ((S.markers && S.markers.length > 0) || !!S.landmarks), zoneRole: !!F.zone, edgeRole: !!F.edge, maskRole: !!(F.path || F.vegetation || F.poi), images: imgs.length > 0,
       floors: E.hasFloors(raw), backdrop: !!P.backdrop, floorsView: st.floors, camKind: view().kind, preset: st.preset, macro: !!(E.volume && E.volume.has(raw)), macroView: st.macro, volOn: volActive() };
@@ -13670,7 +14103,9 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     const si = S.sliceInfo, sinfo = si ? `slice ${si.tiles} tiles · window ${si.window.w}×${si.window.h} at (${si.window.x0}, ${si.window.y0}) of ${S.mapW}×${S.mapH}` : 'whole map';
     $('#sliceInfo').textContent = sinfo;
     $('#info').innerHTML = (NO_MODES ? '' : dioHostLine()) + stageText() + `<b>${S.name}</b> · ${S.mapW}×${S.mapH}${zn} · ${S.levelCount.terraces} terraces, ${S.levelCount.levels} levels in the ${si ? 'slice' : 'map'} · ${stairText}${borderText} · ${rs.length} regions in the ${si ? 'slice' : 'map'} (${Math.max(0, rs.length - 1)} not connected to the largest), largest ${(big / tot * 100).toFixed(0)}%` + roomsText() + typesText() + ascText() + pocketText() + contractText() + dressText() + curvesText() + wallText() + floorsText() + macroText();
-    if (maqOn() && capasEx()) { const d = st.maqD, cs = st.maqCS; // PROTO MAQUETA 5F, CONVERSION BY LAYERS: the line says what is on the panel
+    if (maqOn() && pinEx()) { const pv = st.pt; // PROTO MAQUETA 5F, PAINTING BY LAYERS (P7)
+      $('#info').innerHTML = `<b>Proto maqueta 5F \u00b7 pintura (capas)</b> \u00b7 in construction: the capas example painted as a stack of layers (the painter's order of the maqueta, split where two classes interleave) with three combinations of the depth pass (Sutil K 2, Base K 3, Marcado K 4) as layers above their painted layers; session state only` + (pv && pv.ready ? ` \u00b7 ${pv.layers.length} painted layers, base ${((pv.ms.elements || 0) + (pv.ms.groups || 0) + (pv.ms.paint || 0) + (pv.ms.canvases || 0)).toFixed(0)} ms` : ' \u00b7 computing the layers\u2026'); }
+    else if (maqOn() && capasEx()) { const d = st.maqD, cs = st.maqCS; // PROTO MAQUETA 5F, CONVERSION BY LAYERS: the line says what is on the panel
       $('#info').innerHTML = `<b>Proto maqueta 5F · capas (fondo)</b> · a converted COPY of the maqueta (the maqueta and the example Proto maqueta 5F are untouched): five layers (floor, room labels, walls with their rails, stairs, the 44 pillars v4.6), each one converted on its own from normal coordinates to the row fondo (Cavalier 71, back plane true) and painted from the converted layers` + (cs ? ` · ${cs.n.piso} floor, ${cs.n.etiquetas} labels, ${cs.n.muros} walls + ${cs.n.rails} rails, ${cs.n.escaleras} stair cells, ${cs.n.pilares} pillars · holes of the image: ${cs.n.fill} px filled from the 3D, ${cs.n.pit} px drawn as a structural pit (the 3D has no surface there: a flat floor plane of another colour under the maqueta), ${cs.n.voidPx} px left` : ' · converting...') + ` · the checks (the layers fit, the three guides) are in tools/test_maqueta5f_capas.js, the fill in tools/test_maqueta5f_relleno.js · no hero, route` + (st.s5Stats && st.s5Stats.depthRoom !== undefined && st.s5d.on ? ` or chain · DEPTH PASS on room ${st.s5Stats.depthRoom} (the A1 pass of Stage 5 on the frame, window = the room + 40 px, nothing added to the frame): K ${st.s5Stats.K} opacity keys, height gain ${st.s5Stats.gain} (1 = the exact w of the frame), pivot Z ${st.s5Stats.Zh.toFixed(1)}, Kc ${st.s5Stats.Kc.toFixed(0)} px` : ', chain or effects'); }
     else if (maqOn()) { const d = st.maqD, c = [0, 0, 0, 0, 0]; if (d) for (const v of d.a.clase) c[v]++; const pb = { simple: 0, medio: 0, doble: 0 }; if (d) for (const q of d.pilares) pb[q.tipo]++; // PROTO MAQUETA 5F: the line says what is on the panel (the source behind the example is not)
       $('#info').innerHTML = `<b>Proto maqueta 5F</b> · the data of vessel_prueba_B_5F.npz copied as it is (sha256 f977a8b8...)` + (d ? ` · ${d.Hc} rows x ${d.Wc} columns, 1 cell = 1 tile = 8 px · cells: void ${c[0]}, floor ${c[1]}, stair ${c[2]}, wall ${c[3]}, face (cara) ${c[4]} · ${d.pilares.length} pillars v4.6 (${pb.simple} simple, ${pb.medio} medio, ${pb.doble} doble) · the face is drawn as wall` : ' · decoding the data...') + ` · not a room of the DAC3 window: no hero, route, chain or effects`; }

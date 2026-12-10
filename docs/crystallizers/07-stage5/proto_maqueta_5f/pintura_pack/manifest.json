@@ -1,0 +1,208 @@
+{
+ "format": "evodun-maqueta-pintura-pack/0.1",
+ "fecha": "2026-12-10",
+ "citas": {
+  "capas_pack_manifest_sha256": "57b0ebe2f241cc974cee4fab98f1635c8845eac798fdd2b1462f726ec66c603b",
+  "CIERRE_3D_sha256": "f4af732fcc6a751cda4c8bd29e87d1704a00e73f3fd40284707805123aff84cd"
+ },
+ "frame": {
+  "w": 2105,
+  "h": 2067,
+  "offX": 158,
+  "cell": 8,
+  "h32": 32
+ },
+ "capas": {
+  "pintura": 87,
+  "profundidad": {
+   "c1_sutil": 156,
+   "c2_base": 156,
+   "c3_marcado": 156
+  }
+ },
+ "combos": [
+  {
+   "id": "c1_sutil",
+   "nombre": "Sutil",
+   "K": 2,
+   "g": 1,
+   "edgeK": 0
+  },
+  {
+   "id": "c2_base",
+   "nombre": "Base",
+   "K": 3,
+   "g": 1,
+   "edgeK": 0
+  },
+  {
+   "id": "c3_marcado",
+   "nombre": "Marcado",
+   "K": 4,
+   "g": 4.242640687119286,
+   "edgeK": 0.5
+  }
+ ],
+ "kw": {
+  "light": 0.4,
+  "core": 0.55,
+  "bl": [
+   8,
+   24
+  ],
+  "ao": 0.8,
+  "ao_s": 10,
+  "fog": 0.5,
+  "edges": true,
+  "fast": true,
+  "kj": 0.65,
+  "kc": 0.45,
+  "efloor": 0.35,
+  "dark_max": 0.5
+ },
+ "mat": {
+  "TERR": 0.15,
+  "CHECK": [
+   0.94,
+   1
+  ],
+  "SUB": 0.08,
+  "RAMP": {
+   "1": [
+    0.92,
+    0.98,
+    1.08
+   ],
+   "2": [
+    1,
+    1,
+    1
+   ],
+   "3": [
+    1.08,
+    1,
+    0.9
+   ]
+  },
+  "FRONT": [
+   0.92,
+   0.3
+  ],
+  "LATERAL": 0.7,
+  "TREAD": {
+   "PER_TILE": 3,
+   "LIP": 0.1,
+   "LIP_W": 0.15,
+   "RISER": 0.18,
+   "RISER_W": 0.28
+  },
+  "WALL": {
+   "CAP": [
+    120,
+    110,
+    134
+   ],
+   "HI": [
+    152,
+    128,
+    116
+   ],
+   "LO": [
+    70,
+    58,
+    64
+   ],
+   "LIP_PX": 2,
+   "LIP_K": 1.18,
+   "CARA": [
+    0.96,
+    0.98,
+    1.04
+   ]
+  },
+  "RAIL": {
+   "BAR_PX": 2,
+   "POST_PX": 2,
+   "BAR": [
+    208,
+    194,
+    178
+   ],
+   "POST": [
+    152,
+    140,
+    130
+   ]
+  },
+  "PILLAR": {
+   "CAP": [
+    158,
+    150,
+    168
+   ],
+   "HI": [
+    172,
+    148,
+    128
+   ],
+   "LO": [
+    86,
+    72,
+    70
+   ],
+   "CAPITAL": 0.1,
+   "CAPITAL_K": 1.12,
+   "BASE": 0.06,
+   "BASE_K": 0.72
+  }
+ },
+ "grupos": {
+  "piso": 14,
+  "escaleras": 32,
+  "muros": 36,
+  "pilares": 5
+ },
+ "plan": {
+  "elementos": 37158,
+  "gruposIniciales": 107,
+  "rondas": 10,
+  "gruposFinales": 554,
+  "capas": 87
+ },
+ "rasters": {
+  "subidos": true,
+  "formato": "PNG RGBA 8 bit de cuadro completo (2105x2067), alfa recta; capas/<id>.png y profundidad/<combo>/<id>.png",
+  "nota": "stack.json lleva el sha256 de cada raster DECODIFICADO (los bytes del PNG dependen de la version de zlib); `node tools/export_maqueta5f_pintura.js` los regenera bit a bit",
+  "solas_sobre_gris": "no se suben (5.7 MB, solo para el ojo): `--solas <dir>`",
+  "medido": {
+   "pngBytes": {
+    "capas": 1833772,
+    "profundidad": 13821724,
+    "n": 555
+   },
+   "rastersMB": 14.9
+  }
+ },
+ "hojas": [
+  "hojas/prof_sola_c1_sutil.png",
+  "hojas/prof_sola_c2_base.png",
+  "hojas/prof_sola_c3_marcado.png",
+  "hojas/diferencia_c1_sutil_c2_base.png",
+  "hojas/diferencia_c1_sutil_c3_marcado.png",
+  "hojas/diferencia_c2_base_c3_marcado.png",
+  "hojas/sala_19.png",
+  "hojas/sala_20.png",
+  "hojas/sala_24.png",
+  "hojas/sala_11.png",
+  "hojas/sala_0.png",
+  "hojas/sala_17.png",
+  "hojas/escala_juego.png",
+  "hojas/compuesto_flat.png",
+  "hojas/compuesto_pintura.png",
+  "hojas/compuesto_c1_sutil.png",
+  "hojas/compuesto_c2_base.png",
+  "hojas/compuesto_c3_marcado.png"
+ ],
+ "stack": "stack.json",
+ "tablas": "tablas.json"
+}

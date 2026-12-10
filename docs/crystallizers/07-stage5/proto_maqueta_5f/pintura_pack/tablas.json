@@ -1,0 +1,141 @@
+{
+ "diff_combos": [
+  {
+   "a": "c1_sutil",
+   "b": "c2_base",
+   "mediaAbsDY": 3.724,
+   "pctMayor4": 37.095
+  },
+  {
+   "a": "c1_sutil",
+   "b": "c3_marcado",
+   "mediaAbsDY": 8.68,
+   "pctMayor4": 62.215
+  },
+  {
+   "a": "c2_base",
+   "b": "c3_marcado",
+   "mediaAbsDY": 6.906,
+   "pctMayor4": 57.039
+  }
+ ],
+ "combos": {
+  "c1_sutil": {
+   "info": {
+    "keys": [
+     118.9647311017652,
+     198.587864241736
+    ],
+    "holesPct": 0,
+    "wideHolesPct": 0,
+    "edgePct": 6.344950109571631,
+    "zlo": 91.58746398925781,
+    "zhi": 266.2049243164063,
+    "wmin": -207.5421905517578,
+    "gain": 1
+   },
+   "stats": {
+    "painted": 2318253,
+    "affine": 2318253,
+    "ajuste": 907827,
+    "noEffect": 0,
+    "clipped": 0,
+    "maxErr": 76,
+    "errGt1": 907827,
+    "maxErrAfter": 0
+   },
+   "ms": {
+    "pass": 26243,
+    "decompose": 591
+   }
+  },
+  "c2_base": {
+   "info": {
+    "keys": [
+     110.36014778380881,
+     158.0437726374679,
+     219.47857708961988
+    ],
+    "holesPct": 0,
+    "wideHolesPct": 0,
+    "edgePct": 6.344950109571631,
+    "zlo": 91.58746398925781,
+    "zhi": 266.2049243164063,
+    "wmin": -207.5421905517578,
+    "gain": 1
+   },
+   "stats": {
+    "painted": 2318253,
+    "affine": 2318253,
+    "ajuste": 896603,
+    "noEffect": 0,
+    "clipped": 0,
+    "maxErr": 76,
+    "errGt1": 896603,
+    "maxErrAfter": 0
+   },
+   "ms": {
+    "pass": 21508,
+    "decompose": 486
+   }
+  },
+  "c3_marcado": {
+   "info": {
+    "keys": [
+     101.3121913051003,
+     136.1839271635645,
+     186.70145896533913,
+     247.0094716456988
+    ],
+    "holesPct": 0,
+    "wideHolesPct": 0,
+    "edgePct": 6.4747353215958965,
+    "zlo": 92.83421569824219,
+    "zhi": 279.95332275390626,
+    "wmin": -227.09573716411268,
+    "gain": 4.242640687119286
+   },
+   "stats": {
+    "painted": 2318253,
+    "affine": 2318253,
+    "ajuste": 942737,
+    "noEffect": 0,
+    "clipped": 0,
+    "maxErr": 75,
+    "errGt1": 942737,
+    "maxErrAfter": 0
+   },
+   "ms": {
+    "pass": 21718,
+    "decompose": 457
+   }
+  }
+ },
+ "recorte_juego": {
+  "room": 19,
+  "x0": 487,
+  "y0": 1094,
+  "w": 560,
+  "h": 336,
+  "panels": [
+   "pintura",
+   "c2_base",
+   "c3_marcado"
+  ]
+ },
+ "tiempos_ms": {
+  "setup": 5741,
+  "c1_sutil": {
+   "pass": 26243,
+   "decompose": 591
+  },
+  "c2_base": {
+   "pass": 21508,
+   "decompose": 486
+  },
+  "c3_marcado": {
+   "pass": 21718,
+   "decompose": 457
+  }
+ }
+}
