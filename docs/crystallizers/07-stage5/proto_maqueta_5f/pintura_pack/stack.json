@@ -97,6 +97,95 @@
    "escaleras_32",
    "muros_36"
   ],
+  "plana": [
+   "plano_piso_1",
+   "plano_escaleras_1",
+   "plano_muros_1",
+   "plano_piso_2",
+   "plano_escaleras_2",
+   "plano_muros_2",
+   "plano_piso_3",
+   "plano_escaleras_3",
+   "plano_muros_3",
+   "plano_piso_4",
+   "plano_escaleras_4",
+   "plano_muros_4",
+   "plano_piso_5",
+   "plano_escaleras_5",
+   "plano_muros_5",
+   "plano_piso_6",
+   "plano_escaleras_6",
+   "plano_muros_6",
+   "plano_piso_7",
+   "plano_escaleras_7",
+   "plano_muros_7",
+   "plano_piso_8",
+   "plano_escaleras_8",
+   "plano_muros_8",
+   "plano_piso_9",
+   "plano_escaleras_9",
+   "plano_muros_9",
+   "plano_escaleras_10",
+   "plano_muros_10",
+   "plano_piso_10",
+   "plano_escaleras_11",
+   "plano_muros_11",
+   "plano_escaleras_12",
+   "plano_muros_12",
+   "plano_escaleras_13",
+   "plano_muros_13",
+   "plano_escaleras_14",
+   "plano_muros_14",
+   "plano_escaleras_15",
+   "plano_muros_15",
+   "plano_escaleras_16",
+   "plano_muros_16",
+   "plano_pilares_1",
+   "plano_muros_17",
+   "plano_escaleras_17",
+   "plano_muros_18",
+   "plano_escaleras_18",
+   "plano_muros_19",
+   "plano_escaleras_19",
+   "plano_muros_20",
+   "plano_escaleras_20",
+   "plano_pilares_2",
+   "plano_piso_11",
+   "plano_muros_21",
+   "plano_escaleras_21",
+   "plano_muros_22",
+   "plano_escaleras_22",
+   "plano_muros_23",
+   "plano_escaleras_23",
+   "plano_muros_24",
+   "plano_escaleras_24",
+   "plano_muros_25",
+   "plano_escaleras_25",
+   "plano_muros_26",
+   "plano_pilares_3",
+   "plano_piso_12",
+   "plano_muros_27",
+   "plano_escaleras_26",
+   "plano_muros_28",
+   "plano_escaleras_27",
+   "plano_muros_29",
+   "plano_piso_13",
+   "plano_escaleras_28",
+   "plano_muros_30",
+   "plano_piso_14",
+   "plano_escaleras_29",
+   "plano_muros_31",
+   "plano_escaleras_30",
+   "plano_muros_32",
+   "plano_escaleras_31",
+   "plano_muros_33",
+   "plano_pilares_4",
+   "plano_muros_34",
+   "plano_pilares_5",
+   "plano_muros_35",
+   "plano_escaleras_32",
+   "plano_muros_36"
+  ],
   "c1_sutil": [
    "piso_1",
    "prof_c1_sutil_piso_1",
@@ -867,7 +956,7 @@
    "wMediana": -98.112,
    "wMin": -192.496,
    "wMax": -18.541,
-   "ms": 14.814,
+   "ms": 16.076,
    "sha256": "a2d69764e824314ec049945b52e93833c039c4443be0d58f5500e3556a091ef5"
   },
   {
@@ -894,7 +983,7 @@
    "wMediana": -168.953,
    "wMin": -193.741,
    "wMax": -55.239,
-   "ms": 4.017,
+   "ms": 3.835,
    "sha256": "e66f4ff83ea038846e15075550eea03003a6f303bfefe80a9aab45f5b4276252"
   },
   {
@@ -921,7 +1010,7 @@
    "wMediana": -50.431,
    "wMin": -193.009,
    "wMax": -18.353,
-   "ms": 9.341,
+   "ms": 9.295,
    "sha256": "39005442749df0e969eee850d73e053ea586a8921a9bf635e0a597e9eda1345a"
   },
   {
@@ -948,7 +1037,7 @@
    "wMediana": -154.968,
    "wMin": -198.625,
    "wMax": -29.424,
-   "ms": 10.639,
+   "ms": 9.429,
    "sha256": "f944607e1be7b11e84bf20e1566e2e61cf9bd7c17618b3ee140e9d0e56823053"
   },
   {
@@ -975,7 +1064,7 @@
    "wMediana": -85.272,
    "wMin": -102.827,
    "wMax": -56.184,
-   "ms": 1.149,
+   "ms": 0.922,
    "sha256": "ea948d5228d93a69bfda7e02a4e0e0b831c1883a044d88b076404859d0fdf558"
   },
   {
@@ -1002,7 +1091,7 @@
    "wMediana": -161.611,
    "wMin": -190.309,
    "wMax": -38.438,
-   "ms": 8.08,
+   "ms": 6.854,
    "sha256": "13d4c3a26b80b79d14931fa79b2b1259295301287bcd657e6f1b9f56461a1bf2"
   },
   {
@@ -1029,7 +1118,7 @@
    "wMediana": -101.192,
    "wMin": -127.409,
    "wMax": -80.618,
-   "ms": 1.12,
+   "ms": 1.114,
    "sha256": "169eadf6bec4918c57b4c67d042d38b0d2804665e33a1ffc03ea8b0a182eaa5c"
   },
   {
@@ -1056,7 +1145,7 @@
    "wMediana": -110.775,
    "wMin": -116.39,
    "wMax": -57.19,
-   "ms": 1.296,
+   "ms": 1.135,
    "sha256": "faa9a43d6069b6c3ad3f5fe2a63feb465f0efca8634934d6987ba182cb39a9c4"
   },
   {
@@ -1083,7 +1172,7 @@
    "wMediana": -111.07,
    "wMin": -123.114,
    "wMax": -57.745,
-   "ms": 1.748,
+   "ms": 1.697,
    "sha256": "fec192e37e07da995333ccdfd9a46c867660e81e5e63655974a857e1fe2475e4"
   },
   {
@@ -1110,7 +1199,7 @@
    "wMediana": -107.303,
    "wMin": -128.15,
    "wMax": -87.725,
-   "ms": 0.286,
+   "ms": 0.276,
    "sha256": "021049b524a464ed4688900685655b5eb48fb192483787fe92082e38fa2beb02"
   },
   {
@@ -1137,7 +1226,7 @@
    "wMediana": -79.172,
    "wMin": -104.264,
    "wMax": -58.069,
-   "ms": 0.065,
+   "ms": 0.054,
    "sha256": "10e904338c5c4e081c138ad4befe8a889183f6454d58ebeb7972a69b98d58567"
   },
   {
@@ -1164,7 +1253,7 @@
    "wMediana": -103.178,
    "wMin": -126.672,
    "wMax": -57.932,
-   "ms": 1.571,
+   "ms": 1.497,
    "sha256": "48099d17010dcbc52b081146571f764ade110cacfb549e5ed79ff2dd7aec92e3"
   },
   {
@@ -1191,7 +1280,7 @@
    "wMediana": -107.293,
    "wMin": -128.82,
    "wMax": -88.391,
-   "ms": 0.179,
+   "ms": 0.323,
    "sha256": "253a1ba5a155d6cc31dd8e2e1ef2d51cdfd5852bb18100f47dcf41dbcc71f370"
   },
   {
@@ -1218,7 +1307,7 @@
    "wMediana": -79.905,
    "wMin": -105.108,
    "wMax": -59.207,
-   "ms": 0.046,
+   "ms": 0.073,
    "sha256": "d0ffe55c4290173262d46b5cfdd017057f4af0d2f243c083f37d36ff7b2b406b"
   },
   {
@@ -1245,7 +1334,7 @@
    "wMediana": -104.984,
    "wMin": -120.479,
    "wMax": -60.776,
-   "ms": 0.915,
+   "ms": 1.754,
    "sha256": "7de0460bd6ce60efed4c91d330dde360a6317e8ffc3a938d8306f0d9d4554fad"
   },
   {
@@ -1272,7 +1361,7 @@
    "wMediana": -108.247,
    "wMin": -128.736,
    "wMax": -92.075,
-   "ms": 0.215,
+   "ms": 0.336,
    "sha256": "5c2b870e945d2244e045fc1a60eadf86fddb86320bd535383f7a66307f66b376"
   },
   {
@@ -1299,7 +1388,7 @@
    "wMediana": -84.327,
    "wMin": -105.568,
    "wMax": -60.431,
-   "ms": 0.07,
+   "ms": 0.048,
    "sha256": "eb057d50f4760a9515b402b20cea2a56436b7b362cc00a599e9d9e56a314ba65"
   },
   {
@@ -1326,7 +1415,7 @@
    "wMediana": -105.585,
    "wMin": -121.102,
    "wMax": -62.319,
-   "ms": 0.833,
+   "ms": 1.173,
    "sha256": "d3cac19d5de23c617f0c76e777da9fd36be404f388ad7ee6f096060b8c055d0d"
   },
   {
@@ -1353,7 +1442,7 @@
    "wMediana": -103.98,
    "wMin": -121.503,
    "wMax": -89.132,
-   "ms": 0.152,
+   "ms": 0.19,
    "sha256": "97a3509a7dc1bbb84d71086eba277443f8f6359b124b3ea2038e684da41067b2"
   },
   {
@@ -1380,7 +1469,7 @@
    "wMediana": -85.62,
    "wMin": -106.412,
    "wMax": -61.151,
-   "ms": 0.056,
+   "ms": 0.067,
    "sha256": "67eb2f07fb8e617afd31a7a5f702669db871ac5935ff06a2d3b6e3c4670f9db1"
   },
   {
@@ -1407,7 +1496,7 @@
    "wMediana": -86.347,
    "wMin": -110.245,
    "wMax": -59.583,
-   "ms": 0.847,
+   "ms": 1.574,
    "sha256": "7ce22539d33fdf69ca4ce9925a65f400992f27f5f3974741dfa6e1ab8be56e73"
   },
   {
@@ -1434,7 +1523,7 @@
    "wMediana": -104.807,
    "wMin": -128.618,
    "wMax": -89.873,
-   "ms": 0.193,
+   "ms": 0.281,
    "sha256": "a06599af6d5eb9897b5960ef126080953520b35e9249a907e7642807ef91f679"
   },
   {
@@ -1461,7 +1550,7 @@
    "wMediana": -86.459,
    "wMin": -106.975,
    "wMax": -62.189,
-   "ms": 0.077,
+   "ms": 0.093,
    "sha256": "407333808bafa1cc15e32eb3c38f36bbab7cbd9cda72148be0db7ba9bc786aaa"
   },
   {
@@ -1488,7 +1577,7 @@
    "wMediana": -110.681,
    "wMin": -128.079,
    "wMax": -75.918,
-   "ms": 1.296,
+   "ms": 1.294,
    "sha256": "51b54e8ac96a26ecdb6a53ebce861b6c66983520b3801ce4959750f4b39826bc"
   },
   {
@@ -1515,7 +1604,7 @@
    "wMediana": -114.521,
    "wMin": -128.727,
    "wMax": -90.539,
-   "ms": 0.226,
+   "ms": 0.239,
    "sha256": "c484aa4758777ce8ad821dd9a8c6e19985846fad505d98d846a400c8e2bd66e9"
   },
   {
@@ -1542,7 +1631,7 @@
    "wMediana": -82.857,
    "wMin": -107.538,
    "wMax": -62.649,
-   "ms": 0.071,
+   "ms": 0.068,
    "sha256": "a1d387fe37e41b252e71bedef9aac61a7a74823c7239e842a2a2110cfdbae0d2"
   },
   {
@@ -1569,7 +1658,7 @@
    "wMediana": -107.451,
    "wMin": -128.82,
    "wMax": -62.276,
-   "ms": 1.358,
+   "ms": 1.352,
    "sha256": "06469f31f3b0131136301b8a74cec9bc7dfc13be9a712e7dd16275d8b4165a88"
   },
   {
@@ -1596,7 +1685,7 @@
    "wMediana": -88.2,
    "wMin": -112.391,
    "wMax": -63.224,
-   "ms": 1.248,
+   "ms": 0.853,
    "sha256": "9eb9bc825e539d307dedfc932147dfaaabc7930c3d7f3b1902185b32e5e9b028"
   },
   {
@@ -1623,7 +1712,7 @@
    "wMediana": -115.542,
    "wMin": -123.938,
    "wMax": -79.845,
-   "ms": 1.615,
+   "ms": 1.185,
    "sha256": "e69422c912dca73adfb488f982be2aefe67468f7b9d0b484edf8622c35cf1084"
   },
   {
@@ -1650,7 +1739,7 @@
    "wMediana": -102.635,
    "wMin": -128.598,
    "wMax": -91.946,
-   "ms": 0.538,
+   "ms": 0.405,
    "sha256": "18c23edfa10b00f5fd4371469b2975b59677845062dcf8e7b72c7f2dad1bef21"
   },
   {
@@ -1677,7 +1766,7 @@
    "wMediana": -120.888,
    "wMin": -126.789,
    "wMax": -64.781,
-   "ms": 1.624,
+   "ms": 1.37,
    "sha256": "84561a469a84cc02bff340412ee5527737c2aa3a68b5a6b809b6fd2e3a48c06d"
   },
   {
@@ -1704,7 +1793,7 @@
    "wMediana": -126.834,
    "wMin": -149.907,
    "wMax": -63.844,
-   "ms": 4.095,
+   "ms": 3.528,
    "sha256": "a276ab9a21a545dd21134fbb7d77473a042f489fa64dd365910e79c935a195c6"
   },
   {
@@ -1731,7 +1820,7 @@
    "wMediana": -142.455,
    "wMin": -153.65,
    "wMax": -65.496,
-   "ms": 4.457,
+   "ms": 4.182,
    "sha256": "31202df403df841fc7a9cfbde1e0d07bd46f2f145890b8707c56c1b5a82a1ddd"
   },
   {
@@ -1758,7 +1847,7 @@
    "wMediana": -109.597,
    "wMin": -153.65,
    "wMax": -65.485,
-   "ms": 3.962,
+   "ms": 3.919,
    "sha256": "27e5c8550d6a43c812b2304a47ddbed8b20d105c7f2dca8848a3113d84dc057c"
   },
   {
@@ -1785,7 +1874,7 @@
    "wMediana": -90.734,
    "wMin": -105.053,
    "wMax": -66.247,
-   "ms": 0.079,
+   "ms": 0.128,
    "sha256": "5d4438eae8e0760bd5d694c5f63d4e1fa9235318f7721412b8fc131f67db28d7"
   },
   {
@@ -1812,7 +1901,7 @@
    "wMediana": -91.865,
    "wMin": -107.307,
    "wMax": -80.702,
-   "ms": 0.102,
+   "ms": 0.111,
    "sha256": "93145a5a3c3ab3a5e0e0d8440ff9a83f812ec01d4f51b1dfe43ba6d9c0917a6c"
   },
   {
@@ -1839,7 +1928,7 @@
    "wMediana": -81.327,
    "wMin": -105.573,
    "wMax": -66.695,
-   "ms": 0.102,
+   "ms": 0.079,
    "sha256": "34e2d530948d3b204fca441f3162d7aad057c6ea09615ecd0bd309797464df8e"
   },
   {
@@ -1866,7 +1955,7 @@
    "wMediana": -93.42,
    "wMin": -107.25,
    "wMax": -80.409,
-   "ms": 0.067,
+   "ms": 0.063,
    "sha256": "0412473963e23116225b68156ba8934c13f2f27d9ed30f0cfd015129856d12d7"
   },
   {
@@ -1893,7 +1982,7 @@
    "wMediana": -93.136,
    "wMin": -106.033,
    "wMax": -91.976,
-   "ms": 0.006,
+   "ms": 0.009,
    "sha256": "6b992fe4ca4c0ed9a02de9c87ca5d2aff7737b8e10dce46d80f2a43f292504a4"
   },
   {
@@ -1920,7 +2009,7 @@
    "wMediana": -104.504,
    "wMin": -107.163,
    "wMax": -103.028,
-   "ms": 0.003,
+   "ms": 0.004,
    "sha256": "499337302ed20c144c694f0ec999caae28c26cb1a0575bc0b015c8d341816d1a"
   },
   {
@@ -1947,7 +2036,7 @@
    "wMediana": -94.086,
    "wMin": -106.596,
    "wMax": -92.625,
-   "ms": 0.003,
+   "ms": 0.006,
    "sha256": "ea0aefe3b9dc0f4d8ec5aa9c7b83a4f4717b99061d73a2d3a12feeb49b11c158"
   },
   {
@@ -1974,7 +2063,7 @@
    "wMediana": -103.836,
    "wMin": -107.077,
    "wMax": -102.469,
-   "ms": 0.002,
+   "ms": 0.005,
    "sha256": "7d306142d19e7e3bc4ade7064564113c7a4cbc6fb6066c77f15610889c7ec9d9"
   },
   {
@@ -2001,7 +2090,7 @@
    "wMediana": -81.308,
    "wMin": -175.461,
    "wMax": -20.064,
-   "ms": 5.653,
+   "ms": 4.484,
    "sha256": "e96340eadeed273519ddb47f6f580886126e9de2cb3d68ab70c49132c6e5e8e6"
   },
   {
@@ -2028,7 +2117,7 @@
    "wMediana": -69.139,
    "wMin": -170.908,
    "wMax": -22.465,
-   "ms": 7.663,
+   "ms": 5.128,
    "sha256": "7660cacde9b27dc6378b81dda626e0811d9e793d0c0d3ce3fb09aaa6361470b8"
   },
   {
@@ -2055,7 +2144,7 @@
    "wMediana": -93.992,
    "wMin": -107.158,
    "wMax": -68.189,
-   "ms": 0.106,
+   "ms": 0.077,
    "sha256": "8b0850957d8fc05e9ef191e8077482be18701793b14e44987730d4a2d7323045"
   },
   {
@@ -2082,7 +2171,7 @@
    "wMediana": -92.551,
    "wMin": -104.978,
    "wMax": -80.219,
-   "ms": 0.162,
+   "ms": 0.087,
    "sha256": "e5d9a864e6a6e159edc22f1c8fd42a555f4c36b54ea6e0d4d355d0a2b1e8bcec"
   },
   {
@@ -2109,7 +2198,7 @@
    "wMediana": -70.303,
    "wMin": -82.548,
    "wMax": -69.027,
-   "ms": 0.01,
+   "ms": 0.009,
    "sha256": "ffde2febe66a7f31a2d6bf486026eb6708c0f06a5e77eb497922dbde5002b7c9"
   },
   {
@@ -2163,7 +2252,7 @@
    "wMediana": -70.769,
    "wMin": -82.156,
    "wMax": -69.718,
-   "ms": 0.011,
+   "ms": 0.009,
    "sha256": "985c5d5ed3a7cec8725a3cc0fadbf0bdabc98d98b96160cbde75509e8e04089c"
   },
   {
@@ -2244,7 +2333,7 @@
    "wMediana": -62.884,
    "wMin": -159.592,
    "wMax": -27.374,
-   "ms": 5.114,
+   "ms": 3.243,
    "sha256": "4f902b181fc3a9cc99b9ed0f956c038ee00495a4dd7ef06c72fe1af942d563b5"
   },
   {
@@ -2271,7 +2360,7 @@
    "wMediana": -83.613,
    "wMin": -111.454,
    "wMax": -67.125,
-   "ms": 0.728,
+   "ms": 0.555,
    "sha256": "42af90aef747f522b506cd2b3ca22d801d1656fcc31d9b48bd74eb6f410d082b"
   },
   {
@@ -2298,7 +2387,7 @@
    "wMediana": -73.206,
    "wMin": -171.621,
    "wMax": -30.988,
-   "ms": 6.711,
+   "ms": 4.055,
    "sha256": "779ccce9fd4ea55e1b0a913a3bba40ac4a98d21be19e7d13209ebbc00577888e"
   },
   {
@@ -2325,7 +2414,7 @@
    "wMediana": -73.372,
    "wMin": -107.721,
    "wMax": -70.786,
-   "ms": 0.105,
+   "ms": 0.071,
    "sha256": "b60d9d0491bb166ae963cd409a4b9c0a4b59b84ea18f1a8ca8102597e0d34597"
   },
   {
@@ -2352,7 +2441,7 @@
    "wMediana": -78.531,
    "wMin": -104.07,
    "wMax": -68.012,
-   "ms": 0.388,
+   "ms": 0.277,
    "sha256": "1526db41f192897bce29ff78b2ad586517ea91f38870456577c8de0dfbb1830f"
   },
   {
@@ -2379,7 +2468,7 @@
    "wMediana": -95.817,
    "wMin": -108.181,
    "wMax": -72.741,
-   "ms": 0.076,
+   "ms": 0.053,
    "sha256": "d687d14ec9dc970ad011ada1338f25031b607554ea3cf54ddda2cc2cce937f9e"
   },
   {
@@ -2406,7 +2495,7 @@
    "wMediana": -86.368,
    "wMin": -104.307,
    "wMax": -77.553,
-   "ms": 0.247,
+   "ms": 0.137,
    "sha256": "35a7aa7679be77af694984016fdad0d8018aef58e8ebb49954e474ac6e001f3f"
   },
   {
@@ -2433,7 +2522,7 @@
    "wMediana": -96.878,
    "wMin": -108.181,
    "wMax": -73.377,
-   "ms": 0.115,
+   "ms": 0.052,
    "sha256": "f3e368e28f19d6e3bab5d2fb5cf0f543c2d22867c18fc0421a063e4865339f7e"
   },
   {
@@ -2460,7 +2549,7 @@
    "wMediana": -96.517,
    "wMin": -105.348,
    "wMax": -73.491,
-   "ms": 0.171,
+   "ms": 0.112,
    "sha256": "a8aad07cde847d265b1681b84144a20140422e2bb65d321ae50bc67a91c7f886"
   },
   {
@@ -2487,7 +2576,7 @@
    "wMediana": -96.967,
    "wMin": -107.814,
    "wMax": -73.838,
-   "ms": 0.086,
+   "ms": 0.056,
    "sha256": "6b3e0f4e50aa95b69d71bc32c5af3a0f951a0ed26d29c8f1c82460d4434858ca"
   },
   {
@@ -2514,7 +2603,7 @@
    "wMediana": -81.407,
    "wMin": -105.875,
    "wMax": -78.741,
-   "ms": 0.12,
+   "ms": 0.096,
    "sha256": "354fd78c4bd1135edf4f766ec7bb3a3371c8640737fd24a9fa040692c022007d"
   },
   {
@@ -2541,7 +2630,7 @@
    "wMediana": -78.753,
    "wMin": -107.229,
    "wMax": -75.061,
-   "ms": 0.09,
+   "ms": 0.058,
    "sha256": "9207f369badaeb3aa50369cfd89e08743e58f3e5cfe97e8b56708d740914f0b4"
   },
   {
@@ -2568,7 +2657,7 @@
    "wMediana": -102.619,
    "wMin": -107,
    "wMax": -77.319,
-   "ms": 0.121,
+   "ms": 0.09,
    "sha256": "97f0fba3419bda5c987e26eb984e24cf741ea7fdc0723d7a87467c38af9c9835"
   },
   {
@@ -2595,7 +2684,7 @@
    "wMediana": -75.515,
    "wMin": -173.441,
    "wMax": -32.621,
-   "ms": 6.387,
+   "ms": 3.665,
    "sha256": "4dd9f8e3d2026ac2d88742ad01e2c2d170f346809736801498edb1648d78897f"
   },
   {
@@ -2622,7 +2711,7 @@
    "wMediana": -158.943,
    "wMin": -175.985,
    "wMax": -152.372,
-   "ms": 0.207,
+   "ms": 0.155,
    "sha256": "5253f36bafb1135de31edcd5b3dde80447f3aaf6bcb8655e62ee40f62621ce69"
   },
   {
@@ -2649,7 +2738,7 @@
    "wMediana": -157.035,
    "wMin": -192.983,
    "wMax": -44.798,
-   "ms": 8.023,
+   "ms": 5.286,
    "sha256": "b483ab92a5b345bc39e9f8308bd276052fb4c02b67559c6e475c43715950dcb8"
   },
   {
@@ -2676,7 +2765,7 @@
    "wMediana": -77.436,
    "wMin": -82.975,
    "wMax": -75.94,
-   "ms": 0.013,
+   "ms": 0.016,
    "sha256": "cae3e5a9feae4f384f9e0d90ba72e61313e8a5a95aa9ab280a2aeb56bdfd41c7"
   },
   {
@@ -2703,7 +2792,7 @@
    "wMediana": -87.109,
    "wMin": -105.138,
    "wMax": -76.184,
-   "ms": 0.181,
+   "ms": 0.199,
    "sha256": "7c211852849ba50fbaec27cd5ef659312ff9154d1cf717605c6c304bf41eb344"
   },
   {
@@ -2730,7 +2819,7 @@
    "wMediana": -99.953,
    "wMin": -106.917,
    "wMax": -76.795,
-   "ms": 0.071,
+   "ms": 0.081,
    "sha256": "23c463ec68470df2bc7915d69abfae04790a5f45663601ad3187406be27e6427"
   },
   {
@@ -2757,7 +2846,7 @@
    "wMediana": -100.997,
    "wMin": -107.527,
    "wMax": -77.319,
-   "ms": 0.13,
+   "ms": 0.127,
    "sha256": "08035a8ea501f5698ab533f2308f808621da119bac9eef409e3b7e4b775ec921"
   },
   {
@@ -2784,7 +2873,7 @@
    "wMediana": -91.67,
    "wMin": -113.63,
    "wMax": -70.001,
-   "ms": 0.146,
+   "ms": 0.135,
    "sha256": "730b3091bd3e73a7e4bae65bf4d1fa757c5e2f597a724192c693bfbb2b64fb45"
   },
   {
@@ -2811,7 +2900,7 @@
    "wMediana": -100.292,
    "wMin": -106.917,
    "wMax": -77.624,
-   "ms": 0.065,
+   "ms": 0.061,
    "sha256": "4ebac3adc07e9771fbfe43eb609bbb7698967b9b6137d4559da4583423ce3a22"
   },
   {
@@ -2838,7 +2927,7 @@
    "wMediana": -104.271,
    "wMin": -107.73,
    "wMax": -78.193,
-   "ms": 0.093,
+   "ms": 0.113,
    "sha256": "dc40e7bb4a72f1a619518a6579b8d2b7d03e161b2c2e8603d9aafcd999c46f78"
   },
   {
@@ -2865,7 +2954,7 @@
    "wMediana": -83.509,
    "wMin": -114.268,
    "wMax": -71.408,
-   "ms": 0.135,
+   "ms": 0.131,
    "sha256": "c9bb89acb23b05475973b72c154adc6a22dc362d192eab0f06d05e68c2589e1a"
   },
   {
@@ -2892,7 +2981,7 @@
    "wMediana": -81.088,
    "wMin": -106.499,
    "wMax": -77.854,
-   "ms": 0.056,
+   "ms": 0.051,
    "sha256": "8720693fe5b5c61ac665529a9494bc2a6bee58cd17ee09f0c1d5cd8ec500c19f"
   },
   {
@@ -2919,7 +3008,7 @@
    "wMediana": -97.266,
    "wMin": -116.563,
    "wMax": -72.314,
-   "ms": 0.758,
+   "ms": 0.712,
    "sha256": "f2ceece2007978065969ba1da75e9b896e6edec94b71784e688cab23543d07b9"
   },
   {
@@ -2946,7 +3035,7 @@
    "wMediana": -102.202,
    "wMin": -105.998,
    "wMax": -101.222,
-   "ms": 0.006,
+   "ms": 0.009,
    "sha256": "0cd9d187932a1268036acfcee27f277e88d61d30a669cc06aedb1f623377f207"
   },
   {
@@ -2973,7 +3062,7 @@
    "wMediana": -106.083,
    "wMin": -107.367,
    "wMax": -104.716,
-   "ms": 0.003,
+   "ms": 0.005,
    "sha256": "83e0b528a2bd2153da7c7acd9c94de5152bf629e68b28eb72d2f24eb45b2fa9a"
   },
   {
@@ -3000,7 +3089,7 @@
    "wMediana": -102.906,
    "wMin": -105.58,
    "wMax": -101.796,
-   "ms": 0.004,
+   "ms": 0.007,
    "sha256": "4a9bfea4383be644f1a004f4f1defa2d6e891eff46f83ea5c806c5c6e8d86c30"
   },
   {
@@ -3027,7 +3116,7 @@
    "wMediana": -105.875,
    "wMin": -106.917,
    "wMax": -104.481,
-   "ms": 0.002,
+   "ms": 0.005,
    "sha256": "00aee0575e2238a629ce2c298be67ea34e53f25105abf75ef28c62b25252d5ed"
   },
   {
@@ -3054,7 +3143,7 @@
    "wMediana": -150.199,
    "wMin": -156.608,
    "wMax": -89.484,
-   "ms": 6.134,
+   "ms": 3.528,
    "sha256": "26faedffff0a480c8fba95f35fa79b2ba8ab6101e0c53bae625781e46963c125"
   },
   {
@@ -3081,7 +3170,7 @@
    "wMediana": -102.486,
    "wMin": -195.131,
    "wMax": -91.816,
-   "ms": 5.759,
+   "ms": 4.073,
    "sha256": "5bf811c990870ac57d24e985dc6e802de9d3c5ea9313c6d86989b230144030e0"
   },
   {
@@ -3108,7 +3197,7 @@
    "wMediana": -173.972,
    "wMin": -195.911,
    "wMax": -99.11,
-   "ms": 2.54,
+   "ms": 1.949,
    "sha256": "0588b62e720d14becfa3afdda3e13c7fb92cf10fdbffb41d164c655400254bc1"
   },
   {
@@ -3135,7 +3224,7 @@
    "wMediana": -179.1,
    "wMin": -201.715,
    "wMax": -147.343,
-   "ms": 1.347,
+   "ms": 2.17,
    "sha256": "095cb8ce1369a538c893b6a8e5136a092f88d658b349bf135a5b4a8bfc40b026"
   },
   {
@@ -3162,7 +3251,7 @@
    "wMediana": -178.051,
    "wMin": -189.549,
    "wMax": -174.415,
-   "ms": 0.194,
+   "ms": 0.131,
    "sha256": "b67715aafec770ef5a7380f58d0c772285ebde2d7d61857230509f0c494c6473"
   },
   {
@@ -3189,8 +3278,2185 @@
    "wMediana": -191.342,
    "wMin": -207.542,
    "wMax": -162.87,
-   "ms": 2.374,
+   "ms": 1.797,
    "sha256": "9c71e6a220325c6aaafcc990f04dd9d0dd18007f9475dbf8feeac37d0b953082"
+  }
+ ],
+ "plana": [
+  {
+   "id": "plano_piso_1",
+   "nombre": "Piso 1",
+   "grupo": "Piso",
+   "clase": "piso",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 0,
+   "capa": "piso_1",
+   "bbox": [
+    250,
+    190,
+    1945,
+    1785
+   ],
+   "elementos": 18606,
+   "pilares": 0,
+   "px": 1140116,
+   "wMediana": -98.112,
+   "wMin": -192.496,
+   "wMax": -18.541,
+   "sha256": "7ea49c81349899da58b231f51aa23a70d8a03fdce046fc93901355488a19d5a9"
+  },
+  {
+   "id": "plano_escaleras_1",
+   "nombre": "Escaleras 1",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 1,
+   "capa": "escaleras_1",
+   "bbox": [
+    542,
+    663,
+    1642,
+    1837
+   ],
+   "elementos": 644,
+   "pilares": 0,
+   "px": 45144,
+   "wMediana": -168.953,
+   "wMin": -193.741,
+   "wMax": -55.239,
+   "sha256": "4d2799c1772c4b561d306d0e76aac36a308b1fadbbf1294b712031dc70271ffd"
+  },
+  {
+   "id": "plano_muros_1",
+   "nombre": "Muros y barandas 1",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 2,
+   "capa": "muros_1",
+   "bbox": [
+    468,
+    136,
+    1979,
+    1489
+   ],
+   "elementos": 1215,
+   "pilares": 0,
+   "px": 159486,
+   "wMediana": -47.052,
+   "wMin": -167.504,
+   "wMax": -18.353,
+   "sha256": "27eea0e661045e68661309bdeabebde3818cb09f2a6a14fb35e500221134e778"
+  },
+  {
+   "id": "plano_piso_2",
+   "nombre": "Piso 2",
+   "grupo": "Piso",
+   "clase": "piso",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 3,
+   "capa": "piso_2",
+   "bbox": [
+    159,
+    387,
+    1813,
+    1874
+   ],
+   "elementos": 6098,
+   "pilares": 0,
+   "px": 373976,
+   "wMediana": -154.968,
+   "wMin": -198.625,
+   "wMax": -29.424,
+   "sha256": "048b5fa693648b373edcaf6797962be6d7be43366a675107ac8b158c29e2f189"
+  },
+  {
+   "id": "plano_escaleras_2",
+   "nombre": "Escaleras 2",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 4,
+   "capa": "escaleras_2",
+   "bbox": [
+    547,
+    669,
+    1639,
+    992
+   ],
+   "elementos": 27,
+   "pilares": 0,
+   "px": 2537,
+   "wMediana": -85.272,
+   "wMin": -102.827,
+   "wMax": -56.184,
+   "sha256": "68a1099a1bd01125f266ac6ac62246a04b507c1328fe9268015819a2447e21e8"
+  },
+  {
+   "id": "plano_muros_2",
+   "nombre": "Muros y barandas 2",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 5,
+   "capa": "muros_2",
+   "bbox": [
+    423,
+    360,
+    1843,
+    1814
+   ],
+   "elementos": 193,
+   "pilares": 0,
+   "px": 25853,
+   "wMediana": -162.72,
+   "wMin": -170.029,
+   "wMax": -53.09,
+   "sha256": "42d3337c2fe71d756df21a53e47d84d8b3bdc1705ae925cb1b14a67c2ad0c556"
+  },
+  {
+   "id": "plano_piso_3",
+   "nombre": "Piso 3",
+   "grupo": "Piso",
+   "clase": "piso",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 6,
+   "capa": "piso_3",
+   "bbox": [
+    375,
+    941,
+    1386,
+    1083
+   ],
+   "elementos": 1190,
+   "pilares": 0,
+   "px": 71717,
+   "wMediana": -101.192,
+   "wMin": -127.409,
+   "wMax": -80.618,
+   "sha256": "3ed08948145854cc10d5bc9e311f1630bc6ac82e9906eec6a050b0076beeee02"
+  },
+  {
+   "id": "plano_escaleras_3",
+   "nombre": "Escaleras 3",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 7,
+   "capa": "escaleras_3",
+   "bbox": [
+    545,
+    675,
+    1637,
+    1008
+   ],
+   "elementos": 71,
+   "pilares": 0,
+   "px": 7678,
+   "wMediana": -110.775,
+   "wMin": -116.39,
+   "wMax": -57.19,
+   "sha256": "fd23451ebfe3cb6672a2ac6548d7fad769c0acc4d7ab46318af3a925426a9dd6"
+  },
+  {
+   "id": "plano_muros_3",
+   "nombre": "Muros y barandas 3",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 8,
+   "capa": "muros_3",
+   "bbox": [
+    578,
+    864,
+    1506,
+    1076
+   ],
+   "elementos": 103,
+   "pilares": 0,
+   "px": 15869,
+   "wMediana": -111.466,
+   "wMin": -123.114,
+   "wMax": -93.209,
+   "sha256": "5c43dbf03f8fa74566ec4cf3b093306832c79f9d6a1b075429a408a928daa169"
+  },
+  {
+   "id": "plano_piso_4",
+   "nombre": "Piso 4",
+   "grupo": "Piso",
+   "clase": "piso",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 9,
+   "capa": "piso_4",
+   "bbox": [
+    372,
+    1024,
+    1357,
+    1091
+   ],
+   "elementos": 85,
+   "pilares": 0,
+   "px": 5202,
+   "wMediana": -107.303,
+   "wMin": -128.15,
+   "wMax": -87.725,
+   "sha256": "326ec40343672b1008bd0c2691e70e4d9626c9a94a13200a45ff7d02b253df88"
+  },
+  {
+   "id": "plano_escaleras_4",
+   "nombre": "Escaleras 4",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 10,
+   "capa": "escaleras_4",
+   "bbox": [
+    729,
+    680,
+    1634,
+    698
+   ],
+   "elementos": 13,
+   "pilares": 0,
+   "px": 813,
+   "wMediana": -79.172,
+   "wMin": -104.264,
+   "wMax": -58.069,
+   "sha256": "3921e716f658f5a954cb357332ba274a0d39292e8e62c8a0a10f9cd3cd581d5f"
+  },
+  {
+   "id": "plano_muros_4",
+   "nombre": "Muros y barandas 4",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 11,
+   "capa": "muros_4",
+   "bbox": [
+    570,
+    977,
+    1365,
+    1106
+   ],
+   "elementos": 32,
+   "pilares": 0,
+   "px": 3882,
+   "wMediana": -103.309,
+   "wMin": -126.672,
+   "wMax": -99.436,
+   "sha256": "a21a54b4cb7f813cea653d4695fe606bdafe09a8c10913328aa76b924e446dd6"
+  },
+  {
+   "id": "plano_piso_5",
+   "nombre": "Piso 5",
+   "grupo": "Piso",
+   "clase": "piso",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 12,
+   "capa": "piso_5",
+   "bbox": [
+    370,
+    1031,
+    1355,
+    1098
+   ],
+   "elementos": 85,
+   "pilares": 0,
+   "px": 4912,
+   "wMediana": -107.293,
+   "wMin": -128.82,
+   "wMax": -88.391,
+   "sha256": "758a302ed7898972f59133a447fe8d20f54be640cb7fae8a602856bb49e26282"
+  },
+  {
+   "id": "plano_escaleras_5",
+   "nombre": "Escaleras 5",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 13,
+   "capa": "escaleras_5",
+   "bbox": [
+    726,
+    686,
+    1632,
+    705
+   ],
+   "elementos": 20,
+   "pilares": 0,
+   "px": 1162,
+   "wMediana": -79.905,
+   "wMin": -105.108,
+   "wMax": -59.207,
+   "sha256": "2e525ae9ba5db315ffcf07ca7deb856471cfd40f603cb5d3df728f119fa7ae09"
+  },
+  {
+   "id": "plano_muros_5",
+   "nombre": "Muros y barandas 5",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 14,
+   "capa": "muros_5",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 7,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_piso_6",
+   "nombre": "Piso 6",
+   "grupo": "Piso",
+   "clase": "piso",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 15,
+   "capa": "piso_6",
+   "bbox": [
+    498,
+    1039,
+    1352,
+    1098
+   ],
+   "elementos": 85,
+   "pilares": 0,
+   "px": 5488,
+   "wMediana": -108.247,
+   "wMin": -128.736,
+   "wMax": -92.075,
+   "sha256": "4ca34564bf4d1b31e97d0de7d844a09cfe11b9d08920e0f6162e71a5b5f73234"
+  },
+  {
+   "id": "plano_escaleras_6",
+   "nombre": "Escaleras 6",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 16,
+   "capa": "escaleras_6",
+   "bbox": [
+    724,
+    692,
+    1629,
+    713
+   ],
+   "elementos": 13,
+   "pilares": 0,
+   "px": 868,
+   "wMediana": -84.327,
+   "wMin": -105.568,
+   "wMax": -60.431,
+   "sha256": "7807020af3deff7cba247b6b2f38a18ab7d447f528f652ef5cea63d71006b609"
+  },
+  {
+   "id": "plano_muros_6",
+   "nombre": "Muros y barandas 6",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 17,
+   "capa": "muros_6",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 7,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_piso_7",
+   "nombre": "Piso 7",
+   "grupo": "Piso",
+   "clase": "piso",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 18,
+   "capa": "piso_7",
+   "bbox": [
+    367,
+    1046,
+    1158,
+    1106
+   ],
+   "elementos": 85,
+   "pilares": 0,
+   "px": 5475,
+   "wMediana": -103.98,
+   "wMin": -121.503,
+   "wMax": -89.132,
+   "sha256": "054f5688254e1f879ded8985176f4c4abb29e63e6170d925a2b74722daf81db9"
+  },
+  {
+   "id": "plano_escaleras_7",
+   "nombre": "Escaleras 7",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 19,
+   "capa": "escaleras_7",
+   "bbox": [
+    721,
+    698,
+    1626,
+    720
+   ],
+   "elementos": 20,
+   "pilares": 0,
+   "px": 1187,
+   "wMediana": -85.62,
+   "wMin": -106.412,
+   "wMax": -61.151,
+   "sha256": "7ff2d9f173d7ee17567eecb6b4cb5cd1d3aaaf803863cffa18463a7ca3527d23"
+  },
+  {
+   "id": "plano_muros_7",
+   "nombre": "Muros y barandas 7",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 20,
+   "capa": "muros_7",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 8,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_piso_8",
+   "nombre": "Piso 8",
+   "grupo": "Piso",
+   "clase": "piso",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 21,
+   "capa": "piso_8",
+   "bbox": [
+    364,
+    1046,
+    1350,
+    1114
+   ],
+   "elementos": 85,
+   "pilares": 0,
+   "px": 7383,
+   "wMediana": -104.807,
+   "wMin": -128.618,
+   "wMax": -89.873,
+   "sha256": "9d371a2a8204459fb30658b7e54f2318f996bbbf9b49435faa0a47c9f4c3047e"
+  },
+  {
+   "id": "plano_escaleras_8",
+   "nombre": "Escaleras 8",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 22,
+   "capa": "escaleras_8",
+   "bbox": [
+    719,
+    703,
+    1624,
+    728
+   ],
+   "elementos": 13,
+   "pilares": 0,
+   "px": 780,
+   "wMediana": -86.459,
+   "wMin": -106.975,
+   "wMax": -62.189,
+   "sha256": "8b8e2c0d4b88b61674b04e1c0c88b089bd89b2c4cd743cd7daf7d63979cc4be7"
+  },
+  {
+   "id": "plano_muros_8",
+   "nombre": "Muros y barandas 8",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 23,
+   "capa": "muros_8",
+   "bbox": [
+    565,
+    924,
+    1355,
+    1129
+   ],
+   "elementos": 132,
+   "pilares": 0,
+   "px": 14594,
+   "wMediana": -110.735,
+   "wMin": -128.079,
+   "wMax": -100.168,
+   "sha256": "cded856428744e8fea7338ba0da162a7da035e102b5c234f75a7f0bcbdbc5c4c"
+  },
+  {
+   "id": "plano_piso_9",
+   "nombre": "Piso 9",
+   "grupo": "Piso",
+   "clase": "piso",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 24,
+   "capa": "piso_9",
+   "bbox": [
+    359,
+    1054,
+    1347,
+    1129
+   ],
+   "elementos": 85,
+   "pilares": 0,
+   "px": 6576,
+   "wMediana": -114.521,
+   "wMin": -128.727,
+   "wMax": -90.539,
+   "sha256": "47026e2692f03106ecfeca1d2855c5b6a1037cb14d26705594ae69044d8df02c"
+  },
+  {
+   "id": "plano_escaleras_9",
+   "nombre": "Escaleras 9",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 25,
+   "capa": "escaleras_9",
+   "bbox": [
+    716,
+    709,
+    1621,
+    735
+   ],
+   "elementos": 13,
+   "pilares": 0,
+   "px": 850,
+   "wMediana": -82.857,
+   "wMin": -107.538,
+   "wMax": -62.649,
+   "sha256": "036fe254d65b6e37061e733d15eccdea855fcc1645a3e44618667a193935766c"
+  },
+  {
+   "id": "plano_muros_9",
+   "nombre": "Muros y barandas 9",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 26,
+   "capa": "muros_9",
+   "bbox": [
+    562,
+    1030,
+    1347,
+    1144
+   ],
+   "elementos": 26,
+   "pilares": 0,
+   "px": 2641,
+   "wMediana": -119.19,
+   "wMin": -128.82,
+   "wMax": -100.326,
+   "sha256": "589bed36b0e5eec60fffbab78ca32d12240e9b91e6ab89a2385cfa08b3e568c8"
+  },
+  {
+   "id": "plano_escaleras_10",
+   "nombre": "Escaleras 10",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 27,
+   "capa": "escaleras_10",
+   "bbox": [
+    713,
+    715,
+    1619,
+    1114
+   ],
+   "elementos": 25,
+   "pilares": 0,
+   "px": 1722,
+   "wMediana": -88.2,
+   "wMin": -112.391,
+   "wMax": -63.224,
+   "sha256": "12193069893c18d93068aae664cf523b8745f91962605b012a9dae7bfe86b009"
+  },
+  {
+   "id": "plano_muros_10",
+   "nombre": "Muros y barandas 10",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 28,
+   "capa": "muros_10",
+   "bbox": [
+    847,
+    1015,
+    1184,
+    1174
+   ],
+   "elementos": 188,
+   "pilares": 0,
+   "px": 25198,
+   "wMediana": -115.623,
+   "wMin": -123.938,
+   "wMax": -107.345,
+   "sha256": "f0d8bc550021fbae4c4ea05ebed94d3f7e0a515a1eb98691675d92b30c1cf2f4"
+  },
+  {
+   "id": "plano_piso_10",
+   "nombre": "Piso 10",
+   "grupo": "Piso",
+   "clase": "piso",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 29,
+   "capa": "piso_10",
+   "bbox": [
+    341,
+    1069,
+    1342,
+    1182
+   ],
+   "elementos": 340,
+   "pilares": 0,
+   "px": 22000,
+   "wMediana": -102.635,
+   "wMin": -128.598,
+   "wMax": -91.946,
+   "sha256": "968a4a731c36622b4ee05e3476f8195f02a116933a876b0dbec96c59b8a35b64"
+  },
+  {
+   "id": "plano_escaleras_11",
+   "nombre": "Escaleras 11",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 30,
+   "capa": "escaleras_11",
+   "bbox": [
+    711,
+    720,
+    1616,
+    1219
+   ],
+   "elementos": 118,
+   "pilares": 0,
+   "px": 9087,
+   "wMediana": -120.888,
+   "wMin": -126.789,
+   "wMax": -64.781,
+   "sha256": "df2b922db0093831ce8941159338cefbbd0c82d6ed2182ea456fda4b7e9292bb"
+  },
+  {
+   "id": "plano_muros_11",
+   "nombre": "Muros y barandas 11",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 31,
+   "capa": "muros_11",
+   "bbox": [
+    413,
+    1047,
+    1491,
+    1595
+   ],
+   "elementos": 285,
+   "pilares": 0,
+   "px": 43106,
+   "wMediana": -127.384,
+   "wMin": -149.907,
+   "wMax": -100.381,
+   "sha256": "1185e260704d907ab40ac26ad859ac3ef79b1a9cc7bd051b027673a266e3d7b5"
+  },
+  {
+   "id": "plano_escaleras_12",
+   "nombre": "Escaleras 12",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 32,
+   "capa": "escaleras_12",
+   "bbox": [
+    316,
+    726,
+    1613,
+    1708
+   ],
+   "elementos": 358,
+   "pilares": 0,
+   "px": 24801,
+   "wMediana": -142.455,
+   "wMin": -153.65,
+   "wMax": -65.496,
+   "sha256": "279153d4987122908e93be3a844eee582022cfb75b170a7c1f64628cac317689"
+  },
+  {
+   "id": "plano_muros_12",
+   "nombre": "Muros y barandas 12",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 33,
+   "capa": "muros_12",
+   "bbox": [
+    764,
+    675,
+    1542,
+    755
+   ],
+   "elementos": 65,
+   "pilares": 0,
+   "px": 1940,
+   "wMediana": -80.088,
+   "wMin": -97.621,
+   "wMax": -75.624,
+   "sha256": "f93f3f78d064acab519968b0058279b8143a0e976bbc64f713cba1012d18538f"
+  },
+  {
+   "id": "plano_escaleras_13",
+   "nombre": "Escaleras 13",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 34,
+   "capa": "escaleras_13",
+   "bbox": [
+    706,
+    732,
+    1611,
+    766
+   ],
+   "elementos": 13,
+   "pilares": 0,
+   "px": 922,
+   "wMediana": -90.734,
+   "wMin": -105.053,
+   "wMax": -66.247,
+   "sha256": "001e857d7992558183a0ac5fd9bf2d44ebfef534f37e037f48652245f7f492d0"
+  },
+  {
+   "id": "plano_muros_13",
+   "nombre": "Muros y barandas 13",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 35,
+   "capa": "muros_13",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 3,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_escaleras_14",
+   "nombre": "Escaleras 14",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 36,
+   "capa": "escaleras_14",
+   "bbox": [
+    703,
+    738,
+    1608,
+    773
+   ],
+   "elementos": 19,
+   "pilares": 0,
+   "px": 1209,
+   "wMediana": -81.327,
+   "wMin": -105.573,
+   "wMax": -66.695,
+   "sha256": "8519ddb06d127ef966ede49ec77f7370998874b06a19847691c65e6c0180560a"
+  },
+  {
+   "id": "plano_muros_14",
+   "nombre": "Muros y barandas 14",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 37,
+   "capa": "muros_14",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 2,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_escaleras_15",
+   "nombre": "Escaleras 15",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 38,
+   "capa": "escaleras_15",
+   "bbox": [
+    1532,
+    743,
+    1606,
+    761
+   ],
+   "elementos": 7,
+   "pilares": 0,
+   "px": 392,
+   "wMediana": -93.136,
+   "wMin": -106.033,
+   "wMax": -91.976,
+   "sha256": "df0a5bb850ea66cb47aa595dd5dface4930490f511f1d9fff4375440868040e1"
+  },
+  {
+   "id": "plano_muros_15",
+   "nombre": "Muros y barandas 15",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 39,
+   "capa": "muros_15",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 1,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_escaleras_16",
+   "nombre": "Escaleras 16",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 40,
+   "capa": "escaleras_16",
+   "bbox": [
+    1548,
+    749,
+    1603,
+    761
+   ],
+   "elementos": 6,
+   "pilares": 0,
+   "px": 336,
+   "wMediana": -94.086,
+   "wMin": -106.596,
+   "wMax": -92.625,
+   "sha256": "38334af8bdb2e349b922fcfeb8cb92006a9f50550e4749cc8322f3e43fda2166"
+  },
+  {
+   "id": "plano_muros_16",
+   "nombre": "Muros y barandas 16",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 41,
+   "capa": "muros_16",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 1,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_pilares_1",
+   "nombre": "Pilares 1",
+   "grupo": "Pilares",
+   "clase": "pilares",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 42,
+   "capa": "pilares_1",
+   "bbox": [
+    385,
+    143,
+    1732,
+    1564
+   ],
+   "elementos": 15,
+   "pilares": 15,
+   "px": 58459,
+   "wMediana": -81.308,
+   "wMin": -175.461,
+   "wMax": -20.064,
+   "sha256": "0bd80d50fc8ca79f9ce858b606f78ffa1b82bbe40af341ba8a6c5118b242b7cf"
+  },
+  {
+   "id": "plano_muros_17",
+   "nombre": "Muros y barandas 17",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 43,
+   "capa": "muros_17",
+   "bbox": [
+    447,
+    196,
+    1861,
+    1564
+   ],
+   "elementos": 952,
+   "pilares": 0,
+   "px": 96398,
+   "wMediana": -68.146,
+   "wMin": -170.215,
+   "wMax": -22.465,
+   "sha256": "60b3e0dd18fb3a60e5e692037b1d08f167fd7e0b7892ecb6da056c0007f9833d"
+  },
+  {
+   "id": "plano_escaleras_17",
+   "nombre": "Escaleras 17",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 44,
+   "capa": "escaleras_17",
+   "bbox": [
+    700,
+    743,
+    1600,
+    772
+   ],
+   "elementos": 20,
+   "pilares": 0,
+   "px": 1145,
+   "wMediana": -93.992,
+   "wMin": -107.158,
+   "wMax": -68.189,
+   "sha256": "99f8c77615a1f49162cac367094bb77774173af724bb4ee74cc28ebd5942dcfc"
+  },
+  {
+   "id": "plano_muros_18",
+   "nombre": "Muros y barandas 18",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 45,
+   "capa": "muros_18",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 2,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_escaleras_18",
+   "nombre": "Escaleras 18",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 46,
+   "capa": "escaleras_18",
+   "bbox": [
+    698,
+    749,
+    771,
+    766
+   ],
+   "elementos": 6,
+   "pilares": 0,
+   "px": 360,
+   "wMediana": -70.303,
+   "wMin": -82.548,
+   "wMax": -69.027,
+   "sha256": "27a2759d5b19bf3c4a0c9367ef37b201896d7f05b1e09f4a17dada0456dc0729"
+  },
+  {
+   "id": "plano_muros_19",
+   "nombre": "Muros y barandas 19",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 47,
+   "capa": "muros_19",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 1,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_escaleras_19",
+   "nombre": "Escaleras 19",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 48,
+   "capa": "escaleras_19",
+   "bbox": [
+    695,
+    755,
+    768,
+    772
+   ],
+   "elementos": 7,
+   "pilares": 0,
+   "px": 448,
+   "wMediana": -70.769,
+   "wMin": -82.156,
+   "wMax": -69.718,
+   "sha256": "a0fef8522e4cd66d77c0780beb0990015085e1e1c0feeb72b003ffd13ac084c3"
+  },
+  {
+   "id": "plano_muros_20",
+   "nombre": "Muros y barandas 20",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 49,
+   "capa": "muros_20",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 1,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_escaleras_20",
+   "nombre": "Escaleras 20",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 50,
+   "capa": "escaleras_20",
+   "bbox": [
+    711,
+    761,
+    766,
+    772
+   ],
+   "elementos": 6,
+   "pilares": 0,
+   "px": 384,
+   "wMediana": -71.548,
+   "wMin": -81.568,
+   "wMax": -70.367,
+   "sha256": "be8a81df4552eca7395b7fc69c091501719f3d4c9f917f6a4cb3bc45f3eec64b"
+  },
+  {
+   "id": "plano_pilares_2",
+   "nombre": "Pilares 2",
+   "grupo": "Pilares",
+   "clase": "pilares",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 51,
+   "capa": "pilares_2",
+   "bbox": [
+    646,
+    294,
+    1844,
+    1541
+   ],
+   "elementos": 10,
+   "pilares": 10,
+   "px": 33672,
+   "wMediana": -62.884,
+   "wMin": -159.592,
+   "wMax": -27.374,
+   "sha256": "8394ef45759f8a3c0bdddf52a757abae92e6ca0cf987500f162c615450ea3e89"
+  },
+  {
+   "id": "plano_piso_11",
+   "nombre": "Piso 11",
+   "grupo": "Piso",
+   "clase": "piso",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 52,
+   "capa": "piso_11",
+   "bbox": [
+    466,
+    706,
+    1681,
+    793
+   ],
+   "elementos": 680,
+   "pilares": 0,
+   "px": 40608,
+   "wMediana": -83.613,
+   "wMin": -111.454,
+   "wMax": -67.125,
+   "sha256": "6154580deeb26f06cb48c9f5b2e5875b2827b30b6d20aefb65afdc5b4448cb2c"
+  },
+  {
+   "id": "plano_muros_21",
+   "nombre": "Muros y barandas 21",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 53,
+   "capa": "muros_21",
+   "bbox": [
+    439,
+    355,
+    1987,
+    1579
+   ],
+   "elementos": 471,
+   "pilares": 0,
+   "px": 75832,
+   "wMediana": -73.179,
+   "wMin": -171.621,
+   "wMax": -30.988,
+   "sha256": "a364df361c9532af22da37e22bd4b8de92d30f1d777387622df2d9dd8282cc3a"
+  },
+  {
+   "id": "plano_escaleras_21",
+   "nombre": "Escaleras 21",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 54,
+   "capa": "escaleras_21",
+   "bbox": [
+    687,
+    761,
+    1598,
+    789
+   ],
+   "elementos": 24,
+   "pilares": 0,
+   "px": 1299,
+   "wMediana": -73.372,
+   "wMin": -107.721,
+   "wMax": -70.786,
+   "sha256": "ebe98b54148ad86104355c577343069221d4ed0e487120a82bbd01930e5b0457"
+  },
+  {
+   "id": "plano_muros_22",
+   "nombre": "Muros y barandas 22",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 55,
+   "capa": "muros_22",
+   "bbox": [
+    434,
+    720,
+    1526,
+    801
+   ],
+   "elementos": 32,
+   "pilares": 0,
+   "px": 2704,
+   "wMediana": -78.122,
+   "wMin": -101.813,
+   "wMax": -68.012,
+   "sha256": "3f96de7ff5b45a990373dd5daa1e7a6c570d1a3c3e993a72139bbce6016e7b93"
+  },
+  {
+   "id": "plano_escaleras_22",
+   "nombre": "Escaleras 22",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 56,
+   "capa": "escaleras_22",
+   "bbox": [
+    719,
+    766,
+    1595,
+    789
+   ],
+   "elementos": 13,
+   "pilares": 0,
+   "px": 770,
+   "wMediana": -95.817,
+   "wMin": -108.181,
+   "wMax": -72.741,
+   "sha256": "3119259e882a8e3017edac41b7be1203dc6c0f48185164a7fe0040b7a1304783"
+  },
+  {
+   "id": "plano_muros_23",
+   "nombre": "Muros y barandas 23",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 57,
+   "capa": "muros_23",
+   "bbox": [
+    746,
+    728,
+    1523,
+    795
+   ],
+   "elementos": 10,
+   "pilares": 0,
+   "px": 823,
+   "wMediana": -86.124,
+   "wMin": -102.554,
+   "wMax": -77.553,
+   "sha256": "b9be34d2de74cee269d9452da1065eefb30fb3b87fb79d7af94fa65b68137486"
+  },
+  {
+   "id": "plano_escaleras_23",
+   "nombre": "Escaleras 23",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 58,
+   "capa": "escaleras_23",
+   "bbox": [
+    685,
+    772,
+    1593,
+    795
+   ],
+   "elementos": 10,
+   "pilares": 0,
+   "px": 624,
+   "wMediana": -96.878,
+   "wMin": -108.181,
+   "wMax": -73.377,
+   "sha256": "7a407c9a362bcf9029063f9ff1a88a0097c54ca359cf33c78fd6e55c6d71663f"
+  },
+  {
+   "id": "plano_muros_24",
+   "nombre": "Muros y barandas 24",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 59,
+   "capa": "muros_24",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 4,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_escaleras_24",
+   "nombre": "Escaleras 24",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 60,
+   "capa": "escaleras_24",
+   "bbox": [
+    682,
+    778,
+    1590,
+    801
+   ],
+   "elementos": 26,
+   "pilares": 0,
+   "px": 1386,
+   "wMediana": -96.967,
+   "wMin": -107.814,
+   "wMax": -73.838,
+   "sha256": "da695269ae0c65c86a9edbd7308a241e23b1b8519e40a3149cfee2a978a22eba"
+  },
+  {
+   "id": "plano_muros_25",
+   "nombre": "Muros y barandas 25",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 61,
+   "capa": "muros_25",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 2,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_escaleras_25",
+   "nombre": "Escaleras 25",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 62,
+   "capa": "escaleras_25",
+   "bbox": [
+    679,
+    783,
+    1587,
+    806
+   ],
+   "elementos": 14,
+   "pilares": 0,
+   "px": 832,
+   "wMediana": -78.753,
+   "wMin": -107.229,
+   "wMax": -75.061,
+   "sha256": "82c565f197c6ce4567947cd6dbf6492a63b7189bfd77d54268583e27c8a85033"
+  },
+  {
+   "id": "plano_muros_26",
+   "nombre": "Muros y barandas 26",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 63,
+   "capa": "muros_26",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 2,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_pilares_3",
+   "nombre": "Pilares 3",
+   "grupo": "Pilares",
+   "clase": "pilares",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 64,
+   "capa": "pilares_3",
+   "bbox": [
+    450,
+    383,
+    1967,
+    1556
+   ],
+   "elementos": 13,
+   "pilares": 13,
+   "px": 44328,
+   "wMediana": -75.515,
+   "wMin": -173.441,
+   "wMax": -32.621,
+   "sha256": "4ad2d48914eb5a772c496940bc578edebee04242d04ebee9716aeab2e88eac5c"
+  },
+  {
+   "id": "plano_piso_12",
+   "nombre": "Piso 12",
+   "grupo": "Piso",
+   "clase": "piso",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 65,
+   "capa": "piso_12",
+   "bbox": [
+    702,
+    1523,
+    1041,
+    1572
+   ],
+   "elementos": 234,
+   "pilares": 0,
+   "px": 14336,
+   "wMediana": -158.943,
+   "wMin": -175.985,
+   "wMax": -152.372,
+   "sha256": "08cd17f841b64a3ef9ea520dbd0d754909b8739d906a0ca026d48328e8062afe"
+  },
+  {
+   "id": "plano_muros_27",
+   "nombre": "Muros y barandas 27",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 66,
+   "capa": "muros_27",
+   "bbox": [
+    127,
+    405,
+    1969,
+    1716
+   ],
+   "elementos": 525,
+   "pilares": 0,
+   "px": 62791,
+   "wMediana": -157.045,
+   "wMin": -192.983,
+   "wMax": -44.798,
+   "sha256": "dfadb63ae7159739449b7fd5c161a074fb9b5a8e82d677a37f49305db4de3117"
+  },
+  {
+   "id": "plano_escaleras_26",
+   "nombre": "Escaleras 26",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 67,
+   "capa": "escaleras_26",
+   "bbox": [
+    677,
+    795,
+    750,
+    818
+   ],
+   "elementos": 12,
+   "pilares": 0,
+   "px": 681,
+   "wMediana": -77.436,
+   "wMin": -82.975,
+   "wMax": -75.94,
+   "sha256": "1339883223764e276192791384ebc8cf0f41945d4cd7cff2a16722097d27a9eb"
+  },
+  {
+   "id": "plano_muros_28",
+   "nombre": "Muros y barandas 28",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 68,
+   "capa": "muros_28",
+   "bbox": [
+    743,
+    735,
+    1521,
+    816
+   ],
+   "elementos": 30,
+   "pilares": 0,
+   "px": 3615,
+   "wMediana": -87.237,
+   "wMin": -105.138,
+   "wMax": -77.319,
+   "sha256": "e114c85cae2234cfb74ef01c9d1a86ac72f3b1430d2616a388adc39490266873"
+  },
+  {
+   "id": "plano_escaleras_27",
+   "nombre": "Escaleras 27",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 69,
+   "capa": "escaleras_27",
+   "bbox": [
+    674,
+    789,
+    1585,
+    818
+   ],
+   "elementos": 14,
+   "pilares": 0,
+   "px": 809,
+   "wMediana": -99.953,
+   "wMin": -106.917,
+   "wMax": -76.795,
+   "sha256": "b60a677108ca566d930a4b47a45dd1cdfa3c0a729f00c3e602bb84dddc1e613d"
+  },
+  {
+   "id": "plano_muros_29",
+   "nombre": "Muros y barandas 29",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 70,
+   "capa": "muros_29",
+   "bbox": [
+    920,
+    758,
+    1513,
+    818
+   ],
+   "elementos": 8,
+   "pilares": 0,
+   "px": 352,
+   "wMediana": -89.769,
+   "wMin": -105.368,
+   "wMax": -88.695,
+   "sha256": "826be6971bea9dfd6eb99a494db57e0dcd230a170f3caf4758a308607fc75dcd"
+  },
+  {
+   "id": "plano_piso_13",
+   "nombre": "Piso 13",
+   "grupo": "Piso",
+   "clase": "piso",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 71,
+   "capa": "piso_13",
+   "bbox": [
+    458,
+    789,
+    1670,
+    816
+   ],
+   "elementos": 170,
+   "pilares": 0,
+   "px": 10520,
+   "wMediana": -91.67,
+   "wMin": -113.63,
+   "wMax": -70.001,
+   "sha256": "bc448894deefd1f47de347a87940a238ba2a0ba30c601fca76d47ccfe5a58514"
+  },
+  {
+   "id": "plano_escaleras_28",
+   "nombre": "Escaleras 28",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 72,
+   "capa": "escaleras_28",
+   "bbox": [
+    672,
+    795,
+    1582,
+    824
+   ],
+   "elementos": 6,
+   "pilares": 0,
+   "px": 368,
+   "wMediana": -100.292,
+   "wMin": -106.917,
+   "wMax": -77.624,
+   "sha256": "ea9b025da7b411c059293f31a871115f0ea81da849747f1cb2b522e593269064"
+  },
+  {
+   "id": "plano_muros_30",
+   "nombre": "Muros y barandas 30",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 73,
+   "capa": "muros_30",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 2,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_piso_14",
+   "nombre": "Piso 14",
+   "grupo": "Piso",
+   "clase": "piso",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 74,
+   "capa": "piso_14",
+   "bbox": [
+    456,
+    804,
+    1665,
+    824
+   ],
+   "elementos": 170,
+   "pilares": 0,
+   "px": 9920,
+   "wMediana": -83.509,
+   "wMin": -114.268,
+   "wMax": -71.408,
+   "sha256": "7974bc0b3ef9b46874197524e45c5acd5a6a4351cbdc9541ed6095f757f4ac80"
+  },
+  {
+   "id": "plano_escaleras_29",
+   "nombre": "Escaleras 29",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 75,
+   "capa": "escaleras_29",
+   "bbox": [
+    680,
+    801,
+    1579,
+    824
+   ],
+   "elementos": 14,
+   "pilares": 0,
+   "px": 880,
+   "wMediana": -81.088,
+   "wMin": -106.499,
+   "wMax": -77.854,
+   "sha256": "5d010f4335c20a220a73f38383e897b2b91299f220393f77517b271304c2fccd"
+  },
+  {
+   "id": "plano_muros_31",
+   "nombre": "Muros y barandas 31",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 76,
+   "capa": "muros_31",
+   "bbox": [
+    416,
+    765,
+    1657,
+    962
+   ],
+   "elementos": 100,
+   "pilares": 0,
+   "px": 14836,
+   "wMediana": -96.966,
+   "wMin": -116.563,
+   "wMax": -72.314,
+   "sha256": "97588ac53971dceed2864f9481c3d8bda4694a87e788462bf2ec82b97c25038f"
+  },
+  {
+   "id": "plano_escaleras_30",
+   "nombre": "Escaleras 30",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 77,
+   "capa": "escaleras_30",
+   "bbox": [
+    1504,
+    806,
+    1577,
+    824
+   ],
+   "elementos": 7,
+   "pilares": 0,
+   "px": 400,
+   "wMediana": -102.202,
+   "wMin": -105.998,
+   "wMax": -101.222,
+   "sha256": "bd1a863146c8d2f7ff88c8d49858ccf03c84bc55747bee6f5d9eadeffc8cbfb5"
+  },
+  {
+   "id": "plano_muros_32",
+   "nombre": "Muros y barandas 32",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 78,
+   "capa": "muros_32",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 1,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_escaleras_31",
+   "nombre": "Escaleras 31",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 79,
+   "capa": "escaleras_31",
+   "bbox": [
+    1512,
+    812,
+    1574,
+    824
+   ],
+   "elementos": 7,
+   "pilares": 0,
+   "px": 448,
+   "wMediana": -102.906,
+   "wMin": -105.58,
+   "wMax": -101.796,
+   "sha256": "da5e2d8dfe064763c3f3ecfaea4634e27a05e5eb2eb7dd759fdb23d904b6edb4"
+  },
+  {
+   "id": "plano_muros_33",
+   "nombre": "Muros y barandas 33",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 80,
+   "capa": "muros_33",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "elementos": 1,
+   "pilares": 0,
+   "px": 0,
+   "wMediana": null,
+   "wMin": null,
+   "wMax": null,
+   "sha256": "483c38282d64f2fffb40b67a0723407f0d5e0d705cf77a24e979cc3ff6044c0b"
+  },
+  {
+   "id": "plano_pilares_4",
+   "nombre": "Pilares 4",
+   "grupo": "Pilares",
+   "clase": "pilares",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 81,
+   "capa": "pilares_4",
+   "bbox": [
+    147,
+    594,
+    1901,
+    1700
+   ],
+   "elementos": 2,
+   "pilares": 2,
+   "px": 9112,
+   "wMediana": -150.199,
+   "wMin": -156.608,
+   "wMax": -89.484,
+   "sha256": "ced2573fe33bf6ce02b1160261e81bc98deb760077ad0897e9cb804dfb7c1ff6"
+  },
+  {
+   "id": "plano_muros_34",
+   "nombre": "Muros y barandas 34",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 82,
+   "capa": "muros_34",
+   "bbox": [
+    119,
+    655,
+    1901,
+    1738
+   ],
+   "elementos": 231,
+   "pilares": 0,
+   "px": 35691,
+   "wMediana": -102.486,
+   "wMin": -195.131,
+   "wMax": -91.816,
+   "sha256": "3036239d613bfdc588341f21275ba78a3e9298717d37fb7c1a03d08582c9ef5f"
+  },
+  {
+   "id": "plano_pilares_5",
+   "nombre": "Pilares 5",
+   "grupo": "Pilares",
+   "clase": "pilares",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 83,
+   "capa": "pilares_5",
+   "bbox": [
+    949,
+    682,
+    1834,
+    1715
+   ],
+   "elementos": 4,
+   "pilares": 4,
+   "px": 18424,
+   "wMediana": -173.972,
+   "wMin": -195.911,
+   "wMax": -99.11,
+   "sha256": "f2b7c97f8b5d4401632a0de0fa2d538c34bbd14866770863f2e53ea09858a5fd"
+  },
+  {
+   "id": "plano_muros_35",
+   "nombre": "Muros y barandas 35",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 84,
+   "capa": "muros_35",
+   "bbox": [
+    116,
+    1628,
+    1533,
+    1844
+   ],
+   "elementos": 428,
+   "pilares": 0,
+   "px": 51033,
+   "wMediana": -179.43,
+   "wMin": -201.715,
+   "wMax": -147.343,
+   "sha256": "2968446afe4cb3394f84192c33c64b93f5858adcd1f35044fd7421f798db997d"
+  },
+  {
+   "id": "plano_escaleras_32",
+   "nombre": "Escaleras 32",
+   "grupo": "Escaleras",
+   "clase": "escaleras",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 85,
+   "capa": "escaleras_32",
+   "bbox": [
+    903,
+    1682,
+    1099,
+    1784
+   ],
+   "elementos": 100,
+   "pilares": 0,
+   "px": 6904,
+   "wMediana": -178.051,
+   "wMin": -189.549,
+   "wMax": -174.415,
+   "sha256": "60e29ebea023c66a892776fbba9c947aee9b75e03c5ad0ed6aef5766f2589b52"
+  },
+  {
+   "id": "plano_muros_36",
+   "nombre": "Muros y barandas 36",
+   "grupo": "Muros y barandas",
+   "clase": "muros",
+   "tipo": "plano",
+   "modo": "normal",
+   "opacidad": 100,
+   "visible": true,
+   "orden": 86,
+   "capa": "muros_36",
+   "bbox": [
+    123,
+    1726,
+    1364,
+    1965
+   ],
+   "elementos": 2379,
+   "pilares": 0,
+   "px": 194458,
+   "wMediana": -191.342,
+   "wMin": -207.542,
+   "wMax": -162.87,
+   "sha256": "ce8ed8b2fa03cba95050ea22019f86aafcc649d6f41ed7a4b46dd372a9425dfc"
   }
  ],
  "profundidad": {
@@ -3220,7 +5486,7 @@
     "wMediana": -104.03,
     "wMin": -181.674,
     "wMax": -18.541,
-    "ms": 42.05,
+    "ms": 36.557,
     "sha256": "cd4023ed5f2cbefdc145d95365ebf172fdca6cacdfe6ef251dc0ecfdd706d095"
    },
    {
@@ -3248,7 +5514,7 @@
     "wMediana": -79.298,
     "wMin": -181.674,
     "wMax": -18.541,
-    "ms": 14.981,
+    "ms": 8.634,
     "sha256": "d73aba8e2dc5651b9b6e559980bca22e0f1a33bbcd1af07e6305b5a5aaa38c58"
    },
    {
@@ -3276,7 +5542,7 @@
     "wMediana": -165.376,
     "wMin": -182.238,
     "wMax": -55.276,
-    "ms": 5.62,
+    "ms": 4.174,
     "sha256": "d00757ef914cf18f328b85678178c43fd7c11949df954e0ecd2e336c300b2b16"
    },
    {
@@ -3304,7 +5570,7 @@
     "wMediana": -118.319,
     "wMin": -182.238,
     "wMax": -55.276,
-    "ms": 4.353,
+    "ms": 3.816,
     "sha256": "9576d6047fc6c74bedd68f2dc6078b5822391684f16c97f31c700c0cd7d9c664"
    },
    {
@@ -3332,7 +5598,7 @@
     "wMediana": -56.53,
     "wMin": -180.897,
     "wMax": -18.353,
-    "ms": 11.538,
+    "ms": 9.443,
     "sha256": "521976f0bd49637053b9894f8d02fca75114077f5b3329afdae29d20ec828d78"
    },
    {
@@ -3360,7 +5626,7 @@
     "wMediana": -58.767,
     "wMin": -180.897,
     "wMax": -18.678,
-    "ms": 9.151,
+    "ms": 7.322,
     "sha256": "cd6efc9916a327b4fca15a2175e0044fce68ecef529815e5c88f2ff8e5645e3b"
    },
    {
@@ -3388,7 +5654,7 @@
     "wMediana": -147.713,
     "wMin": -185.18,
     "wMax": -29.424,
-    "ms": 14.915,
+    "ms": 11.954,
     "sha256": "770d5e2879ba6d08f6c971f2ff9be769eaae2422e2015e9a6eb135d1bca6bef8"
    },
    {
@@ -3416,7 +5682,7 @@
     "wMediana": -124.833,
     "wMin": -185.084,
     "wMax": -29.424,
-    "ms": 9.037,
+    "ms": 7.288,
     "sha256": "20552e816f73a5238e13ff5bbfb66be1d0d6449d03426055b8d5dad774a91ae1"
    },
    {
@@ -3444,7 +5710,7 @@
     "wMediana": -85.25,
     "wMin": -86.449,
     "wMax": -56.184,
-    "ms": 1.212,
+    "ms": 0.914,
     "sha256": "fd450e9bfa521039572491a087491bb1ca47f09da1799bb542d586b781a6b413"
    },
    {
@@ -3472,7 +5738,7 @@
     "wMediana": -85.163,
     "wMin": -86.449,
     "wMax": -56.184,
-    "ms": 1.122,
+    "ms": 1.038,
     "sha256": "76b80add674ef1893628fbcaf25c403b501e6253a5c22e8abac92aa6c6c85151"
    },
    {
@@ -3500,7 +5766,7 @@
     "wMediana": -161.373,
     "wMin": -182.52,
     "wMax": -38.631,
-    "ms": 10.237,
+    "ms": 7.747,
     "sha256": "0f0a51e3764706f9469177a7067fbda7c4281f7d5eab4b5c8f4aebe9d5caf7c5"
    },
    {
@@ -3528,7 +5794,7 @@
     "wMediana": -151.268,
     "wMin": -182.52,
     "wMax": -38.631,
-    "ms": 7.966,
+    "ms": 6.863,
     "sha256": "a7dd5306acbc2e78c941ea8e24a063222049abd7009e41b83671224f73582112"
    },
    {
@@ -3556,7 +5822,7 @@
     "wMediana": -100.561,
     "wMin": -118.489,
     "wMax": -80.669,
-    "ms": 2.258,
+    "ms": 1.628,
     "sha256": "3128f735a4f5c5b54555eb2175452e9573efab33c05dc7e43b5494d977e4c06f"
    },
    {
@@ -3584,7 +5850,7 @@
     "wMediana": -100.444,
     "wMin": -118.489,
     "wMax": -80.669,
-    "ms": 1.004,
+    "ms": 0.698,
     "sha256": "c3f6e94cfe01e0537e80c0102c9b65ce40da80782c1d77c08f56e46141234009"
    },
    {
@@ -3612,7 +5878,7 @@
     "wMediana": -110.789,
     "wMin": -112.249,
     "wMax": -57.19,
-    "ms": 1.868,
+    "ms": 1.142,
     "sha256": "f5b7c524122f3112ea609e0cb835a9e40a1dbb51dc09eed9c2f3224c6adeceae"
    },
    {
@@ -3640,7 +5906,7 @@
     "wMediana": -110.748,
     "wMin": -112.249,
     "wMax": -57.19,
-    "ms": 1.677,
+    "ms": 1.131,
     "sha256": "009e38c0a4a74540a4e605d63e19c8279a199f24c03f8d92bfef5a7cb4ccd2fa"
    },
    {
@@ -3668,7 +5934,7 @@
     "wMediana": -110.993,
     "wMin": -123.114,
     "wMax": -57.745,
-    "ms": 2.852,
+    "ms": 1.83,
     "sha256": "7b6f133e2a6c8df5381449d51d3917aa50a025790bdd19dd591f7b1460569504"
    },
    {
@@ -3696,7 +5962,7 @@
     "wMediana": -109.794,
     "wMin": -123.114,
     "wMax": -57.745,
-    "ms": 1.962,
+    "ms": 1.369,
     "sha256": "4f89d7f4c06dee31229b98bef37fd91319890c7b2523c0c2dd6acc91d6ddb4f8"
    },
    {
@@ -3724,7 +5990,7 @@
     "wMediana": -106.86,
     "wMin": -119.23,
     "wMax": -87.725,
-    "ms": 0.331,
+    "ms": 0.264,
     "sha256": "6ce792cdbcb6755f8df091ea8fe1e7b34d99893c166d26eb221d07440e642e60"
    },
    {
@@ -3752,7 +6018,7 @@
     "wMediana": -106.65,
     "wMin": -119.23,
     "wMax": -87.754,
-    "ms": 0.204,
+    "ms": 0.185,
     "sha256": "1afd9ac33dec101500c2116b72b30bc65b1950bbc4d104ff3dedfa11b100357b"
    },
    {
@@ -3780,7 +6046,7 @@
     "wMediana": -59.092,
     "wMin": -83.707,
     "wMax": -58.069,
-    "ms": 0.045,
+    "ms": 0.051,
     "sha256": "2e3f0d5203f65ad7fe3413c18d3c0462bf73e20483b423796c642775c5900563"
    },
    {
@@ -3808,7 +6074,7 @@
     "wMediana": -59.095,
     "wMin": -83.707,
     "wMax": -58.069,
-    "ms": 0.035,
+    "ms": 0.029,
     "sha256": "aa86e86f15ccc3b2d879f6e5b28c4b1ca70c04c3d0a2b92ee3179d7393cc99f8"
    },
    {
@@ -3836,7 +6102,7 @@
     "wMediana": -103.222,
     "wMin": -125.928,
     "wMax": -57.932,
-    "ms": 2.089,
+    "ms": 1.505,
     "sha256": "f8513fcb3b95ec2cef3ddd1c9554a2a65376c5336d15a34fbbe35b25b4d87262"
    },
    {
@@ -3864,7 +6130,7 @@
     "wMediana": -102.734,
     "wMin": -125.928,
     "wMax": -57.932,
-    "ms": 1.716,
+    "ms": 1.531,
     "sha256": "7f92c3cf3fd91b01ce4d324f02f6ae7739b7727d13fc920e71ebc925c7773277"
    },
    {
@@ -3892,7 +6158,7 @@
     "wMediana": -106.585,
     "wMin": -119.896,
     "wMax": -88.391,
-    "ms": 0.452,
+    "ms": 0.26,
     "sha256": "35f977ab8d613e5927a8d9a03beb7cda731e37b4929d539cb7d6f3719b075536"
    },
    {
@@ -3920,7 +6186,7 @@
     "wMediana": -106.709,
     "wMin": -119.896,
     "wMax": -88.391,
-    "ms": 0.383,
+    "ms": 0.205,
     "sha256": "952c23f3d280598a3f8d8a8f2435ee74209411598d5bbdd917f801694400d205"
    },
    {
@@ -3948,7 +6214,7 @@
     "wMediana": -60.271,
     "wMin": -84.385,
     "wMax": -59.207,
-    "ms": 0.079,
+    "ms": 0.039,
     "sha256": "6baad704f8f0d4181df8253259693b2b6e50c32aaf44f45c956d7661118cdb23"
    },
    {
@@ -3976,7 +6242,7 @@
     "wMediana": -60.296,
     "wMin": -84.385,
     "wMax": -59.207,
-    "ms": 0.055,
+    "ms": 0.047,
     "sha256": "67633c7637536bc5a9604235f44f55cd803fa716f116536be7d4fef5451b0c5c"
    },
    {
@@ -4004,7 +6270,7 @@
     "wMediana": -106.356,
     "wMin": -120.479,
     "wMax": -60.776,
-    "ms": 2.159,
+    "ms": 0.943,
     "sha256": "c2a81d8db607e80eee38f3277267c352c005ece48fad9ee5266fc659b08a77bc"
    },
    {
@@ -4032,7 +6298,7 @@
     "wMediana": -106.523,
     "wMin": -120.479,
     "wMax": -60.776,
-    "ms": 0.826,
+    "ms": 0.914,
     "sha256": "f6d7272787ff5f132c2b6aca7cc65a1c67d84997a57eee10062260b4e9cddd9a"
    },
    {
@@ -4060,7 +6326,7 @@
     "wMediana": -107.85,
     "wMin": -120.723,
     "wMax": -92.075,
-    "ms": 0.276,
+    "ms": 0.209,
     "sha256": "290a6a236e5981c40448f194f44ee9d627fab0e083322a0b1820004fb3622ab3"
    },
    {
@@ -4088,7 +6354,7 @@
     "wMediana": -107.642,
     "wMin": -120.723,
     "wMax": -92.075,
-    "ms": 0.157,
+    "ms": 0.145,
     "sha256": "f1d9e662f5e9809bd8677222ec810266c6dfe3bd8cedd090aed102ac8e08fd67"
    },
    {
@@ -4116,7 +6382,7 @@
     "wMediana": -61.4,
     "wMin": -85.033,
     "wMax": -60.431,
-    "ms": 0.039,
+    "ms": 0.042,
     "sha256": "e140a550a4e64612fbc0b7d1692ee43753d1bf0e0043e189eaf5d36dcf96dc82"
    },
    {
@@ -4144,7 +6410,7 @@
     "wMediana": -61.409,
     "wMin": -85.033,
     "wMax": -60.431,
-    "ms": 0.05,
+    "ms": 0.037,
     "sha256": "09316b1543087e590f99ac41e43ad75dd8bb0f24eebc376c7478d706e22ee794"
    },
    {
@@ -4172,7 +6438,7 @@
     "wMediana": -107.134,
     "wMin": -121.102,
     "wMax": -62.319,
-    "ms": 1.072,
+    "ms": 0.88,
     "sha256": "088614d0d9ba7ca90c075eca5329793e96f1283b6084500895ae0033420369db"
    },
    {
@@ -4200,7 +6466,7 @@
     "wMediana": -107.611,
     "wMin": -121.102,
     "wMax": -62.319,
-    "ms": 2.112,
+    "ms": 0.874,
     "sha256": "573b314b8d5577e358d3e1e3073674fd1f1faaec5cad130a58b7b6f00cf860c0"
    },
    {
@@ -4228,7 +6494,7 @@
     "wMediana": -103.197,
     "wMin": -116.313,
     "wMax": -89.132,
-    "ms": 0.415,
+    "ms": 0.211,
     "sha256": "357e2b2915f3e1f69124dd219c39631a277df55d40206b4710ea3d97ccc47ad6"
    },
    {
@@ -4256,7 +6522,7 @@
     "wMediana": -103.192,
     "wMin": -116.313,
     "wMax": -89.161,
-    "ms": 0.356,
+    "ms": 0.151,
     "sha256": "836c27a50e31aa23dc85d202c0f845cb165c9539ab881a7065a1ee71fc93270e"
    },
    {
@@ -4284,7 +6550,7 @@
     "wMediana": -84.985,
     "wMin": -86.459,
     "wMax": -61.31,
-    "ms": 0.098,
+    "ms": 0.06,
     "sha256": "85b1a5cd350b69ddaae4a080f600f9a72819f9e467aa8c426188f28eaec29f1d"
    },
    {
@@ -4312,7 +6578,7 @@
     "wMediana": -84.991,
     "wMin": -86.459,
     "wMax": -61.31,
-    "ms": 0.064,
+    "ms": 0.035,
     "sha256": "7b4d7821985af9c48c2f48f14697084587a5a737e9efcdb69fd5f10133666530"
    },
    {
@@ -4340,7 +6606,7 @@
     "wMediana": -65.448,
     "wMin": -110.245,
     "wMax": -59.583,
-    "ms": 2.147,
+    "ms": 0.987,
     "sha256": "f79f5b74cf5509804e32069d4c9ba6f77264de2abbf8482f6b492baa08b224e8"
    },
    {
@@ -4368,7 +6634,7 @@
     "wMediana": -87.195,
     "wMin": -110.245,
     "wMax": -59.583,
-    "ms": 2.194,
+    "ms": 1.093,
     "sha256": "e742fb05def2144fb04e3a7b55d275c15310b6e57291ef63803b9ece94be0b0a"
    },
    {
@@ -4396,7 +6662,7 @@
     "wMediana": -104.497,
     "wMin": -121.493,
     "wMax": -89.873,
-    "ms": 0.609,
+    "ms": 0.306,
     "sha256": "0f66014e7021d716fa1ebfa8ddd3d8f2b38bdb4f6e7d44f2f07a039802b9a58f"
    },
    {
@@ -4424,7 +6690,7 @@
     "wMediana": -104.501,
     "wMin": -121.493,
     "wMax": -89.873,
-    "ms": 0.449,
+    "ms": 0.214,
     "sha256": "6c9701a1e46e9313a39edf61b68808a5cdbd687a26c5970a7d5d88cd939fb5ed"
    },
    {
@@ -4452,7 +6718,7 @@
     "wMediana": -86.367,
     "wMin": -87.264,
     "wMax": -62.189,
-    "ms": 0.066,
+    "ms": 0.045,
     "sha256": "dbf7b5e3f7511996ed98af5f406dc3486ddfcbc7e8bde18f96c70fd527aa1a8c"
    },
    {
@@ -4480,7 +6746,7 @@
     "wMediana": -86.364,
     "wMin": -87.264,
     "wMax": -62.189,
-    "ms": 0.056,
+    "ms": 0.031,
     "sha256": "65b40d26e4bf9e1fbf891126992c11fa1238d7fc414a37f0419c1731ba24fda7"
    },
    {
@@ -4508,7 +6774,7 @@
     "wMediana": -110.76,
     "wMin": -128.076,
     "wMax": -100.168,
-    "ms": 1.48,
+    "ms": 0.757,
     "sha256": "da5ea936f2fea54301a374a6432d0d32307353290815be5ecb137ee72e131b23"
    },
    {
@@ -4536,7 +6802,7 @@
     "wMediana": -106.179,
     "wMin": -128.076,
     "wMax": -100.168,
-    "ms": 1.036,
+    "ms": 0.554,
     "sha256": "f4f84dd3a7efdc8ecdb57919d0e3786001359bc2c96e79399625ab87d4896059"
    },
    {
@@ -4564,7 +6830,7 @@
     "wMediana": -112.397,
     "wMin": -122.986,
     "wMax": -90.539,
-    "ms": 0.588,
+    "ms": 0.291,
     "sha256": "c0cb3b0dfa3fb4674e8fe918e17136ed07bdba0286e7b10bf709d57a87a89297"
    },
    {
@@ -4592,7 +6858,7 @@
     "wMediana": -114.179,
     "wMin": -122.986,
     "wMax": -90.539,
-    "ms": 0.498,
+    "ms": 0.23,
     "sha256": "46ebd4c9db1b662a6c0d2f957fc10fcde4ed2d40d5c7f0a0b6429681db664667"
    },
    {
@@ -4620,7 +6886,7 @@
     "wMediana": -63.589,
     "wMin": -88.057,
     "wMax": -62.649,
-    "ms": 0.08,
+    "ms": 0.041,
     "sha256": "03d0ee0fce3fcacae86d1e983640e217d6455b5bf4c7d6538ab7d1586f1a818c"
    },
    {
@@ -4648,7 +6914,7 @@
     "wMediana": -63.581,
     "wMin": -88.057,
     "wMax": -62.649,
-    "ms": 0.059,
+    "ms": 0.039,
     "sha256": "2377b85f7730a7757ff7984dcdbfe78a94d1b7d2f93b4b21c8a11cfdbdb15a41"
    },
    {
@@ -4676,7 +6942,7 @@
     "wMediana": -108.287,
     "wMin": -128.82,
     "wMax": -62.276,
-    "ms": 2.167,
+    "ms": 1.004,
     "sha256": "e50efd8e69b1f4950b7d39c21b86a12b3664611af7198a7b0b7fad7aa5cd9ac6"
    },
    {
@@ -4704,7 +6970,7 @@
     "wMediana": -107.606,
     "wMin": -128.82,
     "wMax": -62.276,
-    "ms": 2.048,
+    "ms": 0.966,
     "sha256": "e68fad8aa08d4b2dc50c8549254a07924e63b8b7dfb57b6d445987ffc69d9fef"
    },
    {
@@ -4732,7 +6998,7 @@
     "wMediana": -88.014,
     "wMin": -108.518,
     "wMax": -63.224,
-    "ms": 1.942,
+    "ms": 0.999,
     "sha256": "79091b1014a19a1abc04b837bd7ca2123fd1204655a0f3ff7b11169a120a5abd"
    },
    {
@@ -4760,7 +7026,7 @@
     "wMediana": -88.068,
     "wMin": -108.518,
     "wMax": -63.224,
-    "ms": 1.894,
+    "ms": 0.905,
     "sha256": "0370dc7dcb5855a428e6c25765d305af9ce169509418f7a47d1fdae66986c6e7"
    },
    {
@@ -4788,7 +7054,7 @@
     "wMediana": -115.442,
     "wMin": -121.963,
     "wMax": -86.218,
-    "ms": 2.814,
+    "ms": 1.407,
     "sha256": "b6a541b331f5df216b2b1aa0dc8a9e2d6a61aaec63f439f37c11bef32c1a9439"
    },
    {
@@ -4816,7 +7082,7 @@
     "wMediana": -114.846,
     "wMin": -121.963,
     "wMax": -86.218,
-    "ms": 2.088,
+    "ms": 1.066,
     "sha256": "dc2b5007ebd5aa59ca2937a2f655a048e8f1c8a65c71593adbb8a554e4d1859d"
    },
    {
@@ -4844,7 +7110,7 @@
     "wMediana": -101.345,
     "wMin": -124.489,
     "wMax": -91.946,
-    "ms": 1.309,
+    "ms": 0.686,
     "sha256": "5aebdb8bce01aab9f4332ff4b075c8c8cc94c53729297fc238ffdfc8709954d2"
    },
    {
@@ -4872,7 +7138,7 @@
     "wMediana": -101.576,
     "wMin": -124.489,
     "wMax": -91.975,
-    "ms": 0.735,
+    "ms": 0.361,
     "sha256": "8e61c99343739e7b152f7063df6b0da151a48a5727763f99e372811d583544fa"
    },
    {
@@ -4900,7 +7166,7 @@
     "wMediana": -120.969,
     "wMin": -125.654,
     "wMax": -64.781,
-    "ms": 2.74,
+    "ms": 1.32,
     "sha256": "18e4f67723649d66d6f3ac8c5d3c1f3ef4abe32f58270c8dccfb1695c3e3d9ed"
    },
    {
@@ -4928,7 +7194,7 @@
     "wMediana": -120.946,
     "wMin": -125.654,
     "wMax": -64.781,
-    "ms": 2.606,
+    "ms": 1.292,
     "sha256": "07247575837b446acf8b1724ae1d0fe42f35ba1ab733e0500c89e45c366b3546"
    },
    {
@@ -4956,7 +7222,7 @@
     "wMediana": -124.215,
     "wMin": -146.605,
     "wMax": -63.844,
-    "ms": 5.581,
+    "ms": 3.855,
     "sha256": "a6ea28f78dbd88cb6e18ad83f29f22331eaae2acfdae07e402f1eaaa91929251"
    },
    {
@@ -4984,7 +7250,7 @@
     "wMediana": -122.567,
     "wMin": -146.605,
     "wMax": -63.844,
-    "ms": 3.332,
+    "ms": 3.148,
     "sha256": "f710348ec880ee29670d027e0766db25582effbebde2f378328d1a1260de5059"
    },
    {
@@ -5012,7 +7278,7 @@
     "wMediana": -142.399,
     "wMin": -151.954,
     "wMax": -65.556,
-    "ms": 9.331,
+    "ms": 4.067,
     "sha256": "f09e98313ae7b636b49803552dd7e0274142be3fda6145714920f8ab52420b74"
    },
    {
@@ -5040,7 +7306,7 @@
     "wMediana": -142.161,
     "wMin": -151.954,
     "wMax": -65.556,
-    "ms": 7.286,
+    "ms": 3.929,
     "sha256": "ce6f81d7169b29c568fdd7c7bafbf61e8fc8d74bfa4648e89c1022125b10f62a"
    },
    {
@@ -5068,7 +7334,7 @@
     "wMediana": -111.098,
     "wMin": -153.65,
     "wMax": -65.496,
-    "ms": 7.278,
+    "ms": 4.074,
     "sha256": "cb6fa45e2f791a084f774dd161a23f926ea954b9557480d9786263fcdeefbdb4"
    },
    {
@@ -5096,7 +7362,7 @@
     "wMediana": -113.04,
     "wMin": -153.65,
     "wMax": -65.496,
-    "ms": 7.314,
+    "ms": 3.689,
     "sha256": "0b44944472e7e9407cf6fe3ae9e0ff1ce0217216b02ea9de41e315f178ef77b4"
    },
    {
@@ -5124,7 +7390,7 @@
     "wMediana": -90.864,
     "wMin": -91.988,
     "wMax": -66.247,
-    "ms": 0.082,
+    "ms": 0.042,
     "sha256": "8f76daa7e16a3a898f3b96bd9e3797d9888874b8322c2033b90e4e9cf7589722"
    },
    {
@@ -5152,7 +7418,7 @@
     "wMediana": -90.849,
     "wMin": -91.988,
     "wMax": -66.247,
-    "ms": 0.066,
+    "ms": 0.032,
     "sha256": "5ba57ba50600f8a6dcd56764a24c4b5dc60c3fdead1fb9a21a40932de68689d5"
    },
    {
@@ -5180,7 +7446,7 @@
     "wMediana": -91.495,
     "wMin": -92.414,
     "wMax": -90.479,
-    "ms": 0.003,
+    "ms": 0.002,
     "sha256": "759d94821838d5122fe773ebd4e6156006b725acf94f5275c1dc0ad184024e0a"
    },
    {
@@ -5208,7 +7474,7 @@
     "wMediana": -91.495,
     "wMin": -92.414,
     "wMax": -90.479,
-    "ms": 0.002,
+    "ms": 0.001,
     "sha256": "fe3491a5e711b7f2dcf6284c4dfbe52da17b34349da214663546032cfc80e5cf"
    },
    {
@@ -5236,7 +7502,7 @@
     "wMediana": -68.028,
     "wMin": -92.407,
     "wMax": -66.695,
-    "ms": 0.074,
+    "ms": 0.054,
     "sha256": "41df8b47066e330549627c20e3f42a27bc19f583e302e5d045dc6db80e4ddf34"
    },
    {
@@ -5264,7 +7530,7 @@
     "wMediana": -68.017,
     "wMin": -92.407,
     "wMax": -66.695,
-    "ms": 0.053,
+    "ms": 0.045,
     "sha256": "b0060531f85e71b4d0f3963d59cc2b217c38acfaaa01944b962a0118b7d021d9"
    },
    {
@@ -5292,7 +7558,7 @@
     "wMediana": -92.493,
     "wMin": -92.981,
     "wMax": -91.976,
-    "ms": 0.012,
+    "ms": 0.01,
     "sha256": "f8f158266640b8748b0830ed5c93f2ee655b03dfe32549ac20e8cdf8b509343e"
    },
    {
@@ -5348,7 +7614,7 @@
     "wMediana": -93.16,
     "wMin": -93.701,
     "wMax": -92.625,
-    "ms": 0.008,
+    "ms": 0.007,
     "sha256": "48f61f06722a802bbd397332b44503742c22c041a764ca6d75bbcb9de1a334f2"
    },
    {
@@ -5404,7 +7670,7 @@
     "wMediana": -82.652,
     "wMin": -175.461,
     "wMax": -20.064,
-    "ms": 13.083,
+    "ms": 6.66,
     "sha256": "5af045e32fc7fc7e0cfc944225c71564bdd9a29ae5b319e2e9ab550ab5cf2dd7"
    },
    {
@@ -5432,7 +7698,7 @@
     "wMediana": -45.307,
     "wMin": -175.377,
     "wMax": -20.064,
-    "ms": 11.034,
+    "ms": 5.657,
     "sha256": "8a80fdbb21e5762241cc94cbb040dc72ef63adffc75bb62750140044f3d28639"
    },
    {
@@ -5460,7 +7726,7 @@
     "wMediana": -69.255,
     "wMin": -169.674,
     "wMax": -22.465,
-    "ms": 12.095,
+    "ms": 7.649,
     "sha256": "7218b6f68db13a717a272f50b96d178d77cfe55a26e933cdd3a8d00198bd8893"
    },
    {
@@ -5488,7 +7754,7 @@
     "wMediana": -58.396,
     "wMin": -169.645,
     "wMax": -22.465,
-    "ms": 11.02,
+    "ms": 6.007,
     "sha256": "d92f0ef310c1e23e3f1b4e475aa2f254a1fba95fac494f7c975b8dd33cf7de46"
    },
    {
@@ -5516,7 +7782,7 @@
     "wMediana": -93.869,
     "wMin": -95.43,
     "wMax": -68.223,
-    "ms": 0.102,
+    "ms": 0.128,
     "sha256": "efb443846fdd4fdfdc78163228e441be261d0afa59fcec6f5e35102969fe5440"
    },
    {
@@ -5544,7 +7810,7 @@
     "wMediana": -93.878,
     "wMin": -95.43,
     "wMax": -68.223,
-    "ms": 0.075,
+    "ms": 0.052,
     "sha256": "6875adf763e8286a3fd2743c89d1b73d39b9dc9ac07fc4fc8e2be173573cb8e6"
    },
    {
@@ -5572,7 +7838,7 @@
     "wMediana": -69.588,
     "wMin": -70.149,
     "wMax": -69.027,
-    "ms": 0.01,
+    "ms": 0.006,
     "sha256": "f480bf068eca4fd9d1456e8d7cd2298ac34b37887f1bc235a828a876cee907b3"
    },
    {
@@ -5600,7 +7866,7 @@
     "wMediana": -69.588,
     "wMin": -70.149,
     "wMax": -69.027,
-    "ms": 0.006,
+    "ms": 0.004,
     "sha256": "0175f56100e3ad41740b846c12e32699708bf7549bcca4a7dc4b1b3c04ddc0de"
    },
    {
@@ -5628,7 +7894,7 @@
     "wMediana": -70.284,
     "wMin": -70.798,
     "wMax": -69.718,
-    "ms": 0.012,
+    "ms": 0.009,
     "sha256": "f82e7c1778ab288da08bbc2a1ced5b5397a389672f570074436f5d43151d1205"
    },
    {
@@ -5656,7 +7922,7 @@
     "wMediana": -70.292,
     "wMin": -70.798,
     "wMax": -69.718,
-    "ms": 0.005,
+    "ms": 0.004,
     "sha256": "a528517df055d6be29ade49250f6439f9cc5f9d150928ad0658aa845acb5b05b"
    },
    {
@@ -5684,7 +7950,7 @@
     "wMediana": -71.029,
     "wMin": -71.718,
     "wMax": -70.367,
-    "ms": 0.009,
+    "ms": 0.006,
     "sha256": "9ce7da61ee73d98f3e2ea44bda83a612399139d61207f7894ce6ee2878d3d99e"
    },
    {
@@ -5740,7 +8006,7 @@
     "wMediana": -56.863,
     "wMin": -150.132,
     "wMax": -27.374,
-    "ms": 7.887,
+    "ms": 4.409,
     "sha256": "ffa350202eb96fa05a6462d6b3fa5c8a1c0b7fbed56fb24ffc89cd62552150c8"
    },
    {
@@ -5768,7 +8034,7 @@
     "wMediana": -56.168,
     "wMin": -150.132,
     "wMax": -27.374,
-    "ms": 7.634,
+    "ms": 4.51,
     "sha256": "3c16c828e766bde93f15bc649d8b9ae4981f2b74632e13a70c9821136bb85a8b"
    },
    {
@@ -5796,7 +8062,7 @@
     "wMediana": -83.45,
     "wMin": -102.533,
     "wMax": -67.125,
-    "ms": 1.743,
+    "ms": 0.94,
     "sha256": "0ea70f3b3cc8b04542023652b6be251a0600ae434e45f43c4026e3881ac6d32c"
    },
    {
@@ -5824,7 +8090,7 @@
     "wMediana": -83.042,
     "wMin": -102.533,
     "wMax": -67.125,
-    "ms": 0.915,
+    "ms": 0.628,
     "sha256": "b1dc342b5b1b1794ae697bc4322b02cf82d0ecf5535f0149b3b4cfd22a4acb55"
    },
    {
@@ -5852,7 +8118,7 @@
     "wMediana": -71.311,
     "wMin": -163.922,
     "wMax": -30.988,
-    "ms": 10.065,
+    "ms": 5.913,
     "sha256": "a1a8a14016a32cc324bf399f6c1f251b4f00db900a7d021720e5cfa6887fc3af"
    },
    {
@@ -5880,7 +8146,7 @@
     "wMediana": -70.748,
     "wMin": -163.922,
     "wMax": -30.988,
-    "ms": 8.114,
+    "ms": 5.504,
     "sha256": "4cabbd1fa8d52000e6f485e8bdc714eccf6e50803204beb6b066c0814e376a6c"
    },
    {
@@ -5908,7 +8174,7 @@
     "wMediana": -72.626,
     "wMin": -96.004,
     "wMax": -70.786,
-    "ms": 0.128,
+    "ms": 0.085,
     "sha256": "c571b585f6a961f02353c97fe9837d91dd04f6c897df7e0f599954b2b8fd0ec2"
    },
    {
@@ -5936,7 +8202,7 @@
     "wMediana": -72.628,
     "wMin": -96.004,
     "wMax": -70.786,
-    "ms": 0.07,
+    "ms": 0.077,
     "sha256": "d95150e979e4a6a403ffbadf1c58453e1605a4aa5fe1c5fe1d50874736feb5e0"
    },
    {
@@ -5964,7 +8230,7 @@
     "wMediana": -78.544,
     "wMin": -101.813,
     "wMax": -68.542,
-    "ms": 0.276,
+    "ms": 0.249,
     "sha256": "8a1f412fb1ed7f65420d7d3968e5a78fd878a9ef07947ac8714efb33f90b9564"
    },
    {
@@ -5992,7 +8258,7 @@
     "wMediana": -77.977,
     "wMin": -101.813,
     "wMax": -68.542,
-    "ms": 0.256,
+    "ms": 0.226,
     "sha256": "3bfdf50a447321b16170382eff8caa3d5e7f79f3c583910f6f020a1a12f1ceff"
    },
    {
@@ -6020,7 +8286,7 @@
     "wMediana": -95.575,
     "wMin": -96.653,
     "wMax": -72.741,
-    "ms": 0.1,
+    "ms": 0.056,
     "sha256": "58dcee3d36245ca75a4c19f242641bc25d1d1dfa48c9178163cbba636c651fed"
    },
    {
@@ -6048,7 +8314,7 @@
     "wMediana": -95.561,
     "wMin": -96.653,
     "wMax": -72.741,
-    "ms": 0.091,
+    "ms": 0.056,
     "sha256": "1d89ab91d2197c6fab2782879363191f15f44c08a8a2632cb01479666d43b351"
    },
    {
@@ -6076,7 +8342,7 @@
     "wMediana": -86.118,
     "wMin": -102.554,
     "wMax": -77.553,
-    "ms": 0.321,
+    "ms": 0.171,
     "sha256": "18774b19df96f2b181c7326787ebbfa5c784168f5a5706fee84d806b7f5398bf"
    },
    {
@@ -6104,7 +8370,7 @@
     "wMediana": -86.145,
     "wMin": -102.554,
     "wMax": -77.553,
-    "ms": 0.252,
+    "ms": 0.123,
     "sha256": "921880984c61d85ede5b1acd7ddbf70148ee317e57bcd62e364f34ef75142a7f"
    },
    {
@@ -6132,7 +8398,7 @@
     "wMediana": -96.648,
     "wMin": -97.331,
     "wMax": -73.377,
-    "ms": 0.108,
+    "ms": 0.053,
     "sha256": "21633da98ed6e982c434d5940f75c35d36f79a8b5543a5de614291dd93fd6999"
    },
    {
@@ -6160,7 +8426,7 @@
     "wMediana": -96.642,
     "wMin": -97.331,
     "wMax": -73.377,
-    "ms": 0.095,
+    "ms": 0.046,
     "sha256": "49af67458a9e33b4ca20880a4f841478296139c7b33b80e02327cd5d0e094092"
    },
    {
@@ -6188,7 +8454,7 @@
     "wMediana": -96.434,
     "wMin": -99.522,
     "wMax": -73.491,
-    "ms": 0.167,
+    "ms": 0.068,
     "sha256": "64c7f33fe9d82df49829be7e38ee9c14b4da8be52b83075463faa539502e8091"
    },
    {
@@ -6216,7 +8482,7 @@
     "wMediana": -96.475,
     "wMin": -99.522,
     "wMax": -73.491,
-    "ms": 0.136,
+    "ms": 0.077,
     "sha256": "44cd852f6a7d6128baba2543fa13034ed14728e7d209f44470c9786fb035b3b9"
    },
    {
@@ -6244,7 +8510,7 @@
     "wMediana": -76.123,
     "wMin": -99.189,
     "wMax": -73.838,
-    "ms": 0.118,
+    "ms": 0.063,
     "sha256": "9f32839049455bb20050870a5a71a92a2dab4fc7a674e5b86481e351d2daaec7"
    },
    {
@@ -6272,7 +8538,7 @@
     "wMediana": -76,
     "wMin": -99.189,
     "wMax": -73.838,
-    "ms": 0.061,
+    "ms": 0.059,
     "sha256": "31136ad93d2b73805ffa24471c748ebc625e0f2b65da1622ea1cd9538295347d"
    },
    {
@@ -6300,7 +8566,7 @@
     "wMediana": -76.565,
     "wMin": -99.936,
     "wMax": -75.061,
-    "ms": 0.044,
+    "ms": 0.039,
     "sha256": "e816cc2b9b8cff826fda88f9dd8ed66a552a527f1a471477b1b682377008d8dd"
    },
    {
@@ -6328,7 +8594,7 @@
     "wMediana": -76.588,
     "wMin": -99.936,
     "wMax": -75.061,
-    "ms": 0.035,
+    "ms": 0.031,
     "sha256": "c4bec021a0246e589332f5d13e62f0fa535cfe7dbaaf4d1a5b74fb0b566b99d8"
    },
    {
@@ -6356,7 +8622,7 @@
     "wMediana": -74.617,
     "wMin": -160.065,
     "wMax": -32.621,
-    "ms": 8.46,
+    "ms": 5.234,
     "sha256": "462e44e06415a58f0cbc99780bb957349e0b45a22bc3cb2f09ea927705395ff7"
    },
    {
@@ -6384,7 +8650,7 @@
     "wMediana": -72.454,
     "wMin": -160.065,
     "wMax": -32.621,
-    "ms": 8.51,
+    "ms": 4.574,
     "sha256": "82841c6c79bbd988eb01a8cdf964bac87b3477b2dfe66eaae0a56116cca111da"
    },
    {
@@ -6412,7 +8678,7 @@
     "wMediana": -158.747,
     "wMin": -164.542,
     "wMax": -152.372,
-    "ms": 0.633,
+    "ms": 0.305,
     "sha256": "8607cf8e77f7656581931365de66deb41212303d01e41aa05e74c5538f86ed33"
    },
    {
@@ -6440,7 +8706,7 @@
     "wMediana": -158.15,
     "wMin": -164.542,
     "wMax": -152.372,
-    "ms": 0.197,
+    "ms": 0.096,
     "sha256": "15837c9b7d2893ffc280419fc7fb4d31ea4d165d8ee2d07a31cf1f634fd9c333"
    },
    {
@@ -6468,7 +8734,7 @@
     "wMediana": -157.259,
     "wMin": -188.405,
     "wMax": -44.798,
-    "ms": 16.384,
+    "ms": 8.167,
     "sha256": "b03f4d34cee13d96e7da4b53acfb031296df44888a8999db89066a14d154f9a2"
    },
    {
@@ -6496,7 +8762,7 @@
     "wMediana": -93.581,
     "wMin": -188.405,
     "wMax": -44.798,
-    "ms": 13.871,
+    "ms": 7.145,
     "sha256": "4278c140b4ec9a610b2028786911e29c7b55a44f82fce3a30a86fb968676135f"
    },
    {
@@ -6524,7 +8790,7 @@
     "wMediana": -77.16,
     "wMin": -78.557,
     "wMax": -75.94,
-    "ms": 0.025,
+    "ms": 0.015,
     "sha256": "e4fd96d9ffc6f23c119e30129032bbf2cf2122d441774ea9d8332193b7e4b820"
    },
    {
@@ -6552,7 +8818,7 @@
     "wMediana": -77.165,
     "wMin": -78.557,
     "wMax": -75.94,
-    "ms": 0.014,
+    "ms": 0.013,
     "sha256": "c47c05ec176df410bfdc31428398268dd69535f120c3984516b6d645abd9c59b"
    },
    {
@@ -6580,7 +8846,7 @@
     "wMediana": -87.133,
     "wMin": -105.138,
     "wMax": -76.184,
-    "ms": 0.529,
+    "ms": 0.262,
     "sha256": "8698326b5131639b5a6caf576dfb8e6bdf14cef2b2489dd9871b7cf02100fd4a"
    },
    {
@@ -6608,7 +8874,7 @@
     "wMediana": -82.506,
     "wMin": -104.735,
     "wMax": -76.184,
-    "ms": 0.439,
+    "ms": 0.199,
     "sha256": "921feb2575b530d09b28c3c9a754a3a00f427de460957626dac703e9115d59d2"
    },
    {
@@ -6636,7 +8902,7 @@
     "wMediana": -99.837,
     "wMin": -101.003,
     "wMax": -76.819,
-    "ms": 0.102,
+    "ms": 0.073,
     "sha256": "5a9618ec4dbe35986f199a2923e40772c8eed6446381d2e8bdadd915dd0c61dd"
    },
    {
@@ -6664,7 +8930,7 @@
     "wMediana": -99.837,
     "wMin": -101.003,
     "wMax": -76.819,
-    "ms": 0.095,
+    "ms": 0.07,
     "sha256": "ff7745f0ab4698eaeefa6370ac8c2c32dcd17964f8f4628ea824e81d909f1ffa"
    },
    {
@@ -6692,7 +8958,7 @@
     "wMediana": -89.804,
     "wMin": -105.368,
     "wMax": -77.319,
-    "ms": 0.193,
+    "ms": 0.124,
     "sha256": "d47b43799f5be1325fb3a6f5baa2d2d73ac04d0a65cdf7f647217ed0ad1855cc"
    },
    {
@@ -6720,7 +8986,7 @@
     "wMediana": -100.615,
     "wMin": -105.368,
     "wMax": -77.319,
-    "ms": 0.198,
+    "ms": 0.112,
     "sha256": "b71ad3df6d79ed90f504811f999ca9789be1ddf29cf9f986c79a927fbe178334"
    },
    {
@@ -6748,7 +9014,7 @@
     "wMediana": -90.91,
     "wMin": -104.71,
     "wMax": -70.001,
-    "ms": 0.442,
+    "ms": 0.234,
     "sha256": "74f4e0d8c1ec09a24a20aa50aa1614f1c7c98353dc4062de6970eedfcf2eef7a"
    },
    {
@@ -6776,7 +9042,7 @@
     "wMediana": -90.147,
     "wMin": -104.71,
     "wMax": -70.001,
-    "ms": 0.174,
+    "ms": 0.121,
     "sha256": "1e987cc07eb58df3e2b541d6f8316fa74ba4cd934eb2655d7e6784d2af682761"
    },
    {
@@ -6804,7 +9070,7 @@
     "wMediana": -78.597,
     "wMin": -100.959,
     "wMax": -77.624,
-    "ms": 0.118,
+    "ms": 0.067,
     "sha256": "e57032e251b7e7002e2aa7e4cfe300c809980d4dee0e58e830d727484811bd6b"
    },
    {
@@ -6832,7 +9098,7 @@
     "wMediana": -78.583,
     "wMin": -100.959,
     "wMax": -77.624,
-    "ms": 0.092,
+    "ms": 0.069,
     "sha256": "72682339d142333d16de6024c4955673ba9b422e3927566d492128a6f1372df8"
    },
    {
@@ -6860,7 +9126,7 @@
     "wMediana": -80.044,
     "wMin": -81.934,
     "wMax": -78.193,
-    "ms": 0.006,
+    "ms": 0.004,
     "sha256": "5e28ecf5f9c040a0002fb15a0bea5760abc73d4a127ec3a95511180e6b3d39d1"
    },
    {
@@ -6888,7 +9154,7 @@
     "wMediana": -80.314,
     "wMin": -81.934,
     "wMax": -78.193,
-    "ms": 0.003,
+    "ms": 0.002,
     "sha256": "8fb0eedb45fb109824ec7a64e265c49c188bb04449d6c31e60b10903c6a62e67"
    },
    {
@@ -6916,7 +9182,7 @@
     "wMediana": -83.19,
     "wMin": -105.347,
     "wMax": -71.408,
-    "ms": 0.339,
+    "ms": 0.201,
     "sha256": "a87dc1a97208aecbb967d60847073e20dd828d27a2cecc338049e69ffe9874f1"
    },
    {
@@ -6944,7 +9210,7 @@
     "wMediana": -82.655,
     "wMin": -105.347,
     "wMax": -71.408,
-    "ms": 0.156,
+    "ms": 0.1,
     "sha256": "9e09c76af1332ca3d08c17c011f370132dd22f84d4123fa08110add39059da7f"
    },
    {
@@ -6972,7 +9238,7 @@
     "wMediana": -79.416,
     "wMin": -101.924,
     "wMax": -77.854,
-    "ms": 0.109,
+    "ms": 0.058,
     "sha256": "2a6b75f18493916b56a4f700c549c4addf31803ecc9cac1561a23e93e70e3df7"
    },
    {
@@ -7000,7 +9266,7 @@
     "wMediana": -79.424,
     "wMin": -101.924,
     "wMax": -77.854,
-    "ms": 0.123,
+    "ms": 0.046,
     "sha256": "05544d41ddc5c134d752349aa6ebf384a8476484c3fda499d73fbbf3fdae10a4"
    },
    {
@@ -7028,7 +9294,7 @@
     "wMediana": -97.207,
     "wMin": -116.563,
     "wMax": -72.314,
-    "ms": 2.171,
+    "ms": 1.138,
     "sha256": "018a3c87258b5762798e2c56e12e0619c2f660b475977d8112b726ee6ea839fe"
    },
    {
@@ -7056,7 +9322,7 @@
     "wMediana": -99.358,
     "wMin": -116.563,
     "wMax": -72.314,
-    "ms": 1.251,
+    "ms": 0.821,
     "sha256": "e1038ddc9ab2eff65efd41d5b6bfb56c8ba9fb29fd7eade12edc1748b798ff8c"
    },
    {
@@ -7084,7 +9350,7 @@
     "wMediana": -101.992,
     "wMin": -102.786,
     "wMax": -101.222,
-    "ms": 0.016,
+    "ms": 0.012,
     "sha256": "a8aeecc83cb309c22c11cf140df159c2696852f9727086e5dc5812e7ae50e36b"
    },
    {
@@ -7112,7 +9378,7 @@
     "wMediana": -101.989,
     "wMin": -102.786,
     "wMax": -101.222,
-    "ms": 0.008,
+    "ms": 0.005,
     "sha256": "88a56a2b8903bbd820a7567e3cc0b9095fa108c8c12c01e186fab5022fdb5371"
    },
    {
@@ -7140,7 +9406,7 @@
     "wMediana": -102.857,
     "wMin": -103.959,
     "wMax": -101.796,
-    "ms": 0.016,
+    "ms": 0.012,
     "sha256": "2ea96b6135002366962eb9688b6ccae583047e2557681bda429a2f486f031761"
    },
    {
@@ -7168,7 +9434,7 @@
     "wMediana": -102.877,
     "wMin": -103.959,
     "wMax": -101.796,
-    "ms": 0.007,
+    "ms": 0.005,
     "sha256": "1dd26e87cccb65e817b8e6f77540675baca331448064587f044640ca4df599d0"
    },
    {
@@ -7196,7 +9462,7 @@
     "wMediana": -105.699,
     "wMin": -106.917,
     "wMax": -104.481,
-    "ms": 0.003,
+    "ms": 0.002,
     "sha256": "9bae60d4b5f6ed2250a6615263e83ce7cd2a5fd81edae37882caceffb23ee83e"
    },
    {
@@ -7224,7 +9490,7 @@
     "wMediana": -105.699,
     "wMin": -106.917,
     "wMax": -104.481,
-    "ms": 0.002,
+    "ms": 0.001,
     "sha256": "8f71b97310b71f4c65dda4b141fb928bd3963cabe94f89af470f8d53958b9f09"
    },
    {
@@ -7252,7 +9518,7 @@
     "wMediana": -150.225,
     "wMin": -156.608,
     "wMax": -89.484,
-    "ms": 7.372,
+    "ms": 5.618,
     "sha256": "e7b2cbc524172b0d578b47d5dd9b35ef96e9ac075e3f85aa658c9937296d1fd2"
    },
    {
@@ -7280,7 +9546,7 @@
     "wMediana": -95.892,
     "wMin": -156.608,
     "wMax": -89.484,
-    "ms": 7.92,
+    "ms": 5.553,
     "sha256": "9c3a08ad5b681e91b6b3a4e53d70ba8fad644db68b0daa8042b6185621b80cd5"
    },
    {
@@ -7308,7 +9574,7 @@
     "wMediana": -100.672,
     "wMin": -189.249,
     "wMax": -91.816,
-    "ms": 9.014,
+    "ms": 6.335,
     "sha256": "7a5bae134f0660ee2cba3d5f95c898d3c3528271c56bd109d062cdac35e01513"
    },
    {
@@ -7336,7 +9602,7 @@
     "wMediana": -100.472,
     "wMin": -189.249,
     "wMax": -91.816,
-    "ms": 7.95,
+    "ms": 5.613,
     "sha256": "7d62ee605ff6b6a1dd1be07c25b888661cf500f03265e959cdfb1a85715f684d"
    },
    {
@@ -7364,7 +9630,7 @@
     "wMediana": -111.54,
     "wMin": -195.911,
     "wMax": -99.11,
-    "ms": 4.403,
+    "ms": 2.827,
     "sha256": "1e387e35984bbaaf29a12df54860d0029b46ab8719db614703429213737298ab"
    },
    {
@@ -7392,7 +9658,7 @@
     "wMediana": -108.408,
     "wMin": -195.815,
     "wMax": -99.11,
-    "ms": 3.93,
+    "ms": 2.526,
     "sha256": "e8bedbf78ce8a31b44a66e5bb2ecd180ca2d1094bb9d8471cc4ec7336e36eb36"
    },
    {
@@ -7420,7 +9686,7 @@
     "wMediana": -177.971,
     "wMin": -197.602,
     "wMax": -147.343,
-    "ms": 2.561,
+    "ms": 1.687,
     "sha256": "b8abf37d241b201c9e56c65b2ec34b3f9c6a324a6f3690bbe21f0bfc7a9ccbd1"
    },
    {
@@ -7448,7 +9714,7 @@
     "wMediana": -176.666,
     "wMin": -197.602,
     "wMax": -149.238,
-    "ms": 1.287,
+    "ms": 1.068,
     "sha256": "d310c23a9b3c7e62aa5ddec27695edaba6f675846a44b9531082f1a7df48a084"
    },
    {
@@ -7476,7 +9742,7 @@
     "wMediana": -178.033,
     "wMin": -181.319,
     "wMax": -174.415,
-    "ms": 0.324,
+    "ms": 0.243,
     "sha256": "620587658d9f7a216909130ce9d7c0fe68adda9e746f577962d52fd278715fe9"
    },
    {
@@ -7504,7 +9770,7 @@
     "wMediana": -178.019,
     "wMin": -181.319,
     "wMax": -174.415,
-    "ms": 0.161,
+    "ms": 0.112,
     "sha256": "f152046bb70c84e2791771162b372a2626b12513fad787d3f552ea346cbde2d2"
    },
    {
@@ -7532,7 +9798,7 @@
     "wMediana": -191.342,
     "wMin": -207.542,
     "wMax": -162.87,
-    "ms": 6.175,
+    "ms": 3.802,
     "sha256": "fd847161a0f25ddbaa5e998a4a29b5f4b6dea72976bbd38a3407ba3b89731faf"
    },
    {
@@ -7560,7 +9826,7 @@
     "wMediana": -192.845,
     "wMin": -207.542,
     "wMax": -162.87,
-    "ms": 1.396,
+    "ms": 1.208,
     "sha256": "3d95bb5699710e8f742f99e1be65abfd3af4f4dadc1a7d301ebc05cc6e2f1dbe"
    }
   ],
@@ -7590,7 +9856,7 @@
     "wMediana": -104.03,
     "wMin": -181.674,
     "wMax": -18.541,
-    "ms": 37.443,
+    "ms": 29.231,
     "sha256": "61d1825d392198c2c048d77673101d29b1fb30ff903300fc13c2bdd6fb3785d9"
    },
    {
@@ -7618,7 +9884,7 @@
     "wMediana": -78.343,
     "wMin": -181.674,
     "wMax": -18.541,
-    "ms": 11.242,
+    "ms": 15.088,
     "sha256": "824bce54b884936f941e460398d2fef953825dac36ca4c880904d5a1868cbe9f"
    },
    {
@@ -7646,7 +9912,7 @@
     "wMediana": -165.376,
     "wMin": -182.238,
     "wMax": -55.276,
-    "ms": 3.883,
+    "ms": 5.035,
     "sha256": "86c7604292980da28548380429a53102fb0679efa5aa6ce835fdbb77646675ff"
    },
    {
@@ -7674,7 +9940,7 @@
     "wMediana": -118.475,
     "wMin": -182.238,
     "wMax": -55.276,
-    "ms": 3.359,
+    "ms": 4.596,
     "sha256": "0478546a02ff559bfd35da493ba7e010fc13be30f54f7fb91958fb9a464a4354"
    },
    {
@@ -7702,7 +9968,7 @@
     "wMediana": -56.53,
     "wMin": -180.897,
     "wMax": -18.353,
-    "ms": 8.662,
+    "ms": 11.239,
     "sha256": "24647dbef6786aa397868b4ddb931bd2766f62af2c774d7c7fbc042308f68551"
    },
    {
@@ -7730,7 +9996,7 @@
     "wMediana": -58.235,
     "wMin": -180.897,
     "wMax": -18.678,
-    "ms": 6.539,
+    "ms": 8.337,
     "sha256": "575a651e0355ba46ee9c70e07a48fbf4a369b4bd847a18e519c1c33acedebb27"
    },
    {
@@ -7758,7 +10024,7 @@
     "wMediana": -147.713,
     "wMin": -185.18,
     "wMax": -29.424,
-    "ms": 10.818,
+    "ms": 14.06,
     "sha256": "9ca883b82983954ef388c092da8ba63ecfadad02c9754a5bd2a92ee617ed70ab"
    },
    {
@@ -7786,7 +10052,7 @@
     "wMediana": -125.726,
     "wMin": -185.084,
     "wMax": -29.424,
-    "ms": 6.981,
+    "ms": 8.864,
     "sha256": "c066a5e45cd76a24d745f145025809d44cf501b8cd117a24f5b95c8ddb8538b7"
    },
    {
@@ -7814,7 +10080,7 @@
     "wMediana": -85.25,
     "wMin": -86.449,
     "wMax": -56.184,
-    "ms": 1.02,
+    "ms": 1.243,
     "sha256": "c7db4cd56e0f5629d23ef4ad8c53bb01d3fa592641e9086041a6ecae667f2da8"
    },
    {
@@ -7842,7 +10108,7 @@
     "wMediana": -85.163,
     "wMin": -86.449,
     "wMax": -56.184,
-    "ms": 0.965,
+    "ms": 1.08,
     "sha256": "e60359a6e27870457c15684da655dc6d8d8e7d6cdd07f2ee4a6309d2abeaaa99"
    },
    {
@@ -7870,7 +10136,7 @@
     "wMediana": -161.373,
     "wMin": -182.52,
     "wMax": -38.631,
-    "ms": 6.63,
+    "ms": 8.655,
     "sha256": "b5210e5e854afdbd8e4ba487a30abc2c5b22ed11e6b617a9f47645165e1c1b19"
    },
    {
@@ -7898,7 +10164,7 @@
     "wMediana": -151.357,
     "wMin": -182.52,
     "wMax": -38.631,
-    "ms": 6.323,
+    "ms": 7.676,
     "sha256": "b6ebcd7e1b7c772007991d3c7436c9d97abdc838e7e5fa95a72dd99f670805e4"
    },
    {
@@ -7926,7 +10192,7 @@
     "wMediana": -100.561,
     "wMin": -118.489,
     "wMax": -80.669,
-    "ms": 1.524,
+    "ms": 1.959,
     "sha256": "2a98ace27013b5150e0cb433b3501e94ae2a9d9c00d9b3478f24c30159354292"
    },
    {
@@ -7954,7 +10220,7 @@
     "wMediana": -100.354,
     "wMin": -118.489,
     "wMax": -80.669,
-    "ms": 0.592,
+    "ms": 0.822,
     "sha256": "1547974a858815261ca71e67d12e9799be6b350961caa907d4411fabce532ec0"
    },
    {
@@ -7982,7 +10248,7 @@
     "wMediana": -110.789,
     "wMin": -112.249,
     "wMax": -57.19,
-    "ms": 1.045,
+    "ms": 1.335,
     "sha256": "b1f60348f0c88d8fad94f4e62304fb6505d14f8b4c052ee6ba9e3aa4f0f85bf6"
    },
    {
@@ -8010,7 +10276,7 @@
     "wMediana": -110.745,
     "wMin": -112.249,
     "wMax": -57.19,
-    "ms": 0.997,
+    "ms": 1.327,
     "sha256": "be93c04f7201cae2b21edbd91960791130426a8b92046e8469b20e2fcb925d4d"
    },
    {
@@ -8038,7 +10304,7 @@
     "wMediana": -110.993,
     "wMin": -123.114,
     "wMax": -57.745,
-    "ms": 1.597,
+    "ms": 2.138,
     "sha256": "6a0f352e4a594552994e32279f1c321c5980057d26c48211d7cf19ecf92e750a"
    },
    {
@@ -8066,7 +10332,7 @@
     "wMediana": -109.787,
     "wMin": -123.114,
     "wMax": -57.745,
-    "ms": 1.304,
+    "ms": 1.717,
     "sha256": "d9c3491e60a60ba60c725bcd41dbf887807a8b9dd5106b62f377d3457737f962"
    },
    {
@@ -8094,7 +10360,7 @@
     "wMediana": -106.86,
     "wMin": -119.23,
     "wMax": -87.725,
-    "ms": 0.224,
+    "ms": 0.3,
     "sha256": "68c427892b2e122b317f9bb8e4e07c182faea2344432bcd01a85ef7b0890e1e7"
    },
    {
@@ -8122,7 +10388,7 @@
     "wMediana": -106.517,
     "wMin": -119.23,
     "wMax": -87.725,
-    "ms": 0.171,
+    "ms": 0.239,
     "sha256": "2450b63d35917d01dd87c8f2a157f576a9729810088f0ad5179316a6a9f95892"
    },
    {
@@ -8150,7 +10416,7 @@
     "wMediana": -59.092,
     "wMin": -83.707,
     "wMax": -58.069,
-    "ms": 0.039,
+    "ms": 0.052,
     "sha256": "3cc8ec6baa8bc148adc9d818001d5f59e2667fd4c63bb6683a42249011b8c0e1"
    },
    {
@@ -8178,7 +10444,7 @@
     "wMediana": -59.098,
     "wMin": -83.707,
     "wMax": -58.069,
-    "ms": 0.031,
+    "ms": 0.036,
     "sha256": "1b87e1200f2b843538e7a9bb489db6118c588b7de414d1c254316ffd5438e81b"
    },
    {
@@ -8206,7 +10472,7 @@
     "wMediana": -103.222,
     "wMin": -125.928,
     "wMax": -57.932,
-    "ms": 1.312,
+    "ms": 1.858,
     "sha256": "82fdb7ab9e4dc44b48389c89fff8c5aa344644e5f7b7e5841dce0995d97a8dbe"
    },
    {
@@ -8234,7 +10500,7 @@
     "wMediana": -102.735,
     "wMin": -125.928,
     "wMax": -57.932,
-    "ms": 1.299,
+    "ms": 1.563,
     "sha256": "707ba19d51b6454e6218aeb165b977cd51e924e77712c7fe65b99b133397a364"
    },
    {
@@ -8262,7 +10528,7 @@
     "wMediana": -106.585,
     "wMin": -119.896,
     "wMax": -88.391,
-    "ms": 0.237,
+    "ms": 0.321,
     "sha256": "52ec4f1a8428a857d33caff1930db3390e59de7f49e8000f9e359e0354af96ca"
    },
    {
@@ -8290,7 +10556,7 @@
     "wMediana": -106.774,
     "wMin": -119.896,
     "wMax": -88.42,
-    "ms": 0.161,
+    "ms": 0.237,
     "sha256": "3a79c215c4fa3b6c82db200a08777a3457825d4fb5ed98547536b270dcea81c9"
    },
    {
@@ -8318,7 +10584,7 @@
     "wMediana": -60.271,
     "wMin": -84.385,
     "wMax": -59.207,
-    "ms": 0.037,
+    "ms": 0.049,
     "sha256": "8089ed6b00e0e79bf3280bb759f0637d2426db9c25667e4dc95bc418ba63f291"
    },
    {
@@ -8346,7 +10612,7 @@
     "wMediana": -60.293,
     "wMin": -84.385,
     "wMax": -59.207,
-    "ms": 0.028,
+    "ms": 0.037,
     "sha256": "1c6cbc8a944dca8bfcf9459ed4182f33d0dc74c9e7bf490f72cd47a64b9c4e27"
    },
    {
@@ -8374,7 +10640,7 @@
     "wMediana": -106.356,
     "wMin": -120.479,
     "wMax": -60.776,
-    "ms": 0.847,
+    "ms": 1.094,
     "sha256": "b01a25d51d47510f8b1f9cb689ed017d205325cdf9fb359386dd00c455cb23c7"
    },
    {
@@ -8402,7 +10668,7 @@
     "wMediana": -106.356,
     "wMin": -120.479,
     "wMax": -60.776,
-    "ms": 0.792,
+    "ms": 1.132,
     "sha256": "e7f356a7203e388c242788b367aae0c6b5f3a558970fc4cda074080dbc6d0bae"
    },
    {
@@ -8430,7 +10696,7 @@
     "wMediana": -107.85,
     "wMin": -120.723,
     "wMax": -92.075,
-    "ms": 0.217,
+    "ms": 0.247,
     "sha256": "fe44baaec0936b39f7cd9f0330d353b657d49ed4d0650535d41e9c036406f599"
    },
    {
@@ -8458,7 +10724,7 @@
     "wMediana": -107.741,
     "wMin": -120.723,
     "wMax": -92.075,
-    "ms": 0.157,
+    "ms": 0.179,
     "sha256": "65537890c14f6c6907cc0ad3bad4c7077f55d22bfaf23fd54072685cbfa949fc"
    },
    {
@@ -8486,7 +10752,7 @@
     "wMediana": -61.4,
     "wMin": -85.033,
     "wMax": -60.431,
-    "ms": 0.037,
+    "ms": 0.06,
     "sha256": "52ec0d95a0370cf78ab8f3fb63620da22abb44c33fa5acd3557ffd34a070015a"
    },
    {
@@ -8514,7 +10780,7 @@
     "wMediana": -61.409,
     "wMin": -85.033,
     "wMax": -60.431,
-    "ms": 0.029,
+    "ms": 0.037,
     "sha256": "9d1879e0940fb739d8cea81d8e14dda93289d415d46386503e5ae897b51f89bf"
    },
    {
@@ -8542,7 +10808,7 @@
     "wMediana": -107.134,
     "wMin": -121.102,
     "wMax": -62.319,
-    "ms": 0.851,
+    "ms": 1.027,
     "sha256": "e605b27d1c513a5ccc4c8995667cea42ed43cdc5d2beafa095f8dee2a3bf7a08"
    },
    {
@@ -8570,7 +10836,7 @@
     "wMediana": -107.565,
     "wMin": -121.102,
     "wMax": -62.319,
-    "ms": 0.772,
+    "ms": 1.04,
     "sha256": "455a0b875ad5687fa914e33540e2190a84f63b3fdad344f8efd3113424d09c0d"
    },
    {
@@ -8598,7 +10864,7 @@
     "wMediana": -103.197,
     "wMin": -116.313,
     "wMax": -89.132,
-    "ms": 0.206,
+    "ms": 0.243,
     "sha256": "aae878598e19afdf309091656d490fa0283d2a90fb2fa73ed7cc5b2e366ad3be"
    },
    {
@@ -8626,7 +10892,7 @@
     "wMediana": -103.503,
     "wMin": -116.313,
     "wMax": -89.132,
-    "ms": 0.127,
+    "ms": 0.168,
     "sha256": "3fbaa472a2a47c8343a74b68f118a1a079072e5290847e5f53390831b193c0d4"
    },
    {
@@ -8654,7 +10920,7 @@
     "wMediana": -84.985,
     "wMin": -86.459,
     "wMax": -61.31,
-    "ms": 0.044,
+    "ms": 0.063,
     "sha256": "728c69828529a734a07e45ab796b138f669d8dca62febb102225cae493184ce7"
    },
    {
@@ -8682,7 +10948,7 @@
     "wMediana": -84.997,
     "wMin": -86.459,
     "wMax": -61.31,
-    "ms": 0.033,
+    "ms": 0.038,
     "sha256": "74b3d6220fad082b65ab002a55aa6fcebb81d9d2383a7e451805644233c43732"
    },
    {
@@ -8710,7 +10976,7 @@
     "wMediana": -65.448,
     "wMin": -110.245,
     "wMax": -59.583,
-    "ms": 0.94,
+    "ms": 1.214,
     "sha256": "6cf4e192f3f9d2f3800d6b0bc63cb746789b45e340d2d5ef511958c1026e3a1d"
    },
    {
@@ -8738,7 +11004,7 @@
     "wMediana": -87.247,
     "wMin": -110.245,
     "wMax": -59.583,
-    "ms": 0.918,
+    "ms": 1.266,
     "sha256": "0cfe0f5856fc834ee39bff07ed39f1b78b1528e260c51a5dca0a5892ef65e0f8"
    },
    {
@@ -8766,7 +11032,7 @@
     "wMediana": -104.497,
     "wMin": -121.493,
     "wMax": -89.873,
-    "ms": 0.26,
+    "ms": 0.374,
     "sha256": "10f86861051da242361aa2ce4b20dfeb46ac8de0810751362f83749f5f221cab"
    },
    {
@@ -8794,7 +11060,7 @@
     "wMediana": -104.6,
     "wMin": -121.493,
     "wMax": -89.902,
-    "ms": 0.192,
+    "ms": 0.239,
     "sha256": "88e702944942d6a12fbcaae2c24d4fa4ebf13b8f02b9f52488726a07db0b6040"
    },
    {
@@ -8822,7 +11088,7 @@
     "wMediana": -86.367,
     "wMin": -87.264,
     "wMax": -62.189,
-    "ms": 0.037,
+    "ms": 0.053,
     "sha256": "971b54d095d60e8442765e97999e3b8ceead816a4489c518a830b1329137fec1"
    },
    {
@@ -8850,7 +11116,7 @@
     "wMediana": -86.355,
     "wMin": -87.264,
     "wMax": -62.189,
-    "ms": 0.029,
+    "ms": 0.036,
     "sha256": "1a985976d0530fc4e547c0c03f1529ed2e7c2392b531ce397a554b299d914155"
    },
    {
@@ -8878,7 +11144,7 @@
     "wMediana": -110.76,
     "wMin": -128.076,
     "wMax": -100.168,
-    "ms": 0.667,
+    "ms": 0.887,
     "sha256": "dd40f30d456444dc492741a73f0effd3baca3409dc957f4dc900034ed04ab1b2"
    },
    {
@@ -8906,7 +11172,7 @@
     "wMediana": -106.226,
     "wMin": -128.076,
     "wMax": -100.168,
-    "ms": 0.45,
+    "ms": 0.611,
     "sha256": "ab9b56483241af013e14d2223b3eeece107bf28c136f97bb82c1954548f4938f"
    },
    {
@@ -8934,7 +11200,7 @@
     "wMediana": -112.397,
     "wMin": -122.986,
     "wMax": -90.539,
-    "ms": 0.278,
+    "ms": 0.35,
     "sha256": "513ead5a757c75b48f6fc31af02d60ff631bf173ec1e615aa7a4d3f5e919c841"
    },
    {
@@ -8962,7 +11228,7 @@
     "wMediana": -114.416,
     "wMin": -122.986,
     "wMax": -90.568,
-    "ms": 0.185,
+    "ms": 0.25,
     "sha256": "744c5c3098d69ce44536df6f21e27fc9734dcb45b1052d7ba965a04982074d8e"
    },
    {
@@ -8990,7 +11256,7 @@
     "wMediana": -63.589,
     "wMin": -88.057,
     "wMax": -62.649,
-    "ms": 0.037,
+    "ms": 0.047,
     "sha256": "81f803c5c122142b1843dea109d667861f90fccef744fbe4d71d613de87fcea2"
    },
    {
@@ -9018,7 +11284,7 @@
     "wMediana": -63.574,
     "wMin": -88.057,
     "wMax": -62.649,
-    "ms": 0.026,
+    "ms": 0.035,
     "sha256": "e6210a902c2f576172721fdafadc3f7e739af8ab8ec6fabfffb0626c7590ca84"
    },
    {
@@ -9046,7 +11312,7 @@
     "wMediana": -108.287,
     "wMin": -128.82,
     "wMax": -62.276,
-    "ms": 1.019,
+    "ms": 1.174,
     "sha256": "380a244885e25f0e009b2bb7546f6115709164370cafab61469b365eab762c83"
    },
    {
@@ -9074,7 +11340,7 @@
     "wMediana": -106.937,
     "wMin": -128.82,
     "wMax": -62.276,
-    "ms": 0.939,
+    "ms": 1.186,
     "sha256": "347e9d6ce9f23878213ccfc5fe9a37de86320265c8fc27190e84e6d7ea2c67a6"
    },
    {
@@ -9102,7 +11368,7 @@
     "wMediana": -88.014,
     "wMin": -108.518,
     "wMax": -63.224,
-    "ms": 0.93,
+    "ms": 1.134,
     "sha256": "17a511b5ced53cbed519e7199d643a186e7cd5bbb4ed4aae568b5bd6f9cd440e"
    },
    {
@@ -9130,7 +11396,7 @@
     "wMediana": -88.048,
     "wMin": -108.518,
     "wMax": -63.224,
-    "ms": 0.888,
+    "ms": 1.177,
     "sha256": "26228e6e8f7a172cad381f3e0bcdf2cf1e9b47c9247c9bf7e877b6c9897d96dc"
    },
    {
@@ -9158,7 +11424,7 @@
     "wMediana": -115.442,
     "wMin": -121.963,
     "wMax": -86.218,
-    "ms": 1.352,
+    "ms": 1.761,
     "sha256": "b107d10235e1684fee06975955e5296d6f16ff0fc8e17231ee52a5327723d339"
    },
    {
@@ -9186,7 +11452,7 @@
     "wMediana": -114.803,
     "wMin": -121.963,
     "wMax": -86.218,
-    "ms": 1.038,
+    "ms": 1.297,
     "sha256": "ebfa212e34e68aedf4795ba085f375c4f312f6616ca5b724dc2f2b198f38f97d"
    },
    {
@@ -9214,7 +11480,7 @@
     "wMediana": -101.345,
     "wMin": -124.489,
     "wMax": -91.946,
-    "ms": 0.633,
+    "ms": 0.833,
     "sha256": "92753ef925c69700475052ed2bc289e38e229bac2a9576db654752eb8602d710"
    },
    {
@@ -9242,7 +11508,7 @@
     "wMediana": -101.737,
     "wMin": -124.489,
     "wMax": -91.946,
-    "ms": 0.37,
+    "ms": 0.469,
     "sha256": "6239d5a8e6ee5ec5ef865c3a8bd6f87e2983365bdca7ccfad2b080b38630234c"
    },
    {
@@ -9270,7 +11536,7 @@
     "wMediana": -120.969,
     "wMin": -125.654,
     "wMax": -64.781,
-    "ms": 1.261,
+    "ms": 1.654,
     "sha256": "11ba7148df35c3b31dbe449f29656549d4d227a67407ad61fca243504ade91a1"
    },
    {
@@ -9298,7 +11564,7 @@
     "wMediana": -120.938,
     "wMin": -125.654,
     "wMax": -64.781,
-    "ms": 1.251,
+    "ms": 1.601,
     "sha256": "bf087672c8ba70fae2424412348eaabb1c6b46d33ca8e0b7522fc434d42fc080"
    },
    {
@@ -9326,7 +11592,7 @@
     "wMediana": -124.215,
     "wMin": -146.605,
     "wMax": -63.844,
-    "ms": 3.72,
+    "ms": 4.891,
     "sha256": "b88526dfae9262c1b22a5151f58267ae724cb37a80ca2b604c250f602eb28d6c"
    },
    {
@@ -9354,7 +11620,7 @@
     "wMediana": -122.697,
     "wMin": -146.605,
     "wMax": -63.844,
-    "ms": 2.887,
+    "ms": 3.388,
     "sha256": "edae3e3889e4a74421ed13a2335d7668d4de6c5256af034dfce342ae62ea6cab"
    },
    {
@@ -9382,7 +11648,7 @@
     "wMediana": -142.399,
     "wMin": -151.954,
     "wMax": -65.556,
-    "ms": 3.865,
+    "ms": 5.577,
     "sha256": "8b22a8f3a976df5c7661d8e1a999d7f154f127afcdf287ee9704033327840a92"
    },
    {
@@ -9410,7 +11676,7 @@
     "wMediana": -142.161,
     "wMin": -151.954,
     "wMax": -65.556,
-    "ms": 3.665,
+    "ms": 4.678,
     "sha256": "eb9543464ad66f940c11f808d06273ac2307bef5b0bba7ccae91e8de342f3c89"
    },
    {
@@ -9438,7 +11704,7 @@
     "wMediana": -111.098,
     "wMin": -153.65,
     "wMax": -65.496,
-    "ms": 3.476,
+    "ms": 4.543,
     "sha256": "994a05ec36eea913e35ee20fe8323f41bd04f6c89491705879f238e6d7d5b01b"
    },
    {
@@ -9466,7 +11732,7 @@
     "wMediana": -113.021,
     "wMin": -153.65,
     "wMax": -65.496,
-    "ms": 3.401,
+    "ms": 4.306,
     "sha256": "d69741cb94fb762ae10b0504ed0e803664b98335a1a9196606d0ca0164d65535"
    },
    {
@@ -9494,7 +11760,7 @@
     "wMediana": -90.864,
     "wMin": -91.988,
     "wMax": -66.247,
-    "ms": 0.043,
+    "ms": 0.05,
     "sha256": "e676a87a3dd999a8104d05ec7b5172210b9a2e5957426e20a4dbe751742fd13c"
    },
    {
@@ -9522,7 +11788,7 @@
     "wMediana": -90.849,
     "wMin": -91.988,
     "wMax": -66.247,
-    "ms": 0.036,
+    "ms": 0.054,
     "sha256": "a02b7984f7fc7f86bb4a94d62d4c1b538c68a03ca3f40fb90760c8f21f0ef7a4"
    },
    {
@@ -9578,7 +11844,7 @@
     "wMediana": -91.495,
     "wMin": -92.414,
     "wMax": -90.479,
-    "ms": 0.001,
+    "ms": 0.002,
     "sha256": "9577869e2b53bd934a8bc042bbc3e07e50006cade0878cf2e510196f387fdd6f"
    },
    {
@@ -9606,7 +11872,7 @@
     "wMediana": -68.028,
     "wMin": -92.407,
     "wMax": -66.695,
-    "ms": 0.044,
+    "ms": 0.057,
     "sha256": "b926cc7d67096203cf6af2cddd32d6469d123dc46260fa7b220c5ff0cad1f550"
    },
    {
@@ -9634,7 +11900,7 @@
     "wMediana": -68.013,
     "wMin": -92.407,
     "wMax": -66.695,
-    "ms": 0.029,
+    "ms": 0.039,
     "sha256": "a3e7c9a252e0ca3a56ae9285d6a6694665756534569c8c0a53927bd6abcd0559"
    },
    {
@@ -9662,7 +11928,7 @@
     "wMediana": -92.493,
     "wMin": -92.981,
     "wMax": -91.976,
-    "ms": 0.008,
+    "ms": 0.011,
     "sha256": "e3a32a73798449ead3030dd85824eb710f2ea1ae64ec60d5dfc1987004fe0e07"
    },
    {
@@ -9690,7 +11956,7 @@
     "wMediana": -92.499,
     "wMin": -92.981,
     "wMax": -91.976,
-    "ms": 0.003,
+    "ms": 0.005,
     "sha256": "6c5c03cc94282e2fb9baa06cc8a8cc7025830a36a17eaba650faa1ebeaa5c753"
    },
    {
@@ -9718,7 +11984,7 @@
     "wMediana": -93.16,
     "wMin": -93.701,
     "wMax": -92.625,
-    "ms": 0.006,
+    "ms": 0.007,
     "sha256": "41793367ac2fea3f31bd13259b553f30c911d028ad6d6001562d9404fde8d966"
    },
    {
@@ -9746,7 +12012,7 @@
     "wMediana": -93.163,
     "wMin": -93.701,
     "wMax": -92.625,
-    "ms": 0.001,
+    "ms": 0.002,
     "sha256": "b1ac91a59fe7c880b3cf89d5a82f5941105712dd3c3bd15b7053e6c63cd9c58f"
    },
    {
@@ -9774,7 +12040,7 @@
     "wMediana": -82.652,
     "wMin": -175.461,
     "wMax": -20.064,
-    "ms": 6.196,
+    "ms": 8.282,
     "sha256": "7a845e243c5fec61c1c62a77fb5f5aba22cb1ce811545c6f3dd78874b8b1adf1"
    },
    {
@@ -9802,7 +12068,7 @@
     "wMediana": -45.214,
     "wMin": -175.265,
     "wMax": -20.064,
-    "ms": 5.269,
+    "ms": 7.238,
     "sha256": "5b2675ff626b5e1e251a053ffd93b11863e811df08955601a72e1d345172a511"
    },
    {
@@ -9830,7 +12096,7 @@
     "wMediana": -69.255,
     "wMin": -169.674,
     "wMax": -22.465,
-    "ms": 7.208,
+    "ms": 11.001,
     "sha256": "ceb8cf88b8089beaffa10820db0b874d25aeac6dc8a53624a0f1909564a49e90"
    },
    {
@@ -9858,7 +12124,7 @@
     "wMediana": -58.479,
     "wMin": -169.674,
     "wMax": -22.465,
-    "ms": 5.786,
+    "ms": 8.258,
     "sha256": "c9d69c0a2ee4b8afed2490dc69fa91d96ceb17ac9b33afa38f54672ec8fab072"
    },
    {
@@ -9886,7 +12152,7 @@
     "wMediana": -93.869,
     "wMin": -95.43,
     "wMax": -68.223,
-    "ms": 0.072,
+    "ms": 0.085,
     "sha256": "d02226ff5fd3dd11932a888da2a4a1c73e10113d99b566f77cb1a7ec78de0d05"
    },
    {
@@ -9914,7 +12180,7 @@
     "wMediana": -93.881,
     "wMin": -95.43,
     "wMax": -68.223,
-    "ms": 0.045,
+    "ms": 0.055,
     "sha256": "e9eb09730ff29168d52eb26755754a85944512f22e981e309114ba5eee207200"
    },
    {
@@ -9942,7 +12208,7 @@
     "wMediana": -69.588,
     "wMin": -70.149,
     "wMax": -69.027,
-    "ms": 0.006,
+    "ms": 0.008,
     "sha256": "a34254506ab67b3bda6db958f7fc74477c1a525dcc929c3eda4ff47a91c56d82"
    },
    {
@@ -9970,7 +12236,7 @@
     "wMediana": -69.588,
     "wMin": -70.149,
     "wMax": -69.027,
-    "ms": 0.003,
+    "ms": 0.005,
     "sha256": "e9aa7ece04ce443c3bb3c579484a2620de5e83dbc393ec920b77988d8c442427"
    },
    {
@@ -9998,7 +12264,7 @@
     "wMediana": -70.284,
     "wMin": -70.798,
     "wMax": -69.718,
-    "ms": 0.009,
+    "ms": 0.012,
     "sha256": "e0bd36b4d153ae439172edf7f1b0b46b007f98fa6fe597a472bcdeeb299e6700"
    },
    {
@@ -10026,7 +12292,7 @@
     "wMediana": -70.295,
     "wMin": -70.798,
     "wMax": -69.718,
-    "ms": 0.003,
+    "ms": 0.005,
     "sha256": "81856c0225dde91b3b686a249a952d64280d05f08d9ff596dc59c351347dbc8b"
    },
    {
@@ -10054,7 +12320,7 @@
     "wMediana": -71.029,
     "wMin": -71.718,
     "wMax": -70.367,
-    "ms": 0.007,
+    "ms": 0.01,
     "sha256": "6b7774bd0930636c952c722987a22d73e1d73519a443a86d37777426b163baa2"
    },
    {
@@ -10082,7 +12348,7 @@
     "wMediana": -71.054,
     "wMin": -71.718,
     "wMax": -70.367,
-    "ms": 0.002,
+    "ms": 0.003,
     "sha256": "598362f55f2c09f93c5bf1debb72c15439b462ea3176996f342069dc1ce3666b"
    },
    {
@@ -10110,7 +12376,7 @@
     "wMediana": -56.863,
     "wMin": -150.132,
     "wMax": -27.374,
-    "ms": 4.283,
+    "ms": 5.033,
     "sha256": "4cf00885b6118f51b4e13e03b0432e4f3748084e0e6a5065ad8df11a4117af0f"
    },
    {
@@ -10138,7 +12404,7 @@
     "wMediana": -56.165,
     "wMin": -150.132,
     "wMax": -27.374,
-    "ms": 3.661,
+    "ms": 4.717,
     "sha256": "8001264ae72c4aea6d3fb3f4c0fd03eb38d8ee5912efeb7c64e0b4c636b77292"
    },
    {
@@ -10166,7 +12432,7 @@
     "wMediana": -83.45,
     "wMin": -102.533,
     "wMax": -67.125,
-    "ms": 0.822,
+    "ms": 1.393,
     "sha256": "d7cf488508cc4ce9289acb0a65d87e3ca44d443d2fa08d0db929adc6b6c84617"
    },
    {
@@ -10194,7 +12460,7 @@
     "wMediana": -83.066,
     "wMin": -102.533,
     "wMax": -67.125,
-    "ms": 0.426,
+    "ms": 0.627,
     "sha256": "305ba1d3bd90e544fd6459d48e08c1365cf3a389c051005c1c4f554bdbaf4e03"
    },
    {
@@ -10222,7 +12488,7 @@
     "wMediana": -71.311,
     "wMin": -163.922,
     "wMax": -30.988,
-    "ms": 5.996,
+    "ms": 11.263,
     "sha256": "1b9a3223ee026bd567192e45f45093663a68420087c599ffc03881c3cf34a0ae"
    },
    {
@@ -10250,7 +12516,7 @@
     "wMediana": -70.661,
     "wMin": -163.922,
     "wMax": -30.988,
-    "ms": 5.098,
+    "ms": 7.68,
     "sha256": "6eaaf4cd2e811434177539325879352c32bb41b4e5e2336791d1c14ec2bc5d00"
    },
    {
@@ -10278,7 +12544,7 @@
     "wMediana": -72.626,
     "wMin": -96.004,
     "wMax": -70.786,
-    "ms": 0.076,
+    "ms": 0.095,
     "sha256": "b8dbb1c8a9835a4650d721d90e78268771604b54932f39376539856aefca3a85"
    },
    {
@@ -10306,7 +12572,7 @@
     "wMediana": -72.626,
     "wMin": -96.004,
     "wMax": -70.786,
-    "ms": 0.061,
+    "ms": 0.079,
     "sha256": "91ad664b1189216f70ff5ac3ea82d7d3816d8351165c2e42dcfc2e13b9a2b008"
    },
    {
@@ -10334,7 +12600,7 @@
     "wMediana": -78.544,
     "wMin": -101.813,
     "wMax": -68.542,
-    "ms": 0.251,
+    "ms": 0.31,
     "sha256": "221d95b6f8f31edb26650f776376c483108ff3e1e9968718716d63d79361a928"
    },
    {
@@ -10362,7 +12628,7 @@
     "wMediana": -77.98,
     "wMin": -101.813,
     "wMax": -68.542,
-    "ms": 0.213,
+    "ms": 0.247,
     "sha256": "94e2ffefad722e81720515eb7094861b3b3b9487ceb6636e5d6376e037e7f175"
    },
    {
@@ -10390,7 +12656,7 @@
     "wMediana": -95.575,
     "wMin": -96.653,
     "wMax": -72.741,
-    "ms": 0.05,
+    "ms": 0.071,
     "sha256": "dfe2e206b99ed3f1fc7fe6a77b971f82266f60c3ebb25500d9291d28e9286a78"
    },
    {
@@ -10418,7 +12684,7 @@
     "wMediana": -95.547,
     "wMin": -96.653,
     "wMax": -72.741,
-    "ms": 0.039,
+    "ms": 0.055,
     "sha256": "b2eba3090f61fa48119b350361db5f0917d72a062e03a5344cfd19c9e43e28df"
    },
    {
@@ -10446,7 +12712,7 @@
     "wMediana": -86.118,
     "wMin": -102.554,
     "wMax": -77.553,
-    "ms": 0.145,
+    "ms": 0.266,
     "sha256": "898473bc99152c53899c70dbe601ea3f037136707af0c19af4ca5b16d319d41b"
    },
    {
@@ -10474,7 +12740,7 @@
     "wMediana": -86.196,
     "wMin": -102.554,
     "wMax": -77.553,
-    "ms": 0.129,
+    "ms": 0.189,
     "sha256": "71251189a67775a880d060f5173e9914f52bbd96f5b57234b7d026583f0947ad"
    },
    {
@@ -10502,7 +12768,7 @@
     "wMediana": -96.648,
     "wMin": -97.331,
     "wMax": -73.377,
-    "ms": 0.052,
+    "ms": 0.081,
     "sha256": "8abb22cd33bc2af08fca13cd01fa9f3a521998796678387dc644aeb8624050ee"
    },
    {
@@ -10530,7 +12796,7 @@
     "wMediana": -96.625,
     "wMin": -97.331,
     "wMax": -73.377,
-    "ms": 0.067,
+    "ms": 0.066,
     "sha256": "ea7f8fcc0c9528e05c4f36a824f7e83749424ce1121d33a40e904599fcf01c5c"
    },
    {
@@ -10558,7 +12824,7 @@
     "wMediana": -96.434,
     "wMin": -99.522,
     "wMax": -73.491,
-    "ms": 0.065,
+    "ms": 0.12,
     "sha256": "0927ee2e743f7884a0c5f3827281bd8497f248f1818bca8dca4b1566e846052c"
    },
    {
@@ -10586,7 +12852,7 @@
     "wMediana": -96.434,
     "wMin": -99.522,
     "wMax": -73.491,
-    "ms": 0.074,
+    "ms": 0.088,
     "sha256": "526c1c05b41ba4c81e4de4561f64c317ebe9780688e96e17c49bf97a48519c8b"
    },
    {
@@ -10614,7 +12880,7 @@
     "wMediana": -76.123,
     "wMin": -99.189,
     "wMax": -73.838,
-    "ms": 0.059,
+    "ms": 0.075,
     "sha256": "ba96a8bec69ffe3c0670dec28c7411feacb93828f5a6f475d7913b8d03671a70"
    },
    {
@@ -10642,7 +12908,7 @@
     "wMediana": -75.985,
     "wMin": -99.189,
     "wMax": -73.838,
-    "ms": 0.044,
+    "ms": 0.06,
     "sha256": "387eeba7ca821736ee69c35923a8a832235d90f7c1ad800c96a6ca5adf4ddc12"
    },
    {
@@ -10670,7 +12936,7 @@
     "wMediana": -76.565,
     "wMin": -99.936,
     "wMax": -75.061,
-    "ms": 0.034,
+    "ms": 0.046,
     "sha256": "b29f42e66f77a9e26b0daf33b4a8902e83dfce7e1e62a8aa7074d78d6bf44f28"
    },
    {
@@ -10698,7 +12964,7 @@
     "wMediana": -76.588,
     "wMin": -99.936,
     "wMax": -75.061,
-    "ms": 0.028,
+    "ms": 0.036,
     "sha256": "9a0c9bb9eb6a9b52416c51d1bf32789aa7a8494fdf37d98d78b1cfd2c22a619c"
    },
    {
@@ -10726,7 +12992,7 @@
     "wMediana": -74.617,
     "wMin": -160.065,
     "wMax": -32.621,
-    "ms": 5.051,
+    "ms": 6.616,
     "sha256": "968180ff02432e4f3ab5140f4dca2f212994fd3b19e6828d47b1fc8ddabdf94a"
    },
    {
@@ -10754,7 +13020,7 @@
     "wMediana": -72.407,
     "wMin": -160.065,
     "wMax": -32.621,
-    "ms": 4.24,
+    "ms": 5.902,
     "sha256": "bc97c6b96ae8e1eeba13f81d77f846404af0101547f9b771c5db56ba1d68ef04"
    },
    {
@@ -10782,7 +13048,7 @@
     "wMediana": -158.747,
     "wMin": -164.542,
     "wMax": -152.372,
-    "ms": 0.278,
+    "ms": 0.393,
     "sha256": "a679b9c3c91b1130f99807b0ad052622991fc372a884b3a7bae544afdbd05fb8"
    },
    {
@@ -10810,7 +13076,7 @@
     "wMediana": -158.547,
     "wMin": -164.542,
     "wMax": -152.372,
-    "ms": 0.09,
+    "ms": 0.121,
     "sha256": "2c67ebbb0278fca1f65278e29658c49516ace67347d26be0e00d0e4d6335f2b2"
    },
    {
@@ -10838,7 +13104,7 @@
     "wMediana": -157.259,
     "wMin": -188.405,
     "wMax": -44.798,
-    "ms": 7.245,
+    "ms": 10.098,
     "sha256": "7612f90ee5dab72721c7ebd2d5403861f1bd47ab79472072ca4ac44d1d7d376e"
    },
    {
@@ -10866,7 +13132,7 @@
     "wMediana": -93.666,
     "wMin": -188.405,
     "wMax": -44.798,
-    "ms": 6.305,
+    "ms": 8.303,
     "sha256": "e5c10762884e5092560ba5d25e4b85a5a9c2328b1a4845a8d0cb456102328c9b"
    },
    {
@@ -10922,7 +13188,7 @@
     "wMediana": -77.165,
     "wMin": -78.557,
     "wMax": -75.94,
-    "ms": 0.01,
+    "ms": 0.011,
     "sha256": "40f20a3645dfd2005b108b72315f2f8ddfe393e89f050e3670df5c8f41d0902c"
    },
    {
@@ -10950,7 +13216,7 @@
     "wMediana": -87.133,
     "wMin": -105.138,
     "wMax": -76.184,
-    "ms": 0.235,
+    "ms": 0.305,
     "sha256": "206d2a2cd1c0833cf54e79fb3aa6eab9b40da5073c4e66e3d7d5d84eb654fa29"
    },
    {
@@ -10978,7 +13244,7 @@
     "wMediana": -82.434,
     "wMin": -104.735,
     "wMax": -76.184,
-    "ms": 0.175,
+    "ms": 0.23,
     "sha256": "b62b4ecf1b535b980a017c505761f09f7eb957323876768dcf119cb019d6da92"
    },
    {
@@ -11006,7 +13272,7 @@
     "wMediana": -99.837,
     "wMin": -101.003,
     "wMax": -76.819,
-    "ms": 0.064,
+    "ms": 0.099,
     "sha256": "f36dc46d26201f52d152aa27ae0df79a0a41a480489ed9a9e20d450cfd0e4cb1"
    },
    {
@@ -11034,7 +13300,7 @@
     "wMediana": -99.837,
     "wMin": -101.003,
     "wMax": -76.819,
-    "ms": 0.059,
+    "ms": 0.068,
     "sha256": "118e114bf59c7a3dba69979a17466eba32fbe7301ba27369e8c6c3361945efb2"
    },
    {
@@ -11062,7 +13328,7 @@
     "wMediana": -89.804,
     "wMin": -105.368,
     "wMax": -77.319,
-    "ms": 0.138,
+    "ms": 0.132,
     "sha256": "57a62f4508cd80f40e98b1fc992c469bbf3bd471d7a26476e8ec42e3974fd662"
    },
    {
@@ -11090,7 +13356,7 @@
     "wMediana": -100.566,
     "wMin": -105.368,
     "wMax": -77.319,
-    "ms": 0.106,
+    "ms": 0.127,
     "sha256": "cb2491b028c903869a1b3b2f9a9006963d553634bc51829748cecb4c889d57bd"
    },
    {
@@ -11118,7 +13384,7 @@
     "wMediana": -90.91,
     "wMin": -104.71,
     "wMax": -70.001,
-    "ms": 0.243,
+    "ms": 0.317,
     "sha256": "4f8712da97dcd098a41050380e3543b9128e622e6e832ac1dde043e05cef3ec3"
    },
    {
@@ -11146,7 +13412,7 @@
     "wMediana": -89.874,
     "wMin": -104.71,
     "wMax": -70.001,
-    "ms": 0.106,
+    "ms": 0.162,
     "sha256": "70a3f23cdccc039a82b5eb6bd650732a5077fec5efd283fb1c2e1c8cb1f1fcba"
    },
    {
@@ -11174,7 +13440,7 @@
     "wMediana": -78.597,
     "wMin": -100.959,
     "wMax": -77.624,
-    "ms": 0.078,
+    "ms": 0.096,
     "sha256": "38ca369a14bf72bedc06f542f73153a868fa8d5c39dbb425248cb02d95c45878"
    },
    {
@@ -11202,7 +13468,7 @@
     "wMediana": -78.589,
     "wMin": -100.959,
     "wMax": -77.624,
-    "ms": 0.059,
+    "ms": 0.094,
     "sha256": "f056d81a65f99b16e61081964590cc493a7e3256c075d2bb4f565b1b273a18ed"
    },
    {
@@ -11230,7 +13496,7 @@
     "wMediana": -80.044,
     "wMin": -81.934,
     "wMax": -78.193,
-    "ms": 0.003,
+    "ms": 0.004,
     "sha256": "5c5a8e527b9339fbd203ffc9cbd257dfb41e1f12f982c2c0ce8d349d382f5783"
    },
    {
@@ -11286,7 +13552,7 @@
     "wMediana": -83.19,
     "wMin": -105.347,
     "wMax": -71.408,
-    "ms": 0.209,
+    "ms": 0.319,
     "sha256": "e3c741e6c7bfdfbf7a9847706973b364823a7f53cebf5215f8a207457ed3734e"
    },
    {
@@ -11314,7 +13580,7 @@
     "wMediana": -82.689,
     "wMin": -105.347,
     "wMax": -71.408,
-    "ms": 0.083,
+    "ms": 0.159,
     "sha256": "b40d38322c4ddbc7bb5167efdc6fb40e8c90846641a03dfacdce756f18be6134"
    },
    {
@@ -11342,7 +13608,7 @@
     "wMediana": -79.416,
     "wMin": -101.924,
     "wMax": -77.854,
-    "ms": 0.06,
+    "ms": 0.096,
     "sha256": "ec5bb199913a534a0b5ee9cbb6094f5808a389d12446eb94fc96b383f531b74c"
    },
    {
@@ -11370,7 +13636,7 @@
     "wMediana": -79.427,
     "wMin": -101.924,
     "wMax": -77.854,
-    "ms": 0.048,
+    "ms": 0.063,
     "sha256": "7de710e78f1c117cb7003e32ee2b19484b3d6c1398b2cdba8c6ef8d2512b295e"
    },
    {
@@ -11398,7 +13664,7 @@
     "wMediana": -97.207,
     "wMin": -116.563,
     "wMax": -72.314,
-    "ms": 1.119,
+    "ms": 1.419,
     "sha256": "66b0d0f8fc6c62d797ff023c0bbc44392de8cff54c570259a70bdd76d9c8ee64"
    },
    {
@@ -11426,7 +13692,7 @@
     "wMediana": -99.369,
     "wMin": -116.563,
     "wMax": -72.314,
-    "ms": 0.759,
+    "ms": 0.976,
     "sha256": "2c86a7d11895a21110b07c890603fe3abde8f84c14f38ce756ddc7c73c038b1e"
    },
    {
@@ -11454,7 +13720,7 @@
     "wMediana": -101.992,
     "wMin": -102.786,
     "wMax": -101.222,
-    "ms": 0.012,
+    "ms": 0.018,
     "sha256": "16a937b1fa0b2a189577dff85b05b5b8443f1428316bae5fb8d6f080371e21ea"
    },
    {
@@ -11482,7 +13748,7 @@
     "wMediana": -101.992,
     "wMin": -102.786,
     "wMax": -101.222,
-    "ms": 0.005,
+    "ms": 0.008,
     "sha256": "6d4fa1fa258a6b6cf86a1af0199a4c6a2295ad9b8cb215e3b96abc7abb52bab1"
    },
    {
@@ -11510,7 +13776,7 @@
     "wMediana": -102.857,
     "wMin": -103.959,
     "wMax": -101.796,
-    "ms": 0.011,
+    "ms": 0.024,
     "sha256": "5da018d1d271533e224e87e4f83ea8d7dcb0fa7ae1b44042bc59ba5dcd59a59d"
    },
    {
@@ -11538,7 +13804,7 @@
     "wMediana": -102.877,
     "wMin": -103.959,
     "wMax": -101.796,
-    "ms": 0.005,
+    "ms": 0.009,
     "sha256": "1d1ba8d2620f13cb76d12591ec855d3d010d560f0e12afe045b1df1f9af86601"
    },
    {
@@ -11594,7 +13860,7 @@
     "wMediana": -105.699,
     "wMin": -106.917,
     "wMax": -104.481,
-    "ms": 0.001,
+    "ms": 0.002,
     "sha256": "dbecb70f30c8a72dcfad87aa7edb9cc7df073f2050bb79881ddd9bf7cd450ab2"
    },
    {
@@ -11622,7 +13888,7 @@
     "wMediana": -150.225,
     "wMin": -156.608,
     "wMax": -89.484,
-    "ms": 4.961,
+    "ms": 6.727,
     "sha256": "8dc16f3b07658ac9b9df288137b96480bbc7dcdb8c3d8d8c35895fe8f0fc8c26"
    },
    {
@@ -11650,7 +13916,7 @@
     "wMediana": -95.865,
     "wMin": -156.608,
     "wMax": -89.484,
-    "ms": 4.786,
+    "ms": 6.54,
     "sha256": "dd0075cc9ebaa6b9881de9eb3e20af72302b4e73b00e2da91dfc0b00aa206ded"
    },
    {
@@ -11678,7 +13944,7 @@
     "wMediana": -100.672,
     "wMin": -189.249,
     "wMax": -91.816,
-    "ms": 7.892,
+    "ms": 7.039,
     "sha256": "f1ab1d5e13b025ee91afae08c8ae0b1cafb3efc50040d5c42a636353b312c000"
    },
    {
@@ -11706,7 +13972,7 @@
     "wMediana": -100.544,
     "wMin": -189.249,
     "wMax": -91.816,
-    "ms": 6.592,
+    "ms": 6.409,
     "sha256": "b111e55c6806d7f804cee2a30a39a9e6c4ec42288edd13a2fe121a9b009c8b50"
    },
    {
@@ -11734,7 +14000,7 @@
     "wMediana": -111.54,
     "wMin": -195.911,
     "wMax": -99.11,
-    "ms": 3.26,
+    "ms": 3.551,
     "sha256": "1a890ddea75051ca5b3b4dda82f92bdeb99f62e973a3323df0110c7afe4f0d55"
    },
    {
@@ -11762,7 +14028,7 @@
     "wMediana": -108.381,
     "wMin": -195.815,
     "wMax": -99.11,
-    "ms": 2.862,
+    "ms": 3.337,
     "sha256": "a77ccae715b2f33e5a8c8e1f8ae2030fbf516d56dc0744c31a66b9ac374ee20b"
    },
    {
@@ -11790,7 +14056,7 @@
     "wMediana": -177.971,
     "wMin": -197.602,
     "wMax": -147.343,
-    "ms": 2.017,
+    "ms": 2.155,
     "sha256": "4ad6e5e42ad80f1f74b5cb20e8cb3dcfbe2b38dded0e7b6d7dce07838b3e95c4"
    },
    {
@@ -11818,7 +14084,7 @@
     "wMediana": -176.642,
     "wMin": -197.602,
     "wMax": -149.238,
-    "ms": 1.009,
+    "ms": 1.191,
     "sha256": "6b5858dea367e4115e593c043429daf657f2b6fcf146334b68367935644ba7b5"
    },
    {
@@ -11846,7 +14112,7 @@
     "wMediana": -178.033,
     "wMin": -181.319,
     "wMax": -174.415,
-    "ms": 0.347,
+    "ms": 0.318,
     "sha256": "63f20e5d14d02ab369df9b0cbdc387bcf22a9640544ca7acc7f1c54e44eb129c"
    },
    {
@@ -11874,7 +14140,7 @@
     "wMediana": -178.007,
     "wMin": -181.319,
     "wMax": -174.415,
-    "ms": 0.157,
+    "ms": 0.152,
     "sha256": "655e5e2be102df6cc622041c463ce16dbf65b39a87d27b7e21d2e980527ed764"
    },
    {
@@ -11902,7 +14168,7 @@
     "wMediana": -191.342,
     "wMin": -207.542,
     "wMax": -162.87,
-    "ms": 4.456,
+    "ms": 4.676,
     "sha256": "912e7474ef9200536d22aa3e6413873e9f9ea6d9be2e2ee56cd2e95ff6163c38"
    },
    {
@@ -11930,7 +14196,7 @@
     "wMediana": -192.821,
     "wMin": -207.542,
     "wMax": -162.87,
-    "ms": 1.005,
+    "ms": 1.143,
     "sha256": "a21a2d329a2d5231a16ee31004e8e797f6fc7010bfffaa410df8ee5bbb0771d4"
    }
   ],
@@ -11960,7 +14226,7 @@
     "wMediana": -104.03,
     "wMin": -181.674,
     "wMax": -18.541,
-    "ms": 27.618,
+    "ms": 30.253,
     "sha256": "d2ddd1dced57d24fcec77e6c19e93ada076cb77709e7f6dfa21078fc030c8f4e"
    },
    {
@@ -11988,7 +14254,7 @@
     "wMediana": -81.459,
     "wMin": -181.674,
     "wMax": -18.541,
-    "ms": 14.175,
+    "ms": 15.689,
     "sha256": "43f3383a07f617798d6f041960b05404907db66507de2ed6893e01cf4f88ad2b"
    },
    {
@@ -12016,7 +14282,7 @@
     "wMediana": -165.376,
     "wMin": -182.238,
     "wMax": -55.276,
-    "ms": 4.71,
+    "ms": 5.106,
     "sha256": "bcd3ffc426a2c4fa87f7e611d18f0b1beb96c6a44721df81a44186e0352ab11e"
    },
    {
@@ -12044,7 +14310,7 @@
     "wMediana": -164.48,
     "wMin": -182.238,
     "wMax": -55.276,
-    "ms": 4.152,
+    "ms": 4.557,
     "sha256": "75323ca2e9025a843ff6cd31f52f2459a938ce43d362712ac1c850d11a3b45d4"
    },
    {
@@ -12072,7 +14338,7 @@
     "wMediana": -56.53,
     "wMin": -180.897,
     "wMax": -18.353,
-    "ms": 10.43,
+    "ms": 11.072,
     "sha256": "0e05ea3247addcaa021256e6523f00449a5a087f1e87b7b950eb2ed0cfe9250d"
    },
    {
@@ -12100,7 +14366,7 @@
     "wMediana": -56.656,
     "wMin": -180.897,
     "wMax": -18.678,
-    "ms": 8.366,
+    "ms": 8.682,
     "sha256": "cea69c77292976bd7507a643b254c998d6ef38faa565fb52ed19e9f2e9bd2483"
    },
    {
@@ -12128,7 +14394,7 @@
     "wMediana": -147.713,
     "wMin": -185.18,
     "wMax": -29.424,
-    "ms": 14.578,
+    "ms": 14.18,
     "sha256": "9b93bfbbf4ce195eef1146644b0c897fac9ae5790cee7fe79672f5124c79bc21"
    },
    {
@@ -12156,7 +14422,7 @@
     "wMediana": -133.609,
     "wMin": -185.084,
     "wMax": -29.424,
-    "ms": 12.084,
+    "ms": 9.395,
     "sha256": "a31124e5aa809ba498545ec3f4b541d2d50b88c62da39599c53e5d58fe94c07c"
    },
    {
@@ -12184,7 +14450,7 @@
     "wMediana": -85.25,
     "wMin": -86.449,
     "wMax": -56.184,
-    "ms": 1.126,
+    "ms": 1.301,
     "sha256": "ae591e16de302999580d07169c4fd3e29fa4235950f33335a46ba131ab3bf265"
    },
    {
@@ -12212,7 +14478,7 @@
     "wMediana": -85.163,
     "wMin": -86.449,
     "wMax": -56.184,
-    "ms": 1.046,
+    "ms": 1.163,
     "sha256": "17251e3c9f57d94739070a182333123901cb97be5e1c43c5ad5dd8ae382aeccf"
    },
    {
@@ -12240,7 +14506,7 @@
     "wMediana": -161.373,
     "wMin": -182.52,
     "wMax": -38.631,
-    "ms": 9.004,
+    "ms": 8.678,
     "sha256": "856d236b7cd96061daf52f56ea2d6697b427d3e1c0bcb4bb257acb2ab11ac7ad"
    },
    {
@@ -12268,7 +14534,7 @@
     "wMediana": -152.412,
     "wMin": -182.52,
     "wMax": -38.631,
-    "ms": 8.162,
+    "ms": 8.232,
     "sha256": "20d787d8932ec1d558cd07b45cc9500c9eec5a984f33736fdf28363724a35988"
    },
    {
@@ -12296,7 +14562,7 @@
     "wMediana": -100.561,
     "wMin": -118.489,
     "wMax": -80.669,
-    "ms": 2.015,
+    "ms": 2.079,
     "sha256": "f2fea12c904ea88028db802921a22830a7b5cc6cadfa43215d7d7900bc2a9721"
    },
    {
@@ -12324,7 +14590,7 @@
     "wMediana": -100.42,
     "wMin": -118.489,
     "wMax": -80.669,
-    "ms": 1,
+    "ms": 0.865,
     "sha256": "c624c97ad9c12df16e4677b7f64e7eacc5914cd0baadfe0b35b59122d454d0ad"
    },
    {
@@ -12352,7 +14618,7 @@
     "wMediana": -110.789,
     "wMin": -112.249,
     "wMax": -57.19,
-    "ms": 1.405,
+    "ms": 1.44,
     "sha256": "2dde4d3618333d00261e157416f7e7f9c9b57fc0bb0abed6e84cc00413b64949"
    },
    {
@@ -12380,7 +14646,7 @@
     "wMediana": -110.738,
     "wMin": -112.249,
     "wMax": -57.19,
-    "ms": 1.3,
+    "ms": 1.279,
     "sha256": "7712c6f0295867513c58551985f12626d43bd02c751b533228548fa97130fff8"
    },
    {
@@ -12408,7 +14674,7 @@
     "wMediana": -110.993,
     "wMin": -123.114,
     "wMax": -57.745,
-    "ms": 2.073,
+    "ms": 2.345,
     "sha256": "bb433fb14d69b7b1765dd111101eaaa04902dc855eee8c04e9b53ed32aa944e1"
    },
    {
@@ -12436,7 +14702,7 @@
     "wMediana": -109.777,
     "wMin": -123.114,
     "wMax": -57.745,
-    "ms": 1.522,
+    "ms": 1.719,
     "sha256": "5cb34f5083065bc6689a25b7c88787a4d96037149e1a8182a49a51b8d1515051"
    },
    {
@@ -12464,7 +14730,7 @@
     "wMediana": -106.86,
     "wMin": -119.23,
     "wMax": -87.725,
-    "ms": 0.299,
+    "ms": 0.323,
     "sha256": "e1fd3bacd596fc3f2ca179d42b84c098e23c08603f472891af915ae65ea64b56"
    },
    {
@@ -12492,7 +14758,7 @@
     "wMediana": -106.543,
     "wMin": -119.23,
     "wMax": -87.754,
-    "ms": 0.194,
+    "ms": 0.229,
     "sha256": "bce646c5008f858c203587e20e9543f780b246124ba71c9dfc390552959f5262"
    },
    {
@@ -12520,7 +14786,7 @@
     "wMediana": -59.092,
     "wMin": -83.707,
     "wMax": -58.069,
-    "ms": 0.046,
+    "ms": 0.049,
     "sha256": "2e6aa0a29a36bd2670b03a642426664a73762f90598b031ea877655a39e396ee"
    },
    {
@@ -12548,7 +14814,7 @@
     "wMediana": -59.095,
     "wMin": -83.707,
     "wMax": -58.069,
-    "ms": 0.043,
+    "ms": 0.037,
     "sha256": "5384017704c143e6c6421bfd53ecdf653e991430db5cf31af80fc5d3e493518c"
    },
    {
@@ -12576,7 +14842,7 @@
     "wMediana": -103.222,
     "wMin": -125.928,
     "wMax": -57.932,
-    "ms": 1.777,
+    "ms": 2.007,
     "sha256": "288a840ed3ccfe6b80222eae8066cdaba934f6f56dc02a9931b6011a0d183ed1"
    },
    {
@@ -12604,7 +14870,7 @@
     "wMediana": -102.717,
     "wMin": -125.928,
     "wMax": -57.932,
-    "ms": 1.507,
+    "ms": 1.687,
     "sha256": "0c0b0b9f067bc789ad8e0eae36ee6f1c7c0d5a09fe7baca5ac3fca2928887335"
    },
    {
@@ -12632,7 +14898,7 @@
     "wMediana": -106.585,
     "wMin": -119.896,
     "wMax": -88.391,
-    "ms": 0.277,
+    "ms": 0.298,
     "sha256": "0457ae991aa5666f0bf91a88d38dd0ecc1d5c1a3e8ddb1d186895a30a4117b8d"
    },
    {
@@ -12660,7 +14926,7 @@
     "wMediana": -106.672,
     "wMin": -119.896,
     "wMax": -88.391,
-    "ms": 0.224,
+    "ms": 0.232,
     "sha256": "659af31cf830c1737c40b56b75a14ada1ea505dcfd93f16e153a8b8c50093d2c"
    },
    {
@@ -12688,7 +14954,7 @@
     "wMediana": -60.271,
     "wMin": -84.385,
     "wMax": -59.207,
-    "ms": 0.049,
+    "ms": 0.047,
     "sha256": "c0ae1285f1c50d19accd929f990ef359a4422bfbcb45ddcc435e6775d61c591c"
    },
    {
@@ -12716,7 +14982,7 @@
     "wMediana": -60.282,
     "wMin": -84.385,
     "wMax": -59.207,
-    "ms": 0.038,
+    "ms": 0.037,
     "sha256": "dc9b70c80dbb8c8aa7916a64d5a7dbf536b65a3b86f105e5a2dfc816475c1eed"
    },
    {
@@ -12744,7 +15010,7 @@
     "wMediana": -106.356,
     "wMin": -120.479,
     "wMax": -60.776,
-    "ms": 1.036,
+    "ms": 1.163,
     "sha256": "b67cc107b9db70ae48b9ff1142a36f1ad6e251704be27028671a3369aa0f4a64"
    },
    {
@@ -12772,7 +15038,7 @@
     "wMediana": -106.535,
     "wMin": -120.479,
     "wMax": -60.776,
-    "ms": 1.021,
+    "ms": 1.145,
     "sha256": "0174217b70b9852f3af333601d04d1dcf5f558d77420334fdbf49f5d638980ea"
    },
    {
@@ -12800,7 +15066,7 @@
     "wMediana": -107.85,
     "wMin": -120.723,
     "wMax": -92.075,
-    "ms": 0.252,
+    "ms": 0.269,
     "sha256": "f7505d6cd62d4022053d6c0e7a5765eb5b74f1b66f35caf0e84f3620f5788833"
    },
    {
@@ -12828,7 +15094,7 @@
     "wMediana": -107.665,
     "wMin": -120.723,
     "wMax": -92.075,
-    "ms": 0.16,
+    "ms": 0.186,
     "sha256": "37fa0dfe61ba1440bf64d92aff01ca37fc85a153951671bc23b18915c9be33d7"
    },
    {
@@ -12856,7 +15122,7 @@
     "wMediana": -61.4,
     "wMin": -85.033,
     "wMax": -60.431,
-    "ms": 0.056,
+    "ms": 0.05,
     "sha256": "3d7f05b8a6d5627b88c721be9cf491d452f7c2bc0e6ccf524f48b4ce1fbdacd0"
    },
    {
@@ -12884,7 +15150,7 @@
     "wMediana": -61.403,
     "wMin": -85.033,
     "wMax": -60.431,
-    "ms": 0.064,
+    "ms": 0.038,
     "sha256": "7c6bfab044fa72c63d8f2fcaa1c2ad503d58da20ae6bfa418b4d086fc57bbb40"
    },
    {
@@ -12912,7 +15178,7 @@
     "wMediana": -107.134,
     "wMin": -121.102,
     "wMax": -62.319,
-    "ms": 1.72,
+    "ms": 1.125,
     "sha256": "ece109c7030b595cfdf01fe2a3ec8c6cd987d84b8fea8d8a5a32a61895719b67"
    },
    {
@@ -12940,7 +15206,7 @@
     "wMediana": -107.565,
     "wMin": -121.102,
     "wMax": -62.319,
-    "ms": 1.593,
+    "ms": 1.176,
     "sha256": "dae4c6b17f4fd8b7d73bb6edaa0cf7c59931901ffbc3124775aeb7ccaa576986"
    },
    {
@@ -12968,7 +15234,7 @@
     "wMediana": -103.197,
     "wMin": -116.313,
     "wMax": -89.132,
-    "ms": 0.39,
+    "ms": 0.273,
     "sha256": "5caffb530bd20cde7aaee967ff2713b9e885fe5e15f637fa5fa4ec85be4e346d"
    },
    {
@@ -12996,7 +15262,7 @@
     "wMediana": -103.189,
     "wMin": -116.313,
     "wMax": -89.132,
-    "ms": 0.233,
+    "ms": 0.173,
     "sha256": "ec51e1973292dc01f720cbe2c1b131661e562d6af16881130b44ba79a53934a1"
    },
    {
@@ -13024,7 +15290,7 @@
     "wMediana": -84.985,
     "wMin": -86.459,
     "wMax": -61.31,
-    "ms": 0.067,
+    "ms": 0.077,
     "sha256": "e87f435f48489ddffbdaede536e6b649c1b3a7a3f088233f470fbb24b7842a31"
    },
    {
@@ -13052,7 +15318,7 @@
     "wMediana": -84.985,
     "wMin": -86.459,
     "wMax": -61.31,
-    "ms": 0.047,
+    "ms": 0.041,
     "sha256": "3f80a87f79919b37bd6b27ec6f5e5fc8680f293a6881446023c7a0334529a1a9"
    },
    {
@@ -13080,7 +15346,7 @@
     "wMediana": -65.448,
     "wMin": -110.245,
     "wMax": -59.583,
-    "ms": 1.545,
+    "ms": 1.279,
     "sha256": "6fa7c3ae23fcff353a44e7b01fea60b8e7cf5c3ccc78939ae06429a8517a4a32"
    },
    {
@@ -13108,7 +15374,7 @@
     "wMediana": -87.016,
     "wMin": -110.245,
     "wMax": -59.583,
-    "ms": 1.145,
+    "ms": 1.424,
     "sha256": "ff2f2f1f917c5032be5cf197d022474307507926e90e3136d6302e16e51f4036"
    },
    {
@@ -13136,7 +15402,7 @@
     "wMediana": -104.497,
     "wMin": -121.493,
     "wMax": -89.873,
-    "ms": 0.32,
+    "ms": 0.522,
     "sha256": "cc135d10cff30ff3fab12e48c972afc3f975b54a460852a04d98cf5c19108421"
    },
    {
@@ -13164,7 +15430,7 @@
     "wMediana": -104.566,
     "wMin": -121.493,
     "wMax": -89.873,
-    "ms": 0.209,
+    "ms": 0.248,
     "sha256": "a4529d2c2b6ddcf29490295c90d7eea17d526aedde671e75804b8caac90e89dc"
    },
    {
@@ -13192,7 +15458,7 @@
     "wMediana": -86.367,
     "wMin": -87.264,
     "wMax": -62.189,
-    "ms": 0.05,
+    "ms": 0.047,
     "sha256": "23e4ca76c7155b3e54b7a19c305092dba4301dd7fcc6080ff4a07348da73fd49"
    },
    {
@@ -13220,7 +15486,7 @@
     "wMediana": -86.39,
     "wMin": -87.264,
     "wMax": -62.189,
-    "ms": 0.03,
+    "ms": 0.035,
     "sha256": "10dfa162b4e63bd59466b8a4add8a9972ba9b9d91fba70c74b766426a56296bd"
    },
    {
@@ -13248,7 +15514,7 @@
     "wMediana": -110.76,
     "wMin": -128.076,
     "wMax": -100.168,
-    "ms": 0.937,
+    "ms": 0.963,
     "sha256": "77b06d2e6bc056ffbab03e84b0d6b2478874e064b2031cd36e943237208803db"
    },
    {
@@ -13276,7 +15542,7 @@
     "wMediana": -106.178,
     "wMin": -128.076,
     "wMax": -100.168,
-    "ms": 0.628,
+    "ms": 0.758,
     "sha256": "6b54391365c4586c5a5050a69d9c123e2c0bdb65e77df634f8a5397ca4ee77ff"
    },
    {
@@ -13304,7 +15570,7 @@
     "wMediana": -112.397,
     "wMin": -122.986,
     "wMax": -90.539,
-    "ms": 0.337,
+    "ms": 0.406,
     "sha256": "6ad433c5af144932ce5aae99d16f7d4167e8f3c56ee021b2f4d491bd138416b4"
    },
    {
@@ -13332,7 +15598,7 @@
     "wMediana": -112.744,
     "wMin": -122.986,
     "wMax": -90.539,
-    "ms": 0.255,
+    "ms": 0.299,
     "sha256": "a6dfba41495d0849b8dafc71e975fc3664251e68eeabf16e35cf24bad86d7811"
    },
    {
@@ -13360,7 +15626,7 @@
     "wMediana": -63.589,
     "wMin": -88.057,
     "wMax": -62.649,
-    "ms": 0.067,
+    "ms": 0.043,
     "sha256": "4a725a283d68500c742dca97692193a5fef35d507b83b841c4527c8f08b2e912"
    },
    {
@@ -13388,7 +15654,7 @@
     "wMediana": -63.58,
     "wMin": -88.057,
     "wMax": -62.649,
-    "ms": 0.04,
+    "ms": 0.035,
     "sha256": "fe3d6f4bf8047f9df4356222dbe5f8909626e235f6839d2c847133b1e2113101"
    },
    {
@@ -13416,7 +15682,7 @@
     "wMediana": -108.287,
     "wMin": -128.82,
     "wMax": -62.276,
-    "ms": 1.12,
+    "ms": 1.299,
     "sha256": "a623f01821a69c9de78b9d59815c6478c4f35e00e08ef94a49334af9778432a1"
    },
    {
@@ -13444,7 +15710,7 @@
     "wMediana": -107.525,
     "wMin": -128.82,
     "wMax": -62.276,
-    "ms": 1.083,
+    "ms": 1.258,
     "sha256": "9fe2d5b7214b561befca40b5ebd6180d536ba387e1171026b92b44e994823ee0"
    },
    {
@@ -13472,7 +15738,7 @@
     "wMediana": -88.014,
     "wMin": -108.518,
     "wMax": -63.224,
-    "ms": 1.089,
+    "ms": 1.219,
     "sha256": "1cb1f94cc73d5b61c0a0a958499249b1d88accf5af7bc377d9feaefda0af1504"
    },
    {
@@ -13500,7 +15766,7 @@
     "wMediana": -88.027,
     "wMin": -108.518,
     "wMax": -63.224,
-    "ms": 1,
+    "ms": 1.139,
     "sha256": "f188c09ffa9d4dc3dae6e2f4f3ba769846d6cdf7de3d4d036e38bf73f7bca566"
    },
    {
@@ -13528,7 +15794,7 @@
     "wMediana": -115.442,
     "wMin": -121.963,
     "wMax": -86.218,
-    "ms": 1.616,
+    "ms": 2.228,
     "sha256": "5766c122edf347e00fae74e2d8503fb83ff90f8f822ecc027cc517ee67e88b72"
    },
    {
@@ -13556,7 +15822,7 @@
     "wMediana": -114.772,
     "wMin": -121.963,
     "wMax": -86.218,
-    "ms": 1.179,
+    "ms": 1.795,
     "sha256": "e31329db7d6a41aa24a2350be8a7c65f941a6b0dd87ffec326da178a3f2c9062"
    },
    {
@@ -13584,7 +15850,7 @@
     "wMediana": -101.345,
     "wMin": -124.489,
     "wMax": -91.946,
-    "ms": 0.828,
+    "ms": 0.95,
     "sha256": "40f87fafa62ff17f6f302ff07239bc89a8e0503195d7ce7557b67b1e709de44d"
    },
    {
@@ -13612,7 +15878,7 @@
     "wMediana": -101.763,
     "wMin": -124.489,
     "wMax": -91.946,
-    "ms": 0.457,
+    "ms": 0.662,
     "sha256": "03c57c532417a473edf45fc5c69defb023c0ed29743787c259f48c4b3c07412e"
    },
    {
@@ -13640,7 +15906,7 @@
     "wMediana": -120.969,
     "wMin": -125.654,
     "wMax": -64.781,
-    "ms": 1.667,
+    "ms": 1.67,
     "sha256": "5561267c59ce5272e3f475bc0570ad3221377efd620dd47455f4bbc6f56e9168"
    },
    {
@@ -13668,7 +15934,7 @@
     "wMediana": -120.948,
     "wMin": -125.654,
     "wMax": -64.781,
-    "ms": 1.357,
+    "ms": 1.699,
     "sha256": "6be6eda914da8019d0449cbf652ae9eba107d6751d25b1cd29cb652c9e199b5a"
    },
    {
@@ -13696,7 +15962,7 @@
     "wMediana": -124.215,
     "wMin": -146.605,
     "wMax": -63.844,
-    "ms": 4.831,
+    "ms": 4.784,
     "sha256": "5482fe7f157eb32d2b3d190184c0f2cbad3d71896a6c339289016f016d414a1d"
    },
    {
@@ -13724,7 +15990,7 @@
     "wMediana": -122.466,
     "wMin": -146.605,
     "wMax": -63.844,
-    "ms": 3.346,
+    "ms": 3.943,
     "sha256": "67f6d523f2c254d68b0027197dc8d043bbf27f06cbafc1d7b779c3c520163571"
    },
    {
@@ -13752,7 +16018,7 @@
     "wMediana": -142.399,
     "wMin": -151.954,
     "wMax": -65.556,
-    "ms": 4.673,
+    "ms": 4.896,
     "sha256": "c0877f17d534e27287b083f3ca57d1ccee31c58419e9169385213a6433d97f3f"
    },
    {
@@ -13780,7 +16046,7 @@
     "wMediana": -142.236,
     "wMin": -151.954,
     "wMax": -65.556,
-    "ms": 4.299,
+    "ms": 4.419,
     "sha256": "b19d5823da01bf86424449f9550b11515868498f87953b524867e084c76e3447"
    },
    {
@@ -13808,7 +16074,7 @@
     "wMediana": -111.098,
     "wMin": -153.65,
     "wMax": -65.496,
-    "ms": 4.452,
+    "ms": 4.236,
     "sha256": "4b616b04a411efef9f8d69aa18c7141917d8b904ab4a1cdd194d8017ede8215e"
    },
    {
@@ -13836,7 +16102,7 @@
     "wMediana": -113.097,
     "wMin": -153.65,
     "wMax": -65.496,
-    "ms": 4.017,
+    "ms": 4.214,
     "sha256": "272a3b9cd8a2a0213adabf975b51568aae609963a130641f8e7a220dcab1d2bb"
    },
    {
@@ -13864,7 +16130,7 @@
     "wMediana": -90.864,
     "wMin": -91.988,
     "wMax": -66.247,
-    "ms": 0.056,
+    "ms": 0.053,
     "sha256": "0fd31a418dba6537e77ec85e1b0dbb02ac3df615e4a93ef4626f34ee91dc4221"
    },
    {
@@ -13892,7 +16158,7 @@
     "wMediana": -90.846,
     "wMin": -91.988,
     "wMax": -66.247,
-    "ms": 0.042,
+    "ms": 0.043,
     "sha256": "580c62ea2ba26f1e8870d9ab927c3a91091d565b59230646a84243c04871946d"
    },
    {
@@ -13920,7 +16186,7 @@
     "wMediana": -91.495,
     "wMin": -92.414,
     "wMax": -90.479,
-    "ms": 0.007,
+    "ms": 0.003,
     "sha256": "ad6facbf04d219ed12e9a29433307720a565331f6dc00fee785afb4190c5d694"
    },
    {
@@ -13976,7 +16242,7 @@
     "wMediana": -68.028,
     "wMin": -92.407,
     "wMax": -66.695,
-    "ms": 0.063,
+    "ms": 0.06,
     "sha256": "a2320cb5194e7f4578f20a791743315228415c15460611764f3e661b3a1bb795"
    },
    {
@@ -14116,7 +16382,7 @@
     "wMediana": -93.16,
     "wMin": -93.701,
     "wMax": -92.625,
-    "ms": 0.002,
+    "ms": 0.003,
     "sha256": "233d335593ff83bed98f00d07f81aef8dd4f4c507b9fa0ae2542fbbe1f45d0e2"
    },
    {
@@ -14144,7 +16410,7 @@
     "wMediana": -82.652,
     "wMin": -175.461,
     "wMax": -20.064,
-    "ms": 7.967,
+    "ms": 8.194,
     "sha256": "5777870a15e1c02beca48ba51570a4a2c4f70f84373c84be0160e41c241f0970"
    },
    {
@@ -14172,7 +16438,7 @@
     "wMediana": -44.787,
     "wMin": -175.265,
     "wMax": -20.064,
-    "ms": 7.289,
+    "ms": 7.06,
     "sha256": "ff1db2a145a3182739ebea3006dfaf8b093773374829225a21219b431c2fcd9e"
    },
    {
@@ -14200,7 +16466,7 @@
     "wMediana": -69.255,
     "wMin": -169.674,
     "wMax": -22.465,
-    "ms": 9.272,
+    "ms": 9.346,
     "sha256": "7fb1305bacd12bdbc6c51723df0ed3de1452037bed30d3d45be8fe732ae46d24"
    },
    {
@@ -14228,7 +16494,7 @@
     "wMediana": -58.204,
     "wMin": -169.645,
     "wMax": -22.465,
-    "ms": 7.54,
+    "ms": 7.16,
     "sha256": "a7ce6ff350dccea32eef805770f4fb91560df53825c2ddde447d47ed48b5f445"
    },
    {
@@ -14256,7 +16522,7 @@
     "wMediana": -93.869,
     "wMin": -95.43,
     "wMax": -68.223,
-    "ms": 0.131,
+    "ms": 0.08,
     "sha256": "9a2636ae780ca445ea73a0cb53f7f1caa357393992f84d59e80fe5c06c725c22"
    },
    {
@@ -14284,7 +16550,7 @@
     "wMediana": -93.886,
     "wMin": -95.43,
     "wMax": -68.223,
-    "ms": 0.053,
+    "ms": 0.056,
     "sha256": "bfdf05429a04350c484bbfd7f416c1976adbda2a891b40a1a660699edb97be1c"
    },
    {
@@ -14368,7 +16634,7 @@
     "wMediana": -70.284,
     "wMin": -70.798,
     "wMax": -69.718,
-    "ms": 0.012,
+    "ms": 0.013,
     "sha256": "fa687518a041bdd6f10167e2a5769ec29101304c51a635e4700c4128752b07dc"
    },
    {
@@ -14396,7 +16662,7 @@
     "wMediana": -70.292,
     "wMin": -70.798,
     "wMax": -69.718,
-    "ms": 0.004,
+    "ms": 0.01,
     "sha256": "18ac9f8be8d33a253a0e39b2948b784bd9b9e361b78e748f13be80475b75ee1d"
    },
    {
@@ -14424,7 +16690,7 @@
     "wMediana": -71.029,
     "wMin": -71.718,
     "wMax": -70.367,
-    "ms": 0.009,
+    "ms": 0.01,
     "sha256": "97d2db4be756b05ab9b9f81633304f5ffcf2d8566fea3fbb13ff475aa079b5c7"
    },
    {
@@ -14452,7 +16718,7 @@
     "wMediana": -71.034,
     "wMin": -71.718,
     "wMax": -70.367,
-    "ms": 0.002,
+    "ms": 0.004,
     "sha256": "f1ff6a345f5bbab4676147deb5cfe6b0efe6536d6eb2108ba2b82448780059a7"
    },
    {
@@ -14480,7 +16746,7 @@
     "wMediana": -56.863,
     "wMin": -150.132,
     "wMax": -27.374,
-    "ms": 5.52,
+    "ms": 5.344,
     "sha256": "0e82904feba58e92908f83bbf13b082ad12fa98982c5bf71c710b4247b872d81"
    },
    {
@@ -14508,7 +16774,7 @@
     "wMediana": -56.125,
     "wMin": -150.132,
     "wMax": -27.374,
-    "ms": 4.866,
+    "ms": 5.046,
     "sha256": "d840dad9eaf962128d297e87c621bd23472a8de431703160633e5fc0c8703035"
    },
    {
@@ -14536,7 +16802,7 @@
     "wMediana": -83.45,
     "wMin": -102.533,
     "wMax": -67.125,
-    "ms": 1.168,
+    "ms": 1.229,
     "sha256": "44291356038d066ef88ce5f3f45f7cb3a6af8db3c9ce3caaa8d8b71a0795529d"
    },
    {
@@ -14564,7 +16830,7 @@
     "wMediana": -83.078,
     "wMin": -102.533,
     "wMax": -67.125,
-    "ms": 0.537,
+    "ms": 0.551,
     "sha256": "1631832f1ccb2eb6a53181c8a0dc8e40103d762e2077ad35be540a90cca5edde"
    },
    {
@@ -14592,7 +16858,7 @@
     "wMediana": -71.311,
     "wMin": -163.922,
     "wMax": -30.988,
-    "ms": 7.841,
+    "ms": 7.765,
     "sha256": "a93a97598aaec8d618b7d20b3aa9987e38409547849749e4974ddc6f9211213e"
    },
    {
@@ -14620,7 +16886,7 @@
     "wMediana": -70.132,
     "wMin": -163.922,
     "wMax": -30.988,
-    "ms": 6.455,
+    "ms": 6.461,
     "sha256": "c7e574a47432219772170f4a898929165ba47ed742b7b20a044f123c7c079a03"
    },
    {
@@ -14648,7 +16914,7 @@
     "wMediana": -72.626,
     "wMin": -96.004,
     "wMax": -70.786,
-    "ms": 0.11,
+    "ms": 0.105,
     "sha256": "013ac6540975d3052a346dcb02d1d1cd10b18529c94ca21c3bf37c24fecf963e"
    },
    {
@@ -14676,7 +16942,7 @@
     "wMediana": -72.628,
     "wMin": -96.004,
     "wMax": -70.786,
-    "ms": 0.08,
+    "ms": 0.074,
     "sha256": "e98ae6a5d1c863ab730be0cb6cd729d210f3a883529a49e7889b8ece4ed1b6a2"
    },
    {
@@ -14704,7 +16970,7 @@
     "wMediana": -78.544,
     "wMin": -101.813,
     "wMax": -68.542,
-    "ms": 0.287,
+    "ms": 0.286,
     "sha256": "3de0a5d2956ccb3b793b04aaca327180f1664a38471c81d7bec9e9d776c017c2"
    },
    {
@@ -14732,7 +16998,7 @@
     "wMediana": -77.914,
     "wMin": -101.813,
     "wMax": -68.542,
-    "ms": 0.219,
+    "ms": 0.236,
     "sha256": "2ca1afcb1ed4732b83b70ad0503f92701a04322b9c2cfa9a09ea62cec8c3e38d"
    },
    {
@@ -14760,7 +17026,7 @@
     "wMediana": -95.575,
     "wMin": -96.653,
     "wMax": -72.741,
-    "ms": 0.077,
+    "ms": 0.064,
     "sha256": "798f9ab2d0222f004fdc50a6314b4b905f9ad2da5cdd66145d94b052f097d2a0"
    },
    {
@@ -14788,7 +17054,7 @@
     "wMediana": -95.532,
     "wMin": -96.653,
     "wMax": -72.741,
-    "ms": 0.054,
+    "ms": 0.053,
     "sha256": "3f1de95abe7c7a475d5a9f878c2f4e99619b37e32676704441b44fa40bad72d7"
    },
    {
@@ -14816,7 +17082,7 @@
     "wMediana": -86.118,
     "wMin": -102.554,
     "wMax": -77.553,
-    "ms": 0.27,
+    "ms": 0.182,
     "sha256": "3ed83814e39dfe851dd1961869d69694948dc4e0346a565b3e97d103abc0dae4"
    },
    {
@@ -14844,7 +17110,7 @@
     "wMediana": -86.312,
     "wMin": -102.554,
     "wMax": -77.553,
-    "ms": 0.161,
+    "ms": 0.155,
     "sha256": "4d298e8d10d180fafa05c7f2c6b947870a0b76f175c868ccfa367739c0fd2f51"
    },
    {
@@ -14900,7 +17166,7 @@
     "wMediana": -96.63,
     "wMin": -97.331,
     "wMax": -73.377,
-    "ms": 0.061,
+    "ms": 0.064,
     "sha256": "2bcc2900ae7ac95fad82a008b55640b3f2dabdb7d68ada0eba62127885fffaf1"
    },
    {
@@ -14928,7 +17194,7 @@
     "wMediana": -96.434,
     "wMin": -99.522,
     "wMax": -73.491,
-    "ms": 0.13,
+    "ms": 0.091,
     "sha256": "fa424770db8dac30fe5c4bb8fa510ec25e7576f1e780f193c1df627f61c5b18f"
    },
    {
@@ -14956,7 +17222,7 @@
     "wMediana": -96.434,
     "wMin": -99.522,
     "wMax": -73.491,
-    "ms": 0.149,
+    "ms": 0.108,
     "sha256": "f6cb1bc34d1555b1979cbea462697bf57e32dce2200f70859a49a717a5c26751"
    },
    {
@@ -14984,7 +17250,7 @@
     "wMediana": -76.123,
     "wMin": -99.189,
     "wMax": -73.838,
-    "ms": 0.149,
+    "ms": 0.094,
     "sha256": "228032143e8d319c0d1a9bf54564b737c2662eb9781151c3dc1d27d35727cb4c"
    },
    {
@@ -15040,7 +17306,7 @@
     "wMediana": -76.565,
     "wMin": -99.936,
     "wMax": -75.061,
-    "ms": 0.059,
+    "ms": 0.055,
     "sha256": "36d940bad0c94f5b2201ea352193023b3d560045f89eb59908fd1c12c73f0e41"
    },
    {
@@ -15068,7 +17334,7 @@
     "wMediana": -76.594,
     "wMin": -99.936,
     "wMax": -75.061,
-    "ms": 0.043,
+    "ms": 0.038,
     "sha256": "abedcadbd6801cab8576f351a4963bfb0cafffd4de711a12e19b0ca80eadc145"
    },
    {
@@ -15096,7 +17362,7 @@
     "wMediana": -74.617,
     "wMin": -160.065,
     "wMax": -32.621,
-    "ms": 6.738,
+    "ms": 6.786,
     "sha256": "648c9fcf375ef2317fb2fa3750376987b15892317c998c5c93e997551c1e0c15"
    },
    {
@@ -15124,7 +17390,7 @@
     "wMediana": -71.859,
     "wMin": -160.065,
     "wMax": -32.621,
-    "ms": 5.941,
+    "ms": 5.857,
     "sha256": "a5c6b2c93c362846722bb36891343e83399ff05f8fb6f55b78ba7de143377fb3"
    },
    {
@@ -15152,7 +17418,7 @@
     "wMediana": -158.747,
     "wMin": -164.542,
     "wMax": -152.372,
-    "ms": 0.38,
+    "ms": 0.371,
     "sha256": "824b3816edfae7ffef808a864606ec8b1dba74041573a3989c5f10b7f28381bf"
    },
    {
@@ -15180,7 +17446,7 @@
     "wMediana": -158.251,
     "wMin": -164.542,
     "wMax": -152.372,
-    "ms": 0.109,
+    "ms": 0.147,
     "sha256": "9032682959efc56b009ef783d27e6a1d6341028aed7755e4fcc25325dd199a52"
    },
    {
@@ -15208,7 +17474,7 @@
     "wMediana": -157.259,
     "wMin": -188.405,
     "wMax": -44.798,
-    "ms": 9.627,
+    "ms": 10.332,
     "sha256": "dd8fe05d6f4589138cc0d65c2c8dcbc0c8d73d4ea8e3568325303baec425e2bb"
    },
    {
@@ -15236,7 +17502,7 @@
     "wMediana": -93.719,
     "wMin": -188.405,
     "wMax": -44.798,
-    "ms": 7.582,
+    "ms": 8.578,
     "sha256": "26ef7b701f8012407bab6b42721b000f8ce058abb9cf0e496d82ae3775b96e58"
    },
    {
@@ -15264,7 +17530,7 @@
     "wMediana": -77.16,
     "wMin": -78.557,
     "wMax": -75.94,
-    "ms": 0.022,
+    "ms": 0.023,
     "sha256": "49c04ea62e633803e54d4362d938b9baba2f3414fc89674391f4db003c1b1b7e"
    },
    {
@@ -15292,7 +17558,7 @@
     "wMediana": -77.183,
     "wMin": -78.557,
     "wMax": -75.94,
-    "ms": 0.009,
+    "ms": 0.011,
     "sha256": "330538aa60a0a0a8a4d7db7cb12a4fe0b94d88d94e9e679f1474d8657cda6086"
    },
    {
@@ -15320,7 +17586,7 @@
     "wMediana": -87.133,
     "wMin": -105.138,
     "wMax": -76.184,
-    "ms": 0.363,
+    "ms": 0.306,
     "sha256": "ff115b2c8c9cdd44f9f2841702c304a63db01046a4dab0d4f0ae2cbce783445a"
    },
    {
@@ -15348,7 +17614,7 @@
     "wMediana": -82.436,
     "wMin": -104.735,
     "wMax": -76.184,
-    "ms": 0.227,
+    "ms": 0.23,
     "sha256": "7408d9c1cc08c043693e6a6315a8b721a4deb43347442f41b2a9b40594c047bb"
    },
    {
@@ -15376,7 +17642,7 @@
     "wMediana": -99.837,
     "wMin": -101.003,
     "wMax": -76.819,
-    "ms": 0.09,
+    "ms": 0.086,
     "sha256": "4af6a0cbf50b3f79a6f5898d795ecbbabd4b9fde9a94dd9116019fc96cc9ef3a"
    },
    {
@@ -15404,7 +17670,7 @@
     "wMediana": -99.843,
     "wMin": -101.003,
     "wMax": -76.819,
-    "ms": 0.066,
+    "ms": 0.068,
     "sha256": "6513bf57e7c39289c388c6a3abbb1e0594951326bdeacc7e9168bf5fb7e6d3d3"
    },
    {
@@ -15432,7 +17698,7 @@
     "wMediana": -89.804,
     "wMin": -105.368,
     "wMax": -77.319,
-    "ms": 0.143,
+    "ms": 0.158,
     "sha256": "c23701c051c105cc37eb260f7b20f36b0235bea04b7d98340f55fbfc0f6494e5"
    },
    {
@@ -15460,7 +17726,7 @@
     "wMediana": -100.615,
     "wMin": -105.368,
     "wMax": -77.319,
-    "ms": 0.135,
+    "ms": 0.134,
     "sha256": "3f4ef2443bbd6f4caab82c5ed1b963c9eca7444bbced96b80010a8158f06bd0f"
    },
    {
@@ -15488,7 +17754,7 @@
     "wMediana": -90.91,
     "wMin": -104.71,
     "wMax": -70.001,
-    "ms": 0.321,
+    "ms": 0.309,
     "sha256": "ca3eaab8ea07fb3231dab949dbee0582bce2d8ee21449a6a8fe1cbe86533305d"
    },
    {
@@ -15516,7 +17782,7 @@
     "wMediana": -89.773,
     "wMin": -104.71,
     "wMax": -70.001,
-    "ms": 0.191,
+    "ms": 0.173,
     "sha256": "a78b4987771c6fab925f2754875a3277e31252a20bda913accbb629fdf15b8e3"
    },
    {
@@ -15544,7 +17810,7 @@
     "wMediana": -78.597,
     "wMin": -100.959,
     "wMax": -77.624,
-    "ms": 0.08,
+    "ms": 0.089,
     "sha256": "782a87f1132b95e869956ff2b63ee4751878f6bc9075b74a5e08a127ee63cd93"
    },
    {
@@ -15572,7 +17838,7 @@
     "wMediana": -78.597,
     "wMin": -100.959,
     "wMax": -77.624,
-    "ms": 0.104,
+    "ms": 0.076,
     "sha256": "913f49331e43e9b3b647cc972aa4b83068c004bec0c25f6cdd327405124fedd2"
    },
    {
@@ -15600,7 +17866,7 @@
     "wMediana": -80.044,
     "wMin": -81.934,
     "wMax": -78.193,
-    "ms": 0.006,
+    "ms": 0.005,
     "sha256": "628be8ec2ecc4262dab05873f6e0412b47847629a59988248742d21c2bda7ff5"
    },
    {
@@ -15628,7 +17894,7 @@
     "wMediana": -80.279,
     "wMin": -81.934,
     "wMax": -78.193,
-    "ms": 0.007,
+    "ms": 0.003,
     "sha256": "5e6cd0a88d09cb304e54c6cc5af53dc259283dc42f2c570bf0e28b9bbe371e71"
    },
    {
@@ -15656,7 +17922,7 @@
     "wMediana": -83.19,
     "wMin": -105.347,
     "wMax": -71.408,
-    "ms": 0.304,
+    "ms": 0.284,
     "sha256": "2e78e534e1327f79026fe31afa048edbc9efa663066e3bab750657416ed78eae"
    },
    {
@@ -15684,7 +17950,7 @@
     "wMediana": -82.809,
     "wMin": -105.347,
     "wMax": -71.408,
-    "ms": 0.119,
+    "ms": 0.149,
     "sha256": "ae42debea6f1ac4ee463d1885643c01c1dcfdb431456fa3e3cc1b3eaf9298846"
    },
    {
@@ -15712,7 +17978,7 @@
     "wMediana": -79.416,
     "wMin": -101.924,
     "wMax": -77.854,
-    "ms": 0.081,
+    "ms": 0.072,
     "sha256": "a8b583f640032d0cb442afe97d57ce3ed07eb2df3dc4ca2de388080dc1c3c27d"
    },
    {
@@ -15740,7 +18006,7 @@
     "wMediana": -79.43,
     "wMin": -101.924,
     "wMax": -77.854,
-    "ms": 0.066,
+    "ms": 0.061,
     "sha256": "452a1eaf457c6f76c904ee5671b0a0742e1ef2e4060ef40f33e8288ff8e32ddc"
    },
    {
@@ -15768,7 +18034,7 @@
     "wMediana": -97.207,
     "wMin": -116.563,
     "wMax": -72.314,
-    "ms": 2.057,
+    "ms": 1.377,
     "sha256": "5e2d372748bf509073db1af6d70d90146f6dcc4a430f88ba14f1d0e597d3ccf9"
    },
    {
@@ -15796,7 +18062,7 @@
     "wMediana": -99.911,
     "wMin": -116.563,
     "wMax": -72.314,
-    "ms": 1,
+    "ms": 1.019,
     "sha256": "0610a13a968b9580b5e71e8bf996f3e16176d55e921fef5c6d8e895ff42424a2"
    },
    {
@@ -15824,7 +18090,7 @@
     "wMediana": -101.992,
     "wMin": -102.786,
     "wMax": -101.222,
-    "ms": 0.019,
+    "ms": 0.015,
     "sha256": "e410655baffac992c2fb50cbf1dcc2aab42d2a8adeb01a8a74cc63afe8bbf905"
    },
    {
@@ -15880,7 +18146,7 @@
     "wMediana": -102.857,
     "wMin": -103.959,
     "wMax": -101.796,
-    "ms": 0.019,
+    "ms": 0.017,
     "sha256": "5c03d83eb95cc6d2ddebd256d46de2d8b7fdca2d5eff6d49e2baf3170e45e082"
    },
    {
@@ -15908,7 +18174,7 @@
     "wMediana": -102.881,
     "wMin": -103.959,
     "wMax": -101.854,
-    "ms": 0.005,
+    "ms": 0.006,
     "sha256": "bfb599932fc0821711da66619a2d73347dd83f3f46998e34a999f25d64c1daba"
    },
    {
@@ -15936,7 +18202,7 @@
     "wMediana": -105.699,
     "wMin": -106.917,
     "wMax": -104.481,
-    "ms": 0.007,
+    "ms": 0.003,
     "sha256": "aaa14a90ce7b089a4e3b82a93b083fe000ca1619c66087ca712136568695adca"
    },
    {
@@ -15992,7 +18258,7 @@
     "wMediana": -150.225,
     "wMin": -156.608,
     "wMax": -89.484,
-    "ms": 6.693,
+    "ms": 6.65,
     "sha256": "df304edf05dbbda8ee665de0d0525136b2b39492fd03fb47f93193cbe05fa6af"
    },
    {
@@ -16020,7 +18286,7 @@
     "wMediana": -95.79,
     "wMin": -156.608,
     "wMax": -89.484,
-    "ms": 6.073,
+    "ms": 6.366,
     "sha256": "617c9b090fc774fc2fa1b7989174401e88f60495c0155211c7e9c99b457d217c"
    },
    {
@@ -16048,7 +18314,7 @@
     "wMediana": -100.672,
     "wMin": -189.249,
     "wMax": -91.816,
-    "ms": 7.913,
+    "ms": 7.621,
     "sha256": "78dd617a562fa74a90971441832d1231b2b2bd8b000d597dce507b0c6425848b"
    },
    {
@@ -16076,7 +18342,7 @@
     "wMediana": -100.339,
     "wMin": -189.249,
     "wMax": -91.816,
-    "ms": 6.717,
+    "ms": 7.457,
     "sha256": "a7acb8b27e73a1dc9333c65811aa253846c46212f66c2f8c370a92b2a899f9e0"
    },
    {
@@ -16104,7 +18370,7 @@
     "wMediana": -111.54,
     "wMin": -195.911,
     "wMax": -99.11,
-    "ms": 5.68,
+    "ms": 3.442,
     "sha256": "72c07a6fccd914de64e88ac57fa584bd16dcf40fe08b9cd7de4dbe8d9be31d89"
    },
    {
@@ -16132,7 +18398,7 @@
     "wMediana": -108.06,
     "wMin": -195.815,
     "wMax": -99.11,
-    "ms": 3.181,
+    "ms": 3.711,
     "sha256": "7d202952691b217eb9826240b395590234e2f3fd17a0e224b56f2697d0a42c1c"
    },
    {
@@ -16160,7 +18426,7 @@
     "wMediana": -177.971,
     "wMin": -197.602,
     "wMax": -147.343,
-    "ms": 2.651,
+    "ms": 2.268,
     "sha256": "c0254bcc18da43a913bce4d1f3e65b9e79d2f8cf5704ea90c848edcd95883e8f"
    },
    {
@@ -16188,7 +18454,7 @@
     "wMediana": -176.691,
     "wMin": -197.602,
     "wMax": -149.238,
-    "ms": 1.461,
+    "ms": 1.043,
     "sha256": "46963c1851b04b36b1a94f604a58df3399fc63bd68ccfc8abd971b80f363e841"
    },
    {
@@ -16216,7 +18482,7 @@
     "wMediana": -178.033,
     "wMin": -181.319,
     "wMax": -174.415,
-    "ms": 0.393,
+    "ms": 0.342,
     "sha256": "252a33ffc1ba4945ad20feeea325f7b4d4a701920f8a02d9f6c07d39e1e408ee"
    },
    {
@@ -16244,7 +18510,7 @@
     "wMediana": -178.004,
     "wMin": -181.319,
     "wMax": -174.415,
-    "ms": 0.153,
+    "ms": 0.149,
     "sha256": "148ffd5f71b8033c2c2fd29010796d7430e1c5a1b5ac4960db260b782b1571ca"
    },
    {
@@ -16272,7 +18538,7 @@
     "wMediana": -191.342,
     "wMin": -207.542,
     "wMax": -162.87,
-    "ms": 4.074,
+    "ms": 5.288,
     "sha256": "c56aa0c132887c57ca18e3e42c31e8a385cbb062a17dad54407164c6eef1e2d8"
    },
    {
@@ -16300,7 +18566,7 @@
     "wMediana": -192.568,
     "wMin": -207.542,
     "wMax": -162.87,
-    "ms": 1.071,
+    "ms": 1.303,
     "sha256": "87490300440bb7bc3676846c0eb3b4c668432610058237b4c8f4786dc2876245"
    }
   ]

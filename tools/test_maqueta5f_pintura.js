@@ -27,6 +27,7 @@ let pass = 0, fail = 0; const out = (name, r) => { const ok = r.ok; ok ? pass++ 
   if (want('G4g') && !only) { const t = K.g4g(S, ids); console.log('B-G4g difference between combinations (informed, not asserted): ' + JSON.stringify(t)); }
   { // the pack on disk
     const P = path.join(K.ROOT, 'docs/crystallizers/07-stage5/proto_maqueta_5f/pintura_pack'); if (fs.existsSync(path.join(P, 'stack.json')) && !only) { const st = JSON.parse(fs.readFileSync(path.join(P, 'stack.json'), 'utf8'));
-      out('pack: stack.json lists 87 painted layers and 156 depth layers per combination, every one with its sha256', { ok: st.pintura.length === 87 && ids.every((c) => st.profundidad[c].length === 156) && st.pintura.every((l) => /^[0-9a-f]{64}$/.test(l.sha256)), painted: st.pintura.length }); } }
+      out('pack: stack.json lists 87 painted layers and 156 depth layers per combination, every one with its sha256', { ok: st.pintura.length === 87 && ids.every((c) => st.profundidad[c].length === 156) && st.pintura.every((l) => /^[0-9a-f]{64}$/.test(l.sha256)), painted: st.pintura.length });
+      out('pack: stack.json lists the 87 layers of the FLAT stack ("Modelo 1 solo"), ids plano_<id>, every one with its sha256 and the capa it copies', { ok: st.plana.length === 87 && st.plana.every((l, k) => l.id === 'plano_' + st.pintura[k].id && l.capa === st.pintura[k].id && l.tipo === 'plano' && /^[0-9a-f]{64}$/.test(l.sha256)), n: st.plana.length }); } }
   console.log(`\n${pass} passed, ${fail} failed, ${((Date.now() - t0) / 1000).toFixed(0)} s ` + JSON.stringify(tm)); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(2); });
