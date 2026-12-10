@@ -18,7 +18,7 @@ Notes:
 - Historical record: not code, not a source of truth for the current design (that is `CLAUDE.md`
   and `docs/crystallizers/`).
 
-203 docs, v2 to v208.
+221 docs, v2 to v226.
 
 | Pass | Created | Title |
 |---|---|---|
@@ -225,3 +225,21 @@ Notes:
 | [v206](next_crystallizer_design_pass_v206.md) | 2026-11-10 | Design pass v206 — Paso 0b y delta de CC leídos: la franja queda medida, la escala se explica por `tilesPerH`, faltan... |
 | [v207](next_crystallizer_design_pass_v207.md) | 2026-11-10 | Design pass v207 — D-e se invierte (nave ancha), D-f explicado, D-g resuelto por [U], D-i explicado (2026-11-10, ~17:25) |
 | [v208](next_crystallizer_design_pass_v208.md) | 2026-11-10 | Design pass v208 — [U] cierra D-e, D-f, D-g y D-i con «procede»; pedido del Commit 1 del trono (2026-11-10, ~17:40) |
+| [v209](next_crystallizer_design_pass_v209.md) | 2026-11-10 | Design pass v209 — tutorial HD-2D de Cobra Code revisado con el video; documento de metodología en el repo (2026-11-1... |
+| [v210](next_crystallizer_design_pass_v210.md) | 2026-11-10 | Design pass v210 — PR #87 (Commit 1 del trono: el mundo de la sala) revisado: sirve; falta un delta de datos para la... |
+| [v211](next_crystallizer_design_pass_v211.md) | 2026-11-10 | Design pass v211 — delta 318ad03 del PR #87 (zona única, `heroFrac` 0,11) revisado: cumple lo pedido; el fondo se ve... |
+| [v212](next_crystallizer_design_pass_v212.md) | 2026-11-10 | Design pass v212 — #87 mergeado, D-k y D-l cerradas; pedido del Commit 2 del trono (pilares y cierre del fondo) (2026... |
+| [v213](next_crystallizer_design_pass_v213.md) | 2026-11-10 | Design pass v213 — Investigación 2D-HD de [U] leída (Cobra Code + Luminati / `lumina`); corrijo mi cifra del vacío de... |
+| [v214](next_crystallizer_design_pass_v214.md) | 2026-11-11 | Design pass v214 — Las 4 páginas de Luminati leídas con el navegador integrado; confirman la nota (v213) y precisan i... |
+| [v215](next_crystallizer_design_pass_v215.md) | 2026-11-11 | Design pass v215 — PR #89 (Commit 2 del trono: la escenografía como geometría) revisado: el fondo cierra y los hashes... |
+| [v216](next_crystallizer_design_pass_v216.md) | 2026-11-11 | Design pass v216 — Delta 8f0d053 del PR #89 (excepción única sobre `planes.js`) revisado: cumple; sobreviven 2 mutant... |
+| [v217](next_crystallizer_design_pass_v217.md) | 2026-11-11 | Design pass v217 — «commit» del documento de estado hecho (A053–A057, T12–T13); pedido del Commit 3 del trono (solo d... |
+| [v218](next_crystallizer_design_pass_v218.md) | 2026-11-11 | Design pass v218 — revisión independiente del PR #90 (Commit 3 del trono: la vestimenta, solo datos) (2026-11-11, ~01... |
+| [v219](next_crystallizer_design_pass_v219.md) | 2026-11-11 | Design pass v219 — pregunta de [U]: «¿merge #89?» y «¿por qué hay una plataforma verde sobre la alfombra que rompe la... |
+| [v220](next_crystallizer_design_pass_v220.md) | 2026-11-11 | Design pass v220 — [U] cuestiona la fidelidad de la sala: «reproducir el trono de Aliahan, mapa viejo simétrico»; aud... |
+| [v221](next_crystallizer_design_pass_v221.md) | 2026-11-11 | Design pass v221 — [U] exige la lectura correcta: «con la cámara no se ve en línea recta con esa losa; el resultado f... |
+| [v222](next_crystallizer_design_pass_v222.md) | 2026-11-11 | Design pass v222 — [U]: «la caminata de la puerta al rey, fotograma por fotograma, no concilia; se ve bien pero más b... |
+| [v223](next_crystallizer_design_pass_v223.md) | 2026-11-11 | Design pass v223 — [U] pasa el informe de CC del commit `14615c2` (delta2) y pide revisarlo antes de pegar la adenda... |
+| [v224](next_crystallizer_design_pass_v224.md) | 2026-11-11 | Design pass v224 — [U] pregunta «¿qué hago con #90?» y pasa el informe del commit `83fba6b` (2026-11-11, ~03:57) |
+| [v225](next_crystallizer_design_pass_v225.md) | 2026-11-11 | Design pass v225 — #90 mergeado; A-OK parcial de [U]; «commit» del documento de estado; la sala del trono se cierra (... |
+| [v226](next_crystallizer_design_pass_v226.md) | 2026-11-11 | Design pass v226 — reflexión sobre la sala del trono: qué aprendimos y por qué mejoró (2026-11-11, ~05:10) |
