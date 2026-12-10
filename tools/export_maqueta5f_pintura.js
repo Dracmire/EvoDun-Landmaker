@@ -1,9 +1,10 @@
 /* STAGE 5, 5F maqueta, P7 "PINTURA POR CAPAS, CON CAPAS DE PROFUNDIDAD, CONGELADA" (request of [U] 2026-12-09 22:50): writes / checks docs/crystallizers/07-stage5/proto_maqueta_5f/pintura_pack/
-   (manifest.json `evodun-maqueta-pintura-pack/0.1`, stack.json, capas/, profundidad/, hojas/ (the composites too), tablas.json, FREEZE.json). The 87 painted + 3 x 156 depth layers are full-frame RGBA PNGs (14.9 MB: under the 25 MB of the go, so they ARE uploaded);
-   stack.json keeps the sha256 of the DECODED raster of each, and this script regenerates them bit for bit.
-     node --max-old-space-size=6000 tools/export_maqueta5f_pintura.js              write the pack and its rasters (about 2 minutes; the three whole-frame passes of A1 dominate)
-     node ... --check                       recompute everything and compare with FREEZE.json (exit 1 on any difference); `--paint` = only the painted layers and the files (no depth pass, 15 s)
-     node ... --rasters <dir> | --no-rasters | --solas <dir>   the rasters go to <dir> instead of the pack / are skipped / every depth layer alone on mid-grey is written to <dir>/solas (5.7 MB, never uploaded)
+   (manifest.json `evodun-maqueta-pintura-pack/0.1`, stack.json, capas/, hojas/ (the composites too), tablas.json, FREEZE.json). The pack carries the 87 PAINTED layers as full-frame RGBA PNGs (the frozen painting, 1.75 MB); the 3 x 156 depth layers and the 87 layers of the FLAT stack
+   ("Modelo 1 solo", P7.1) are NOT in the repo (P7.1, [U] 2026-12-10: "¿son necesarios 573 png?"): FREEZE.json keeps the sha256 of the DECODED raster of every one of the 555 + 87, the viewer computes them, `--check` regenerates them (deterministic) and `--out` writes them when [U] needs them.
+     node --max-old-space-size=7000 tools/export_maqueta5f_pintura.js              write the pack (the painted PNGs, hojas, stack.json, manifest, tablas, FREEZE; about 2 minutes: the three whole-frame passes of A1 dominate)
+     node ... --check                       recompute everything and compare with FREEZE.json (exit 1 on any difference); `--paint` = only the painted + flat layers and the files (no depth pass)
+     node ... --out <dir> [--combo <id>] [--flat]   writes the depth layers PNG (dir/profundidad/<combo>/<id>.png, only the combo asked or all three) and, with --flat, the flat stack (dir/plano/<id>.png) OUTSIDE the repo, and checks each one against the sha of FREEZE.json (exit 1 on a difference)
+     node ... --no-rasters | --solas <dir>  the painted PNGs are skipped / every depth layer alone on mid-grey is written to <dir>/solas (5.7 MB, never uploaded)
    FROZEN (P7, 2026-12-10): FREEZE.json lists the hashes; it changes only on the explicit instruction of [U], in a PR of its own that updates that file. Nothing of the maqueta, capas_pack or profundidad_pack is written. */
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
@@ -43,6 +44,10 @@ function paintedEntries(S, geo1, times) {
   return S.paint.layers.map((L, k) => ({ id: L.id, nombre: L.nombre, grupo: L.grupo, clase: L.clase, tipo: 'pintura', modo: 'normal', opacidad: 100, visible: true, orden: k, bbox: L.bbox, elementos: L.elems, rails: L.rails, pilares: L.pillars,
     px: L.count, pxVisibles: seenCount[k], ...wStats(S, geo1, L), ms: times ? r3(times[k]) : null, sha256: layerSha(L, ctx.Wp, ctx.Hp) }));
 }
+function flatEntries(S, geo1) {   // the flat stack (P7.1): the same 87 layers in the colours of the model 1, ids `plano_<id>`
+  const { ctx } = S, fl = S.flatStack().layers;
+  return fl.map((L, k) => ({ id: 'plano_' + L.id, nombre: L.nombre, grupo: L.grupo, clase: L.clase, tipo: 'plano', modo: 'normal', opacidad: 100, visible: true, orden: k, capa: L.id, bbox: L.bbox, elementos: L.elems, pilares: L.pillars, px: L.count, ...wStats(S, geo1, L), sha256: layerSha(L, ctx.Wp, ctx.Hp) }));
+}
 function depthEntries(S, run, geo1) {
   const { ctx } = S, owner = S.paintComp.owner, vis = new Int32Array(S.paint.layers.length); for (let p = 0; p < ctx.n; p++) if (owner[p] >= 0) vis[owner[p]]++;
   return run.all.map((L, orden) => { if (L.tipo === 'pintura') return null; let na = 0, sa = 0; for (let q = 3; q < L.rgba.length; q += 4) if (L.rgba[q]) { na++; sa += L.rgba[q]; }
@@ -54,22 +59,23 @@ function depthEntries(S, run, geo1) {
 exports.build = async function (o) {
   o = o || {}; const t0 = Date.now(), S = await K.setup(o.patch), { PT, PTP, ctx } = S; S.DEP = S.E.s5.depth; const T = { setup: Date.now() - t0 };
   const geo1 = PTP.geometry(ctx, S.fp, 1), times = []; PT.compose(ctx, S.paint.layers, null, times);
-  const out = { S, painted: paintedEntries(S, geo1, times), combos: {}, sheets: {}, times: T, stackIds: { pintura: S.paint.layers.map((l) => l.id) } }; if (o.paintOnly) return out;
+  const out = { S, painted: paintedEntries(S, geo1, times), combos: {}, sheets: {}, times: T, stackIds: { pintura: S.paint.layers.map((l) => l.id) }, fileShas: {} }; out.flat = flatEntries(S, geo1); out.stackIds.plana = out.flat.map((e) => e.id); if (o.paintOnly) return out;
   const frames = { flat: PT.fusedFrame(ctx), pintura: S.fp.rgb }, Ys = {}, rasterBytes = { capas: 0, profundidad: 0, solas: 0, n: 0 }, rdir = o.rasters;
-  const sdir = o.solas; if (rdir) for (const d of ['capas', 'profundidad']) fs.mkdirSync(path.join(rdir, d), { recursive: true }); if (sdir) fs.mkdirSync(path.join(sdir, 'solas'), { recursive: true });
-  if (rdir) for (const L of S.paint.layers) { const b = png(ctx.Wp, ctx.Hp, 4, fullRgba(L, ctx.Wp, ctx.Hp)); fs.writeFileSync(path.join(rdir, 'capas', L.id + '.png'), b); rasterBytes.capas += b.length; rasterBytes.n++; }
-  for (const c of PT.COMBOS) { const r = K.run(S, c.id); const entries = depthEntries(S, r, geo1); out.combos[c.id] = { nombre: c.nombre, K: c.K, g: c.g, edgeK: c.edgeK, info: r.res.info, stats: r.dec.stats, ms: r.ms, capas: entries }; out.stackIds[c.id] = r.all.map((l) => l.id);
+  const sdir = o.solas, odir = o.out && o.out.dir; if (rdir) fs.mkdirSync(path.join(rdir, 'capas'), { recursive: true }); if (sdir) fs.mkdirSync(path.join(sdir, 'solas'), { recursive: true });
+  if (odir && o.out.flat) { fs.mkdirSync(path.join(odir, 'plano'), { recursive: true }); S.flatStack().layers.forEach((L, k) => { const b = png(ctx.Wp, ctx.Hp, 4, fullRgba(L, ctx.Wp, ctx.Hp)); fs.writeFileSync(path.join(odir, 'plano', 'plano_' + L.id + '.png'), b); rasterBytes.plano = (rasterBytes.plano || 0) + b.length; rasterBytes.n++; }); }
+  if (rdir) for (const L of S.paint.layers) { const b = png(ctx.Wp, ctx.Hp, 4, fullRgba(L, ctx.Wp, ctx.Hp)); fs.writeFileSync(path.join(rdir, 'capas', L.id + '.png'), b); out.fileShas['capas/' + L.id + '.png'] = sha(b); rasterBytes.capas += b.length; rasterBytes.n++; }
+  for (const c of PT.COMBOS) { if (o.out && o.out.combos && !o.out.combos.includes(c.id)) continue; const r = K.run(S, c.id); const entries = depthEntries(S, r, geo1); out.combos[c.id] = { nombre: c.nombre, K: c.K, g: c.g, edgeK: c.edgeK, info: r.res.info, stats: r.dec.stats, ms: r.ms, capas: entries }; out.stackIds[c.id] = r.all.map((l) => l.id);
     frames[c.id] = r.comp.rgb; Ys[c.id] = r.res.Y; T[c.id] = r.ms;
     // the depth layers of the combination alone on mid-grey (one image) and, with --rasters, every raster
     const grey = new Uint8Array(ctx.n * 3).fill(128); for (const L of r.dec.layers) for (let y = 0; y < L.h; y++) for (let x = 0; x < L.w; x++) { const q = (y * L.w + x) * 4, a = L.rgba[q + 3]; if (!a) continue; const p = ((y + L.y0) * ctx.Wp + x + L.x0) * 3; for (let k = 0; k < 3; k++) grey[p + k] = Math.round((L.rgba[q + k] * a + grey[p + k] * (255 - a)) / 255); }
     out.sheets['prof_sola_' + c.id] = reduce(grey, ctx.Wp, ctx.Hp, 3);
-    if (rdir) { fs.mkdirSync(path.join(rdir, 'profundidad', c.id), { recursive: true }); if (sdir) fs.mkdirSync(path.join(sdir, 'solas', c.id), { recursive: true });
-      for (const L of r.dec.layers) { const b = png(ctx.Wp, ctx.Hp, 4, fullRgba(L, ctx.Wp, ctx.Hp)); fs.writeFileSync(path.join(rdir, 'profundidad', c.id, L.id + '.png'), b); rasterBytes.profundidad += b.length; rasterBytes.n++;
+    if (odir || sdir) { if (odir) fs.mkdirSync(path.join(odir, 'profundidad', c.id), { recursive: true }); if (sdir) fs.mkdirSync(path.join(sdir, 'solas', c.id), { recursive: true });
+      for (const L of r.dec.layers) { if (odir) { const b = png(ctx.Wp, ctx.Hp, 4, fullRgba(L, ctx.Wp, ctx.Hp)); fs.writeFileSync(path.join(odir, 'profundidad', c.id, L.id + '.png'), b); rasterBytes.profundidad += b.length; rasterBytes.n++; }
         if (sdir) { const g1 = new Uint8Array(ctx.n * 3).fill(128); for (let y = 0; y < L.h; y++) for (let x = 0; x < L.w; x++) { const q = (y * L.w + x) * 4, a = L.rgba[q + 3]; if (!a) continue; const p = ((y + L.y0) * ctx.Wp + x + L.x0) * 3; for (let k = 0; k < 3; k++) g1[p + k] = Math.round((L.rgba[q + k] * a + 128 * (255 - a)) / 255); }
         const s = png(L.w, L.h, 3, (() => { const c = new Uint8Array(L.w * L.h * 3); for (let y = 0; y < L.h; y++) for (let x = 0; x < L.w; x++) { const p = ((y + L.y0) * ctx.Wp + x + L.x0) * 3, q = (y * L.w + x) * 3; c[q] = g1[p]; c[q + 1] = g1[p + 1]; c[q + 2] = g1[p + 2]; } return c; })(), 6); fs.writeFileSync(path.join(sdir, 'solas', c.id, L.id + '.png'), s); rasterBytes.solas += s.length; } } }
     // the heavy buffers are not needed any more (the sheets keep the composite and the pass)
     delete S.runs[c.id]; r.res.geo = null; r.res.Yb = r.res.Yw = null; r.dec.layers.length = 0; r.all.length = 0; if (global.gc) global.gc(); }
-  out.rasterBytes = rdir ? rasterBytes : null;
+  out.rasterBytes = rdir || odir ? rasterBytes : null; if (o.outOnly) return out;
   // the diff table between combinations (mean |dY| of the three channels over the painted pixels, % of pixels with |d| > 4) and the amplified difference maps
   const ids = PT.COMBOS.map((c) => c.id), painted = new Uint8Array(ctx.n); for (let p = 0; p < ctx.n; p++) if (S.fp.seen[p] >= 0) painted[p] = 1; out.diff = [];
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) { let sum = 0, gt = 0, tot = 0; const A = Ys[ids[i]], B = Ys[ids[j]], dm = new Uint8Array(ctx.n * 3);
@@ -88,19 +94,19 @@ const matSha = (S) => sha(Buffer.from(JSON.stringify({ MAT: S.PT.MAT, COMBOS: S.
 function documents(b) {
   const { S } = b, ctx = S.ctx, now = '2026-12-10';
   const stack = { format: 'evodun-maqueta-pintura-stack/0.1', frame: { w: ctx.Wp, h: ctx.Hp, offX: ctx.scU.paint.OFF, cell: 8, h32: 32 }, apilado: b.stackIds,
-    grupos: ['Piso', 'Escaleras', 'Muros y barandas', 'Pilares'].concat(S.PT.COMBOS.map((c) => 'Profundidad ' + c.nombre)), pintura: b.painted, profundidad: Object.fromEntries(S.PT.COMBOS.map((c) => [c.id, b.combos[c.id].capas])) };
+    grupos: ['Piso', 'Escaleras', 'Muros y barandas', 'Pilares'].concat(S.PT.COMBOS.map((c) => 'Profundidad ' + c.nombre)), pintura: b.painted, plana: b.flat, profundidad: Object.fromEntries(S.PT.COMBOS.map((c) => [c.id, b.combos[c.id].capas])) };
   const capasMan = sha(fs.readFileSync(path.join(ROOT, REL, 'capas_pack/manifest.json'))), cierre = sha(fs.readFileSync(path.join(ROOT, REL, 'cierre/CIERRE_3D.json')));
   const manifest = { format: 'evodun-maqueta-pintura-pack/0.1', fecha: now, citas: { capas_pack_manifest_sha256: capasMan, CIERRE_3D_sha256: cierre },
-    frame: stack.frame, capas: { pintura: b.painted.length, profundidad: Object.fromEntries(Object.keys(b.combos).map((c) => [c, b.combos[c].capas.length])) },
+    frame: stack.frame, capas: { pintura: b.painted.length, plana: b.flat.length, profundidad: Object.fromEntries(Object.keys(b.combos).map((c) => [c, b.combos[c].capas.length])) },
     combos: S.PT.COMBOS, kw: S.PT.KW, mat: S.PT.MAT, grupos: { piso: 14, escaleras: 32, muros: 36, pilares: 5 }, plan: { elementos: S.els.length, gruposIniciales: S.plan.initial, rondas: S.plan.rounds, gruposFinales: S.plan.groups.length, capas: S.plan.layers.length },
-    rasters: { subidos: !!b.rasterBytes, formato: 'PNG RGBA 8 bit de cuadro completo (' + ctx.Wp + 'x' + ctx.Hp + '), alfa recta; capas/<id>.png y profundidad/<combo>/<id>.png', nota: 'stack.json lleva el sha256 de cada raster DECODIFICADO (los bytes del PNG dependen de la version de zlib); `node tools/export_maqueta5f_pintura.js` los regenera bit a bit', solas_sobre_gris: 'no se suben (5.7 MB, solo para el ojo): `--solas <dir>`' },
-    hojas: Object.keys(b.sheets).map((k) => 'hojas/' + k + '.png'), stack: 'stack.json', tablas: 'tablas.json' };
+    rasters: { subidos: 'solo las capas PINTADAS (capas/<id>.png)', formato: 'PNG RGBA 8 bit de cuadro completo (' + ctx.Wp + 'x' + ctx.Hp + '), alfa recta', nota: 'stack.json lleva el sha256 de cada raster DECODIFICADO (los bytes del PNG dependen de la version de zlib): pintura, plana y profundidad. Las capas de PROFUNDIDAD (3 x 156) y las de la pila PLANA (87) NO estan en el repo (P7.1): el visor las calcula, `--check` las regenera y `node tools/export_maqueta5f_pintura.js --out <dir> [--combo <id>] [--flat]` las escribe fuera del repo comprobando cada sha contra FREEZE.json', solas_sobre_gris: 'no se suben (5.7 MB, solo para el ojo): `--solas <dir>`' },
+    archivos: b.archivos, hojas: Object.keys(b.sheets).map((k) => 'hojas/' + k + '.png'), stack: 'stack.json', tablas: 'tablas.json' };
   const tablas = { diff_combos: b.diff, combos: Object.fromEntries(Object.keys(b.combos).map((c) => [c, { info: b.combos[c].info, stats: b.combos[c].stats, ms: b.combos[c].ms }])), recorte_juego: b.gameCrop, tiempos_ms: b.times };
   return { stack, manifest, tablas };
 }
 function freezeDoc(b, st, man) {
   const { S } = b, files = {}; for (const f of FREEZE_FILES) files[f] = sha(fs.readFileSync(path.join(ROOT, f)));
-  const rasters = {}; for (const L of b.painted) rasters['pintura/' + L.id] = L.sha256; for (const c of Object.keys(b.combos)) for (const L of b.combos[c].capas) rasters['profundidad/' + c + '/' + L.id] = L.sha256;
+  const rasters = {}; for (const L of b.painted) rasters['pintura/' + L.id] = L.sha256; for (const L of b.flat) rasters['plano/' + L.id] = L.sha256; for (const c of Object.keys(b.combos)) for (const L of b.combos[c].capas) rasters['profundidad/' + c + '/' + L.id] = L.sha256;
   return { format: 'evodun-maqueta-pintura-freeze/0.1', congelado: '2026-12-10', motivo: 'Orden de [U] 2026-12-09 22:50: «una vez la pintura esta lista no lo tocas mas». La pintura por capas y las capas de profundidad quedan fijas; la hoja de capas es lo que se pinta encima en 2D.',
     desbloqueo: FREEZE_PHRASE, files, matYCombos: matSha(S), stack_json: sha(Buffer.from(JSON.stringify(st, null, 1) + '\n')), manifest_json: sha(Buffer.from(JSON.stringify(man, null, 1) + '\n')), capas_pack_manifest: man.citas.capas_pack_manifest_sha256, CIERRE_3D: man.citas.CIERRE_3D_sha256, rasters };
 }
@@ -110,9 +116,9 @@ exports.diffObj = diffObj;
 exports.check = async function (o) {
   o = o || {}; const fz = o.freeze || JSON.parse(fs.readFileSync(path.join(PACK, 'FREEZE.json'), 'utf8')), b = await exports.build({ paintOnly: !!o.paintOnly, patch: o.patch }), cur = { files: {}, rasters: {} };
   for (const f of FREEZE_FILES) cur.files[f] = sha((o.over && o.over[f]) || fs.readFileSync(path.join(ROOT, f)));
-  cur.matYCombos = matSha(b.S); for (const L of b.painted) cur.rasters['pintura/' + L.id] = L.sha256;
+  cur.matYCombos = matSha(b.S); for (const L of b.painted) cur.rasters['pintura/' + L.id] = L.sha256; for (const L of b.flat) cur.rasters['plano/' + L.id] = L.sha256;
   if (!o.paintOnly) for (const c of Object.keys(b.combos)) for (const L of b.combos[c].capas) cur.rasters['profundidad/' + c + '/' + L.id] = L.sha256;
-  const want = { files: fz.files, matYCombos: fz.matYCombos, rasters: o.paintOnly ? Object.fromEntries(Object.entries(fz.rasters).filter(([k]) => k.startsWith('pintura/'))) : fz.rasters };
+  const want = { files: fz.files, matYCombos: fz.matYCombos, rasters: o.paintOnly ? Object.fromEntries(Object.entries(fz.rasters).filter(([k]) => !k.startsWith('profundidad/'))) : fz.rasters };
   const rd = (f) => (o.over && o.over[f]) || fs.readFileSync(path.join(PACK, f)), extra = {};
   extra['stack.json'] = sha(rd('stack.json')) === fz.stack_json ? undefined : 'differs'; extra['manifest.json'] = sha(rd('manifest.json')) === fz.manifest_json ? undefined : 'differs';
   extra['capas_pack_manifest'] = sha(fs.readFileSync(path.join(ROOT, REL, 'capas_pack/manifest.json'))) === fz.capas_pack_manifest ? undefined : 'differs'; extra['CIERRE_3D'] = sha(fs.readFileSync(path.join(ROOT, REL, 'cierre/CIERRE_3D.json'))) === fz.CIERRE_3D ? undefined : 'differs';
@@ -122,13 +128,25 @@ exports.check = async function (o) {
 if (require.main === module) (async () => {
   const t0 = Date.now();
   if (process.argv.includes('--check')) { const r = await exports.check({ paintOnly: process.argv.includes('--paint') }); console.log(r.ok ? `FREEZE ok (${r.layers} rasters recomputed, ${((Date.now() - t0) / 1000).toFixed(1)} s)` : 'FREEZE differs:\n  ' + r.diffs.slice(0, 20).join('\n  ')); process.exit(r.ok ? 0 : 1); }
-  const rd = arg('--rasters'), sd = arg('--solas'), b = await exports.build({ rasters: process.argv.includes('--no-rasters') ? null : (rd && rd !== true ? rd : PACK), solas: sd && sd !== true ? sd : null }), D = documents(b);
-  if (b.rasterBytes) D.manifest.rasters.medido = { pngBytes: { capas: b.rasterBytes.capas, profundidad: b.rasterBytes.profundidad, n: b.rasterBytes.n }, rastersMB: +((b.rasterBytes.capas + b.rasterBytes.profundidad) / 1048576).toFixed(1) };
-  fs.mkdirSync(path.join(PACK, 'hojas'), { recursive: true }); const wr = (f, s) => fs.writeFileSync(path.join(PACK, f), s);
-  const stT = JSON.stringify(D.stack, null, 1) + '\n', manT = JSON.stringify(D.manifest, null, 1) + '\n'; wr('stack.json', stT); wr('manifest.json', manT); wr('tablas.json', JSON.stringify(D.tablas, null, 1) + '\n');
-  for (const [k, im] of Object.entries(b.sheets)) wr('hojas/' + k + '.png', png(im.w, im.h, 3, im.rgb)); wr('FREEZE.json', JSON.stringify(freezeDoc(b, D.stack, D.manifest), null, 1) + '\n');
+  const od = arg('--out'), cb = arg('--combo'), sd = arg('--solas');
+  if (od && od !== true) {   // --out <dir>: the depth layers (and with --flat the flat stack) PNG OUTSIDE the repo, each one checked against FREEZE.json
+    if (path.resolve(od).startsWith(ROOT + path.sep)) { console.error('--out must be outside the repo: ' + od); process.exit(2); }
+    if (cb && cb !== true && !['c1_sutil', 'c2_base', 'c3_marcado'].includes(cb)) { console.error('unknown --combo ' + cb); process.exit(2); }
+    const b = await exports.build({ out: { dir: od, combos: cb && cb !== true ? [cb] : null, flat: process.argv.includes('--flat') }, outOnly: true }), fz = JSON.parse(fs.readFileSync(path.join(PACK, 'FREEZE.json'), 'utf8')); let n = 0; const bad = [];
+    const want = (k, v) => { n++; if (fz.rasters[k] !== v) bad.push(k); };
+    for (const c of Object.keys(b.combos)) for (const L of b.combos[c].capas) want('profundidad/' + c + '/' + L.id, L.sha256); if (process.argv.includes('--flat')) for (const L of b.flat) want('plano/' + L.id, L.sha256);
+    console.log(bad.length ? `--out ${od}: ${bad.length} of ${n} layers differ from FREEZE.json: ${bad.slice(0, 5).join(', ')}` : `--out ${od}: ${n} layers written (${b.rasterBytes ? (((b.rasterBytes.profundidad || 0) + (b.rasterBytes.plano || 0)) / 1048576).toFixed(1) : 0} MB) and equal to FREEZE.json, ${((Date.now() - t0) / 1000).toFixed(1)} s`); process.exit(bad.length ? 1 : 0);
+  }
+  const b = await exports.build({ rasters: process.argv.includes('--no-rasters') ? null : PACK, solas: sd && sd !== true ? sd : null });
+  fs.mkdirSync(path.join(PACK, 'hojas'), { recursive: true }); const wr = (f, s) => fs.writeFileSync(path.join(PACK, f), s); b.archivos = {};
+  for (const [k, im] of Object.entries(b.sheets)) { const pb = png(im.w, im.h, 3, im.rgb); wr('hojas/' + k + '.png', pb); b.fileShas['hojas/' + k + '.png'] = sha(pb); }
+  const D = documents(b);
+  wr('tablas.json', JSON.stringify(D.tablas, null, 1) + '\n'); // tablas.json is part of `archivos`, so it is written first
+  b.fileShas['tablas.json'] = sha(fs.readFileSync(path.join(PACK, 'tablas.json'))); const stT = JSON.stringify(D.stack, null, 1) + '\n'; wr('stack.json', stT); b.fileShas['stack.json'] = sha(Buffer.from(stT));
+  b.archivos = Object.fromEntries(Object.keys(b.fileShas).sort().map((k) => [k, b.fileShas[k]])); D.manifest.archivos = b.archivos;
+  if (b.rasterBytes) D.manifest.rasters.medido = { pngBytesPintadas: b.rasterBytes.capas, n: b.rasterBytes.n, MB: +(b.rasterBytes.capas / 1048576).toFixed(2) };
+  const manT = JSON.stringify(D.manifest, null, 1) + '\n'; wr('manifest.json', manT); wr('FREEZE.json', JSON.stringify(freezeDoc(b, D.stack, D.manifest), null, 1) + '\n');
   const sz = fs.readdirSync(path.join(PACK, 'hojas')).reduce((s, f) => s + fs.statSync(path.join(PACK, 'hojas', f)).size, 0);
-  console.log(`wrote ${path.relative(process.cwd(), PACK)}: ${b.painted.length} painted layers, depth ${Object.entries(b.combos).map(([c, v]) => c + ' ' + v.capas.length).join(', ')}; hojas ${(sz / 1048576).toFixed(2)} MB; ${((Date.now() - t0) / 1000).toFixed(1)} s`);
-  if (b.rasterBytes) console.log('rasters', JSON.stringify(b.rasterBytes), 'MB', ((b.rasterBytes.capas + b.rasterBytes.profundidad) / 1048576).toFixed(1));
+  console.log(`wrote ${path.relative(process.cwd(), PACK)}: ${b.painted.length} painted layers, ${b.flat.length} flat, depth ${Object.entries(b.combos).map(([c, v]) => c + ' ' + v.capas.length).join(', ')} (hashes only); hojas ${(sz / 1048576).toFixed(2)} MB; ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   console.log('diff combos', JSON.stringify(b.diff));
 })().catch((e) => { console.error(e); process.exit(2); });

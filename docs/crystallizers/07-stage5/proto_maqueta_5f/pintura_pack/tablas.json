@@ -45,8 +45,8 @@
     "maxErrAfter": 0
    },
    "ms": {
-    "pass": 26243,
-    "decompose": 591
+    "pass": 25391,
+    "decompose": 514
    }
   },
   "c2_base": {
@@ -75,8 +75,8 @@
     "maxErrAfter": 0
    },
    "ms": {
-    "pass": 21508,
-    "decompose": 486
+    "pass": 24122,
+    "decompose": 523
    }
   },
   "c3_marcado": {
@@ -106,8 +106,8 @@
     "maxErrAfter": 0
    },
    "ms": {
-    "pass": 21718,
-    "decompose": 457
+    "pass": 24302,
+    "decompose": 586
    }
   }
  },
@@ -124,18 +124,18 @@
   ]
  },
  "tiempos_ms": {
-  "setup": 5741,
+  "setup": 6458,
   "c1_sutil": {
-   "pass": 26243,
-   "decompose": 591
+   "pass": 25391,
+   "decompose": 514
   },
   "c2_base": {
-   "pass": 21508,
-   "decompose": 486
+   "pass": 24122,
+   "decompose": 523
   },
   "c3_marcado": {
-   "pass": 21718,
-   "decompose": 457
+   "pass": 24302,
+   "decompose": 586
   }
  }
 }

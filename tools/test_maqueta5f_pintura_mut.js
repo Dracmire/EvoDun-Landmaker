@@ -1,6 +1,7 @@
 /* STAGE 5, 5F maqueta, P7: the MUTATIONS of the go (B-G7): each one breaks the SOURCE on purpose (a text patch that must occur exactly once, tools/maqueta_pintura_checks.js `setup({ patch })`) and the named gates must turn RED; the others stay as they are.
    (a) fog baked into the floor layer -> B-G3c, B-G3d - (b) a depth layer not clipped to the visibility of its painted layer -> B-G4b, B-G4a - (c) the stack with the stairs under the floor -> B-G2 - (d) K ignored (always 3) -> B-G4a in c1 and c3 (c2 stays green)
-   - (e) the gain g applied to the whole w -> B-G4a in c3 (c1 and c2 have g = 1) - (f) Zh dependent on the room -> B-G4d - (g) one byte of FREEZE.json -> B-G6 (tools/export_maqueta5f_pintura.js --check; here the painted layers and the files).
+   - (e) the gain g applied to the whole w -> B-G4a in c3 (c1 and c2 have g = 1) - (f) Zh dependent on the room -> B-G4d - (g) one byte of FREEZE.json (a painted or a FLAT layer, P7.1) -> B-G6 (tools/export_maqueta5f_pintura.js --check; here the painted + flat layers and the files)
+   - (h) P7.1: "Modelo 1 solo" draws one FUSED frame again instead of the flat stack (the viewer runs on a copy of the tree with that code: `EVO_MUT_H=1 tools/ui/test_stage5_maqueta_pintura_ui.js`) -> the UI test turns RED on its gate (b) (needs Playwright; `--only h`).
    No mutation touches a hypothesis constant (PT.MAT, PT.COMBOS): that is B-G6's job (tools/test_maqueta5f_pintura_frozen.js).
      node --max-old-space-size=6000 tools/test_maqueta5f_pintura_mut.js [--only a,b,...] */
 'use strict';
@@ -10,6 +11,9 @@ const P = 's5/maqueta_pintura', PP = 's5/maqueta_pintura_prof'; let bad = 0;
 const expect = (name, got, red, green) => { const redOk = red.every((k) => got[k] === false), greenOk = (green || []).every((k) => got[k] === true), ok = redOk && greenOk; if (!ok) bad++; console.log((ok ? 'PASS ' : 'FAIL ') + name + '  red expected: ' + red.join(', ') + (green && green.length ? '  green expected: ' + green.join(', ') : '') + '  got: ' + JSON.stringify(got)); };
 (async () => {
   const t0 = Date.now();
+  // (h) first: it starts the UI test in a child process (Node + Chromium, about 4 GB); the mutations below keep several whole-frame setups alive in this process, so it must run before them
+  if (want('h')) { const cp = require('child_process'), r = cp.spawnSync(process.execPath, ['--max-old-space-size=6000', path.join(__dirname, 'ui/test_stage5_maqueta_pintura_ui.js')], { env: Object.assign({}, process.env, { EVO_MUT_H: '1' }), encoding: 'utf8', maxBuffer: 1 << 27 }), out = (r.stdout || '') + (r.stderr || ''), fails = out.split('\n').filter((l) => l.startsWith('FAIL')), oka = /PASS \(3\) gate \(a\): "Modelo 1 solo/.test(out);
+    expect('(h) "Modelo 1 solo" draws a fused frame again: the UI test is RED on gate (b), gate (a) alone would not see it', { 'UI test green': r.status === 0 || r.status === 2, 'gate (b) green': !fails.some((l) => /gate \(b\)/.test(l)), 'gate (a) green (the fused frame looks right)': oka }, ['UI test green', 'gate (b) green'], ['gate (a) green (the fused frame looks right)']); console.log('  failing checks: ' + fails.map((l) => l.slice(0, 110)).join(' | ')); }
   if (want('a')) { const S = await K.setup([{ file: P, from: 'const ter = e.ter, luma0 = 1 + MAT.TERR * (ter - 2), sub', to: 'const ter = e.ter, luma0 = (1 + MAT.TERR * (ter - 2)) * (1 - 0.3 * (v / ctx.Hp) * E.depth.HYP.Z_NEAR / 84), sub' }]);
     expect('(a) fog baked into the floor layer', { G3c: K.g3c(S).ok, G3d: K.g3d(S).ok }, ['G3c', 'G3d']); }
   if (want('b')) { const S = await K.setup([{ file: PP, from: 'const k = owner[p]; if (k < 0 || !res.geo.painted[p]) continue;', to: 'const k = owner[p] < 0 ? -1 : 0; if (k < 0 || !res.geo.painted[p]) continue;' }]);
@@ -23,7 +27,8 @@ const expect = (name, got, red, green) => { const redOk = red.every((k) => got[k
     const ok0 = await X.check({ paintOnly: true }), bad1 = await X.check({ paintOnly: true, freeze: mut });
     // one byte of the committed stack.json (in memory) and one of a hypothesis constant of the module (a patch): both turn the freeze red too
     const sj = fs.readFileSync(path.join(K.ROOT, 'docs/crystallizers/07-stage5/proto_maqueta_5f/pintura_pack/stack.json')), sj2 = Buffer.from(sj); sj2[sj2.length >> 1] ^= 1; const bad2 = await X.check({ paintOnly: true, over: { 'stack.json': sj2 } });
+    const kp = Object.keys(fz.rasters).find((k) => k.startsWith('plano/')), mutF = JSON.parse(bytes); mutF.rasters[kp] = (mutF.rasters[kp][0] === '0' ? '1' : '0') + mutF.rasters[kp].slice(1); const bad4 = await X.check({ paintOnly: true, freeze: mutF });
     const bad3 = await X.check({ paintOnly: true, patch: [{ file: P, from: 'TERR: 0.15,', to: 'TERR: 0.16,' }] });
-    expect('(g) the freeze: one byte of FREEZE.json / of stack.json / a PT.MAT constant', { 'B-G6 clean': ok0.ok, 'FREEZE.json byte': bad1.ok, 'stack.json byte': bad2.ok, 'PT.MAT.TERR': bad3.ok }, ['FREEZE.json byte', 'stack.json byte', 'PT.MAT.TERR'], ['B-G6 clean']); }
+    expect('(g) the freeze: one byte of FREEZE.json / of stack.json / a PT.MAT constant', { 'B-G6 clean': ok0.ok, 'FREEZE.json byte': bad1.ok, 'stack.json byte': bad2.ok, 'flat layer hash': bad4.ok, 'PT.MAT.TERR': bad3.ok }, ['FREEZE.json byte', 'stack.json byte', 'flat layer hash', 'PT.MAT.TERR'], ['B-G6 clean']); }
   console.log(`\n${bad ? bad + ' mutation(s) did NOT behave' : 'every mutation turned its gates red'} (${((Date.now() - t0) / 1000).toFixed(0)} s)`); process.exit(bad ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(2); });
