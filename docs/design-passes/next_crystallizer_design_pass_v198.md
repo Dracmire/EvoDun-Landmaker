@@ -1,0 +1,38 @@
+<!-- Copiado del Project "EvoDun" de claude.ai: claude/next_crystallizer_design_pass_v198.md | created_at: 2026-11-10T07:15:14.728606Z -->
+
+# Design pass v198 — Degeneración D1 aislada y marcada, alarmas internas, reglas 10–11 y análisis de movimiento del clip (2026-11-10, ~04:45)
+
+Etiquetas: [U] usuario · [R] revisor (yo) · [Repo] código/docs en el repo · [CC] informe de CC.
+
+## 1. Qué pidió [U] (04:04, con la imagen del trono de DQ3: mapa SFC a la izquierda, remake a la derecha)
+1. «Usa el 3D y pinta los bloques así como el piso del bosque; si esas son billboards sí cuentan, si no lo son no. No tiene ningún sentido un piso billboard, mata todo tu trabajo de 3D.»
+2. Toma 1: «déjala; se puede sacar un poco de los bordes de la derecha y se resuelve, solo que no lo hiciste por flojo: podrías haber creado el terreno tal cual en vez de usar eso y representar el mapa correctamente con su pasillo por la derecha; pero sirve vagamente».
+3. El trono se rehace, pero cumpliendo el criterio de las múltiples tomas: tomar nota de cómo se ven los objetos 3D en función del movimiento; no sirve tomar varias para elegir una, se toman para analizar el movimiento contra el terreno y los factores de composición. Ejemplo: https://www.youtube.com/watch?v=GZPET6lFCsY, 1:30–1:38.
+4. «Como reconoces que hubo degeneración, toma el 85 y registro interno, aísla la parte corrupta y márcala como degeneración, y anótala para evitarla; no sé cómo haces tus correcciones internas pero aquí necesitas un warning interno para no caer en lo mismo.»
+
+## 2. Respuestas [R]
+**2.1 Cintas y suelo (punto 1).** En el trono hay dos cosas distintas: (a) 6 billboards de suelo y alfombra en `objects` (`farFloor`, 2 × `nearFloor` —de wH 30–34 y `always`— y `farCarpet`, 2 × `nearCarpet` de wH ≈ 6,4–7; todos `kind: 'pillar'`): SON billboards y cuentan; (b) 11 cintas: son calcomanías que pintan los bloques del terreno 3D (el mecanismo con que se pinta el piso del bosque): NO son billboards y no cuentan. Aun sin contar las cintas, los billboards cubren 64,8 % (toma 1) y 81,4 % (toma 2) (medida del 10 nov, v197). Regla 10 dictada: el suelo es terreno 3D de bloques pintados; no hay pisos billboard.
+**2.2 Toma 1 (punto 2).** Se queda como está. Deuda anotada: modelar el pasillo de la derecha como terreno en vez de tapar con billboards el 16,1 % de pantalla que es vacío (v197 §3). Mi frase de v197 «la toma 1 aguanta» valía para la caminata, no para el presupuesto de billboards.
+**2.3 Múltiples tomas y movimiento (punto 3).** Hecho sobre el clip: `claude/ANALISIS_movimiento_trono_dq2.md` (13 fotogramas, lecturas a ojo, sin píxeles guardados). Es el castillo de DQ2, no el trono de DQ3. Hallazgos: el grupo no está clavado en un punto del cuadro (sube de y ≈ 0,56 a 0,89 en 4 s tras un fundido); paralaje por profundidad (lo cercano crece y se abre hacia los bordes mucho más que lo lejano); sala axial en capas (escalera → jardín → muro con arco y parapeto bajo → alfombra → estrado → muro del fondo); el muro del fondo solo entra al cuadro al acercarse al estrado; simetría por pares respecto del eje de la alfombra; masas de primer plano cortadas por el borde. Regla 11 dictada y protocolo de medición propuesto (≥ 5 paradas por el eje + 1 lateral; desplazamiento y escala por H de avance de cada objeto). El trono se rehace desde el MAPA 0 de v88 (18 × 12, desde la captura SFC de la imagen de [U]) con pilares y muros como volúmenes y suelo de bloques pintados; sin código hasta que [U] apruebe el plan.
+**2.4 Degeneración D1 (punto 4).**
+- Pediste «el 85». Lo corrupto NO está en #85 (solo herramienta: `CLAUDE.md`, `tools/test_verify_sample.js`, `tools/verify.sh`); está en #84, mergeado a las 02:17, antes que #85. Si por «85» querías otra cosa, dímelo.
+- D1 en el repo (#84; por la lista de archivos del PR, no la releí línea a línea): `golden_throne` en `src/modes.js` (≈ líneas 256–284), `golden_throne_viewer.png`, `golden_throne_photo_readings.json`, `tools/ui/test_golden_throne_ui.js`, la entrada del trono en `tools/ui/m4c_golden.js`, el bloque del README y `dist/viewer.html`. Se conserva de #84: `objectsOn` y `--shot` (neutrales).
+- D1 en el registro interno: marcada con cabecera «DEGENERACIÓN D1» (texto original intacto debajo) en `claude/stage_m3_m4c_toma2_trono_go.md` (v1/v2) y `claude/next_crystallizer_design_pass_v191.md` (veredicto y A030); filas v189 y v191 de la BRÚJULA y notas v189 y v191 del MVP rotuladas; precedente señalado: el aflojamiento de v76. No se borró ninguna fila del Registro.
+- Qué lo define (para reconocerla): sustituir la escena 3D por tarjetas ancladas a una vista para igualar UN fotograma; billboards > 30 %; suelo/muros/pilares como billboards; generador con sus reglas apagadas; sin mapa de origen; aceptación por un fotograma; «NO lo implementes».
+**2.5 El warning interno.** No puedo instalar un freno en mi propio razonamiento; lo que persiste es lo que queda escrito donde se lee al abrir un chat y un pre-vuelo que yo debo correr. Dónde quedó: (a) documento de estado, sección «Degeneración D1 y alarmas internas», entre el Ancla y el Estado vigente (lo que se lee al abrir): D1, 9 alarmas A1–A9 y el pre-vuelo de 5 preguntas; (b) reglas 9, 10 y 11 en la tabla de reglas; (c) memoria del proyecto (preferences): alarma D1 con las mismas comprobaciones; (d) cabeceras D1 en los documentos de origen; (e) este registro. Límite honesto: funciona mientras se lea al abrir y yo corra el pre-vuelo antes de aceptar o proponer una toma; no es un bloqueo mecánico. El bloqueo mecánico que sí se puede construir es de la herramienta (T08).
+
+## 3. Documentos tocados
+- Documento de estado (Claude Docs, rev 91): reglas 10 y 11; sección «Degeneración D1 y alarmas internas» (tabla D1, tabla de alarmas, pre-vuelo, decisiones del 10 nov 04:04). Ancla, Estado vigente y Registro: sin tocar (siguen A012 y A013–A037 sin guardar).
+- Project: cabeceras D1 en `stage_m3_m4c_toma2_trono_go.md` y `next_crystallizer_design_pass_v191.md`; `ANALISIS_movimiento_trono_dq2.md`; esta nota; BRÚJULA y MVP con la fila/nota v198.
+- Memoria del proyecto: línea de alarma D1 en `preferences.md`.
+- Pedido a CC (propuesto, NO pegado ni ejecutado): `claude/stage_m3_quarantine_d1_go.md`: PR de cuarentena (rótulo y comentario de `golden_throne`, recuadro en el README, reglas 9 y 10 en CLAUDE.md), sin tocar datos ni render; carril rápido ≤ 10 min.
+
+## 4. Pendientes de [U] (nada ejecutado)
+- Corregir las lecturas del clip (a ojo) y decir si prefiere capturas propias del trono de DQ3 en movimiento.
+- Aprobar el plan del trono (MAPA 0 de v88 + volúmenes + suelo pintado + tabla de movimiento) antes de cualquier código.
+- Pegar o no el PR de cuarentena a CC (relabel de `golden_throne`; cambia CLAUDE.md: requiere su aprobación).
+- Las 7 sugerencias del Ancla y el cambio de Ancla propuesto (juez Forest + interiores; criterio con caminata, tabla de movimiento y presupuesto de billboards): nada modificado sin su aprobación.
+- «guardar» (A013–A037 al Registro; A030 como descartado D1); toma 3 (cueva) en espera; repo público → privado (T02); Pages #82; M5; M6 (relieve, deuda desde el 8 nov); M2d; sincronía de docs; pasada de cierre completa (la corro yo).
+- ◇ T08 · lectura `billboardShare` en `tools/ui/m4c_golden.js` con tope 30 % como FALLO y la tabla de movimiento como herramienta: haría cumplir las reglas 9 y 11 en la herramienta y no en la memoria de nadie.
+
+► A037 · R1.2 · D1 aislada (en #84, no en #85) y marcada sin borrar nada; alarmas A1–A9 y pre-vuelo en el documento de estado y en memoria; reglas 10 (suelo = bloques pintados, cintas no cuentan) y 11 (múltiples tomas = tabla de movimiento); del clip de DQ2: paralaje por profundidad y sala axial en capas, el muro del fondo entra solo al acercarse.
