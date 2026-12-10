@@ -18,7 +18,7 @@ Notes:
 - Historical record: not code, not a source of truth for the current design (that is `CLAUDE.md`
   and `docs/crystallizers/`).
 
-269 docs, v2 to v274.
+293 docs, v2 to v298.
 
 | Pass | Created | Title |
 |---|---|---|
@@ -291,3 +291,27 @@ Notes:
 | [v272](next_crystallizer_design_pass_v272.md) | 2026-11-12 | Design pass v272 — crítica de [U] a los renders del 4c; plan: 4d = solo cámara, 4e = reparar datos (2026-11-12, ~18:30) |
 | [v273](next_crystallizer_design_pass_v273.md) | 2026-11-12 | Design pass v273 — [U]: «más que la cámara, es la verticalidad»; tomas = recortes de YouTube; 4d versión 2 (2026-11-1... |
 | [v274](next_crystallizer_design_pass_v274.md) | 2026-11-12 | Design pass v274 — informe del 4d v2 de [CC]; diagnóstico del sesgo de escala del héroe; pantalla completa medida; 4d... |
+| [v275](next_crystallizer_design_pass_v275.md) | 2026-11-12 | Design pass v275 — [R] lee las hojas del 4d: el criterio (2) era un error de medida de [CC]; retractaciones de [R]; 4... |
+| [v276](next_crystallizer_design_pass_v276.md) | 2026-11-12 | Design pass v276 — veredicto de [U] sobre las hojas del 4d; las 4 herramientas; 4d-2 v3 (2026-11-12, ~20:10) |
+| [v277](next_crystallizer_design_pass_v277.md) | 2026-11-14 | Design pass v277 — informe y hojas del 4d-2 de [CC]; lectura de [R] (2026-11-13, entre 22:09 y 22:47) |
+| [v278](next_crystallizer_design_pass_v278.md) | 2026-11-14 | Design pass v278 — veredicto de [U] sobre la rejilla del 4d-2 (V0, V1, V2, S1, S2) (2026-11-13, 22:47) |
+| [v279](next_crystallizer_design_pass_v279.md) | 2026-11-14 | Design pass v279 — «procede»: cámara congelada y prompt del 4e (reparar datos) (2026-11-13, 23:14) |
+| [v280](next_crystallizer_design_pass_v280.md) | 2026-11-14 | Design pass v280 — informe del 4e de [CC] (reparar datos con la cámara congelada); lectura de [R] sin las hojas (2026... |
+| [v281](next_crystallizer_design_pass_v281.md) | 2026-11-14 | Design pass v281 — [R] mide y mira las hojas del 4e (`p4e.zip`) (2026-11-14, 00:32 en adelante) |
+| [v282](next_crystallizer_design_pass_v282.md) | 2026-11-14 | Design pass v282 — crítica de [U] escena a escena al 4e (composición por planos de profundidad) (2026-11-14, 01:48) |
+| [v283](next_crystallizer_design_pass_v283.md) | 2026-11-14 | Design pass v283 — mapa 4F anotado por [U], idea HD-2D aparcada (T26), prompt 4e-2 escrito (2026-11-14, tras el mensa... |
+| [v284](next_crystallizer_design_pass_v284.md) | 2026-11-14 | Design pass v284 — aclaraciones de [U] (206, pasillo de 4), prompt 4e-2 corregido y análisis de T26 (idea HD-2D) (202... |
+| [v285](next_crystallizer_design_pass_v285.md) | 2026-11-14 | Design pass v285 — informe del 4e-2 de CC (solo texto) y lectura de [R] (2026-11-14, tras el mensaje de las 12:28) |
+| [v286](next_crystallizer_design_pass_v286.md) | 2026-11-14 | Design pass v286 — «guardar» (A109–A188 y T20–T26 pasan al documento de estado), hojas del 4e-2 vistas por [R] y prop... |
+| [v287](next_crystallizer_design_pass_v287.md) | 2026-11-14 | Design pass v287 — [U] define «plano» (hotspot y bandas), propone 2 cámaras, rojo estructural deducido y «4 → 5» (202... |
+| [v288](next_crystallizer_design_pass_v288.md) | 2026-11-14 | Design pass v288 — [U] acepta el paso 0 (prompt 4f), alpha / beta y estado de los PR (2026-11-14, tras el mensaje de... |
+| [v289](next_crystallizer_design_pass_v289.md) | 2026-11-14 | Design pass v289 — informe del 4f de CC (planta y bandas) y lectura crítica de [R]; recomendación sobre la herramient... |
+| [v290](next_crystallizer_design_pass_v290.md) | 2026-11-14 | Design pass v290 — veredictos de [U] sobre las hojas del 4f, hotspot redefinido, islas con bordes correctos y la 2.ª... |
+| [v291](next_crystallizer_design_pass_v291.md) | 2026-11-14 | Design pass v291 — [U] confirma el 4g, responde las 4 preguntas y juzga 0214; prompt 4g escrito (2026-11-14, tras el... |
+| [v292](next_crystallizer_design_pass_v292.md) | 2026-11-14 | Design pass v292 — informe del 4g de CC (Cam 5 real, hotspots, bordes, reparaciones) y lectura de [R] (2026-11-14, tr... |
+| [v293](next_crystallizer_design_pass_v293.md) | 2026-11-15 | Design pass v293 — veredictos de [U] sobre el 4g, recortes del mapa del remake, F y 0143 «desde cero» y cambio de mét... |
+| [v294](next_crystallizer_design_pass_v294.md) | 2026-11-15 | Design pass v294 — [U] responde a las preguntas del 4h: F (guardrail sólido, escalera–estatua–escalera contigua, calc... |
+| [v295](next_crystallizer_design_pass_v295.md) | 2026-11-15 | Design pass v295 — informe del 4h leído, 0143 en PARADA (probable falso positivo de [R]) y profundidad del mapa contr... |
+| [v296](next_crystallizer_design_pass_v296.md) | 2026-11-15 | Design pass v296 — veredictos de [U] sobre el 4h y su pregunta de rumbo: ¿este ejercicio nos acerca al Ancla? (2026-1... |
+| [v297](next_crystallizer_design_pass_v297.md) | 2026-11-15 | Design pass v297 — [U] acepta cortar el pulido; prompt 5a (diff de reglas) (2026-11-15, tras el mensaje de las 00:46) |
+| [v298](next_crystallizer_design_pass_v298.md) | 2026-11-15 | Design pass v298 — informe del 5a (diff de reglas) leído: qué trae el mapa viejo y qué no; Najimi piso 2 como juez (2... |
