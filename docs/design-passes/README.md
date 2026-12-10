@@ -18,7 +18,7 @@ Notes:
 - Historical record: not code, not a source of truth for the current design (that is `CLAUDE.md`
   and `docs/crystallizers/`).
 
-293 docs, v2 to v298.
+306 docs, v2 to v311.
 
 | Pass | Created | Title |
 |---|---|---|
@@ -315,3 +315,16 @@ Notes:
 | [v296](next_crystallizer_design_pass_v296.md) | 2026-11-15 | Design pass v296 — veredictos de [U] sobre el 4h y su pregunta de rumbo: ¿este ejercicio nos acerca al Ancla? (2026-1... |
 | [v297](next_crystallizer_design_pass_v297.md) | 2026-11-15 | Design pass v297 — [U] acepta cortar el pulido; prompt 5a (diff de reglas) (2026-11-15, tras el mensaje de las 00:46) |
 | [v298](next_crystallizer_design_pass_v298.md) | 2026-11-15 | Design pass v298 — informe del 5a (diff de reglas) leído: qué trae el mapa viejo y qué no; Najimi piso 2 como juez (2... |
+| [v299](next_crystallizer_design_pass_v299.md) | 2026-11-15 | Design pass v299 — [U] rechaza la propuesta del contrato de reglas y pide re-analizar: ¿dónde estamos? ¿necesitamos e... |
+| [v300](next_crystallizer_design_pass_v300.md) | 2026-11-15 | Design pass v300 — [U] elige la opción 1; criterio «lo que depende de mis lecturas no es constructivo»; lectura del r... |
+| [v301](next_crystallizer_design_pass_v301.md) | 2026-11-15 | Design pass v301 — «¿puede el método reproducir 2 habitaciones?»: receta M6 aplicada a una sala DQ3 (desierto) y a un... |
+| [v302](next_crystallizer_design_pass_v302.md) | 2026-11-15 | Design pass v302 — DAC 84 rehecha MANIPULANDO LOS CONTROLES del visor (2026-11-15, tras el mensaje de [U] de las 12:42) |
+| [v303](next_crystallizer_design_pass_v303.md) | 2026-11-15 | Design pass v303 — DAC 84 tras las 5 críticas de [U] (cámara, escala, horizonte, terrazas, «no parece DAC») (2026-11-... |
+| [v304](next_crystallizer_design_pass_v304.md) | 2026-11-15 | next_crystallizer_design_pass_v304 — DAC 84 y 65 a 20° con los features de tipo de cuarto ENCENDIDOS; horizonte y ban... |
+| [v305](next_crystallizer_design_pass_v305.md) | 2026-11-16 | next_crystallizer_design_pass_v305 — pase de JUICIO sobre las tomas existentes (sin construcción nueva) y cierre de l... |
+| [v306](next_crystallizer_design_pass_v306.md) | 2026-11-16 | next_crystallizer_design_pass_v306 — Paso 1a ejecutado por CC (muros de `planes` a la mitad) y juicio de [R] contra l... |
+| [v307](next_crystallizer_design_pass_v307.md) | 2026-11-16 | next_crystallizer_design_pass_v307 — reflexión sobre el juicio, ¿composición defendible hoy?, y GO de los Pasos 1b y... |
+| [v308](next_crystallizer_design_pass_v308.md) | 2026-11-16 | next_crystallizer_design_pass_v308 — Pasos 1b (parada) y 1c (`stageBorder`): verificación, juicio y lo que queda — [R... |
+| [v309](next_crystallizer_design_pass_v309.md) | 2026-11-16 | next_crystallizer_design_pass_v309 — Cuentas del S5, tu idea T26 y el dato de la Torre del Soñador, T42 diseñado como... |
+| [v310](next_crystallizer_design_pass_v310.md) | 2026-11-16 | next_crystallizer_design_pass_v310 — T42: juicio completo del cierre de DAC — [R], 2026-11-16 |
+| [v311](next_crystallizer_design_pass_v311.md) | 2026-11-16 | next_crystallizer_design_pass_v311 — T26 definida y congelada; calibración del juez preparada (P0/P1) — [R], 2026-11-... |
