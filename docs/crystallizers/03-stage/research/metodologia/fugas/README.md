@@ -64,6 +64,26 @@ Campo de visión y distancia (DQ3, FOV de 20° a 35°):
 - **Razón de escala del suelo entre la fila inferior y la superior** del panel = (0,5 − y_h) / (−0,5 − y_h): con el horizonte en −1,00 H sale **3,0** (la Cam 6 da 3,70, es decir y_h ≈ −0,87). Solo depende del horizonte, no del pitch ni del FOV, pero sí del recorte del cuadro.
 - Distancia con héroe de 0,094–0,107 del alto del cuadro: FOV 20° → 27–31 H; 25° → 21–25 H; 30° → 17–21 H; 35° → 15–18 H. La cifra anterior de 18,6 H (FOV 30°) queda como cota inferior; la solución conjunta da ≈ 21–23 H.
 
+## 4b. Política por rol sobre la maqueta 5F (13 de diciembre)
+
+Pedido: pasillos con dirección Z (los pasillos Y de la maqueta, que miran al fondo) con 1 fuga, hubs con 2, y las salas X con las dos; muestreo de la maqueta para comparar. El muestreo son las siete salas de la maqueta que tienen toma del juez 3F (Y10, Y11, Y16 = Z; h24 = Hub; X0, X3, X5 = X). La maqueta (`data/proto_maqueta_5f.json`, congelada) se dibuja solo de lectura, con la paleta plana y las reglas de `src/s5/maqueta.js`, y sin añadir nada: sin barandas, sin efectos, sin sprites.
+
+- `tools/fugas/maqueta_cam.py`: cámara fija por modelo, la de `mocks/lib.js` en celdas. N0 paralela con pitch; N2 pitch con yaw 0; N1 cámara nivelada con lens shift con el mismo f y el mismo horizonte que N2 (`Hc = D tan(pitch)`; el `lens` del mock usaba `D sin(pitch)`, 9 % más bajo, no coincidía con la definición de la matriz) y la misma escala en el pivote. Pivote = centro de las celdas caminables de la sala, yaw 0, 24° y 23 H (el pico global de la matriz) para todas las salas: no hay ajuste por sala.
+- `tools/fugas/maqueta_policy.py`: tabla por sala. Lado juez: E de N0/N1/N2 de la toma de esa sala, en la celda (24°, 23 H) y en su mejor celda, y quién decide cada celda de su rejilla (margen >= 3 pp). Lado render: cada render puntuado con la misma regla en su celda (comprobación de que el render de N1 se lee como N1, etc.). Salida: `resultados/politica_por_rol_maqueta.json`.
+- `tools/fugas/maqueta_sheet.py`: hojas toma del juez | 0 | 1 | 2 fugas. Contienen tomas de terceros: van a una carpeta fuera del repo, nunca se versionan.
+
+| Sala | Rol | Política | E juez en (24°, 23 H): N0 / N1 / N2 | Mejor celda propia: N1 / N2 | Celdas de su rejilla que decide N1 / N2 (de 1643) |
+|---|---|---|---|---|---|
+| Y10 | Z | 1 fuga | 56,9 / 86,0 / 90,6 | 86,0 / 90,6 | 11 / 1057 |
+| Y11 | Z | 1 fuga | 52,9 / 77,5 / 92,0 | 77,6 / 92,0 | 0 / 1397 |
+| Y16 | Z | 1 fuga | 44,7 / 54,6 / 59,0 | 54,8 / 67,9 | 112 / 1050 |
+| h24 | Hub | 2 fugas | 74,2 / 76,8 / 86,1 | 77,3 / 86,6 | 0 / 1380 |
+| X0 | X | ambas | 74,9 / 74,9 / 86,0 | 76,0 / 87,1 | 0 / 1199 |
+| X3 | X | ambas | 75,6 / 75,8 / 91,0 | 76,0 / 91,1 | 0 / 1414 |
+| X5 | X | ambas | 62,0 / 67,1 / 89,1 | 67,2 / 89,2 | 0 / 1201 |
+
+Lectura estricta de los números: la política «Z con 1 fuga» solo la apoya el juez en dos de las tres salas Z y solo en una parte de la rejilla (Y16: 112 celdas, Y10: 11, ninguna en Y11); incluso donde N1 decide, su mejor E queda por debajo del mejor E de N2 de la misma sala (Y10 4,6 puntos, Y11 14,4, Y16 13,1). En el hub y en las tres X gana N2 en el pico. El render de cada modelo se lee como ese modelo con la misma regla (E propio de 98,1 a 99,9; el N0 puntúa igual como N0 y N1 porque sin fuga en profundidad no hay horizonte que distinga).
+
 ## 5. Límites (leer antes de usar los números)
 
 - **El pitch, el FOV y el desplazamiento del punto principal se compensan** en un ajuste con una sola prueba; por eso el pitch y el FOV de los ajustes N2/N3 no se reportan. La solución conjunta usa dos pruebas independientes, pero el horizonte sale de **dos tomas** (3F) o de **una** (piso 2, trono) y se supone que todo el conjunto es una sola cámara.
@@ -99,4 +119,4 @@ Tiempos aproximados con dos núcleos: 20–90 s por imagen con 20 remuestreos; l
 
 ## 7. Archivos
 
-`tools/fugas/vp.py` (motor), `sets.py` (recortes, máscaras, polígonos de piso, fracción del héroe), `run.py`, `validate.py`, `distance.py`, `matrix.py`, `report_matrix.py`, `report.py`, `mocks/` (mock de la sala en canvas + render con Chrome); `resultados/fugas_*.json`, `resultados/distancia_juez.json`, `resultados/matriz_angulo_distancia.json`; `RESULTADOS.md`.
+`tools/fugas/vp.py` (motor), `sets.py` (recortes, máscaras, polígonos de piso, fracción del héroe), `run.py`, `validate.py`, `distance.py`, `matrix.py`, `maqueta_cam.py`, `maqueta_policy.py`, `maqueta_sheet.py`, `report_matrix.py`, `report.py`, `mocks/` (mock de la sala en canvas + render con Chrome); `resultados/fugas_*.json`, `resultados/distancia_juez.json`, `resultados/matriz_angulo_distancia.json`; `RESULTADOS.md`.

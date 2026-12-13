@@ -1,0 +1,427 @@
+{
+ "pitch": 24.0,
+ "dist": 23.0,
+ "eps_pp": 3.0,
+ "rooms": [
+  {
+   "room": "Y10",
+   "shot": "dq3_Y10",
+   "role": "Z",
+   "policy": "N1",
+   "judge": {
+    "N0": {
+     "at_cell": 56.9,
+     "best": 56.9,
+     "best_pitch": 20.0,
+     "best_D": 14.0
+    },
+    "N1": {
+     "at_cell": 86.0,
+     "best": 86.0,
+     "best_pitch": 20.5,
+     "best_D": 27.5
+    },
+    "N2": {
+     "at_cell": 90.6,
+     "best": 90.6,
+     "best_pitch": 24.0,
+     "best_D": 23.0
+    },
+    "cell_winner": "N2",
+    "best_winner": "N2",
+    "grid": {
+     "cells": 1643,
+     "N0": 0,
+     "N1": 11,
+     "N2": 1057,
+     "empate": 575
+    },
+    "N1_minus_N2_pp": {
+     "max": 4.2,
+     "at_N2_peak": -4.7,
+     "n1_ge_n2_cells": 136
+    }
+   },
+   "render": {
+    "N0": {
+     "nseg": 63,
+     "N0": 98.5,
+     "N1": 98.5,
+     "N2": 68.2
+    },
+    "N1": {
+     "nseg": 87,
+     "N0": 82.6,
+     "N1": 98.9,
+     "N2": 91.0
+    },
+    "N2": {
+     "nseg": 84,
+     "N0": 73.1,
+     "N1": 90.8,
+     "N2": 98.1
+    }
+   }
+  },
+  {
+   "room": "Y11",
+   "shot": "dq3_Y11",
+   "role": "Z",
+   "policy": "N1",
+   "judge": {
+    "N0": {
+     "at_cell": 52.9,
+     "best": 52.9,
+     "best_pitch": 20.0,
+     "best_D": 14.0
+    },
+    "N1": {
+     "at_cell": 77.5,
+     "best": 77.6,
+     "best_pitch": 20.5,
+     "best_D": 27.5
+    },
+    "N2": {
+     "at_cell": 92.0,
+     "best": 92.0,
+     "best_pitch": 24.0,
+     "best_D": 23.0
+    },
+    "cell_winner": "N2",
+    "best_winner": "N2",
+    "grid": {
+     "cells": 1643,
+     "N0": 0,
+     "N1": 0,
+     "N2": 1397,
+     "empate": 246
+    },
+    "N1_minus_N2_pp": {
+     "max": 2.8,
+     "at_N2_peak": -14.5,
+     "n1_ge_n2_cells": 47
+    }
+   },
+   "render": {
+    "N0": {
+     "nseg": 86,
+     "N0": 98.7,
+     "N1": 98.7,
+     "N2": 65.5
+    },
+    "N1": {
+     "nseg": 103,
+     "N0": 77.0,
+     "N1": 99.0,
+     "N2": 79.0
+    },
+    "N2": {
+     "nseg": 114,
+     "N0": 58.6,
+     "N1": 78.4,
+     "N2": 98.7
+    }
+   }
+  },
+  {
+   "room": "Y16",
+   "shot": "dq3_Y16",
+   "role": "Z",
+   "policy": "N1",
+   "judge": {
+    "N0": {
+     "at_cell": 44.7,
+     "best": 44.7,
+     "best_pitch": 20.0,
+     "best_D": 14.0
+    },
+    "N1": {
+     "at_cell": 54.6,
+     "best": 54.8,
+     "best_pitch": 20.0,
+     "best_D": 28.5
+    },
+    "N2": {
+     "at_cell": 59.0,
+     "best": 67.9,
+     "best_pitch": 20.0,
+     "best_D": 28.5
+    },
+    "cell_winner": "N2",
+    "best_winner": "N2",
+    "grid": {
+     "cells": 1643,
+     "N0": 0,
+     "N1": 112,
+     "N2": 1050,
+     "empate": 481
+    },
+    "N1_minus_N2_pp": {
+     "max": 7.3,
+     "at_N2_peak": -13.1,
+     "n1_ge_n2_cells": 428
+    }
+   },
+   "render": {
+    "N0": {
+     "nseg": 42,
+     "N0": 98.4,
+     "N1": 98.4,
+     "N2": 79.8
+    },
+    "N1": {
+     "nseg": 99,
+     "N0": 75.2,
+     "N1": 98.7,
+     "N2": 86.2
+    },
+    "N2": {
+     "nseg": 105,
+     "N0": 60.5,
+     "N1": 85.6,
+     "N2": 98.7
+    }
+   }
+  },
+  {
+   "room": "h24",
+   "shot": "dq3_H24",
+   "role": "Hub",
+   "policy": "N2",
+   "judge": {
+    "N0": {
+     "at_cell": 74.2,
+     "best": 74.2,
+     "best_pitch": 20.0,
+     "best_D": 14.0
+    },
+    "N1": {
+     "at_cell": 76.8,
+     "best": 77.3,
+     "best_pitch": 20.5,
+     "best_D": 26.0
+    },
+    "N2": {
+     "at_cell": 86.1,
+     "best": 86.6,
+     "best_pitch": 23.5,
+     "best_D": 22.5
+    },
+    "cell_winner": "N2",
+    "best_winner": "N2",
+    "grid": {
+     "cells": 1643,
+     "N0": 0,
+     "N1": 0,
+     "N2": 1380,
+     "empate": 263
+    },
+    "N1_minus_N2_pp": {
+     "max": 1.3,
+     "at_N2_peak": -9.3,
+     "n1_ge_n2_cells": 97
+    }
+   },
+   "render": {
+    "N0": {
+     "nseg": 59,
+     "N0": 98.1,
+     "N1": 98.1,
+     "N2": 75.2
+    },
+    "N1": {
+     "nseg": 121,
+     "N0": 70.8,
+     "N1": 98.4,
+     "N2": 89.0
+    },
+    "N2": {
+     "nseg": 133,
+     "N0": 67.8,
+     "N1": 90.6,
+     "N2": 98.7
+    }
+   }
+  },
+  {
+   "room": "X0",
+   "shot": "dq3_X0",
+   "role": "X",
+   "policy": "ambos",
+   "judge": {
+    "N0": {
+     "at_cell": 74.9,
+     "best": 74.9,
+     "best_pitch": 20.0,
+     "best_D": 14.0
+    },
+    "N1": {
+     "at_cell": 74.9,
+     "best": 76.0,
+     "best_pitch": 20.0,
+     "best_D": 14.5
+    },
+    "N2": {
+     "at_cell": 86.0,
+     "best": 87.1,
+     "best_pitch": 20.0,
+     "best_D": 16.5
+    },
+    "cell_winner": "N2",
+    "best_winner": "N2",
+    "grid": {
+     "cells": 1643,
+     "N0": 0,
+     "N1": 0,
+     "N2": 1199,
+     "empate": 444
+    },
+    "N1_minus_N2_pp": {
+     "max": 5.2,
+     "at_N2_peak": -12.2,
+     "n1_ge_n2_cells": 234
+    }
+   },
+   "render": {
+    "N0": {
+     "nseg": 101,
+     "N0": 99.6,
+     "N1": 99.6,
+     "N2": 79.5
+    },
+    "N1": {
+     "nseg": 85,
+     "N0": 87.3,
+     "N1": 98.4,
+     "N2": 79.9
+    },
+    "N2": {
+     "nseg": 78,
+     "N0": 72.6,
+     "N1": 83.2,
+     "N2": 99.2
+    }
+   }
+  },
+  {
+   "room": "X3",
+   "shot": "dq3_X3",
+   "role": "X",
+   "policy": "ambos",
+   "judge": {
+    "N0": {
+     "at_cell": 75.6,
+     "best": 75.6,
+     "best_pitch": 20.0,
+     "best_D": 14.0
+    },
+    "N1": {
+     "at_cell": 75.8,
+     "best": 76.0,
+     "best_pitch": 20.0,
+     "best_D": 25.5
+    },
+    "N2": {
+     "at_cell": 91.0,
+     "best": 91.1,
+     "best_pitch": 23.0,
+     "best_D": 22.0
+    },
+    "cell_winner": "N2",
+    "best_winner": "N2",
+    "grid": {
+     "cells": 1643,
+     "N0": 0,
+     "N1": 0,
+     "N2": 1414,
+     "empate": 229
+    },
+    "N1_minus_N2_pp": {
+     "max": 0.6,
+     "at_N2_peak": -15.1,
+     "n1_ge_n2_cells": 32
+    }
+   },
+   "render": {
+    "N0": {
+     "nseg": 117,
+     "N0": 99.0,
+     "N1": 99.0,
+     "N2": 79.5
+    },
+    "N1": {
+     "nseg": 123,
+     "N0": 90.1,
+     "N1": 99.0,
+     "N2": 81.6
+    },
+    "N2": {
+     "nseg": 111,
+     "N0": 75.9,
+     "N1": 84.5,
+     "N2": 99.5
+    }
+   }
+  },
+  {
+   "room": "X5",
+   "shot": "dq3_X4",
+   "role": "X",
+   "policy": "ambos",
+   "judge": {
+    "N0": {
+     "at_cell": 62.0,
+     "best": 62.0,
+     "best_pitch": 20.0,
+     "best_D": 14.0
+    },
+    "N1": {
+     "at_cell": 67.1,
+     "best": 67.2,
+     "best_pitch": 20.0,
+     "best_D": 28.5
+    },
+    "N2": {
+     "at_cell": 89.1,
+     "best": 89.2,
+     "best_pitch": 24.0,
+     "best_D": 23.5
+    },
+    "cell_winner": "N2",
+    "best_winner": "N2",
+    "grid": {
+     "cells": 1643,
+     "N0": 0,
+     "N1": 0,
+     "N2": 1201,
+     "empate": 442
+    },
+    "N1_minus_N2_pp": {
+     "max": 0.9,
+     "at_N2_peak": -22.1,
+     "n1_ge_n2_cells": 251
+    }
+   },
+   "render": {
+    "N0": {
+     "nseg": 135,
+     "N0": 99.9,
+     "N1": 99.9,
+     "N2": 90.5
+    },
+    "N1": {
+     "nseg": 156,
+     "N0": 94.0,
+     "N1": 99.5,
+     "N2": 92.1
+    },
+    "N2": {
+     "nseg": 167,
+     "N0": 86.8,
+     "N1": 91.9,
+     "N2": 99.2
+    }
+   }
+  }
+ ]
+}
