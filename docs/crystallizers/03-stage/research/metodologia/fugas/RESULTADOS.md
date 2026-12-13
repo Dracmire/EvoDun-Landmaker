@@ -244,7 +244,7 @@ pitch \ D   14  16  18  20  22  24  26  28  30  32  34  36  38  40
   35°       1 ¹ ¹ ¹ ¹ ¹ ¹ ¹ ² ² ² ² 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
 ```
 
-**Dónde gana 1 fuga.** En 175 celdas (10,7 %) 1 fuga puntúa más que 2 fugas, todas con pitch 24,5–35,0° y D 14,0–21,5 H (la esquina de poca distancia y mucho ángulo, donde la convergencia vertical de 2 fugas sobrepasa la del juez). La ventaja máxima es de 3,2 pp, un empate técnico; ahí 1 fuga puntúa 67,2 de media y 2 fugas 65,7, ambas entre 17,6 y 19,1 pp por debajo del óptimo. No es una región donde 1 fuga explique bien: es donde los dos modelos explican mal. De los 322 empates, 319 tienen E máxima a más de 10 pp del pico.
+**Dónde gana 1 fuga.** En 175 celdas (10,7 %) 1 fuga puntúa más que 2 fugas, todas con pitch 24,5–35,0° y D 14,0–21,5 H (la esquina de poca distancia y mucho ángulo: ahí 2 fugas predice verticales que se inclinan 19 a 30 °/H y el juez mide −8 a −12). La ventaja máxima es de 3,2 pp, un empate técnico; ahí 1 fuga puntúa 67,2 de media y 2 fugas 65,7, ambas entre 17,6 y 19,1 pp por debajo del óptimo. No es una región donde 1 fuga explique bien: es donde los dos modelos explican mal. De los 322 empates, 319 tienen E máxima a más de 10 pp del pico, y 321 siguen la curva de inclinación vertical constante tan θ / f: predicen 16 °/H o más (el óptimo predice 11,4).
 
 ### Compuesto
 
