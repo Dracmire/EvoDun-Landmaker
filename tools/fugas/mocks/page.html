@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000">
+<canvas id="c"></canvas>
+<script>window.THETA=+(new URLSearchParams(location.search).get('theta')||25);</script>
+<script src="lib.js"></script>
+<script>
+// Room mock: floor, stairs, walls and pillars. mode: ortho (0 vanishing points), lens (1), pitch (2 with yaw 0, 3 with yaw != 0).
+// The world is shifted so that the principal point sits at the canvas centre.
+function shifted(P,g0,h0){return (x,g,h)=>P(x,g-g0,h-h0)}
+window.draw=function(mode,D,yaw,only){
+ const cv=document.getElementById('c');cv.width=PW*dpr;cv.height=PH*dpr;
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+ const P=shifted(mkP(mode,D,yaw,0),3,0.6);
+ render(c,P,{style:'flat',full:true,only:only,title:''});
+ return cv.toDataURL('image/png');
+}
+</script></body></html>

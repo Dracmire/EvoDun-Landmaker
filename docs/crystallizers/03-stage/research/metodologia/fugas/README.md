@@ -1,0 +1,86 @@
+# Topología de fugas de las capturas 2D-HD (DQ3, OT2) frente a los mocks de 0, 1, 2 y 3 fugas
+
+Rama R2, medición del 2026-12-13. Herramienta: `tools/fugas/` (nada en `src/`). Números completos: `RESULTADOS.md` (generado) y `resultados/*.json`.
+
+## 1. Qué responde
+
+1. **Topología.** ¿Cuántos puntos de fuga necesita cada captura (0 paralela, 1, 2 o 3) para explicar sus líneas rectas? Se compara con cuatro mocks de la misma sala con cámara conocida (N0..N3) y se hacen seis pruebas por imagen: para N = 1, 2 y 3, la imagen integrada y, por separado, objetos (pilares y estructuras visibles) y piso (piso, escaleras y cambio de altura).
+2. **Campo de visión y distancia (solo DQ3).** Con el FOV como incógnita entre 20° y 35°, ¿a qué distancia (en alturas de héroe, H) está la cámara del juez?
+
+Es topología pura: no hay modelo de escena ni reglas del juego, solo la dirección de los segmentos.
+
+## 2. Método
+
+- **Geometría.** Tres familias ortogonales del mundo: lateral `e_x`, profundidad `e_y`, vertical `e_z`. Coordenadas en unidades de alto de imagen (H), origen en el centro, y hacia abajo. Una familia converge a un punto de fuga finito si su dirección no es paralela al plano de la imagen. Nivel = cuántas de las tres familias convergen.
+- **Modelos** (`vp.py`): N0 ortográfica (f = ∞); N1 cámara a nivel con lente desplazada (la profundidad converge al horizonte `py`, vertical y lateral paralelas); N2 pitch libre, yaw 0, f finita (la Cam 6 del visor: profundidad y vertical convergen); N3 pitch, yaw y f libres. Extra: N2h, dos fugas horizontales (pitch 0, yaw libre).
+- **Segmentos.** `cv2.createLineSegmentDetector` (LSD, refinamiento avanzado) sobre gris; se descartan los que caen en máscaras de interfaz y sprites (minimapa, marcas de agua, héroe).
+- **Puntaje E.** Fracción de la longitud de los segmentos explicada por el mejor de los tres puntos de fuga del modelo: a cada segmento se le predice la dirección que tendría una línea de cada familia en su posición y se acepta si difiere menos de 2,5° (núcleo cuadrático truncado, peso = longitud). Los modelos se ajustan con rejilla gruesa y Nelder–Mead; N2 y N3 parten de las soluciones de N1 y N2 (anidados: E3 ≥ E2 ≥ E1).
+- **Nivel.** El menor N cuyo E queda a menos de 3 puntos del mejor (ε = 0,03). Se repite con ε de 2 y 5 puntos (†: el nivel cambia) y con otra tolerancia angular (2° y 3,5°) y otro peso (longitud^0,5 y ^2).
+- **Estabilidad.** 20 remuestreos de los segmentos; «indet.» si el nivel modal sale en menos de 12 de 20. «0\*» = ninguna convergencia detectable; **no** es una prueba de que las líneas sean paralelas.
+- **Seis pruebas.** Para N = 1, 2, 3 y para integrada / objetos / piso: ● el N mínimo que explica, ○ también explica pero basta uno menor, ✗ no explica; el número es la distancia en puntos al mejor ajuste. «Cámara común» = lo que mejoraría el ajuste si objetos y piso pudieran tener cámaras distintas, frente a una sola cámara (más de 5 puntos se marca).
+- **Capas.** Los polígonos de piso están dibujados a mano en `sets.py` (solo en las siete tomas 3F y en OT2); un segmento es de piso si ≥ 60 % de su longitud cae dentro. Sin polígonos solo se mide la imagen integrada (ampliación DQ3).
+- **Inclinación directa de las verticales.** Regresión robusta (Huber) del ángulo de los segmentos casi verticales (< 18°, largo ≥ 0,07 H) contra su x: pendiente en grados por H (negativa = convergen hacia abajo, lo esperado de una cámara que mira hacia abajo), IC 95 % por bootstrap, y el valor en el borde de la imagen (`borde` = pendiente × ancho/alto / 2). Solo vale sobre la capa de objetos: las líneas de profundidad del piso la contaminan.
+- **Calibración del FOV (`distance.py`).** Se renderiza el mock de 2 fugas con pitch 24°, 27° y 30° y FOV de 20° a 35° (`mocks/render_mocks.py`, Chrome), se mide con la **misma** regresión (mismos parámetros) y se obtiene la curva pendiente(FOV). La teoría (pendiente ≈ −57,3·tan θ / f, f = 0,5 / tan(FOV/2)) queda ≈ 3 % más negativa que lo medido. Distancia: D = f / (alto del héroe / alto del cuadro).
+- **Solución conjunta.** El horizonte de las líneas de profundidad (modelo N1) es `−f·tan(pitch)` con el punto principal al centro. Con el horizonte y la pendiente de las verticales se resuelve a la vez el pitch y el FOV (el pitch por sí solo no se identifica con una sola de las pruebas).
+
+## 3. Qué se midió
+
+| Conjunto | Imágenes | Fuente |
+|---|---|---|
+| `dq3_3f` | 7 tomas del juez (Y16, H24, X0, X3, X4 = sala X5, Y10, Y11) con piso dibujado | rama `docs/juez-5f-remake`, `refs/dq3/remake/dreamers_tower_3f_juez/` |
+| `dq3_najimi` | 13 fotogramas del piso 2 de la misma torre (ampliación) | `refs/dq3/remake/najimi_f2/` |
+| `dq3_throne` | 2 capturas de la sala del trono (ampliación) | `refs/dq3/remake/r_20261029_054537_throne_room_orange.png` y `r_20261029_054600_hall_torch_rows.png` |
+| `ot2` | 6 capturas OT2 (paso 1 de Stage 3, biblioteca) | `refs/oct2/` |
+
+Quedaron fuera la naturaleza, cuevas, llanuras, Shrine y los `pairs/`: pocas rectas rectilíneas o fotogramas compuestos. En la ampliación DQ3 no se dibujó piso (solo imagen integrada) y no se enmascaran sprites (los verticales del héroe quedan en el centro y no sesgan la pendiente). Las imágenes de terceros **no se suben** (`tools/ui/out/` está ignorado); los overlays con las líneas detectadas se escriben ahí.
+
+## 4. Resultados
+
+Nivel de la imagen integrada (detalle, E por modelo, sensibilidades e IC en `RESULTADOS.md`):
+
+| Conjunto | Resultado |
+|---|---|
+| Mocks | 0, 1, 2 y 3 recuperados (20/20 remuestreos cada uno). Por capas, los mocks muestran la potencia limitada de la prueba: objetos de N1 → 0\*, objetos y piso de N2 → 1 |
+| DQ3 3F (7 tomas) | **2** en seis (Y16, H24†, X3, X4, Y10†, Y11); **1** en X0. N3 no mejora a N2 en más de 0,35 puntos en ninguna. Reproduce los niveles ya publicados de las siete tomas |
+| DQ3 piso 2 (13 fotogramas) | 5 estables en **2** (0143, 0149, 0156, 0202, 0204); 3 estables en 0\* (0145, 0206, 0214); 5 indeterminados (0137, 0147, 0153, 0158, 0208); ninguno estable en 1 ni en 3. La pendiente de las verticales es negativa en los 13 (IC excluye 0 en 10): hay convergencia hacia abajo |
+| DQ3 trono (2 capturas) | **2** (20/20) y 2† (15/20); pendiente −9,0 y −7,4 °/H |
+| OT2 (6 capturas, repetición con el script del repo; la ampliación se pidió solo para DQ3) | Imagen integrada: taberna 03 **1** (20/20), biblioteca 20 **2** (20/20), tribunal 09, calle de noche 13, plaza 16 y puente de mazmorra **0\*** (17, 13, 14 y 17 de 20). Mismos niveles que la tabla publicada. Cambian solo las etiquetas de estabilidad en los casos justos: la calle de noche pasa de «indet.» (11/20) a 0\* (13/20, apenas sobre el corte de 12/20) porque el remuestreo es otro (semilla 7). Detalle por capa en `RESULTADOS.md` |
+
+Campo de visión y distancia (DQ3, FOV de 20° a 35°):
+
+- **La pendiente de las verticales sola da FOV ≤ ~26°** para el pitch plausible (24° a 30°): X3 21° (24° con pitch 24°), X4 22° (25°), H24 24° (28°); Y16 queda por debajo de 20°. Las estimaciones centrales no pasan de 28°; solo el extremo fuerte del IC de H24 (n = 12) llega a 30°–34°. La Cam 6 del visor (pitch 25°, FOV 30°) da −13,9 °/H en el mismo método; las tomas del juez dan −7,8 (Y16), −12,3 (H24), −10,7 (X3) y −11,3 (X4).
+- **El horizonte** de las líneas de profundidad aparece solo en Y10 e Y11, en **−1,00 H** (E sube por encima del paralelo en 19 y 13 puntos; el ajuste a ±1 punto abarca ±0,02 H). Con pitch 27° eso daría FOV 28,6°, pero entonces el mock exigiría ≈ −14 °/H y las tomas dan −8 a −12: las dos pruebas no cuadran a 27°.
+- **Solución conjunta** (horizonte −1,00 + pendiente): pitch 23,6°–25,2°, FOV 24,6°–26,4° y D ≈ 21–23 H para X3, X4 y H24; Y16 (21°, 29 H) e Y11 (20°, 31 H) quedan en el borde del intervalo porque su inclinación es débil o su IC cruza 0. Piso 2: pitch 19°–23°, FOV 21°–27° (horizonte de un solo fotograma, 0143). Trono: pitch 22,6°, FOV 21,8° (horizonte de una sola captura).
+- **Razón de escala del suelo entre la fila inferior y la superior** del panel = (0,5 − y_h) / (−0,5 − y_h): con el horizonte en −1,00 H sale **3,0** (la Cam 6 da 3,70, es decir y_h ≈ −0,87). Solo depende del horizonte, no del pitch ni del FOV, pero sí del recorte del cuadro.
+- Distancia con héroe de 0,094–0,107 del alto del cuadro: FOV 20° → 27–31 H; 25° → 21–25 H; 30° → 17–21 H; 35° → 15–18 H. La cifra anterior de 18,6 H (FOV 30°) queda como cota inferior; la solución conjunta da ≈ 21–23 H.
+
+## 5. Límites (leer antes de usar los números)
+
+- **El pitch, el FOV y el desplazamiento del punto principal se compensan** en un ajuste con una sola prueba; por eso el pitch y el FOV de los ajustes N2/N3 no se reportan. La solución conjunta usa dos pruebas independientes, pero el horizonte sale de **dos tomas** (3F) o de **una** (piso 2, trono) y se supone que todo el conjunto es una sola cámara.
+- **Las pruebas por capa pierden potencia**: los mocks N2 por capas no recuperan N2 (objetos → 1, piso → 1) porque cada capa tiene pocas direcciones. Así, «objetos y piso con cámaras distintas» no se puede decidir con este método; la «cámara común» es un indicio, no una prueba.
+- **«0\*» no es «paralela».** En fotogramas de 555 × 312 hay pocos segmentos largos y el nivel salta con la tolerancia o el peso.
+- **La pendiente depende del recorte y del ancho/alto**; por eso se da en °/H y el valor en el borde aparte (los −6,9 / −10,9 / −9,5 / −10,0 de la página publicada eran valores **en el borde**, y no hay que compararlos con la curva del mock en °/H).
+- Pendiente medida con LSD sobre una captura de juego (sprites, texturas, cuantización): puede estar sesgada hacia valores débiles; la curva del mock se midió con los mismos parámetros, pero sin esa suciedad.
+- Y10 da pendiente de signo contrario (+14,5 °/H, n = 15): no sostiene ningún FOV; X0 (nivel 1) tiene IC de −13,1 a −1,8.
+- El pitch de partida (≈ 27°) sale de las calcomanías vistas enteras en H24 e Y10 (profundidad/ancho 0,45–0,46, ±10 %); la solución conjunta lo corrige a ≈ 24°, en el borde de esa tolerancia.
+
+## 6. Cómo reproducirlo
+
+Dependencias (ninguna entra en el visor): `numpy`, `scipy` (BSD), `opencv-python` (Apache-2.0), `Pillow` (HPND), `playwright` (Apache-2.0) y Chrome para renderizar los mocks.
+
+```
+# desde la raíz del repo; las siete tomas del juez 3F viven en la rama docs/juez-5f-remake
+python3 tools/fugas/validate.py                         # mocks N0..N3 x (all, floor, objects) -> resultados/fugas_mocks.json
+python3 tools/fugas/run.py --set dq3_3f --judge <carpeta con juez_3f_*.png> --boot 20
+python3 tools/fugas/run.py --set dq3_najimi,dq3_throne --boot 20
+python3 tools/fugas/run.py --set ot2 --boot 20          # opcional
+python3 tools/fugas/distance.py --results docs/crystallizers/03-stage/research/metodologia/fugas/resultados \
+        --out docs/crystallizers/03-stage/research/metodologia/fugas/resultados      # FOV 20-35 y solución conjunta
+python3 tools/fugas/report.py --results docs/crystallizers/03-stage/research/metodologia/fugas/resultados  # RESULTADOS.md
+```
+
+Tiempos aproximados con dos núcleos: 20–90 s por imagen con 20 remuestreos; los mocks y la calibración, 4 min; el barrido FOV, 5 s una vez hechos los JSON.
+
+## 7. Archivos
+
+`tools/fugas/vp.py` (motor), `sets.py` (recortes, máscaras, polígonos de piso, fracción del héroe), `run.py`, `validate.py`, `distance.py`, `report.py`, `mocks/` (mock de la sala en canvas + render con Chrome); `resultados/fugas_*.json`, `resultados/distancia_juez.json`; `RESULTADOS.md`.
