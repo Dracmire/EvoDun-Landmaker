@@ -84,6 +84,83 @@ Pedido: pasillos con dirección Z (los pasillos Y de la maqueta, que miran al fo
 
 Lectura estricta de los números: la política «Z con 1 fuga» solo la apoya el juez en dos de las tres salas Z y solo en una parte de la rejilla (Y16: 112 celdas, Y10: 11, ninguna en Y11); incluso donde N1 decide, su mejor E queda por debajo del mejor E de N2 de la misma sala (Y10 4,6 puntos, Y11 14,4, Y16 13,1). En el hub y en las tres X gana N2 en el pico. El render de cada modelo se lee como ese modelo con la misma regla (E propio de 98,1 a 99,9; el N0 puntúa igual como N0 y N1 porque sin fuga en profundidad no hay horizonte que distinga).
 
+## 4c. Salas X por capa y por ángulo de cámara (13 de diciembre)
+
+Pedido: las salas X con 1 o 2 fugas, primero con solo el piso (piso, escaleras, cambios de altura) y después con solo los props (pilares y muros); ángulo de cámara 20, 25, 30 y 35°. Si los números no mejoran con el ángulo, se sigue con 2 fugas y la Cam 6.
+
+Solo lado juez: las tomas DQ3 3F de X0, X3 y X5 (el archivo `juez_3f_X4.png` es en realidad la sala X5), con la misma regla de `matrix.py` y los mismos polígonos de piso dibujados a mano de `sets.py`: piso = segmentos con >= 60 % de su largo dentro de un polígono de piso; props = todos los demás (menos las máscaras de interfaz y sprites). Cámaras fijas, nada se ajusta por celda. Dos distancias: D = 19,24 H (FOV 30°, la de Cam 6) y D = 23 H (FOV 25°, el pico de la matriz global). N1 tiene el mismo f y el mismo horizonte que N2. Un `*` marca las celdas donde los dos mejores modelos quedan a menos de 3 pp (el mismo margen del proyecto): ahí no decide ninguno.
+
+- `tools/fugas/capas_x.py`: calcula todo y escribe `resultados/capas_x_por_angulo.json`; con `--sheet <carpeta>` dibuja las hojas de capas (tienen tomas de terceros: fuera del repo).
+
+Segmentos por capa (de cada toma):
+
+| Sala | Piso: segmentos, % del largo | Props: segmentos, % del largo |
+|---|---|---|
+| X0 | 20, 6 % | 175, 94 % |
+| X3 | 12, 6 % | 131, 94 % |
+| X5 | 62, 53 % | 88, 47 % |
+
+Props (pilares y muros), D = 19,24 H (FOV 30°, el de Cam 6); E de N0 / N1 / N2:
+
+| Sala | 20° | 25° | 30° | 35° |
+|---|---|---|---|---|
+| X0 | 76,7 / 76,7 / 86,4 | 76,7 / 76,7 / 87,1 | 76,7 / 76,7 / 81,3 | 76,7 / 76,7 / 73,7 * |
+| X3 | 76,3 / 76,3 / 92,4 | 76,3 / 76,3 / 86,8 | 76,3 / 76,3 / 79,8 | 76,3 / 76,3 / 77,0 * |
+| X5 | 28,1 / 28,1 / 75,5 | 28,1 / 30,0 / 51,2 | 28,1 / 35,6 / 35,1 * | 28,1 / 28,1 / 26,2 * |
+| Conjunto (largo) | 67,3 / 67,3 / 86,3 | 67,3 / 67,7 / 80,2 | 67,3 / 68,7 / 72,0 | 67,3 / 67,3 / 65,8 |
+
+Piso (piso, escaleras, cambios de altura), D = 19,24 H (FOV 30°, el de Cam 6); E de N0 / N1 / N2:
+
+| Sala | 20° | 25° | 30° | 35° |
+|---|---|---|---|---|
+| X0 | 48,3 / 48,3 / 73,8 | 48,3 / 48,3 / 77,4 | 48,3 / 48,3 / 53,3 | 48,3 / 48,3 / 48,2 * |
+| X3 | 64,9 / 64,9 / 64,9 * | 64,9 / 71,1 / 71,1 * | 64,9 / 64,9 / 64,9 * | 64,9 / 64,9 / 64,9 * |
+| X5 | 91,5 / 91,5 / 91,5 * | 91,5 / 92,0 / 92,0 * | 91,5 / 91,6 / 91,6 * | 91,5 / 91,5 / 91,5 * |
+| Conjunto (largo) | 84,3 / 84,3 / 87,3 | 84,3 / 85,2 / 88,6 | 84,3 / 84,4 / 85,0 | 84,3 / 84,3 / 84,3 |
+
+Props (pilares y muros), D = 23 H (FOV 25°); E de N0 / N1 / N2:
+
+| Sala | 20° | 25° | 30° | 35° |
+|---|---|---|---|---|
+| X0 | 76,7 / 76,7 / 83,1 | 76,7 / 76,7 / 87,1 | 76,7 / 76,7 / 86,7 | 76,7 / 76,7 / 80,7 |
+| X3 | 76,3 / 76,3 / 89,7 | 76,3 / 76,3 / 92,1 | 76,3 / 76,3 / 85,0 | 76,3 / 76,3 / 79,6 |
+| X5 | 28,1 / 28,7 / 65,2 | 28,1 / 38,0 / 84,1 | 28,1 / 28,2 / 42,1 | 28,1 / 28,1 / 26,9 * |
+| Conjunto (largo) | 67,3 / 67,4 / 81,9 | 67,3 / 69,2 / 88,2 | 67,3 / 67,3 / 77,7 | 67,3 / 67,3 / 70,1 |
+
+Piso (piso, escaleras, cambios de altura), D = 23 H (FOV 25°); E de N0 / N1 / N2:
+
+| Sala | 20° | 25° | 30° | 35° |
+|---|---|---|---|---|
+| X0 | 48,3 / 48,3 / 59,7 | 48,3 / 48,3 / 78,6 | 48,3 / 48,3 / 74,3 | 48,3 / 48,3 / 52,5 |
+| X3 | 64,9 / 66,8 / 66,8 * | 64,9 / 64,9 / 64,9 * | 64,9 / 64,9 / 64,9 * | 64,9 / 64,9 / 64,9 * |
+| X5 | 91,5 / 91,6 / 91,6 * | 91,5 / 91,9 / 91,9 * | 91,5 / 91,5 / 91,5 * | 91,5 / 91,5 / 91,5 * |
+| Conjunto (largo) | 84,3 / 84,5 / 85,9 | 84,3 / 84,6 / 88,2 | 84,3 / 84,3 / 87,3 | 84,3 / 84,3 / 84,8 |
+
+Mejor E sobre todas las distancias (14–40 H) a cada ángulo, conjunto de las tres salas (largo), con la D donde ocurre:
+
+| Capa | Modelo | 20° | 25° | 30° | 35° |
+|---|---|---|---|---|---|
+| Props | N0 | 67,3 (14,0 H) | 67,3 (14,0 H) | 67,3 (14,0 H) | 67,3 (14,0 H) |
+| Props | N1 | 69,3 (28,5 H) | 69,3 (22,5 H) | 69,3 (18,0 H) | 69,3 (15,0 H) |
+| Props | N2 | 86,5 (18,5 H) | 88,2 (23,0 H) | 86,5 (29,5 H) | 86,5 (35,5 H) |
+| Piso | N0 | 84,3 (14,0 H) | 84,3 (14,0 H) | 84,3 (14,0 H) | 84,3 (14,0 H) |
+| Piso | N1 | 85,4 (26,0 H) | 85,4 (20,5 H) | 85,4 (16,5 H) | 85,3 (14,0 H) |
+| Piso | N2 | 88,1 (16,5 H) | 89,1 (20,5 H) | 88,1 (26,0 H) | 88,1 (32,0 H) |
+| Imagen entera | N0 | 70,9 (14,0 H) | 70,9 (14,0 H) | 70,9 (14,0 H) | 70,9 (14,0 H) |
+| Imagen entera | N1 | 72,7 (28,5 H) | 72,7 (22,0 H) | 72,7 (18,0 H) | 72,6 (15,0 H) |
+| Imagen entera | N2 | 86,7 (18,0 H) | 88,2 (23,0 H) | 86,7 (29,0 H) | 86,7 (35,5 H) |
+
+Lectura estricta:
+
+- **Ningún ángulo ni distancia hace ganar a 1 fuga en ninguna capa.** En las tres salas, en piso y en props, N1 decide 0 de las 1643 celdas de la rejilla (pitch 20–35, D 14–40 H); su mayor ventaja sobre N2 en una celda es 5,4 pp en los props de X0 y 2,1 en el piso de X0, y N2 decide 1185–1428 celdas de props por sala.
+- **El piso no distingue 0, 1 y 2 fugas en estas salas.** En X5 el 99 % del largo de los segmentos de piso es horizontal y en X3 el 93 %: son líneas laterales, que los tres modelos predicen horizontales con yaw 0, y por eso las 1643 celdas de piso de X3 y de X5 quedan empatadas. En X0 el piso tiene solo 20 segmentos (6 % del largo) y la ventaja de N2 (77 contra 48) viene del 41 % de ellos casi verticales, que son los pies de los pilares dentro del polígono: es una medida de verticales, no de piso.
+- **Los props sí distinguen, y lo que miden es la inclinación de las verticales.** N2 gana por 13–20 pp en el mejor punto; N1 apenas mejora a N0 (69,3 contra 67,3 en el conjunto).
+- **El ángulo por sí solo no cambia los números; los cambia la combinación ángulo-distancia.** Con la mejor D de cada ángulo, N2 saca en props 86,5 / 88,2 / 86,5 / 86,5 a 20 / 25 / 30 / 35°: la diferencia de 1,7 pp a 25° es menor que el margen de 3 pp y en la rejilla de 0,5 H. La D óptima sube con la tangente del ángulo (18,5 / 23,0 / 29,5 / 35,5 H, D / tan(pitch) = 49–51), es decir, el punto de fuga de las verticales cae casi siempre a unos 4,9 alturas de imagen bajo el centro: es la misma banda de empates que ya aparecía en la matriz global.
+- **Con el FOV de Cam 6 fijo (30°) el ángulo sí importa**: los props de N2 bajan 86,3 / 80,2 / 72,0 / 65,8 a 20 / 25 / 30 / 35°. A 25° con D = 23 H (FOV 25°) sacan 88,2. Es decir, Cam 6 a 25° pierde 8 pp en props frente a la misma cámara con FOV 25° (en X5, 51,2 contra 84,1).
+- Las cifras de X5 (props) son las más sensibles: 88 segmentos, 7,5 de largo; entre D = 19,24 y 23 H a 25° pasa de 51 a 84.
+
+Límites propios de esta sección: la capa de piso de X0 y X3 tiene 12–20 segmentos (6 % del largo cada una); el piso dibujado a mano es una elección de las tomas, no una medida; una sola toma por sala; el render de la maqueta por capas no se midió (por construcción un render de N2 se lee como N2: se comprobó en 4b).
+
 ## 5. Límites (leer antes de usar los números)
 
 - **El pitch, el FOV y el desplazamiento del punto principal se compensan** en un ajuste con una sola prueba; por eso el pitch y el FOV de los ajustes N2/N3 no se reportan. La solución conjunta usa dos pruebas independientes, pero el horizonte sale de **dos tomas** (3F) o de **una** (piso 2, trono) y se supone que todo el conjunto es una sola cámara.
@@ -119,4 +196,4 @@ Tiempos aproximados con dos núcleos: 20–90 s por imagen con 20 remuestreos; l
 
 ## 7. Archivos
 
-`tools/fugas/vp.py` (motor), `sets.py` (recortes, máscaras, polígonos de piso, fracción del héroe), `run.py`, `validate.py`, `distance.py`, `matrix.py`, `maqueta_cam.py`, `maqueta_policy.py`, `maqueta_sheet.py`, `report_matrix.py`, `report.py`, `mocks/` (mock de la sala en canvas + render con Chrome); `resultados/fugas_*.json`, `resultados/distancia_juez.json`, `resultados/matriz_angulo_distancia.json`; `RESULTADOS.md`.
+`tools/fugas/vp.py` (motor), `sets.py` (recortes, máscaras, polígonos de piso, fracción del héroe), `run.py`, `validate.py`, `distance.py`, `matrix.py`, `maqueta_cam.py`, `maqueta_policy.py`, `maqueta_sheet.py`, `capas_x.py`, `report_matrix.py`, `report.py`, `mocks/` (mock de la sala en canvas + render con Chrome); `resultados/fugas_*.json`, `resultados/distancia_juez.json`, `resultados/matriz_angulo_distancia.json`, `resultados/politica_por_rol_maqueta.json`, `resultados/capas_x_por_angulo.json`; `RESULTADOS.md`.
