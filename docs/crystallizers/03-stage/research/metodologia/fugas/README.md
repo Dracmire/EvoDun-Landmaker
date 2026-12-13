@@ -5,7 +5,8 @@ Rama R2, medición del 2026-12-13. Herramienta: `tools/fugas/` (nada en `src/`).
 ## 1. Qué responde
 
 1. **Topología.** ¿Cuántos puntos de fuga necesita cada captura (0 paralela, 1, 2 o 3) para explicar sus líneas rectas? Se compara con cuatro mocks de la misma sala con cámara conocida (N0..N3) y se hacen seis pruebas por imagen: para N = 1, 2 y 3, la imagen integrada y, por separado, objetos (pilares y estructuras visibles) y piso (piso, escaleras y cambio de altura).
-2. **Campo de visión y distancia (solo DQ3).** Con el FOV como incógnita entre 20° y 35°, ¿a qué distancia (en alturas de héroe, H) está la cámara del juez?
+2. **Campo de visión y distancia (solo DQ3).** Con el FOV como incógnita entre 20° y 35°, ¿a qué distancia (en alturas de héroe, H) está la cámara del juez? (Esto nació de leer «de 20 a 35» como FOV; la lectura correcta es el ángulo de la cámara y la responde el punto 3. Se conserva como medición complementaria.)
+3. **Matriz ángulo de cámara × distancia de perspectiva (solo DQ3).** Con el pitch entre 20° y 35° y la distancia de perspectiva entre 14 y 40 H, ¿en qué combinaciones explica mejor el juez un modelo de 2 fugas, de 1 fuga, de 0 fugas o un compuesto (objetos con un modelo, piso con otro)? Una matriz por modelo y una de ganador. Sección «Matriz ángulo de cámara × distancia de perspectiva» de `RESULTADOS.md`.
 
 Es topología pura: no hay modelo de escena ni reglas del juego, solo la dirección de los segmentos.
 
@@ -20,6 +21,7 @@ Es topología pura: no hay modelo de escena ni reglas del juego, solo la direcci
 - **Seis pruebas.** Para N = 1, 2, 3 y para integrada / objetos / piso: ● el N mínimo que explica, ○ también explica pero basta uno menor, ✗ no explica; el número es la distancia en puntos al mejor ajuste. «Cámara común» = lo que mejoraría el ajuste si objetos y piso pudieran tener cámaras distintas, frente a una sola cámara (más de 5 puntos se marca).
 - **Capas.** Los polígonos de piso están dibujados a mano en `sets.py` (solo en las siete tomas 3F y en OT2); un segmento es de piso si ≥ 60 % de su longitud cae dentro. Sin polígonos solo se mide la imagen integrada (ampliación DQ3).
 - **Inclinación directa de las verticales.** Regresión robusta (Huber) del ángulo de los segmentos casi verticales (< 18°, largo ≥ 0,07 H) contra su x: pendiente en grados por H (negativa = convergen hacia abajo, lo esperado de una cámara que mira hacia abajo), IC 95 % por bootstrap, y el valor en el borde de la imagen (`borde` = pendiente × ancho/alto / 2). Solo vale sobre la capa de objetos: las líneas de profundidad del piso la contaminan.
+- **Matriz ángulo × distancia (`matrix.py`).** No ajusta nada por celda: cada celda es una cámara fija (pitch θ, f = D·0,097 con 0,097 = mediana de héroe/cuadro de las siete tomas, yaw 0, punto principal al centro) y se mide E de cada modelo con el mismo núcleo que el resto. N2 es la cámara inclinada; N1 es la misma posición y el mismo horizonte con la cámara nivelada (verticales paralelas, lente desplazada); N0 es paralelo y por eso constante; el compuesto puntúa objetos con un modelo y piso con otro (seis pares, mejor par por celda). «Decide» = ventaja ≥ 3 puntos sobre el segundo, si no es empate. Se valida con los cuatro mocks de cámara conocida, con otras tolerancias, otro punto principal, otra fracción de héroe y quitando una toma cada vez.
 - **Calibración del FOV (`distance.py`).** Se renderiza el mock de 2 fugas con pitch 24°, 27° y 30° y FOV de 20° a 35° (`mocks/render_mocks.py`, Chrome), se mide con la **misma** regresión (mismos parámetros) y se obtiene la curva pendiente(FOV). La teoría (pendiente ≈ −57,3·tan θ / f, f = 0,5 / tan(FOV/2)) queda ≈ 3 % más negativa que lo medido. Distancia: D = f / (alto del héroe / alto del cuadro).
 - **Solución conjunta.** El horizonte de las líneas de profundidad (modelo N1) es `−f·tan(pitch)` con el punto principal al centro. Con el horizonte y la pendiente de las verticales se resuelve a la vez el pitch y el FOV (el pitch por sí solo no se identifica con una sola de las pruebas).
 
@@ -46,6 +48,14 @@ Nivel de la imagen integrada (detalle, E por modelo, sensibilidades e IC en `RES
 | DQ3 trono (2 capturas) | **2** (20/20) y 2† (15/20); pendiente −9,0 y −7,4 °/H |
 | OT2 (6 capturas, repetición con el script del repo; la ampliación se pidió solo para DQ3) | Imagen integrada: taberna 03 **1** (20/20), biblioteca 20 **2** (20/20), tribunal 09, calle de noche 13, plaza 16 y puente de mazmorra **0\*** (17, 13, 14 y 17 de 20). Mismos niveles que la tabla publicada. Cambian solo las etiquetas de estabilidad en los casos justos: la calle de noche pasa de «indet.» (11/20) a 0\* (13/20, apenas sobre el corte de 12/20) porque el remuestreo es otro (semilla 7). Detalle por capa en `RESULTADOS.md` |
 
+Matriz ángulo de cámara (20°–35°) × distancia de perspectiva (14–40 H), DQ3 3F, 1643 celdas por matriz (`RESULTADOS.md` trae las cuatro matrices, el mapa de ganador, el óptimo por toma, el control con mocks y la robustez):
+
+- **2 fugas es el mejor modelo en casi toda la matriz**: decide 1319 celdas; 1 fuga decide 2, 0 fugas ninguna, 322 empates. Óptimo de 2 fugas: **pitch 24°, D = 23 H (FOV ≈ 25°), E = 84,8 %**; a menos de 3 puntos del pico hay 48 celdas (pitch 21,5°–26°, D 21–26,5 H). Cinco de siete tomas tienen su óptimo por separado a 23–24° y 22–23,5 H.
+- **Dónde gana 1 fuga**: en 175 celdas puntúa más que 2 fugas, todas en la esquina de pitch ≥ 24,5° y D ≤ 21,5 H, por 3,2 puntos como máximo (empate técnico) y con ambos modelos 18–19 puntos por debajo del óptimo. No hay una región donde 1 fuga explique bien el juez de DQ3; 1 fuga solo queda a < 3 puntos de 2 fugas en una banda diagonal (mismo horizonte f·tan θ). Con 0 fugas no hay ninguna región.
+- **Compuesto**: no mejora al mejor modelo puro en más de 0,1 puntos en ninguna celda (es estructural: N1 y N2 comparten horizonte y el piso casi no tiene verticales). Aplanar una capa cuesta: piso en 0 fugas bajo objetos en 2 fugas, −2,7 puntos; objetos en 0 fugas sobre piso en 2 fugas, −19,1.
+- La Cam 6 del visor (pitch 25°, FOV 30°, D = 19,2 H) puntúa 73,8 %, 11 puntos por debajo del pico: más perspectiva de la que mide el juez.
+- Contraste (no es el juez): sobre las capturas de OT2 la misma matriz sí da celdas donde decide 1 fuga (ot2_13, E 79 %, pitch 32°–35° y D 33–40 H; ot2_20, E 48 %, a poca distancia).
+
 Campo de visión y distancia (DQ3, FOV de 20° a 35°):
 
 - **La pendiente de las verticales sola da FOV ≤ ~26°** para el pitch plausible (24° a 30°): X3 21° (24° con pitch 24°), X4 22° (25°), H24 24° (28°); Y16 queda por debajo de 20°. Las estimaciones centrales no pasan de 28°; solo el extremo fuerte del IC de H24 (n = 12) llega a 30°–34°. La Cam 6 del visor (pitch 25°, FOV 30°) da −13,9 °/H en el mismo método; las tomas del juez dan −7,8 (Y16), −12,3 (H24), −10,7 (X3) y −11,3 (X4).
@@ -62,6 +72,7 @@ Campo de visión y distancia (DQ3, FOV de 20° a 35°):
 - **La pendiente depende del recorte y del ancho/alto**; por eso se da en °/H y el valor en el borde aparte (los −6,9 / −10,9 / −9,5 / −10,0 de la página publicada eran valores **en el borde**, y no hay que compararlos con la curva del mock en °/H).
 - Pendiente medida con LSD sobre una captura de juego (sprites, texturas, cuantización): puede estar sesgada hacia valores débiles; la curva del mock se midió con los mismos parámetros, pero sin esa suciedad.
 - Y10 da pendiente de signo contrario (+14,5 °/H, n = 15): no sostiene ningún FOV; X0 (nivel 1) tiene IC de −13,1 a −1,8.
+- **Matriz**: una sola fracción de héroe (0,097) para convertir D en f; cambiarla a 0,090 o 0,105 mueve la distancia óptima a 25 o 21,5 H, no el ángulo. Yaw 0 para todos los modelos (el N0 libre con yaw ±89° puntúa más que el N0 constante de la matriz). 1 fuga es un lomo, no un pico: la matriz no distingue «1 fuga a esta distancia» de «1 fuga con este horizonte». Siete tomas de una sola sala.
 - El pitch de partida (≈ 27°) sale de las calcomanías vistas enteras en H24 e Y10 (profundidad/ancho 0,45–0,46, ±10 %); la solución conjunta lo corrige a ≈ 24°, en el borde de esa tolerancia.
 
 ## 6. Cómo reproducirlo
@@ -76,11 +87,14 @@ python3 tools/fugas/run.py --set dq3_najimi,dq3_throne --boot 20
 python3 tools/fugas/run.py --set ot2 --boot 20          # opcional
 python3 tools/fugas/distance.py --results docs/crystallizers/03-stage/research/metodologia/fugas/resultados \
         --out docs/crystallizers/03-stage/research/metodologia/fugas/resultados      # FOV 20-35 y solución conjunta
-python3 tools/fugas/report.py --results docs/crystallizers/03-stage/research/metodologia/fugas/resultados  # RESULTADOS.md
+python3 tools/fugas/mocks/render_mocks.py --refs --out /tmp/vp/mockrefs             # mocks de referencia para el control de la matriz
+python3 tools/fugas/matrix.py --refs <carpeta refs/> --judge <carpeta juez_3f_*.png> --mocks /tmp/vp/mockrefs \
+        --out docs/crystallizers/03-stage/research/metodologia/fugas/resultados      # matriz pitch x distancia
+python3 tools/fugas/report.py --results docs/crystallizers/03-stage/research/metodologia/fugas/resultados  # RESULTADOS.md (incluye la matriz)
 ```
 
 Tiempos aproximados con dos núcleos: 20–90 s por imagen con 20 remuestreos; los mocks y la calibración, 4 min; el barrido FOV, 5 s una vez hechos los JSON.
 
 ## 7. Archivos
 
-`tools/fugas/vp.py` (motor), `sets.py` (recortes, máscaras, polígonos de piso, fracción del héroe), `run.py`, `validate.py`, `distance.py`, `report.py`, `mocks/` (mock de la sala en canvas + render con Chrome); `resultados/fugas_*.json`, `resultados/distancia_juez.json`; `RESULTADOS.md`.
+`tools/fugas/vp.py` (motor), `sets.py` (recortes, máscaras, polígonos de piso, fracción del héroe), `run.py`, `validate.py`, `distance.py`, `matrix.py`, `report_matrix.py`, `report.py`, `mocks/` (mock de la sala en canvas + render con Chrome); `resultados/fugas_*.json`, `resultados/distancia_juez.json`, `resultados/matriz_angulo_distancia.json`; `RESULTADOS.md`.

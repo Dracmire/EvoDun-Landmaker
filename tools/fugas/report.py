@@ -132,6 +132,9 @@ def main():
                 d = e['pendiente']['D_H'] if e['pendiente'] and e['pendiente'].get('D_H') else None
                 out.append(f'| {n} | {cell(e["pendiente"])} | {cell(e["ic_debil"])} | {cell(e["ic_fuerte"])} | ' + (f'{d:.1f}'.replace('.', ',') if d else '—') + ' |')
             out.append('')
+    if os.path.exists(os.path.join(a.results, 'matriz_angulo_distancia.json')):
+        import report_matrix
+        out += report_matrix.section(a.results)
     path = a.out or os.path.join(a.results, '..', 'RESULTADOS.md')
     open(path, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
     print('escrito', os.path.normpath(path))
