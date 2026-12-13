@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Spanish report of the pitch x perspective-distance matrices (matrix.py): markdown section for RESULTADOS.md
-and, with --html, a self-contained fragment with full-resolution heat maps for the artifact page.
+and, with --html, a standalone page (static heat tables + full-resolution heat maps drawn by a small script) for the artifact.
 Usage: python3 tools/fugas/report_matrix.py --results <folder with matriz_angulo_distancia.json> [--md out.md] [--html out.html]
 report.py calls section() so RESULTADOS.md carries the same text."""
 import argparse, json, os
@@ -113,6 +113,11 @@ def stats(d):
                      E1max=float(E1[w].max()))
     lead, decided, margin, top = winner_grid(d)
     S['poor_ties'] = int((~decided & (top < E2.max() - 0.10)).sum())
+    PP, DD = np.meshgrid(P, D, indexing='ij')
+    lean = 57.3 * np.tan(np.radians(PP)) / (DD * d['hero'])   # predicted lean of the verticals, deg per H (2 vanishing points)
+    ln1 = lean[lead == 'N1']
+    S['lean'] = dict(n1=(float(ln1.min()), float(ln1.max())), ties_ge16=int((~decided & (lean >= 16)).sum()),
+                     peak=float(lean[np.argmin(abs(P - S['peak'][0])), np.argmin(abs(D - S['peak'][1]))]))
     S['ties'] = int((~decided).sum())
     S['cells'] = int(E2.size)
     return S
@@ -250,9 +255,9 @@ def section(results):
             'Un símbolo por celda (pitch cada 1°, D cada 1 H). `2`, `1`, `0` = ese modelo decide (margen ≥ 3 pp). `²`, `¹`, `⁰` = empate técnico (< 3 pp) y el símbolo es el que va por delante.', '',
             '```', winner_block(d), '```', '',
             f'**Dónde gana 1 fuga.** En {S["n1gt"]["n"]} celdas ({c1(S["n1gt"]["n"] / S["cells"] * 100)} %) 1 fuga puntúa más que 2 fugas, todas con pitch {c1(S["n1gt"]["pitch"][0])}–{c1(S["n1gt"]["pitch"][1])}° y D {c1(S["n1gt"]["dist"][0])}–{c1(S["n1gt"]["dist"][1])} H '
-            f'(la esquina de poca distancia y mucho ángulo, donde la convergencia vertical de 2 fugas sobrepasa la del juez). La ventaja máxima es de {c1(S["n1gt"]["margin"] * 100)} pp, un empate técnico; '
+            f'(la esquina de poca distancia y mucho ángulo: ahí 2 fugas predice verticales que se inclinan {c0(S["lean"]["n1"][0])} a {c0(S["lean"]["n1"][1])} °/H y el juez mide −8 a −12). La ventaja máxima es de {c1(S["n1gt"]["margin"] * 100)} pp, un empate técnico; '
             f'ahí 1 fuga puntúa {c1(S["n1gt"]["E1"] * 100)} de media y 2 fugas {c1(S["n1gt"]["E2"] * 100)}, ambas entre {c1((pk[3] - S["n1gt"]["E1"]) * 100)} y {c1((pk[3] - S["n1gt"]["E2"]) * 100)} pp por debajo del óptimo. '
-            f'No es una región donde 1 fuga explique bien: es donde los dos modelos explican mal. De los {S["ties"]} empates, {S["poor_ties"]} tienen E máxima a más de 10 pp del pico.', '',
+            f'No es una región donde 1 fuga explique bien: es donde los dos modelos explican mal. De los {S["ties"]} empates, {S["poor_ties"]} tienen E máxima a más de 10 pp del pico, y {S["lean"]["ties_ge16"]} siguen la curva de inclinación vertical constante tan θ / f: predicen 16 °/H o más (el óptimo predice {c1(S["lean"]["peak"])}).', '',
             '### Compuesto', '',
             f'E × 100 en el óptimo (pitch {c0(pk[0])}°, D {c1(pk[1])} H). Filas = modelo de los objetos; columnas = modelo del piso.', '',
             mixed_rows(d), '',
@@ -281,7 +286,7 @@ def section(results):
 
 
 def heat_color(v, lo, hi):
-    """Light-to-dark teal ramp on a 0-1 position; returns a CSS rgb string and whether the text should be light."""
+    """Light-to-dark teal ramp; returns an rgb string and whether the text on it should be white."""
     t = 0.0 if hi <= lo else max(0.0, min(1.0, (v - lo) / (hi - lo)))
     a = np.array([240, 244, 247])
     b = np.array([12, 90, 107])
@@ -289,34 +294,210 @@ def heat_color(v, lo, hi):
     return f'rgb({rgb[0]},{rgb[1]},{rgb[2]})', t > 0.55
 
 
-def html_fragment(results):
-    """Full-resolution heat maps (31 x 53) as a CSS grid, one panel per model, same scale, plus the winner map."""
-    d = load(results)
+def md_inline(t):
+    import re
+    t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
+    t = re.sub(r'(?<!\*)\*(?!\s)(.+?)(?<!\s)\*(?!\*)', r'<i>\1</i>', t)
+    return t.replace('\\|', '|')
+
+
+def md_table_html(md, minw=640):
+    rows = [r for r in md.split('\n') if r.startswith('|')]
+    cells = [[c.strip() for c in r.strip().strip('|').split(' | ')] for r in rows]
+    head, body = cells[0], [r for r in cells[2:]]
+    h = ''.join(f'<th>{md_inline(c)}</th>' for c in head)
+    b = ''.join('<tr>' + ''.join(f'<td{" class=n" if k == 0 else ""}>{md_inline(c)}</td>' for k, c in enumerate(r)) + '</tr>' for r in body)
+    return f'<div class="tw"><table style="min-width:{minw}px"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
+
+
+def heat_table_html(d, key, pitches, dists, best):
     P, D, F = d['_P'], d['_D'], d['_F']
-    lo = 0.40
-    hi = max(d['_E'][k].max() for k in MODELS)
-    parts = []
-    for key in ('N2', 'N1', 'N0', 'mixed'):
-        A = d['_E'][key]
-        cells = []
-        for i in range(len(P)):
-            for j in range(len(D)):
-                col, light = heat_color(A[i, j], lo, hi)
-                cells.append(f'<i style="background:{col}" title="pitch {P[i]:.1f}°, D {D[j]:.1f} H, FOV {F[j]:.0f}°: E {A[i, j] * 100:.1f}"></i>')
-        pk = np.unravel_index(np.argmax(A), A.shape)
-        parts.append(f'<figure class="hm"><figcaption><b>{LONG[key]}</b> · máx {A.max() * 100:.1f} % en pitch {P[pk[0]]:.1f}°, D {D[pk[1]]:.1f} H</figcaption>'
-                     f'<div class="hmg" style="grid-template-columns:repeat({len(D)},1fr)">{"".join(cells)}</div></figure>')
-    lead, decided, margin, top = winner_grid(d)
-    cells = []
-    colour = {'N2': 'var(--c2)', 'N1': 'var(--c1)', 'N0': 'var(--c0)'}
-    for i in range(len(P)):
-        for j in range(len(D)):
-            m = lead[i, j]
-            style = f'background:{colour[m]}' if decided[i, j] else f'background:repeating-linear-gradient(45deg,{colour[m]} 0 3px,transparent 3px 6px)'
-            cells.append(f'<i style="{style}" title="pitch {P[i]:.1f}°, D {D[j]:.1f} H: {"decide " if decided[i, j] else "empate, va delante "}{LONG[m]} (margen {margin[i, j] * 100:.1f} pp)"></i>')
-    parts.append(f'<figure class="hm"><figcaption><b>Mapa de ganador</b> · sólido = decide (≥ 3 pp), rayado = empate técnico</figcaption>'
-                 f'<div class="hmg" style="grid-template-columns:repeat({len(D)},1fr)">{"".join(cells)}</div></figure>')
-    return '\n'.join(parts)
+    A = d['_E'][key]
+    di = [idx(D, v) for v in dists]
+    h = '<th>Pitch \\ D (H)</th>' + ''.join(f'<th>{c0(v)}</th>' for v in dists)
+    f = '<tr class="fov"><td class="n">FOV (°)</td>' + ''.join(f'<td>{c0(F[j])}</td>' for j in di) + '</tr>'
+    rows = []
+    for p in pitches:
+        i = idx(P, p)
+        tds = []
+        for j in di:
+            col, light = heat_color(A[i, j], 0.55, 0.85)
+            top = A[i, j] >= best - d['eps']
+            tds.append(f'<td style="background:{col};color:{"#fff" if light else "#1c1c1a"}"{" class=top" if top else ""}>{c0(A[i, j] * 100)}</td>')
+        rows.append(f'<tr><td class="n">{c0(p)}°</td>' + ''.join(tds) + '</tr>')
+    return f'<div class="tw"><table class="hmt"><thead><tr>{h}</tr></thead><tbody>{f}{"".join(rows)}</tbody></table></div>'
+
+
+def html_page(results):
+    d = load(results)
+    S = stats(d)
+    P, D, F = d['_P'], d['_D'], d['_F']
+    pk = S['peak']
+    c = d['counts']
+    cam6 = d['cam6']
+    best = max(d['_E'][k].max() for k in MODELS)
+    pitches = [20, 22, 24, 26, 28, 30, 32, 34]
+    dists = list(range(14, 41, 2))
+    tables = ''
+    for key, title in (('N2', '2 fugas'), ('N1', '1 fuga'), ('N0', '0 fugas'), ('mixed', 'Compuesto (mejor par objetos / piso)')):
+        mx = d['_E'][key].max()
+        i, j = np.unravel_index(np.argmax(d['_E'][key]), d['_E'][key].shape)
+        cap = f'Constante: {c1(mx * 100)} en todas las celdas.' if key == 'N0' else f'Máximo {c1(mx * 100)} en pitch {cp(P[i])}°, D {c1(D[j])} H.'
+        tables += (f'<section class="mxs"><h3>{title}</h3><p class="cap">{cap}</p>'
+                   + heat_table_html(d, key, pitches, dists, best) + '</section>')
+    data = {'p0': float(P[0]), 'dp': float(P[1] - P[0]), 'd0': float(D[0]), 'dd': float(D[1] - D[0]),
+            'np': len(P), 'nd': len(D), 'fov': [round(float(x), 1) for x in F], 'eps': d['eps'],
+            'peak': [int(np.argmin(abs(P - pk[0]))), int(np.argmin(abs(D - pk[1])))],
+            'cam6': [int(np.argmin(abs(P - cam6['pitch']))), int(np.argmin(abs(D - cam6['dist'])))],
+            'E': {k: [int(round(x * 1000)) for x in d['_E'][k].reshape(-1)] for k in ('N2', 'N1', 'N0', 'mixed')}}
+    import json as _j
+    n1 = S['n1gt']
+    sens = md_table_html(robust_rows(d), 760)
+    page = f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matriz de fugas: ángulo de cámara × distancia de perspectiva</title>
+<meta name="claude:search" content="Ficha técnica con cuatro matrices de calor (2 fugas, 1 fuga, 0 fugas y compuesto) y un mapa de ganador que cruzan el ángulo de la cámara (20° a 35°) con la distancia de perspectiva (14 a 40 alturas de héroe) para siete tomas del juez de Dragon Quest III. Tablas de números, mapas de calor por celda con texto emergente y tablas de control y robustez. Fondo claro u oscuro.">
+<style>
+:root{{--bg:#f6f5f1;--tx:#1c1c1a;--mu:#55544f;--ln:#d6d4cc;--card:#fff;--c2:#0c6e7d;--c1:#d9a21b;--c0:#8f8e87}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#1d1d1b;--tx:#ecebe5;--mu:#a8a69d;--ln:#3b3a36;--card:#262624;--c2:#3aa6b8;--c1:#e8b83a;--c0:#8f8e87}}}}
+body{{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}}
+main{{max-width:1400px;margin:0 auto;padding:20px}}
+@media (max-width:600px){{main{{padding:12px}}}}
+h1{{font-size:22px;font-weight:500;margin:0 0 6px}}
+h2{{font-size:17px;font-weight:500;margin:28px 0 8px}}
+h3{{font-size:15px;font-weight:500;margin:0 0 2px}}
+p,li{{font-size:15px;color:var(--mu);margin:0 0 10px}}
+ul{{margin:0 0 12px;padding-left:20px}}
+b,strong{{color:var(--tx);font-weight:600}}
+a{{color:inherit}}
+@media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}}}
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">← Fugas de los mocks contra los jueces DQ3 y OT2</a></p>
+<h1>Matriz: ángulo de cámara × distancia de perspectiva</h1>
+<p>Juez de DQ3 (piso 3F, siete tomas). El ángulo es el <b>pitch</b> de la cámara, de 20° a 35°, y la distancia de perspectiva va de 14 a 40 alturas de héroe (H), es decir un campo de visión de 40° a 15°. Cada celda es una cámara fija: no se ajusta nada por celda, se mide qué fracción de la longitud de línea del juez explica el modelo de 2 fugas, el de 1 fuga, el de 0 fugas, o un compuesto con objetos en un modelo y piso en otro.</p>
+<style>
+.res{{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:12px 16px;margin:12px 0}}
+.res li{{color:var(--tx)}}
+</style>
+<div class="res"><ul>
+<li><b>2 fugas gana en casi toda la matriz:</b> decide {c['N2_decided']} de {c['cells']} celdas. Su óptimo está en <b>pitch {cp(pk[0])}°, D = {c1(pk[1])} H (FOV ≈ {c0(pk[2])}°)</b> con E = {c1(pk[3] * 100)} %. A menos de 3 puntos del pico quedan {S['near']['n']} celdas: pitch {c1(S['near']['pitch'][0])}° a {c1(S['near']['pitch'][1])}°, D {c1(S['near']['dist'][0])} a {c1(S['near']['dist'][1])} H.</li>
+<li><b>1 fuga «gana» solo en una esquina que no explica bien:</b> en {n1['n']} celdas puntúa más que 2 fugas, todas con pitch ≥ {c1(n1['pitch'][0])}° y D ≤ {c1(n1['dist'][1])} H, por {c1(n1['margin'] * 100)} puntos como máximo (empate técnico). Ahí los dos modelos quedan 18 a 19 puntos por debajo del óptimo. Decide {c['N1_decided']} celdas con el margen de 3 puntos.</li>
+<li><b>0 fugas no gana en ninguna celda</b> (E constante {c1(c['max_E']['N0'] * 100)} %: ni el ángulo ni la distancia cambian nada en una proyección paralela).</li>
+<li><b>El compuesto no mejora al mejor puro</b> en más de {c1(d['mixed_gain_max_pp'])} puntos en ninguna celda: N1 y N2 comparten horizonte, sólo difieren en las verticales, y el piso casi no tiene verticales. Poner el piso en 0 fugas bajo objetos en 2 fugas cuesta {c1((d['at_peak']['pure']['N2'] - d['at_peak']['mixed']['N2/N0']) * 100)} puntos.</li>
+<li><b>La Cam 6 del visor</b> (pitch 25°, FOV 30°, D = {c1(cam6['dist'])} H) puntúa {c1(cam6['E']['N2'] * 100)} %, {c1((pk[3] - cam6['E']['N2']) * 100)} puntos por debajo del pico: más perspectiva de la que mide el juez.</li>
+</ul></div>
+<h2>Las cuatro matrices (E × 100)</h2>
+<p>Media de las siete tomas, misma escala de color en las cuatro (de 55 a 85). Negrita con borde = a menos de 3 puntos del mejor valor de toda la matriz ({c1(best * 100)}). Las tablas son de paso 2° × 2 H; los mapas de abajo son la rejilla completa (0,5° × 0,5 H).</p>
+<style>
+.mxg{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}}
+.mxs{{min-width:0}}
+.cap{{font-size:13px;margin:0 0 6px}}
+.tw{{overflow-x:auto;border:1px solid var(--ln);border-radius:8px;background:var(--card)}}
+table{{border-collapse:collapse;font-size:13px;width:100%}}
+th,td{{border-bottom:1px solid var(--ln);padding:4px 7px;text-align:left;vertical-align:middle}}
+thead th{{background:rgba(127,127,127,.12);font-weight:500;color:var(--tx);white-space:nowrap}}
+td.n{{white-space:nowrap;font-weight:500;color:var(--tx)}}
+table.hmt th,table.hmt td{{text-align:center;padding:5px 3px;min-width:30px;border:1px solid var(--bg)}}
+table.hmt td.n{{text-align:left;padding-left:8px}}
+table.hmt td.top{{font-weight:700;box-shadow:inset 0 0 0 2px var(--tx)}}
+table.hmt tr.fov td{{color:var(--mu);font-size:12px;background:transparent}}
+</style>
+<div class="mxg">{tables}</div>
+<h2>Mapas de calor completos</h2>
+<p>Un cuadro por celda de la rejilla; pasa el cursor para ver pitch, D, FOV y E. El contorno grueso marca el óptimo de 2 fugas (pitch {cp(pk[0])}°, D {c1(pk[1])} H); el punteado, la Cam 6 del visor. En el mapa de ganador, color sólido = ese modelo gana por 3 puntos o más; rayado = empate técnico y el color es el que va por delante.</p>
+<style>
+.hmw{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin:8px 0 14px}}
+.hmf{{margin:0;min-width:0}}
+.hmf figcaption{{font-size:13px;color:var(--mu);margin:0 0 4px}}
+.plot{{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto 22px}}
+.yax{{position:relative;font-size:11px;color:var(--mu)}}
+.yax span{{position:absolute;right:5px;transform:translateY(-50%)}}
+.xax{{position:relative;grid-column:2;font-size:11px;color:var(--mu)}}
+.xax span{{position:absolute;top:3px;transform:translateX(-50%)}}
+.hmg{{display:grid;border:1px solid var(--ln);background:var(--card);aspect-ratio:53/31}}
+.hmg i{{display:block}}
+.hmg i.pk{{outline:2px solid var(--tx);outline-offset:-1px;position:relative;z-index:2}}
+.hmg i.c6{{outline:2px dotted var(--tx);outline-offset:-1px;position:relative;z-index:2}}
+.lgd{{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mu);margin:0 0 10px}}
+.lgd span::before{{content:"";display:inline-block;width:14px;height:12px;margin-right:6px;vertical-align:-1px;border:1px solid var(--ln);background:var(--sw)}}
+.lgd .h::before{{background:repeating-linear-gradient(45deg,var(--sw) 0 3px,transparent 3px 6px)}}
+.ramp::before{{background:linear-gradient(90deg,#f0f4f7,#0c5a6b)!important}}
+</style>
+<div class="lgd"><span class="ramp">E de 55 a 85</span><span style="--sw:var(--c2)">decide 2 fugas</span><span style="--sw:var(--c1)">decide 1 fuga</span><span style="--sw:var(--c0)">decide 0 fugas</span><span class="h" style="--sw:var(--c2)">empate, va 2 fugas</span><span class="h" style="--sw:var(--c1)">empate, va 1 fuga</span></div>
+<div class="hmw" id="hmw"></div>
+<noscript><p>Los mapas de calor necesitan JavaScript; las tablas de arriba traen los mismos números.</p></noscript>
+<h2>Mapa de ganador en símbolos</h2>
+<p><code>2</code>, <code>1</code>, <code>0</code>: ese modelo decide (≥ 3 puntos). <code>²</code>, <code>¹</code>, <code>⁰</code>: empate técnico y va por delante ese modelo. Pitch cada 1°, D cada 1 H.</p>
+<style>pre.wm{{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.35;overflow-x:auto;color:var(--tx);margin:0 0 12px}}</style>
+<pre class="wm">{winner_block(d)}</pre>
+<p><b>Dónde gana 1 fuga.</b> La banda de empates sigue una diagonal (a mayor pitch, mayor distancia): es la curva de inclinación vertical constante, tan θ / f. {S['lean']['ties_ge16']} de los {S['ties']} empates predicen con 2 fugas verticales que se inclinan 16 °/H o más; el óptimo predice {c1(S['lean']['peak'])} y el juez mide −8 a −12. 1 fuga, con verticales paralelas, queda un poco más cerca en esa esquina (pitch {c0(n1['pitch'][0])}° o más, D hasta {c0(n1['dist'][1])} H), pero con E de {c1(n1['E1'] * 100)} y {c1(n1['E2'] * 100)} %, lejos del óptimo. {S['poor_ties']} de los {S['ties']} empates tienen E máxima a más de 10 puntos del pico.</p>
+<h2>Compuesto en el óptimo</h2>
+<p>E × 100 en pitch {cp(pk[0])}°, D {c1(pk[1])} H. Filas = modelo de los objetos; columnas = modelo del piso.</p>
+{md_table_html(mixed_rows(d), 520)}
+<h2>Óptimo por toma</h2>
+<p>{shot_note(d)}</p>
+{md_table_html(shot_rows(d), 900)}
+<h2>Control con cámara conocida</h2>
+<p>Las mismas matrices sobre los cuatro mocks (pitch 10° a 50°, f 0,8 a 4,0). El mock de 2 fugas recupera su cámara; el de 1 fuga lo explica N1 pero sólo decide 463 celdas porque N1 es un lomo (la ventana fija el producto f·tan θ, el horizonte), no un pico; el de 0 fugas empata N0 = N1 en toda la ventana; el de 3 fugas no lo explica ningún modelo con yaw 0 (las celdas «de 2 fugas» sólo significan el menos malo).</p>
+{md_table_html(selfcheck_rows(d), 900)}
+<h2>Robustez</h2>
+<p>Tolerancia angular, punto principal, fracción de héroe/cuadro y quitar una toma cada vez. Entre todas las variantes el pico queda en pitch {cp(variant_peaks(d)[0][0])}° a {cp(variant_peaks(d)[0][1])}° y D {c1(variant_peaks(d)[1][0])} a {c1(variant_peaks(d)[1][1])} H.</p>
+{sens}
+<h2>Contraste en capturas de OT2 (no es el juez)</h2>
+<p>El mismo cálculo sobre las capturas de OT2 muestra que la matriz sí puede dar celdas donde decide 1 fuga: ot2_13 (buen ajuste, E 79 %, pitch alto y distancia larga) y ot2_20 (ajuste pobre, poca distancia). La altura del héroe es nominal ahí y son pocos segmentos: no es una medición de OT2.</p>
+{md_table_html(ot2_rows(d), 900)}
+<h2>Límites</h2>
+<ul>
+<li>Sólo DQ3 3F (7 tomas). La distancia se convierte con una fracción de héroe de 0,097 del cuadro (mediana de esas tomas); con 0,090 o 0,105 el óptimo pasa a 25 o 21,5 H, el ángulo no se mueve.</li>
+<li>Yaw 0 para todos los modelos y punto principal al centro. Un N0 con yaw libre puntúa más que el N0 constante de aquí: la comparación es a igual cámara, no a mejor ajuste.</li>
+<li>1 fuga es un lomo, no un pico: la matriz no distingue «1 fuga a esta distancia» de «1 fuga con este horizonte».</li>
+<li>Las celdas de distancia grande (D &gt; 30 H) son una meseta de perspectiva débil (E 66 a 75 %), no un segundo óptimo.</li>
+<li>Código y datos: rama <b>docs/fugas-topologia</b>, <code>tools/fugas/matrix.py</code>, <code>report_matrix.py</code> y <code>resultados/matriz_angulo_distancia.json</code>.</li>
+</ul>
+</main>
+<script>
+(function(){{
+var D={_j.dumps(data, separators=(',', ':'))};
+var CFG=[['N2','2 fugas'],['N1','1 fuga'],['N0','0 fugas'],['mixed','Compuesto (mejor par objetos / piso)'],['win','Mapa de ganador']];
+var root=document.getElementById('hmw');
+function f1(x){{return x.toFixed(1).replace('.',',');}}
+function ramp(v){{var t=Math.max(0,Math.min(1,(v-550)/300));var a=[240,244,247],b=[12,90,107];
+return 'rgb('+a.map(function(x,k){{return Math.round(x+(b[k]-x)*t);}}).join(',')+')';}}
+var NAME={{N2:'2 fugas',N1:'1 fuga',N0:'0 fugas'}},VAR={{N2:'var(--c2)',N1:'var(--c1)',N0:'var(--c0)'}};
+CFG.forEach(function(c){{
+  var key=c[0],cells=[];
+  for(var i=0;i<D.np;i++)for(var j=0;j<D.nd;j++){{
+    var n=i*D.nd+j,p=D.p0+i*D.dp,d=D.d0+j*D.dd,st='',tip='pitch '+f1(p)+'°, D '+f1(d)+' H (FOV '+Math.round(D.fov[j])+'°): ';
+    if(key==='win'){{
+      var e=[['N0',D.E.N0[n]],['N1',D.E.N1[n]],['N2',D.E.N2[n]]].sort(function(a,b){{return b[1]-a[1];}});
+      var m=(e[0][1]-e[1][1])/1000,lead=e[0][0];
+      st=m>=D.eps?'background:'+VAR[lead]:'background:repeating-linear-gradient(45deg,'+VAR[lead]+' 0 3px,transparent 3px 6px)';
+      tip+=(m>=D.eps?'decide ':'empate, va delante ')+NAME[lead]+' (margen '+f1(m*100)+' pp)';
+    }}else{{
+      var v=D.E[key][n];st='background:'+ramp(v);tip+='E '+f1(v/10);
+    }}
+    var cl=(i===D.peak[0]&&j===D.peak[1])?' class="pk"':((i===D.cam6[0]&&j===D.cam6[1])?' class="c6"':'');
+    cells.push('<i'+cl+' style="'+st+'" title="'+tip+'"></i>');
+  }}
+  var f=document.createElement('figure');f.className='hmf';
+  var ya='',xa='';
+  [20,25,30,35].forEach(function(v){{ya+='<span style="top:'+((v-D.p0)/(D.dp*(D.np-1))*100)+'%">'+v+'°</span>';}});
+  [14,20,26,32,40].forEach(function(v){{xa+='<span style="left:'+((v-D.d0)/(D.dd*(D.nd-1))*100)+'%">'+v+'</span>';}});
+  f.innerHTML='<figcaption><b>'+c[1]+'</b></figcaption><div class="plot"><div class="yax">'+ya+'</div><div class="hmg" role="img" aria-label="Mapa de calor '+c[1]+': pitch de 20 a 35 grados en vertical, distancia de 14 a 40 alturas de héroe en horizontal" style="grid-template-columns:repeat('+D.nd+',1fr)">'+cells.join('')+'</div><div class="xax">'+xa+'</div></div>';
+  root.appendChild(f);
+}});
+}})();
+</script>
+</body>
+</html>
+"""
+    return page
 
 
 def main():
@@ -330,7 +511,7 @@ def main():
     else:
         print('\n'.join(section(a.results)))
     if a.html:
-        open(a.html, 'w').write(html_fragment(a.results))
+        open(a.html, 'w').write(html_page(a.results))
 
 
 if __name__ == '__main__':

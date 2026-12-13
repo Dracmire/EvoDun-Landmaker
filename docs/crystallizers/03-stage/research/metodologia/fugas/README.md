@@ -51,7 +51,7 @@ Nivel de la imagen integrada (detalle, E por modelo, sensibilidades e IC en `RES
 Matriz ángulo de cámara (20°–35°) × distancia de perspectiva (14–40 H), DQ3 3F, 1643 celdas por matriz (`RESULTADOS.md` trae las cuatro matrices, el mapa de ganador, el óptimo por toma, el control con mocks y la robustez):
 
 - **2 fugas es el mejor modelo en casi toda la matriz**: decide 1319 celdas; 1 fuga decide 2, 0 fugas ninguna, 322 empates. Óptimo de 2 fugas: **pitch 24°, D = 23 H (FOV ≈ 25°), E = 84,8 %**; a menos de 3 puntos del pico hay 48 celdas (pitch 21,5°–26°, D 21–26,5 H). Cinco de siete tomas tienen su óptimo por separado a 23–24° y 22–23,5 H.
-- **Dónde gana 1 fuga**: en 175 celdas puntúa más que 2 fugas, todas en la esquina de pitch ≥ 24,5° y D ≤ 21,5 H, por 3,2 puntos como máximo (empate técnico) y con ambos modelos 18–19 puntos por debajo del óptimo. No hay una región donde 1 fuga explique bien el juez de DQ3; 1 fuga solo queda a < 3 puntos de 2 fugas en una banda diagonal (mismo horizonte f·tan θ). Con 0 fugas no hay ninguna región.
+- **Dónde gana 1 fuga**: en 175 celdas puntúa más que 2 fugas, todas en la esquina de pitch ≥ 24,5° y D ≤ 21,5 H, por 3,2 puntos como máximo (empate técnico) y con ambos modelos 18–19 puntos por debajo del óptimo. No hay una región donde 1 fuga explique bien el juez de DQ3; los empates siguen la curva de inclinación vertical constante tan θ / f (321 de 322 predicen ≥ 16 °/H con 2 fugas; el óptimo predice 11,4 y el juez mide −8 a −12 °/H). Con 0 fugas no hay ninguna región.
 - **Compuesto**: no mejora al mejor modelo puro en más de 0,1 puntos en ninguna celda (es estructural: N1 y N2 comparten horizonte y el piso casi no tiene verticales). Aplanar una capa cuesta: piso en 0 fugas bajo objetos en 2 fugas, −2,7 puntos; objetos en 0 fugas sobre piso en 2 fugas, −19,1.
 - La Cam 6 del visor (pitch 25°, FOV 30°, D = 19,2 H) puntúa 73,8 %, 11 puntos por debajo del pico: más perspectiva de la que mide el juez.
 - Contraste (no es el juez): sobre las capturas de OT2 la misma matriz sí da celdas donde decide 1 fuga (ot2_13, E 79 %, pitch 32°–35° y D 33–40 H; ot2_20, E 48 %, a poca distancia).
@@ -91,6 +91,8 @@ python3 tools/fugas/mocks/render_mocks.py --refs --out /tmp/vp/mockrefs         
 python3 tools/fugas/matrix.py --refs <carpeta refs/> --judge <carpeta juez_3f_*.png> --mocks /tmp/vp/mockrefs \
         --out docs/crystallizers/03-stage/research/metodologia/fugas/resultados      # matriz pitch x distancia
 python3 tools/fugas/report.py --results docs/crystallizers/03-stage/research/metodologia/fugas/resultados  # RESULTADOS.md (incluye la matriz)
+python3 tools/fugas/report_matrix.py --results docs/crystallizers/03-stage/research/metodologia/fugas/resultados \
+        --html /tmp/vp/matriz.html                                                   # página de mapas de calor (JS en línea, sin dependencias)
 ```
 
 Tiempos aproximados con dos núcleos: 20–90 s por imagen con 20 remuestreos; los mocks y la calibración, 4 min; el barrido FOV, 5 s una vez hechos los JSON.
