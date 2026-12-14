@@ -297,6 +297,46 @@ lambda de una toma es "cuanta inclinacion de verticales, en la Cam 6 del visor, 
 de camara de cada captura y no es una propiedad del estilo. Las tomas de Najimi y del trono son capturas con mucha vegetacion o
 texturas, con pocas verticales limpias.
 
+## 4h. Un solo lambda contra un lambda por sala, y qué debe coincidir con el juego (13 de diciembre)
+
+Pedido de [U] (22:44): seguir con el lambda de DQ3 y evaluar la alternativa de construir cada sala con su propio lambda y ensamblar la maqueta con esas
+salas ("el juego se vive de sala en sala"). Script `tools/fugas/maqueta_lambda_salas.py` (tableros `mapas/mapa_C_lambda_por_sala.jpg` y `mapas/mapa_D_lambda_unico.jpg`,
+números en `resultados/lambda_por_sala.json`). Solo DQ3 3F (7 tomas); todo con la celda fija de la Cam 6 (pitch 25, FOV 30), el pivote = el centro de la sala.
+
+**E (%) de las 7 tomas de DQ3 3F, media.** 2 fugas (lambda 1) 73.75; **un solo lambda 0.75: 77.66**; lambda por rol con una toma fuera (cada sala toma el promedio
+de las otras salas de su rol): 77.12; lambda propio de cada toma (en la muestra, es el techo): 79.3. Por sala (E con lambda 0.75 / con el lambda de la toma):
+Y16 51.5 / 59.4 (0.52), h24 85.9 / 86.3 (0.81), X0 84.8 / 87.1 (0.91), X3 90.9 / 91.1 (0.79), X5 84.8 / 85.2 (0.79), Y10 69.1 / 69.1 (0.76), Y11 76.5 / 76.8 (0.80).
+Sin Y16, el techo por sala gana 0.6 puntos sobre el 0.75 único. La política por rol pierde contra el único (77.12 contra 77.66): el rol no explica el lambda en estos datos.
+
+**Qué lambda lleva cada sala en el tablero C.** Las 7 con toma usan el de su toma. Las otras 13 usan la mediana de su rol entre esas 7 (Z 0.76, hub 0.81, X 0.79): es un
+SUPUESTO mío, nada medido para esas 13 salas (en el tablero, marco fino). Salvo X0 (0.91) y Y16 (0.52), todas las salas quedan entre 0.76 y 0.81, es decir, el "lambda por sala" es en la práctica
+el 0.75 único más 0.01 a 0.06. A simple vista los dos tableros no se distinguen; en las hojas juez | único | por sala (fuera del repo, llevan fotogramas de terceros) la diferencia se ve solo en Y16 y algo en X0.
+
+**Y16 no justifica su propio lambda.** Su 0.52 viene de una toma con el héroe parado arriba de la escalera, con dos pilares enormes pegados a los bordes del cuadro (el juez la deja
+con E* 59 %, la más baja de las 7, intervalo 0.43-0.58). Con h24 ya vimos que la inclinación visible depende de en qué parte del cuadro está el héroe y no de la sala; una sola toma por sala mezcla las dos cosas.
+
+**El costo de cambiar de lambda al pasar de una sala a otra** (el TL es continuo en lambda, con el horizonte y el pivote fijos; solo cambia cuánto se inclinan las verticales).
+Desplazamiento en píxeles del cuadro de 1322 x 745, mismo héroe y misma sala (h24), sobre las aristas verticales visibles (6700): 0.75 → 0.80: pie máx. 1.5, cabeza máx. 3.4 (mediana 0.7);
+0.75 → 0.91: pie 5.6 / cabeza 12.1 (mediana 2.3); 0.52 → 0.75: 10.1 / 12.4; 0.52 → 0.91: 13.1 / 24.1; 0 → 0.75: 55.8 / 45.7 (mediana 20). O sea: un corte o fundido entre salas con lambda 0.76-0.81 mueve la imagen
+menos de 4 px (0.3 % del ancho); la única transición cara sería a Y16 (0.52) o a X0 (0.91).
+
+**Conclusión de este paso (mía, para que [U] la acepte o cambie):** el lambda del visor es **0.75 en todas las salas** (la meseta de DQ3 va de 0.7 a 0.8; E 77.1 / 77.7 / 77.9 a 0.70 / 0.75 / 0.80).
+El lambda por sala es posible por construcción (continuo y barato), pero con estos datos aporta como máximo +1.6 puntos en muestra y pierde contra el único cuando el lambda de la sala no viene de su propia toma.
+Se deja como interruptor, no como regla. Límite que sigue en pie: es el lambda para la celda Cam 6, no una propiedad del estilo del juego.
+
+**Qué tendría que coincidir con DQ3 si se amplía la maqueta como "un nivel más del juego"** (lectura mía de los datos ya en el repo, sin construir nada; la maqueta actual sigue congelada):
+
+| Qué | Valor | De dónde |
+|---|---|---|
+| Cámara | Cam 6: pitch 25, FOV 30, D = 19.2374 H, yaw 0 | decisión de 2 fugas |
+| Vertical | T_lambda con lambda 0.75 (inclinación ~9.4 grados en el borde del cuadro) | 4g / esta sección |
+| Unidad | 1 H = 4 celdas; el cuadro ve 10.3 H de alto en el pivote, el héroe de 1 H mide 0.097 del cuadro (el juez: 0.09-0.11) | `unidad_H_celdas`, README del juez |
+| Pilares cerca del cuadro | al menos 7 H de alto y unos 3 H de ancho | README del juez, lectura a ojo |
+| Decal | hexagrama de unos 4 H de ancho | README del juez |
+| Lado de la cámara | balaustradas y escaleras con muro bajo, nunca muros altos | README del juez |
+| Más allá del borde | paisaje (campo, cielo, agua), no vacío | README del juez |
+| Proporción del plano | el remake es más cuadrado (ancho/alto ~0.93 contra ~0.79 de la maqueta) | README del juez, a revisar sala por sala |
+
 ## 5. Límites (leer antes de usar los números)
 
 - **El pitch, el FOV y el desplazamiento del punto principal se compensan** en un ajuste con una sola prueba; por eso el pitch y el FOV de los ajustes N2/N3 no se reportan. La solución conjunta usa dos pruebas independientes, pero el horizonte sale de **dos tomas** (3F) o de **una** (piso 2, trono) y se supone que todo el conjunto es una sola cámara.
@@ -332,6 +372,7 @@ python3 tools/fugas/maqueta_mapa.py --renders <carpeta con {sala}_{N0|N1|L50|N2}
 python3 tools/fugas/h24_heroe.py --out <carpeta>                            # h24 con el heroe en 5 puntos x 4 modelos
 python3 tools/fugas/lambda_todos.py --judge <carpeta> --refs <refs> --out <resultados>   # 28 tomas, seccion 4g
 python3 tools/fugas/lambda_todos_plot.py --json <resultados>/lambda_todos.json --out <png>
+python3 tools/fugas/maqueta_lambda_salas.py --data <data/> --lam-json <resultados>/lambda_todos.json --out <carpeta> [--judge <juez> --sheets <hojas>]   # seccion 4h
 python3 tools/fugas/report_matrix.py --results docs/crystallizers/03-stage/research/metodologia/fugas/resultados \
         --html /tmp/vp/matriz.html                                                   # página de mapas de calor (JS en línea, sin dependencias)
 ```
@@ -340,4 +381,4 @@ Tiempos aproximados con dos núcleos: 20–90 s por imagen con 20 remuestreos; l
 
 ## 7. Archivos
 
-`tools/fugas/vp.py` (motor), `sets.py` (recortes, máscaras, polígonos de piso, fracción del héroe), `run.py`, `validate.py`, `distance.py`, `matrix.py`, `maqueta_cam.py`, `maqueta_policy.py`, `maqueta_sheet.py`, `coord_t1.py`, `lambda_E.py`, `politica_fit.py`, `maqueta_mapa.py`, `h24_heroe.py`, `lambda_todos.py`, `lambda_todos_plot.py`, `capas_x.py`, `report_matrix.py`, `report.py`, `mocks/` (mock de la sala en canvas + render con Chrome); `resultados/fugas_*.json`, `resultados/distancia_juez.json`, `resultados/matriz_angulo_distancia.json`, `resultados/politica_por_rol_maqueta.json`, `resultados/capas_x_por_angulo.json`, `resultados/dial_fugas_jueces.json`, `resultados/politicas_vs_jueces.json`, `resultados/lambda_todos.json`; `mapas/mapa_A.jpg`, `mapas/mapa_B.jpg`, `mapas/h24_heroe.jpg`, `mapas/lambda_todos.png` (solo renders de la maqueta); `RESULTADOS.md`.
+`tools/fugas/vp.py` (motor), `sets.py` (recortes, máscaras, polígonos de piso, fracción del héroe), `run.py`, `validate.py`, `distance.py`, `matrix.py`, `maqueta_cam.py`, `maqueta_policy.py`, `maqueta_sheet.py`, `coord_t1.py`, `lambda_E.py`, `politica_fit.py`, `maqueta_mapa.py`, `h24_heroe.py`, `lambda_todos.py`, `lambda_todos_plot.py`, `maqueta_lambda_salas.py`, `capas_x.py`, `report_matrix.py`, `report.py`, `mocks/` (mock de la sala en canvas + render con Chrome); `resultados/fugas_*.json`, `resultados/distancia_juez.json`, `resultados/matriz_angulo_distancia.json`, `resultados/politica_por_rol_maqueta.json`, `resultados/capas_x_por_angulo.json`, `resultados/dial_fugas_jueces.json`, `resultados/politicas_vs_jueces.json`, `resultados/lambda_todos.json`, `resultados/lambda_por_sala.json`; `mapas/mapa_A.jpg`, `mapas/mapa_B.jpg`, `mapas/h24_heroe.jpg`, `mapas/lambda_todos.png`, `mapas/mapa_C_lambda_por_sala.jpg`, `mapas/mapa_D_lambda_unico.jpg` (solo renders de la maqueta); `RESULTADOS.md`.
