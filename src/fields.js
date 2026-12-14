@@ -284,6 +284,7 @@
         if (g.vScale !== undefined && !(typeof g.vScale === 'number' && g.vScale >= 0.8 && g.vScale <= 1.6)) bad('vScale (a number from 0.8 to 1.6)');
         if (g.exag !== undefined && !(typeof g.exag === 'number' && g.exag >= 1 && g.exag <= 2)) bad('exag (a number from 1 to 2)');
         if (g.follow !== undefined && typeof g.follow !== 'boolean') bad('follow (true or false)');
+        if (g.lam !== undefined && typeof g.lam !== 'boolean') bad('lam (true or false)');
         if (g.units !== undefined && typeof g.units !== 'boolean') bad('units (true or false: Measures in H)');
         if (g.border !== undefined && !['off', 'island', 'quebrada'].includes(g.border)) bad('border ("off", "island" or "quebrada")');
         if (g.objects !== undefined && !['off', 'on'].includes(g.objects)) bad('objects ("off" or "on")');

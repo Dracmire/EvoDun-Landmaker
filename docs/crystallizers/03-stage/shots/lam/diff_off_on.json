@@ -1,0 +1,267 @@
+{
+ "17": {
+  "lambda": 0.81,
+  "role": "Hub",
+  "clamped": false,
+  "boxOnOff": {
+   "panel": [
+    1220,
+    767
+   ],
+   "pctPixelsDiffer": 78.11,
+   "pctPixelsDifferByMoreThan24": 42.18,
+   "bboxOfBigDiff": [
+    0,
+    0,
+    1219,
+    766
+   ],
+   "bigDiffPctOfEachRowThird_top_mid_bottom": [
+    51.1,
+    55.5,
+    19.9
+   ],
+   "bigDiffPctOfEachColThird_left_mid_right": [
+    45.5,
+    26.6,
+    54.4
+   ]
+  },
+  "projectionOnly": {
+   "panel": [
+    1220,
+    767
+   ],
+   "pctPixelsDiffer": 35.23,
+   "pctPixelsDifferByMoreThan24": 3.72,
+   "bboxOfBigDiff": [
+    0,
+    0,
+    1219,
+    766
+   ],
+   "bigDiffPctOfEachRowThird_top_mid_bottom": [
+    4.7,
+    4.8,
+    1.7
+   ],
+   "bigDiffPctOfEachColThird_left_mid_right": [
+    4.3,
+    2.7,
+    4.2
+   ]
+  }
+ },
+ "20": {
+  "lambda": 0.81,
+  "role": "Hub",
+  "clamped": false,
+  "boxOnOff": {
+   "panel": [
+    1220,
+    767
+   ],
+   "pctPixelsDiffer": 84.01,
+   "pctPixelsDifferByMoreThan24": 50.52,
+   "bboxOfBigDiff": [
+    0,
+    0,
+    1219,
+    766
+   ],
+   "bigDiffPctOfEachRowThird_top_mid_bottom": [
+    45.0,
+    54.1,
+    52.4
+   ],
+   "bigDiffPctOfEachColThird_left_mid_right": [
+    58.4,
+    32.2,
+    61.0
+   ]
+  },
+  "projectionOnly": {
+   "panel": [
+    1220,
+    767
+   ],
+   "pctPixelsDiffer": 48.31,
+   "pctPixelsDifferByMoreThan24": 4.72,
+   "bboxOfBigDiff": [
+    0,
+    0,
+    1219,
+    766
+   ],
+   "bigDiffPctOfEachRowThird_top_mid_bottom": [
+    4.6,
+    3.8,
+    5.7
+   ],
+   "bigDiffPctOfEachColThird_left_mid_right": [
+    5.9,
+    2.3,
+    6.0
+   ]
+  }
+ },
+ "27": {
+  "lambda": 0.81,
+  "role": "Hub",
+  "clamped": true,
+  "boxOnOff": {
+   "panel": [
+    1220,
+    767
+   ],
+   "pctPixelsDiffer": 83.13,
+   "pctPixelsDifferByMoreThan24": 57.41,
+   "bboxOfBigDiff": [
+    0,
+    0,
+    1219,
+    766
+   ],
+   "bigDiffPctOfEachRowThird_top_mid_bottom": [
+    66.8,
+    46.0,
+    59.5
+   ],
+   "bigDiffPctOfEachColThird_left_mid_right": [
+    58.9,
+    48.8,
+    64.5
+   ]
+  },
+  "projectionOnly": {
+   "panel": [
+    1220,
+    767
+   ],
+   "pctPixelsDiffer": 41.46,
+   "pctPixelsDifferByMoreThan24": 4.04,
+   "bboxOfBigDiff": [
+    0,
+    0,
+    1219,
+    766
+   ],
+   "bigDiffPctOfEachRowThird_top_mid_bottom": [
+    4.8,
+    3.8,
+    3.5
+   ],
+   "bigDiffPctOfEachColThird_left_mid_right": [
+    4.4,
+    2.3,
+    5.4
+   ]
+  }
+ },
+ "6": {
+  "lambda": 0.76,
+  "role": "Z",
+  "clamped": false,
+  "boxOnOff": {
+   "panel": [
+    1220,
+    767
+   ],
+   "pctPixelsDiffer": 86.5,
+   "pctPixelsDifferByMoreThan24": 57.0,
+   "bboxOfBigDiff": [
+    0,
+    0,
+    1219,
+    766
+   ],
+   "bigDiffPctOfEachRowThird_top_mid_bottom": [
+    58.1,
+    59.7,
+    53.2
+   ],
+   "bigDiffPctOfEachColThird_left_mid_right": [
+    73.7,
+    42.2,
+    55.0
+   ]
+  },
+  "projectionOnly": {
+   "panel": [
+    1220,
+    767
+   ],
+   "pctPixelsDiffer": 42.42,
+   "pctPixelsDifferByMoreThan24": 5.79,
+   "bboxOfBigDiff": [
+    0,
+    0,
+    1219,
+    766
+   ],
+   "bigDiffPctOfEachRowThird_top_mid_bottom": [
+    5.3,
+    5.9,
+    6.1
+   ],
+   "bigDiffPctOfEachColThird_left_mid_right": [
+    5.8,
+    3.6,
+    7.9
+   ]
+  }
+ },
+ "5": {
+  "lambda": 0.79,
+  "role": "X",
+  "clamped": false,
+  "boxOnOff": {
+   "panel": [
+    1220,
+    767
+   ],
+   "pctPixelsDiffer": 87.73,
+   "pctPixelsDifferByMoreThan24": 61.14,
+   "bboxOfBigDiff": [
+    0,
+    0,
+    1219,
+    766
+   ],
+   "bigDiffPctOfEachRowThird_top_mid_bottom": [
+    57.3,
+    65.4,
+    60.7
+   ],
+   "bigDiffPctOfEachColThird_left_mid_right": [
+    74.9,
+    53.8,
+    54.8
+   ]
+  },
+  "projectionOnly": {
+   "panel": [
+    1220,
+    767
+   ],
+   "pctPixelsDiffer": 38.14,
+   "pctPixelsDifferByMoreThan24": 5.72,
+   "bboxOfBigDiff": [
+    0,
+    0,
+    1219,
+    766
+   ],
+   "bigDiffPctOfEachRowThird_top_mid_bottom": [
+    6.6,
+    5.4,
+    5.2
+   ],
+   "bigDiffPctOfEachColThird_left_mid_right": [
+    6.8,
+    4.1,
+    6.2
+   ]
+  }
+ }
+}
