@@ -31,6 +31,8 @@ import zlib
 import cv2
 import numpy as np
 
+from coord_t1 import T1
+
 HERO = 0.097          # hero height as a fraction of the image height (same as matrix.py)
 HERO_CELLS = 4.0      # unidad_H_celdas of the maqueta
 W, H = 1322, 745      # the size of the DQ3 judge shots
@@ -88,6 +90,8 @@ class Cam:
         self.cx, self.cy = W * SS / 2, H * SS / 2
         # world column of the camera (the faces and the painter order depend on which side of it a tile is); = x0 at yaw 0
         self.xc = x0 - (self.D * self.C * self.spsi if model in ('N2', 'N3') else 0.0)
+        # N1 is not a camera here: it is the change of coordinates T1 (tools/fugas/coord_t1.py), the only place with its formula
+        self.t1 = T1(self.K, self.D, self.th, self.cx, self.cy) if model == 'N1' else None
 
     def _rot(self, xr, gr):
         if not self.ps:
@@ -101,7 +105,7 @@ class Cam:
         if self.model == 'N0':
             return np.full_like(np.asarray(gr, float), 1e9)
         if self.model == 'N1':
-            return self.D + gr
+            return self.t1.fwd(xr, gr, h)[2]
         return self.D + gr * self.C - h * self.S
 
     def p(self, x, y, z):
@@ -112,8 +116,8 @@ class Cam:
         if self.model == 'N0':
             return self.cx + K * xr, self.cy - K * (gr * S + h * C)
         if self.model == 'N1':
-            hc = D * self.S / self.C     # D tan(theta): same f and same horizon (f tan theta) as N2, scale K at the pivot
-            return self.cx + K * xr * D / (D + gr), self.cy + K * D * (hc - h) / (D + gr) - K * hc
+            u, v, _ = self.t1.fwd(xr, gr, h)
+            return u, v
         d = gr * C - h * S
         s = D / (D + d)
         return self.cx + K * xr * s, self.cy - K * (gr * S + h * C) * s

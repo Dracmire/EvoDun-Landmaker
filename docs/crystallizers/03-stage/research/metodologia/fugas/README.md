@@ -181,6 +181,30 @@ Hub h24 con yaw (tres fugas), E del juez en la misma celda: 0 grados 84.1, 5 gra
 
 Observacion de la maqueta (no se corrige, esta congelada): a 25 grados el muro cercano a altura completa (5.81 celdas) cubre el tercio inferior del cuadro; la toma del juez no tiene ese muro delante.
 
+## 4e. Una fuga como cambio de coordenadas (T1), no como cámara (13 de diciembre)
+
+Pedido de [U]: la conversión entre 1 y 2 fugas no se resuelve con la cámara (desplazamiento de lente o rotación, que es lo que
+explica la web); se resuelve cambiando las coordenadas del mundo, con la cámara de la Cam 6 fija. `tools/fugas/coord_t1.py`
+define T1 como UNA función del mundo a la pantalla, con su inversa exacta, y `maqueta_cam.py` ya no tiene fórmula propia para
+N1: llama a T1.
+
+    mundo (cel., relativo al pivote): xr lateral, gr profundidad de suelo, h altura
+    w = D + gr                          (la profundidad NO depende de h)
+    u = cx + K xr D / w                 (u NO depende de h: una vertical sigue vertical)
+    v = cy + K D (hc - h) / w - K hc    hc = D tan(theta)
+
+Medido (`python3 tools/fugas/coord_t1.py --check`): ida y vuelta de 20000 puntos, error máximo 2.8e-14 celdas; en las 28484 aristas
+verticales de la maqueta (pilares y celdas de muro) el desplazamiento horizontal entre el pie y la cabeza es 0.000 px con T1 y
+223 px con la Cam 6; el horizonte queda en la misma fila (-0.3701 alturas de cuadro) en T1 y en la Cam 6; la imagen de h24 es
+idéntica píxel a píxel a la de la corrección anterior (0 de 984890 píxeles distintos): la geometría no cambió, solo dónde vive la
+fórmula. Lo que T1 hace distinto de la Cam 6 es la conversión: las alturas no entran en la profundidad ni en u.
+
+Hoja `T1_h24.png` (juez DQ3 3F | T1 | Cam 6; con fotogramas del juez, fuera del repo): E del juez en la celda de la Cam 6 =
+77 % con T1 y 84 % con 2 fugas (el mismo 77 / 84 de la sección 4d). Lectura propia, a confirmar con [U]: T1 es mi interpretación
+de "una fuga por cambio de coordenadas"; no es la T (u, v, w) de los cinco mocks de conversión de la docena de diciembre
+(isométrica, planimétrica de Stage 5, militar, caballera, desplazamiento): esas fijan la imagen de cada eje unitario, T1 es
+proyectiva (la imagen de un eje depende de dónde está).
+
 ## 5. Límites (leer antes de usar los números)
 
 - **El pitch, el FOV y el desplazamiento del punto principal se compensan** en un ajuste con una sola prueba; por eso el pitch y el FOV de los ajustes N2/N3 no se reportan. La solución conjunta usa dos pruebas independientes, pero el horizonte sale de **dos tomas** (3F) o de **una** (piso 2, trono) y se supone que todo el conjunto es una sola cámara.

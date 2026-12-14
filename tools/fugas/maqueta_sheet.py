@@ -118,8 +118,32 @@ def sheet_hub(nm, jf, cam6, judge, refs, out, pw=640):
     return fn
 
 
+def sheet_t1(nm, jf, t1dir, judge, refs, out, pw=520):
+    """judge shot | the maqueta through T1 (1 vanishing point as a change of coordinates, tools/fugas/coord_t1.py) | Cam 6 (2)"""
+    MX, np, f6 = judge_E()
+    key = 'dq3_' + jf.split('_')[-1][:-4]
+    seg = MX.load_shots([key], refs, judge)[key][0]
+    e = MX.layer_E(seg, np.array([25.0]), np.array([f6]))
+    ph = int(pw * 745 / 1322)
+    pad, top = 8, 34
+    S = Image.new('RGB', (3 * pw + 4 * pad, ph + top + pad), (16, 16, 20))
+    d = ImageDraw.Draw(S)
+    f2 = font(14)
+    cells = (('juez DQ3 (3F)', os.path.join(judge, jf)),
+             (f'T1: 1 fuga por cambio de coordenadas, E {e["N1"][0]*100:.0f} %', os.path.join(t1dir, f'{nm}_N1_p25_d{CAM6_D:g}.png')),
+             (f'Cam 6: 2 fugas, E {e["N2"][0]*100:.0f} %', os.path.join(t1dir, f'{nm}_N2_p25_d{CAM6_D:g}.png')))
+    for i, (cap, fn) in enumerate(cells):
+        x = pad + i * (pw + pad)
+        S.paste(Image.open(fn).convert('RGB').resize((pw, ph), Image.LANCZOS), (x, pad + top - 12))
+        d.text((x + 6, pad + top - 10), cap, fill=(255, 255, 255), font=f2, stroke_width=2, stroke_fill=(0, 0, 0))
+    fn = os.path.join(out, f'T1_{nm}.png')
+    S.save(fn)
+    return fn
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--t1', default=None, help='folder with the N1 renders made through T1: makes the judge | T1 sheet of h24')
     ap.add_argument('--cam6', default=None, help='folder with the Cam 6 renders: makes the Cam 6 sheets and the hub sheet instead of the policy ones')
     ap.add_argument('--refs', default='/tmp/main-wt/docs/crystallizers/03-stage/refs')
     ap.add_argument('--renders', default='/tmp/vp/mq')
@@ -127,6 +151,9 @@ def main():
     ap.add_argument('--out', default='/tmp/vp/mq_sheets')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    if a.t1:
+        print(sheet_t1('h24', 'juez_3f_H24.png', a.t1, a.judge, a.refs, a.out))
+        return
     if a.cam6:
         print(sheet_cam6(ROOMS[:4], a.cam6, a.judge, a.refs, 'Z_y_hub', a.out))
         print(sheet_cam6(ROOMS[4:], a.cam6, a.judge, a.refs, 'X', a.out))
