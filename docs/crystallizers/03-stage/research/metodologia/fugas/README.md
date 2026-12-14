@@ -205,6 +205,59 @@ de "una fuga por cambio de coordenadas"; no es la T (u, v, w) de los cinco mocks
 (isométrica, planimétrica de Stage 5, militar, caballera, desplazamiento): esas fijan la imagen de cada eje unitario, T1 es
 proyectiva (la imagen de un eje depende de dónde está).
 
+## 4f. La familia T_lambda, los dos mapas de la maqueta y el ajuste a los jueces (13 de diciembre)
+
+**La familia.** `coord_t1.py` ahora tiene `TL(lam)`: UNA conversion proyectiva del mundo a la pantalla, con la camara de la Cam 6
+fija, que interpola entre T1 (lam 0, una fuga) y la Cam 6 (lam 1, dos fugas). Es construccion MIA: "1.5 fugas" = lam 0.5, a confirmar
+con [U]. Con t = tan(theta): alpha = atan(lam t), f = f0 (1 + lam t^2) / (1 + lam^2 t^2), el punto principal baja a
+`-f0 t + f lam t`; el pivote queda en el centro del cuadro con la escala K, el horizonte queda en la misma fila para todo lam y el
+punto de fuga vertical queda a f / (lam t) bajo el centro. Medido (`python3 tools/fugas/coord_t1.py --check`): TL(0) = T1 y
+TL(1) = Cam 6 con diferencia maxima 9e-13 y 1.4e-12 px sobre 4070 extremos de aristas verticales; el pivote cae en el centro del cuadro y el
+horizonte en la misma fila (-0.3701 alturas de cuadro) para lam 0, 0.5 y 1. La inclinacion que predice en el borde del cuadro (x = 0.887 H):
+lam 0.25 = 3.2 grados, 0.5 = 6.3, 0.75 = 9.4, 1 = 12.5.
+
+**Los dos mapas** (`mapas/mapa_A.jpg`, `mapas/mapa_B.jpg`; `maqueta_mapa.py`; solo renders nuestros, sin fotogramas de jueces). Un
+solo plano continuo no se puede dibujar con conversiones distintas (las T difieren y los bordes no empalman), asi que cada una de
+las 20 salas va en su propio cuadro (Cam 6, 25 grados, FOV 30, pivote = centro de la sala) puesto segun su lugar en el plano, con un
+minimapa por rol:
+
+    A  hub 0 fugas (N0), Z 1 fuga (T1), X 2 fugas (Cam 6)
+    B  hub 2 fugas (Cam 6), Z 1 fuga (T1), X 1.5 fugas (lam 0.5)
+
+**Ajuste a los jueces** (`lambda_E.py`, `politica_fit.py`; `resultados/dial_fugas_jueces.json`, `politicas_vs_jueces.json`). E = fraccion
+de la longitud de segmentos LSD dentro de 2.5 grados de la mejor de 3 familias, en la celda de la Cam 6, nada ajustado por toma.
+Los roles de DQ3 son los de la maqueta (Y10, Y11, Y16 = Z; h24 = hub; X0, X3, X5 = X). **Los roles de OT2 son MI lectura** (la
+maqueta no los tiene): 03 y 16 hub, 09, 13, 20 y dun0058 Z; no hay toma X.
+
+| E medio (%) | DQ3 3F (7) | OT2 (6) | las 13 |
+|---|---|---|---|
+| 0 fugas en todo | 63.0 | 62.8 | 62.9 |
+| 1 fuga en todo | 66.3 | 64.6 | 65.5 |
+| 1.5 fugas en todo | 71.5 | 66.9 | 69.4 |
+| 2 fugas en todo (Cam 6) | 73.7 | 59.6 | 67.2 |
+| politica A (hub 0, Z 1, X 2) | 70.4 | 63.5 | 67.2 |
+| politica B (hub 2, Z 1, X 1.5) | 68.9 | 64.4 | 66.8 |
+| mejor lam unico | 0.8 (77.9) | 0.4 (68.2) | 0.7 (70.1) |
+| techo: mejor lam de cada toma | 79.3 | 69.8 | 74.9 |
+
+Por rol (E: 0 fugas / lam 0 / lam 0.5 / lam 1; mejor lam unico del rol): DQ3 Z (3) 51.5 / 57.7 / 64.6 / 62.3, mejor 0.6; DQ3 X (3)
+70.8 / 71.3 / 75.0 / 81.8, mejor 0.8; DQ3 hub (1) 74.2 / 77.0 / 81.6 / 84.1, mejor 0.8; OT2 Z (4) 65.3 / 66.4 / 68.6 / 59.0, mejor
+0.4; OT2 hub (2) 57.7 / 61.0 / 63.6 / 60.5, mejor 0.4.
+
+Lectura: (1) en DQ3 ninguna de las dos politicas por rol supera a 2 fugas en todo (A 70.4 y B 68.9 contra 73.7); (2) 0 fugas en el
+hub es la peor eleccion para h24 (74 contra 84); (3) en Z, 1 fuga (lam 0) no es lo que prefieren los jueces: DQ3 Z sube de 57.7 a
+64.6 con lam 0.5; (4) OT2 pide lam ~0.4 y 2 fugas lo hunde (09: 65 -> 46, 13: 75 -> 67, 20: 48 -> 46 pero 64 en lam 0.5); (5) lam 0.5
+queda entre los dos jueces: -2.2 puntos contra 2 fugas en DQ3 y +7.3 en OT2. Limites: son 7 y 6 tomas, una por sala, sin intervalo de
+confianza por toma; las pendientes de inclinacion de Y10, Y11 y X0 estan contaminadas por lineas de suelo (la nota de `vertical_lean`
+de la seccion 5), asi que el lam derivado de la inclinacion solo es confiable en h24, X3, X5 y OT2 03, 09, 20.
+
+**h24 y la posicion del heroe** (`h24_heroe.py`, `mapas/h24_heroe.jpg`: el pivote = centro del cuadro = donde esta el heroe, en 5
+puntos del transito, por 0 / 1 / 1.5 / 2 fugas). La inclinacion depende de la posicion en la pantalla (lam t / f por unidad de x), no
+del cuarto: con el heroe en el centro o al pie de la rampa este, el bloque alto del borde izquierdo cae en x grande y se inclina
+visiblemente con 1.5 y 2 fugas; con el heroe al oeste, norte o sur no hay objetos altos en los bordes y 1, 1.5 y 2 fugas casi no se
+distinguen. Intenté medir la inclinacion visible con LSD sobre estos renders y NO la reporto: las aristas de profundidad del suelo
+y de las escaleras quedan a menos de 20 grados de la vertical en T1 y contaminan el numero (mismo problema que arriba).
+
 ## 5. Límites (leer antes de usar los números)
 
 - **El pitch, el FOV y el desplazamiento del punto principal se compensan** en un ajuste con una sola prueba; por eso el pitch y el FOV de los ajustes N2/N3 no se reportan. La solución conjunta usa dos pruebas independientes, pero el horizonte sale de **dos tomas** (3F) o de **una** (piso 2, trono) y se supone que todo el conjunto es una sola cámara.
@@ -232,6 +285,12 @@ python3 tools/fugas/mocks/render_mocks.py --refs --out /tmp/vp/mockrefs         
 python3 tools/fugas/matrix.py --refs <carpeta refs/> --judge <carpeta juez_3f_*.png> --mocks /tmp/vp/mockrefs \
         --out docs/crystallizers/03-stage/research/metodologia/fugas/resultados      # matriz pitch x distancia
 python3 tools/fugas/report.py --results docs/crystallizers/03-stage/research/metodologia/fugas/resultados  # RESULTADOS.md (incluye la matriz)
+# T_lambda, mapas de la maqueta, ajuste a los jueces y h24 (seccion 4f)
+python3 tools/fugas/coord_t1.py --check                                     # T1 y TL contra la Cam 6 (necesita data/ de la maqueta)
+python3 tools/fugas/lambda_E.py --judge <carpeta juez_3f_*.png> --refs <carpeta refs/> --out <resultados>   # dial_fugas_jueces.json
+python3 tools/fugas/politica_fit.py --dial <resultados>/dial_fugas_jueces.json --out <resultados>          # politicas_vs_jueces.json
+python3 tools/fugas/maqueta_mapa.py --renders <carpeta con {sala}_{N0|N1|L50|N2}.png> --dial <...json> --out <carpeta>   # mapa_A / mapa_B
+python3 tools/fugas/h24_heroe.py --out <carpeta>                            # h24 con el heroe en 5 puntos x 4 modelos
 python3 tools/fugas/report_matrix.py --results docs/crystallizers/03-stage/research/metodologia/fugas/resultados \
         --html /tmp/vp/matriz.html                                                   # página de mapas de calor (JS en línea, sin dependencias)
 ```
@@ -240,4 +299,4 @@ Tiempos aproximados con dos núcleos: 20–90 s por imagen con 20 remuestreos; l
 
 ## 7. Archivos
 
-`tools/fugas/vp.py` (motor), `sets.py` (recortes, máscaras, polígonos de piso, fracción del héroe), `run.py`, `validate.py`, `distance.py`, `matrix.py`, `maqueta_cam.py`, `maqueta_policy.py`, `maqueta_sheet.py`, `capas_x.py`, `report_matrix.py`, `report.py`, `mocks/` (mock de la sala en canvas + render con Chrome); `resultados/fugas_*.json`, `resultados/distancia_juez.json`, `resultados/matriz_angulo_distancia.json`, `resultados/politica_por_rol_maqueta.json`, `resultados/capas_x_por_angulo.json`; `RESULTADOS.md`.
+`tools/fugas/vp.py` (motor), `sets.py` (recortes, máscaras, polígonos de piso, fracción del héroe), `run.py`, `validate.py`, `distance.py`, `matrix.py`, `maqueta_cam.py`, `maqueta_policy.py`, `maqueta_sheet.py`, `coord_t1.py`, `lambda_E.py`, `politica_fit.py`, `maqueta_mapa.py`, `h24_heroe.py`, `capas_x.py`, `report_matrix.py`, `report.py`, `mocks/` (mock de la sala en canvas + render con Chrome); `resultados/fugas_*.json`, `resultados/distancia_juez.json`, `resultados/matriz_angulo_distancia.json`, `resultados/politica_por_rol_maqueta.json`, `resultados/capas_x_por_angulo.json`, `resultados/dial_fugas_jueces.json`, `resultados/politicas_vs_jueces.json`; `mapas/mapa_A.jpg`, `mapas/mapa_B.jpg`, `mapas/h24_heroe.jpg` (solo renders de la maqueta); `RESULTADOS.md`.

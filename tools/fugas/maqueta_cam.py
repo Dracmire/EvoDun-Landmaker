@@ -31,7 +31,7 @@ import zlib
 import cv2
 import numpy as np
 
-from coord_t1 import T1
+from coord_t1 import T1, TL
 
 HERO = 0.097          # hero height as a fraction of the image height (same as matrix.py)
 HERO_CELLS = 4.0      # unidad_H_celdas of the maqueta
@@ -79,7 +79,7 @@ def classes(M):
 
 
 class Cam:
-    def __init__(self, model, pitch, dist_h, x0, y0, z0, yaw=0.0):
+    def __init__(self, model, pitch, dist_h, x0, y0, z0, yaw=0.0, lam=None):
         self.model, self.th = model, math.radians(pitch)
         self.ps = math.radians(yaw) if model == 'N3' else 0.0
         self.cpsi, self.spsi = math.cos(self.ps), math.sin(self.ps)
@@ -92,6 +92,8 @@ class Cam:
         self.xc = x0 - (self.D * self.C * self.spsi if model in ('N2', 'N3') else 0.0)
         # N1 is not a camera here: it is the change of coordinates T1 (tools/fugas/coord_t1.py), the only place with its formula
         self.t1 = T1(self.K, self.D, self.th, self.cx, self.cy) if model == 'N1' else None
+        # NL = the dial between T1 (lam 0) and Cam 6 (lam 1): lam 0.5 is "1.5 vanishing points" (TL of tools/fugas/coord_t1.py)
+        self.tl = TL(self.K, self.D, self.th, self.cx, self.cy, lam) if model == 'NL' else None
 
     def _rot(self, xr, gr):
         if not self.ps:
@@ -106,6 +108,8 @@ class Cam:
             return np.full_like(np.asarray(gr, float), 1e9)
         if self.model == 'N1':
             return self.t1.fwd(xr, gr, h)[2]
+        if self.model == 'NL':
+            return self.tl.fwd(xr, gr, h)[2]
         return self.D + gr * self.C - h * self.S
 
     def p(self, x, y, z):
@@ -117,6 +121,9 @@ class Cam:
             return self.cx + K * xr, self.cy - K * (gr * S + h * C)
         if self.model == 'N1':
             u, v, _ = self.t1.fwd(xr, gr, h)
+            return u, v
+        if self.model == 'NL':
+            u, v, _ = self.tl.fwd(xr, gr, h)
             return u, v
         d = gr * C - h * S
         s = D / (D + d)

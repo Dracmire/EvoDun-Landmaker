@@ -15,9 +15,20 @@ v = cy - K hc (f tan(theta) above the centre, f = D HERO frame heights), which i
 Inverse (exact):  gr = w - D,  xr = (u - cx) w / (K D),  h = hc - (v - cy + K hc) w / (K D).
 
     python3 tools/fugas/coord_t1.py --check [--maqueta /tmp/main-wt/data]
+
+TL is the same conversion with a dial lam in [0, 1] between T1 (lam 0, one vanishing point) and the viewer's Cam 6 (lam 1, two):
+the vertical vanishing point is at f / (lam tan(theta)) below the centre (infinity at 0, f / tan(theta) at 1) and the horizon
+stays at f tan(theta) above it. "1.5 vanishing points" = lam 0.5. As a camera it is pitch alpha = atan(lam tan(theta)) with the
+principal point moved to keep the horizon; as a conversion it is one projective map of (xr, gr, h) with these constants:
+
+    f   = f0 (1 + lam t^2) / (1 + lam^2 t^2)            f0 = K D, t = tan(theta)
+    pp  = -f0 t + f lam t                               principal point row, relative to the pivot row
+    the pivot lands on the frame centre with scale K at the pivot, whatever lam is
 """
 import argparse
 import math
+import os
+import sys
 
 import numpy as np
 
@@ -42,6 +53,44 @@ class T1:
     def horizon(self):
         """screen row where the depth lines meet (gr -> infinity)"""
         return self.cy - self.K * self.hc
+
+
+class TL:
+    """T_lam: lam 0 = T1, lam 1 = the Cam 6 conversion (see the module docstring). Same constants as T1 (K px per cell at the pivot,
+    D cells, theta, frame centre cx, cy)."""
+
+    def __init__(self, K, D, theta, cx, cy, lam):
+        self.K, self.D, self.cx, self.cy, self.lam = K, D, cx, cy, lam
+        t = math.tan(theta)
+        f0 = K * D
+        self.alpha = math.atan(lam * t)
+        self.f = f0 * (1 + lam * t * t) / (1 + lam * lam * t * t)
+        self.pp = -f0 * t + self.f * lam * t
+        z0, yz = self.f / K, self.pp / self.f
+        ca, sa = math.cos(self.alpha), math.sin(self.alpha)
+        self.b = z0 * (ca + yz * sa)      # camera: b cells behind the pivot (toward the viewer), c above it
+        self.c = z0 * (sa - yz * ca)
+        self.ca, self.sa = ca, sa
+
+    def fwd(self, xr, gr, h):
+        q, r = gr + self.b, h - self.c
+        yup = q * self.sa + r * self.ca
+        z = q * self.ca - r * self.sa
+        return self.cx + self.f * xr / z, self.cy + self.pp - self.f * yup / z, z
+
+
+def vp_params(lam, pitch_deg, f_frame):
+    """the same T_lam as a model of tools/fugas/vp.py: (theta rad, psi 0, invf, py) for a cell of pitch pitch_deg and focal f_frame
+    (frame heights). lam 0 = matrix.py's N1, lam 1 = its N2."""
+    t = math.tan(math.radians(pitch_deg))
+    f = f_frame * (1 + lam * t * t) / (1 + lam * lam * t * t)
+    return math.atan(lam * t), 0.0, 1.0 / f, -f_frame * t + f * lam * t
+
+
+def E_lam(seg, lam, pitch_deg, f_frame):
+    import vp
+    th, ps, iv, py = vp_params(lam, pitch_deg, f_frame)
+    return float(vp.score(seg, [th], [ps], [iv], [py])[0])
 
 
 def check(maqueta, room='h24', pitch=25.0, dist=19.2374):
@@ -80,6 +129,18 @@ def check(maqueta, room='h24', pitch=25.0, dist=19.2374):
     ho1 = t.horizon() / (MC.H * MC.SS)
     ho2 = (c2.cy - c2.K * c2.D * c2.S / c2.C) / (MC.H * MC.SS)
     print(f'horizon (frame heights from the top): T1 {ho1:.4f}  N2 {ho2:.4f}')
+    # the lam family: TL(0) must be T1 and TL(1) the Cam 6, the pivot must stay on the frame centre and the horizon in place
+    c0 = MC.Cam('NL', pitch, dist, x0, y0, z0, lam=0.0)
+    c5 = MC.Cam('NL', pitch, dist, x0, y0, z0, lam=0.5)
+    c1l = MC.Cam('NL', pitch, dist, x0, y0, z0, lam=1.0)
+    P = E[::7]
+    d0 = max(np.abs(np.array(c0.p(P[:, 0], P[:, 1], P[:, k])) - np.array(c1.p(P[:, 0], P[:, 1], P[:, k]))).max() for k in (2, 3)) / MC.SS
+    d1 = max(np.abs(np.array(c1l.p(P[:, 0], P[:, 1], P[:, k])) - np.array(c2.p(P[:, 0], P[:, 1], P[:, k]))).max() for k in (2, 3)) / MC.SS
+    print(f'TL(0) against T1: max difference {d0:.1e} px; TL(1) against Cam 6: {d1:.1e} px (over {len(P)} edge ends)')
+    for lam, cc in ((0.0, c0), (0.5, c5), (1.0, c1l)):
+        piv = cc.p(np.array([x0]), np.array([y0]), np.array([z0]))
+        hv = cc.tl.fwd(np.array([0.0]), np.array([1e8]), np.array([0.0]))[1][0] / (MC.H * MC.SS)
+        print(f'  lam {lam}: pivot on the frame at ({piv[0][0] / MC.SS:.2f}, {piv[1][0] / MC.SS:.2f}) px of the frame centre ({MC.W / 2:.0f}, {MC.H / 2:.0f}); horizon {hv:.4f}')
 
 
 if __name__ == '__main__':
