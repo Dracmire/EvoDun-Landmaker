@@ -77,7 +77,7 @@
         { id: 'diorama31_stage', label: 'Diorama 31 · Stage (legacy contract)', src: 'real_map', rooms: true, preset: 'balanced', room: 31, stage: true, tech: 'B', terraces: 3, contract: true }
       ],
       camera: 'stage', cameras: CAMS, tech: 'box', techs: ['box', 'B'], compare: false, compareDefault: false,
-      main: ['stageTerraces', 'contract', 'tilesPerH', 'heroFrac', 'vScale', 'exag', 'stageUnits', 'stageBorder', 'stageObjects', 'stageVolumes', 'stageOrient', 'stagePlanes', 'stageProps', 'stageFrame', 'stageCamSpace', 'stageCamProfile', 'stageVert', 'stageCam7Depth', 'stageOnlyFront', 'stagePlatDebug', 'stageDolly', 'stageDollyGain', 'stageLam', 'maqLamRoom', 'stageFrameNb', 'stageHeight', 'stageCakeLego', 'stageEdge', 'stageReset', 'stageFollow', 'stageWindow', 'stagePrev', 'stageNext'], advanced: [], slice: [], fixed: [], terrain: 'folded',
+      main: ['stageTerraces', 'contract', 'tilesPerH', 'heroFrac', 'vScale', 'exag', 'stageUnits', 'stageBorder', 'stageObjects', 'stageVolumes', 'stageOrient', 'stagePlanes', 'stageProps', 'stageFrame', 'stageCamSpace', 'stageCamProfile', 'stageVert', 'stageCam7Depth', 'stageOnlyFront', 'stagePlatDebug', 'stageDolly', 'stageDollyGain', 'stageLam', 'stageLamOffset', 'maqLamRoom', 'maqLamClamp', 'stageFrameNb', 'stageHeight', 'stageCakeLego', 'stageEdge', 'stageReset', 'stageFollow', 'stageWindow', 'stagePrev', 'stageNext'], advanced: [], slice: [], fixed: [], terrain: 'folded',
       common: { shared: SHARED, overlays: true, incursion: true, diagnostics: true }
     },
     {
@@ -164,7 +164,7 @@
     if (mode.examples.some((e) => e.images) && ctx.exampleId === 'images') for (const id of COMMON.images) s[id] = 'show';
     for (const id of mode.drop || []) delete s[id]; // PR 1b: a control of the shared blocks (terrain fold, overlays...) that the mode does not offer
     const ex1 = mode.examples.find((e) => e.id === ctx.exampleId); if (ex1 && ex1.only) for (const id of Object.keys(s)) if (!ex1.only.includes(id)) delete s[id]; // an example with `only` (the Proto maqueta 5F) offers just those controls
-    if (s.maqLamRoom && !(ex1 && ex1.only && ex1.only.includes('maqLamRoom'))) delete s.maqLamRoom; // the room picker of the Maqueta 5F (lectura) belongs to that example alone: hidden (not greyed) in every other example
+    for (const id of ['maqLamRoom', 'maqLamClamp']) if (s[id] && !(ex1 && ex1.only && ex1.only.includes(id))) delete s[id]; // the room picker of the Maqueta 5F (lectura) belongs to that example alone: hidden (not greyed) in every other example
     return s;
   }
 
@@ -375,7 +375,7 @@
        with heroFrac 0.097). It is NOT a DAC3 window: no E.s3.shape, the hero stands at the walkable centre of the room (at its most frequent floor height) and does not walk; Previous / Next room and a list walk the 20 labelled rooms. `maqLam` = the draw branch of src/ui.js; `only` = the controls it offers; `cam` = the one camera offered (Cam 6).
        The lambda of a room is declared here, by the INITIAL of its name (X 0.79, Y 0.76, h 0.81, the HYPOTHESES of [R] of E.s3.lamCam.LAMBDA by role); `tools/test_maqueta_lam.js` checks the table against the names of the label file. Nothing is added to the scene (no rails, effects, props, shadows) and no height is re-quantized. */
     { const X = [0, 3, 4, 5, 6, 9], Y = [10, 11, 12, 13, 14, 15, 16], Hh = [17, 18, 19, 20, 23, 24, 25], lam = {}; for (const id of X) lam[id] = 0.79; for (const id of Y) lam[id] = 0.76; for (const id of Hh) lam[id] = 0.81;
-      stg.examples.push({ id: 'maqueta_5f_lectura', label: 'Maqueta 5F (lectura)', src: 'shrine_pier', maqLam: true, only: ['stageLam', 'maqLamRoom', 'stagePrev', 'stageNext'], cam: 'stage', tech: 'box', roomSet: X.concat(Y, Hh), tilesPerH: 4, heroFrac: 0.097, lambdaByRoom: lam, stake: null, objectives: [] }); }
+      stg.examples.push({ id: 'maqueta_5f_lectura', label: 'Maqueta 5F (lectura)', src: 'shrine_pier', maqLam: true, only: ['stageLam', 'stageLamOffset', 'maqLamRoom', 'maqLamClamp', 'stagePrev', 'stageNext'], cam: 'stage', tech: 'box', roomSet: X.concat(Y, Hh), tilesPerH: 4, heroFrac: 0.097, lambdaByRoom: lam, stake: null, objectives: [] }); }
   }
   E.modes = { PROTOS, MODES, IDS, STAGE_IDS, isStage, COMMON, SOURCES, CAMS, OVERLAYS, DIAGNOSTICS, TERRAIN_MAIN, byId, plan, refresh, resetFolds, docs };
 })(typeof window !== 'undefined' ? (window.EVO = window.EVO || {}) : (globalThis.EVO = globalThis.EVO || {}));

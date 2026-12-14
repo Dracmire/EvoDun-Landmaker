@@ -69,6 +69,7 @@
     stageUnitsOn: { ok: (c) => c.stageUnitsOn, text: 'turn on Measures in H in Stage 5 (the terrace and the sub-terrace are measured in H; with it off terH and subH are the terrain sliders)' },
     s5DirectOn: { ok: (c) => c.s5DirectOn, text: 'turn on Direct height in Stage 5 (Cam 9; the exaggeration multiplies its heights)' },
     dressRow: { ok: (c) => !c.s5Cam9 || !c.s5ConvC, text: 'use the viewer Fondo or Piso in Stage 5 (the control row c of Cam 9 has no wall dressing)' },
+    lamOn: { ok: (c) => c.lamOn, text: 'turn on HD-2D projection' },
     maqLam: { ok: (c) => c.maqLam, text: 'choose the example Maqueta 5F (lectura) of mode 3' },
     lamOk: { ok: (c) => c.lamOk, text: 'use Cam 6 in the window of mode 3, in an example that does not declare where the hero stands on the screen (the three throne / door examples do; Cam 8 is another camera)' },
     notCam9: { ok: (c) => !c.s5Cam9, text: 'use a perspective camera (Cam 6 or Cam 8); Cam 9 is a fixed 2.5D view with no perspective' }
@@ -225,6 +226,8 @@
     e('stageReset', '#stageReset', '3 Stage', ALL, ['stageWin'], 'Reset: tiles per H 2, hero share 0.14 and Measures in H on.'),
     e('stageFollow', '#t-stageFollow', '3 Stage', ALL, ['stageWin'], 'Follow the hero: Cam 6 keeps the hero centre at the screen centre (clamped at the window, never on the far side). A manual pan, zoom or orbit suspends it; press it again (or double-click the view) to follow again.'),
     e('stageWindow', '#stageWindow, #stageWinDefault', '3 Stage', ALL, ['stageWin'], 'Window (M2c): the zones of the window, in order. Click a row to add or remove a zone; the order of the marks is the order of the route and the first one is where the hero starts. Zones that are not neighbours are allowed (a warning below the list; Next room jumps). Default window = the lowest zone alone.'),
+    e('stageLamOffset', '#stageLamOffset', '3 Stage', ALL, ['stageWin', 'lamOn'], 'HD-2D projection: lambda offset (all rooms). The effective lambda of every room is clamp(lambda of the room + offset, 0, 1): 0 changes nothing, +1 puts every room at lambda 1 (exactly Cam 6), -1 at lambda 0 (one vanishing point). It does not move the horizon, the pivot or the scale at the pivot (that would be a distance slider). Only with the HD-2D projection checkbox ON; the info line shows lambda + offset = effective for the hero\'s room.'),
+    e('maqLamClamp', '#t-maqLamClamp', '3 Stage', ALL, ['maqLam'], 'Maqueta 5F (reading): the camera limit at the edge of the maqueta (E.stage.clamp). OFF (default): the camera never stops, the hero is at the centre of the panel in every room and the background colour shows beyond the maqueta in the edge rooms. ON: the camera stops at the edge as in the other Stage examples (the hero leaves the centre).'),
     e('maqLamRoom', '#maqLamRoom', '3 Stage', ALL, ['maqLam'], 'Maqueta 5F (reading): the room of the maqueta the hero stands in (the 20 labelled rooms; Previous / Next room walk the same list). The camera follows the hero, the lambda of the checkbox is the one of the room\'s initial.'),
     e('stagePrev', '#stagePrev', '3 Stage', ALL, ['stageWin'], 'Move the hero to the centre of the previous room of the window.'),
     e('stageNext', '#stageNext', '3 Stage', ALL, ['stageWin'], 'Move the hero to the centre of the next room of the window.'),
