@@ -161,6 +161,26 @@ Lectura estricta:
 
 Límites propios de esta sección: la capa de piso de X0 y X3 tiene 12–20 segmentos (6 % del largo cada una); el piso dibujado a mano es una elección de las tomas, no una medida; una sola toma por sala; el render de la maqueta por capas no se midió (por construcción un render de N2 se lee como N2: se comprobó en 4b).
 
+## 4d. La maqueta en la cámara decidida (2 fugas, Cam 6) y el hub con 1, 2 y 3 fugas
+
+Cámara fija, sin ajuste por celda: pitch 25 grados, FOV 30 grados, D = 19.2374 H (la Cam 6 del visor). `tools/fugas/maqueta_cam.py` ahora admite `--models N3 --yaw 25` (tres fugas = la misma cámara con yaw; los resultados de yaw 0 son idénticos a los de antes) y `tools/fugas/maqueta_sheet.py --cam6 <renders> --judge <juez> --refs <refs> --out <carpeta>` arma las hojas (juez | maqueta; y el hub h24 en 1, 2 y 3 fugas). Las hojas llevan fotogramas de terceros: se quedan fuera del repo.
+
+E del juez en esa celda (fraccion de longitud de segmento explicada, tolerancia 2.5 grados), 0 / 1 / 2 fugas, en %:
+
+| Sala | rol | 0 fugas | 1 fuga | 2 fugas |
+|---|---|---|---|---|
+| Y10 | Z | 56.9 | 64.4 | 67.8 |
+| Y11 | Z | 52.9 | 62.3 | 71.6 |
+| Y16 | Z | 44.7 | 46.3 | 47.4 |
+| h24 | Hub | 74.2 | 77.0 | 84.1 |
+| X0 | X | 74.9 | 74.9 | 86.5 |
+| X3 | X | 75.6 | 76.0 | 85.8 |
+| X5 (archivo X4) | X | 62.0 | 63.1 | 73.0 |
+
+Hub h24 con yaw (tres fugas), E del juez en la misma celda: 0 grados 84.1, 5 grados 31.8, 10 grados 12.2, 15 grados 10.1, 25 grados 10.2. El ajuste libre de N3 en H24 dio yaw -0.05 grados (E 0.8664 contra 0.8663 de N2): el juez no sostiene una cámara girada.
+
+Observacion de la maqueta (no se corrige, esta congelada): a 25 grados el muro cercano a altura completa (5.81 celdas) cubre el tercio inferior del cuadro; la toma del juez no tiene ese muro delante.
+
 ## 5. Límites (leer antes de usar los números)
 
 - **El pitch, el FOV y el desplazamiento del punto principal se compensan** en un ajuste con una sola prueba; por eso el pitch y el FOV de los ajustes N2/N3 no se reportan. La solución conjunta usa dos pruebas independientes, pero el horizonte sale de **dos tomas** (3F) o de **una** (piso 2, trono) y se supone que todo el conjunto es una sola cámara.

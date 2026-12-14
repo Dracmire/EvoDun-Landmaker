@@ -12,6 +12,9 @@ tools/fugas/mocks/lib.js (`mkP`), in cells:
                  the mock's 'lens' used D sin(theta), 9 % lower)
     N2  pitch   d = gr C - h S, s = D / (D + d) sx = K xr s      sy = -K (gr S + h C) s
 
+    N3  pitch + yaw   N2 after turning the world by yaw psi about the vertical through the pivot:
+                      xr' = xr cos(psi) - gr sin(psi), gr' = xr sin(psi) + gr cos(psi) (the mock's `mkP` with yaw != 0)
+
 xr = x - x0 (lateral), gr = y0 - y (ground depth, away from the camera), h = z - z0, pitch theta, D = camera distance in
 hero heights (HERO_CELLS cells each), K = pixels per cell at the pivot (hero = HERO of the image height). yaw 0: the camera
 is at the south (rows grow toward it), as the maqueta's own plan.
@@ -74,17 +77,27 @@ def classes(M):
 
 
 class Cam:
-    def __init__(self, model, pitch, dist_h, x0, y0, z0):
+    def __init__(self, model, pitch, dist_h, x0, y0, z0, yaw=0.0):
         self.model, self.th = model, math.radians(pitch)
+        self.ps = math.radians(yaw) if model == 'N3' else 0.0
+        self.cpsi, self.spsi = math.cos(self.ps), math.sin(self.ps)
         self.S, self.C = math.sin(self.th), math.cos(self.th)
         self.K = HERO * H / HERO_CELLS * SS                  # px per cell at the pivot
         self.D = dist_h * HERO_CELLS                          # cells
         self.x0, self.y0, self.z0 = x0, y0, z0
         self.cx, self.cy = W * SS / 2, H * SS / 2
+        # world column of the camera (the faces and the painter order depend on which side of it a tile is); = x0 at yaw 0
+        self.xc = x0 - (self.D * self.C * self.spsi if model in ('N2', 'N3') else 0.0)
+
+    def _rot(self, xr, gr):
+        if not self.ps:
+            return xr, gr
+        return xr * self.cpsi - gr * self.spsi, xr * self.spsi + gr * self.cpsi
 
     def depth(self, x, y, z):
         """distance in front of the camera plane (cells); the painter skips what is not well in front of it"""
-        gr, h = self.y0 - y, z - self.z0
+        xr, gr, h = x - self.x0, self.y0 - y, z - self.z0
+        xr, gr = self._rot(xr, gr)
         if self.model == 'N0':
             return np.full_like(np.asarray(gr, float), 1e9)
         if self.model == 'N1':
@@ -94,6 +107,7 @@ class Cam:
     def p(self, x, y, z):
         """world (col, row, height) -> (sx, sy); works on numpy arrays"""
         xr, gr, h = x - self.x0, self.y0 - y, z - self.z0
+        xr, gr = self._rot(xr, gr)
         K, D, S, C = self.K, self.D, self.S, self.C
         if self.model == 'N0':
             return self.cx + K * xr, self.cy - K * (gr * S + h * C)
@@ -137,7 +151,7 @@ def render(M, d, cam, room_ids=None, pillars=True):
     vis = ok & (zd > 0.12 * cam.D) & (np.maximum(sx0, sx1) > -m) & (np.minimum(sx0, sx1) < W * SS + m) & (np.maximum(sy0, sy1) > -m) & (np.minimum(sy0, sy1) < H * SS + m)
     order = []
     for y, x in zip(*np.where(vis)):
-        order.append(((int(y), -abs(x + 0.5 - cam.x0)), 0, int(x), int(y)))
+        order.append(((int(y), -abs(x + 0.5 - cam.xc)), 0, int(x), int(y)))
     if pillars:
         for q in d['pilares']:
             cxp, cyp, hw = q['col'], q['fila'], CAP / 2
@@ -145,7 +159,7 @@ def render(M, d, cam, room_ids=None, pillars=True):
                 continue                                       # not well in front of the camera plane
             row = math.ceil(cyp + hw - 1e-9) - 1
             x0_, x1_ = math.floor(cxp - hw + 1e-9), math.ceil(cxp + hw - 1e-9) - 1
-            lat = min(abs(x + 0.5 - cam.x0) for x in range(x0_, x1_ + 1))
+            lat = min(abs(x + 0.5 - cam.xc) for x in range(x0_, x1_ + 1))
             order.append(((row, -lat + 1e-3), 1, q, None))
     order.sort(key=lambda t: t[0])
     drawn = 0
@@ -169,7 +183,7 @@ def render(M, d, cam, room_ids=None, pillars=True):
             P = [cam.p(x, y, hh), cam.p(x + 1, y, hh), cam.p(x + 1, y + 1, hh), cam.p(x, y + 1, hh)]
             poly(P, col)
             hs = edge(i, hh, c, HT[i + Wc_] if y + 1 < Hc_ else np.nan)
-            west = x + 0.5 >= cam.x0
+            west = x + 0.5 >= cam.xc
             if west:
                 he = edge(i, hh, c, HT[i - 1] if x > 0 else np.nan)
             else:
@@ -198,7 +212,7 @@ def render(M, d, cam, room_ids=None, pillars=True):
             cxp, cyp, hw = q['col'], q['fila'], CAP / 2
             wat = lambda z: hw * (PB + (1 - PB) * max(0.0, 1 - ((top - z) / PILLAR_H) / FLARE) ** 2)
             n = max(2, int(math.ceil((top - zb) / 0.5)))
-            left = cxp >= cam.x0
+            left = cxp >= cam.xc
             for j in range(n):
                 zt = top - (top - zb) * j / n
                 zl = top - (top - zb) * (j + 1) / n
@@ -229,15 +243,17 @@ def main():
     ap.add_argument('--pitch', type=float, default=24.0)
     ap.add_argument('--dist', type=float, default=23.0)
     ap.add_argument('--rooms', default='16,24,0,3,5,10,11')
+    ap.add_argument('--models', default='N0,N1,N2')
+    ap.add_argument('--yaw', type=float, default=25.0, help='degrees, only for N3 (25 = the 3 vanishing point mock)')
     a = ap.parse_args()
     d, M, names = load(a.maqueta)
     os.makedirs(a.out, exist_ok=True)
     for rid in [int(s) for s in a.rooms.split(',')]:
         x0, y0, z0, n = room_pivot(M, rid)
-        for model in ('N0', 'N1', 'N2'):
-            cam = Cam(model, a.pitch, a.dist, x0, y0, z0)
+        for model in a.models.split(','):
+            cam = Cam(model, a.pitch, a.dist, x0, y0, z0, a.yaw)
             img, nd = render(M, d, cam)
-            fn = os.path.join(a.out, f'{names[rid]}_{model}_p{a.pitch:g}_d{a.dist:g}.png')
+            fn = os.path.join(a.out, f'{names[rid]}_{model}_p{a.pitch:g}_d{a.dist:g}' + (f'_y{a.yaw:g}' if model == 'N3' else '') + '.png')
             cv2.imwrite(fn, img)
             print(names[rid], model, 'pivot', round(x0, 1), round(y0, 1), z0, 'cells drawn', nd, '->', fn)
 
