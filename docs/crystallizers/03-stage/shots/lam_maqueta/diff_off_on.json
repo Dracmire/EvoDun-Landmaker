@@ -1,0 +1,219 @@
+{
+ "Y10": {
+  "lambda": 0.76,
+  "panel": [
+   1220,
+   767
+  ],
+  "pctPixelsDiffer": 38.87,
+  "pctPixelsDifferByMoreThan24": 1.29,
+  "bboxOfBigDiff": [
+   0,
+   0,
+   1219,
+   766
+  ],
+  "heroCentreOffPx": {
+   "off": 265.9,
+   "on": 265.9
+  },
+  "clamped": {
+   "off": true,
+   "on": true
+  },
+  "msPerFrame": {
+   "off": 45.4,
+   "on": 49.9
+  },
+  "polygons": {
+   "off": 21702,
+   "on": 21561
+  }
+ },
+ "Y11": {
+  "lambda": 0.76,
+  "panel": [
+   1220,
+   767
+  ],
+  "pctPixelsDiffer": 36.9,
+  "pctPixelsDifferByMoreThan24": 1.59,
+  "bboxOfBigDiff": [
+   0,
+   0,
+   1219,
+   766
+  ],
+  "heroCentreOffPx": {
+   "off": 191.51,
+   "on": 191.51
+  },
+  "clamped": {
+   "off": true,
+   "on": true
+  },
+  "msPerFrame": {
+   "off": 41.8,
+   "on": 38.4
+  },
+  "polygons": {
+   "off": 19891,
+   "on": 19768
+  }
+ },
+ "Y16": {
+  "lambda": 0.76,
+  "panel": [
+   1220,
+   767
+  ],
+  "pctPixelsDiffer": 33.78,
+  "pctPixelsDifferByMoreThan24": 1.66,
+  "bboxOfBigDiff": [
+   0,
+   0,
+   1219,
+   645
+  ],
+  "heroCentreOffPx": {
+   "off": 11.87,
+   "on": 11.93
+  },
+  "clamped": {
+   "off": true,
+   "on": true
+  },
+  "msPerFrame": {
+   "off": 51.3,
+   "on": 53.3
+  },
+  "polygons": {
+   "off": 37523,
+   "on": 37397
+  }
+ },
+ "h24": {
+  "lambda": 0.81,
+  "panel": [
+   1220,
+   767
+  ],
+  "pctPixelsDiffer": 39.48,
+  "pctPixelsDifferByMoreThan24": 1.73,
+  "bboxOfBigDiff": [
+   0,
+   0,
+   1219,
+   766
+  ],
+  "heroCentreOffPx": {
+   "off": 0,
+   "on": 0.0
+  },
+  "clamped": {
+   "off": false,
+   "on": false
+  },
+  "msPerFrame": {
+   "off": 51.5,
+   "on": 64.7
+  },
+  "polygons": {
+   "off": 34593,
+   "on": 34488
+  }
+ },
+ "X0": {
+  "lambda": 0.79,
+  "panel": [
+   1220,
+   767
+  ],
+  "pctPixelsDiffer": 20.81,
+  "pctPixelsDifferByMoreThan24": 0.74,
+  "bboxOfBigDiff": [
+   0,
+   8,
+   1219,
+   766
+  ],
+  "heroCentreOffPx": {
+   "off": 0,
+   "on": 0
+  },
+  "clamped": {
+   "off": false,
+   "on": false
+  },
+  "msPerFrame": {
+   "off": 8.2,
+   "on": 8.6
+  },
+  "polygons": {
+   "off": 5578,
+   "on": 5443
+  }
+ },
+ "X3": {
+  "lambda": 0.79,
+  "panel": [
+   1220,
+   767
+  ],
+  "pctPixelsDiffer": 28.26,
+  "pctPixelsDifferByMoreThan24": 1.58,
+  "bboxOfBigDiff": [
+   0,
+   8,
+   1219,
+   661
+  ],
+  "heroCentreOffPx": {
+   "off": 0,
+   "on": 0
+  },
+  "clamped": {
+   "off": false,
+   "on": false
+  },
+  "msPerFrame": {
+   "off": 13.9,
+   "on": 20.1
+  },
+  "polygons": {
+   "off": 10505,
+   "on": 10404
+  }
+ },
+ "X5": {
+  "lambda": 0.79,
+  "panel": [
+   1220,
+   767
+  ],
+  "pctPixelsDiffer": 39.75,
+  "pctPixelsDifferByMoreThan24": 4.97,
+  "bboxOfBigDiff": [
+   0,
+   8,
+   1219,
+   766
+  ],
+  "heroCentreOffPx": {
+   "off": 0,
+   "on": 0
+  },
+  "clamped": {
+   "off": false,
+   "on": false
+  },
+  "msPerFrame": {
+   "off": 76.1,
+   "on": 35.1
+  },
+  "polygons": {
+   "off": 16333,
+   "on": 16129
+  }
+ }
+}

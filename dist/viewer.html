@@ -6035,6 +6035,117 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
   L.lambdaFor = (roomId, role, byRoom) => (byRoom && byRoom[roomId] !== undefined ? byRoom[roomId] : (L.LAMBDA[role] !== undefined ? L.LAMBDA[role] : L.DEFAULT));
 })(window.EVO = window.EVO || {});
 
+/* STAGE 3 · MAQUETA 5F (READING) (go stage3_maqueta_lam, [R] 2026-12-14; `E.s3.maqueta`): the FROZEN data of the 5F maqueta (data/proto_maqueta_5f.json + data/proto_maqueta_5f_etiquetas.json, decoded by the existing
+   loaders of src/s5/maqueta.js and maqueta_capas.js, which are only READ here) drawn through the camera of mode 3 (`E.makeCam`: Cam 6, or T_lambda when the view carries `proj`), so the checkbox "HD-2D projection" of src/s3/lamcam.js converts it per room.
+   It is NOT a DAC3 room: no `E.shape`, `E.rooms`, `E.roomTypes`, `E.pocket` (nothing of the DAC pipeline is called); the shared Stage machinery (hero, tracking, Previous / Next room) reads a SMALL STAND-IN of the shape
+   (`M.stub`): W, H, the level list = the DISTINCT heights of the data (nothing is re-quantized: `levelH` holds the very numbers of the cells), a room map, and ONE walkable cell per room (the hero's; every other cell blocks, so the hero never walks).
+   The painter is the rule set of the Python reference (docs/crystallizers/03-stage/research/metodologia/fugas, tools/fugas/maqueta_cam.py: the same data under the same T_lambda), rule for rule, with the flat palette of E.s5.paint (PAL, RELIEF.TERR, TALUD.LATERAL) and the
+   classes / heights of E.s5.maqueta.classes (floors with the terrace tone and the +-6 % checker, stairs, walls, the cara cells as wall, the 44 pillars: a 6 x 6 cap over a shaft that flares quadratically; no rails, no effects, no props, no shadows):
+       - the order is the tile order of the maqueta's own plan: ROW first (the camera looks north: rows grow toward it), then the cells FARTHEST from the camera column first (-|lateral|); a pillar goes in the row of its south edge, keyed by its nearest cap column + 1e-3;
+       - a cell is a top (4 corners at its own height), the SOUTH face down to the height of the cell below it (y + 1; a missing neighbour = the wall base, or 2 cells under a floor) and the lateral face on the side of the camera column, both in slices of at most 1 cell with the tone
+         running from FRONT_TOP (0.92) at the lip to FRONT_FOOT (0.30) at the foot of the face; the lateral face is x LATERAL (0.70);
+       - the painter order is the one of a plan view, exact for the yaw 0 of the camera; under perspective it is NOT an exact depth order (CLAUDE.md limitation 15): `M.plan` returns the primitives in paint order with their depth so a z-buffer can measure it (tools/ui/test_maqueta_lam_ui.js: measured, not enforced).
+   Heights come straight from the data (classes + `altura`), the unit is the cell = the tile; 1 H = 4 cells (`unidad_H_celdas`). Nothing of this goes to Unity. `node tools/test_maqueta_lam.js`, `tools/ui/test_maqueta_lam_ui.js`. */
+(function (E0) {
+  const E = E0.s3 || (E0.s3 = Object.create(E0));
+  const M = E.maqueta = {};
+  M.hooks = {};   // test-only switches (the named mutations of tools/test_maqueta_lam.js): noFlare, noLateral, lamOne; absent = the shipped behaviour
+  /* the lambda by the INITIAL of the room's name (go 1.4: the same HYPOTHESES as E.s3.lamCam.LAMBDA by role: X 0.79, Y 0.76, h 0.81); an unknown initial = 0.75, no E.orient here */
+  M.LAMBDA_BY_INITIAL = { X: 0.79, Y: 0.76, h: 0.81 };
+  M.LAMBDA_DEFAULT = 0.75;
+  M.initialOf = (name) => (name ? String(name)[0] : '');
+  M.lambdaOfName = (name) => { if (M.hooks.lamOne) return 1; const v = M.LAMBDA_BY_INITIAL[M.initialOf(name)]; return v === undefined ? M.LAMBDA_DEFAULT : v; };
+  M.ROOM_NAME = /^[XYh]\d+$/;   // the 20 labelled rooms (the connector groups of the label file, "X0-h17"... , are not rooms)
+  const FRONT_TOP = 0.92, FRONT_FOOT = 0.30, CHECK = [0.94, 0.06], CULL_Z = 0.12, CULL_PX = 80, SLICE = 1.0, PIL_SLICE = 0.5;   // paint.js / the Python reference (FRONT_TOP, FRONT_FOOT: not exported by paint.js, repeated)
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+  const shade = (c, k) => [Math.max(0, Math.min(255, Math.trunc(c[0] * k))), Math.max(0, Math.min(255, Math.trunc(c[1] * k))), Math.max(0, Math.min(255, Math.trunc(c[2] * k)))];
+
+  /* the model of the data: classes, heights, the pillars and the 20 rooms (name, initial, lambda, centroid, modal floor height, the hero cell) */
+  M.prepare = function (d, et) {
+    const MQ = E0.s5.maqueta, cl = MQ.classes(d, {}), W = d.Wc, H = d.Hc, N = W * H, lab = et.lab, walk = d.a.caminable;   // classes with the default `cara` mode (muro), as the maqueta view
+    const rooms = [], byId = new Map();
+    for (const g of et.groups) { if (!M.ROOM_NAME.test(g.name)) continue; rooms.push({ id: g.id, name: g.name, initial: M.initialOf(g.name), lam: M.lambdaOfName(g.name), n: 0, cx: 0, cy: 0, z: 0, cell: -1 }); byId.set(g.id, rooms[rooms.length - 1]); }
+    const cnt = new Map();   // room -> Map(height rounded to 3 decimals -> cells)
+    for (let i = 0; i < N; i++) { const r = byId.get(lab[i]); if (!r || !(walk[i] > 0)) continue; r.n++; r.cx += (i % W) + 0.5; r.cy += Math.floor(i / W) + 0.5; const k = r3(d.a.altura[i]); let m = cnt.get(r.id); if (!m) cnt.set(r.id, m = new Map()); m.set(k, (m.get(k) || 0) + 1); }
+    for (const r of rooms) { if (!r.n) continue; r.cx /= r.n; r.cy /= r.n; let best = 0, bk = 0; for (const [k, c] of cnt.get(r.id)) if (c > best || (c === best && k < bk)) { best = c; bk = k; } r.z = bk;   // the modal floor height
+      let bd = Infinity; for (let i = 0; i < N; i++) if (lab[i] === r.id && walk[i] > 0 && r3(d.a.altura[i]) === r.z) { const dd = (i % W + 0.5 - r.cx) ** 2 + (Math.floor(i / W) + 0.5 - r.cy) ** 2; if (dd < bd) { bd = dd; r.cell = i; } }   // the walkable cell of the modal height nearest to the centroid: where the hero stands
+      r.hero = { x: r.cell % W + 0.5, y: Math.floor(r.cell / W) + 0.5, feet: cl.HT[r.cell] }; }
+    return { d, W, H, N, CL: cl.CL, HT: cl.HT, BASE: cl.BASE, ter: cl.ter, pillars: MQ.pillars(d), rooms: rooms.filter((r) => r.n > 0), byId, lab };
+  };
+
+  /* the stand-in of the shape for the shared Stage helpers and the camera (see the header): `levelH` = the distinct heights of the cells (exact), `fine` = the index of each cell's own height; the room map for "which room is the hero in";
+     `block` is 1 everywhere except the hero cell of each room (no walking); `fitH` / `baseH` frame the data (cells and the top of the pillars). */
+  M.stub = function (model) {
+    const { W, H, N, HT, BASE, rooms, lab } = model, set = new Set(); let lo = Infinity, hi = -Infinity;
+    for (let i = 0; i < N; i++) { const h = HT[i]; if (Number.isNaN(h)) continue; set.add(h); if (h > hi) hi = h; if (h < lo) lo = h; if (BASE[i] < lo) lo = BASE[i]; }
+    for (const q of model.pillars) { if (q.top > hi) hi = q.top; if (q.z_base < lo) lo = q.z_base; }
+    const levelH = [...set].sort((a, b) => a - b), idx = new Map(levelH.map((v, i) => [v, i])), fine = new Uint16Array(N), block = new Uint8Array(N).fill(1), roomMap = new Int16Array(N), ids = new Set(rooms.map((r) => r.id));
+    for (let i = 0; i < N; i++) { if (!Number.isNaN(HT[i])) fine[i] = idx.get(HT[i]); if (ids.has(lab[i]) && model.d.a.caminable[i] > 0) roomMap[i] = lab[i]; }
+    const heroRoom = new Map(); for (const r of rooms) { block[r.cell] = 0; heroRoom.set(r.cell, r.id); }   // (room id 0 = X0 is a real room: the room of a cell is read from this map, not from roomMap's 0 = none)
+    return { name: 'Maqueta 5F', W, H, ox: 0, oy: 0, mapW: W, mapH: H, levelH, fine, maxFine: levelH.length - 1, baseH: lo - 1, fitH: [lo - 1, hi + 1.5], sliceBox: null, block, roomMap, heroRoom, maqueta: true };
+  };
+
+  /* THE PAINTER. `emit(world4, rgb, tag)` receives each polygon (4 world points [x, y, z]) in paint order; `tag` = { k: 'top' | 'south' | 'lateral' | 'shaft-s' | 'shaft-l' | 'cap', i: cell | pillar id }. Returns the counts. */
+  M.paint = function (model, cam, o, emit) {
+    const { W, H, CL, HT, BASE, ter, pillars } = model, PNT = E0.s5.paint, PAL = PNT.PAL, TERR = PNT.RELIEF.TERR, LAT = PNT.TALUD.LATERAL, HYP = E0.s5.scene.HYP, FL = E0.s5.scene.TALUD.PILLAR_FLARE;
+    const xc = cam.pivot[0], D = cam.D, w = o.w, h = o.h, zOf = (x, y, hh) => D - cam.depth(x, y, hh), P = cam.p, lateral = !M.hooks.noLateral;
+    const edge = (i, hh, c, nb) => (Number.isNaN(nb) ? (c === 4 ? BASE[i] : hh - 2.0) : nb);
+    const keys = [], kind = [], ref = [];   // the paint list: a key (row, lateral), what it is (0 cell, 1 pillar) and which
+    let culled = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, hh = HT[i]; if (Number.isNaN(hh)) continue;
+      const a = P(x + 0.5, y + 0.5, hh), b = P(x + 0.5, y + 1.0, hh - 14), zd = Math.min(zOf(x, y + 1, hh + 12), zOf(x, y, hh + 12));
+      if (!(zd > CULL_Z * D) || !(Math.max(a[0], b[0]) > -CULL_PX) || !(Math.min(a[0], b[0]) < w + CULL_PX) || !(Math.max(a[1], b[1]) > -CULL_PX) || !(Math.min(a[1], b[1]) < h + CULL_PX)) { culled++; continue; }
+      keys.push(y * 1024 - (lateral ? Math.abs(x + 0.5 - xc) : 0)); kind.push(0); ref.push(i); }
+    for (let q = 0; q < pillars.length; q++) { const p = pillars[q], hw = p.hw; if (zOf(p.cx, p.cy + hw, p.top) <= CULL_Z * D) continue;
+      const row = Math.ceil(p.cy + hw - 1e-9) - 1, x0 = Math.floor(p.cx - hw + 1e-9), x1 = Math.ceil(p.cx + hw - 1e-9) - 1; let lat = Infinity; for (let x = x0; x <= x1; x++) lat = Math.min(lat, Math.abs(x + 0.5 - xc));
+      keys.push(row * 1024 - (lateral ? lat : 0) + 1e-3); kind.push(1); ref.push(q); }
+    const ord = Array.from(keys.keys()).sort((a, b) => keys[a] - keys[b]);   // stable: equal keys keep the list order (cells row by row, then the pillars)
+    const cnt = { cells: 0, pillars: 0, polys: 0, culled, listed: ord.length };
+    const E_ = (pts, rgb, tag) => { emit(pts, rgb, tag); cnt.polys++; };
+    for (const n of ord) {
+      if (kind[n] === 0) {
+        const i = ref[n], x = i % W, y = (i - x) / W, hh = HT[i], c = CL[i], chk = CHECK[0] + CHECK[1] * ((x + y) & 1);
+        let col; if (c === 1 || c === 2) col = shade(PAL[2][0], (1 + TERR * (ter[i] - 2)) * chk); else if (c === 3) col = shade(PAL[3][0], chk); else col = PAL[4][0].slice();
+        E_([[x, y, hh], [x + 1, y, hh], [x + 1, y + 1, hh], [x, y + 1, hh]], col, { k: 'top', i });
+        const hs = edge(i, hh, c, y + 1 < H ? HT[i + W] : NaN), west = x + 0.5 >= xc, he = edge(i, hh, c, west ? (x > 0 ? HT[i - 1] : NaN) : (x + 1 < W ? HT[i + 1] : NaN)), fc = PAL[c in PAL ? c : 1][1];
+        const band = (face, hi, lo, toneK, k) => { const m = Math.max(1, Math.ceil((hi - lo) / SLICE)); for (let j = 0; j < m; j++) { const h1 = hi - (hi - lo) * j / m, h2 = hi - (hi - lo) * (j + 1) / m, t = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * t) * toneK), { k, i }); } };
+        if (hs < hh - 1e-6) band((z, e) => [x + e, y + 1, z], hh, hs, 1.0, 'south');
+        if (he < hh - 1e-6) { const xe = west ? x : x + 1; band((z, e) => [xe, y + e, z], hh, he, LAT, 'lateral'); }
+        cnt.cells++;
+      } else {
+        const p = pillars[ref[n]], top = p.top, zb = p.z_base, cx = p.cx, cy = p.cy, hw = p.hw, pb = p.pbase, left = cx >= xc, sg = left ? -1 : 1, PA = PAL[5];
+        const wat = (z) => (M.hooks.noFlare ? hw * pb : hw * (pb + (1 - pb) * Math.max(0, 1 - ((top - z) / HYP.PILLAR_H) / FL) ** 2));
+        const m = Math.max(2, Math.ceil((top - zb) / PIL_SLICE));
+        for (let j = 0; j < m; j++) { const zt = top - (top - zb) * j / m, zl = top - (top - zb) * (j + 1) / m, wt = wat(zt), wl = wat(zl), k = FRONT_TOP - FRONT_FOOT * ((j + 0.5) / m);
+          E_([[cx - wt, cy + wt, zt], [cx + wt, cy + wt, zt], [cx + wl, cy + wl, zl], [cx - wl, cy + wl, zl]], shade(PA[1], k), { k: 'shaft-s', i: p.id });
+          E_([[cx + sg * wt, cy - wt, zt], [cx + sg * wt, cy + wt, zt], [cx + sg * wl, cy + wl, zl], [cx + sg * wl, cy - wl, zl]], shade(PA[1], k * LAT), { k: 'shaft-l', i: p.id }); }
+        E_([[cx - hw, cy - hw, top], [cx + hw, cy - hw, top], [cx + hw, cy + hw, top], [cx - hw, cy + hw, top]], PA[0].slice(), { k: 'cap', i: p.id });
+        cnt.pillars++;
+      }
+    }
+    return cnt;
+  };
+
+  /* the paint list as data (tests): [{ pts: [[sx, sy, z] x4], rgb, tag }] in paint order, z = the camera-plane distance of the vertex (1 / z is affine on the screen: a z-buffer can interpolate it) */
+  M.plan = function (model, cam, o) {
+    const list = [], zOf = (x, y, hh) => cam.D - cam.depth(x, y, hh);
+    const st = M.paint(model, cam, o, (pts, rgb, tag) => { list.push({ pts: pts.map(([x, y, z]) => { const s = cam.p(x, y, z); return [s[0], s[1], zOf(x, y, z)]; }), rgb, tag }); });
+    return { list, stats: st };
+  };
+
+  /* the canvas render: same panel setup as E.render (DPR, vertical gradient), the data painted through `makeCam(view)` (Cam 6 / T_lambda), the hero last; seams between neighbouring polygons are closed with a 0.6 px stroke of the same colour */
+  M.render = function (cv, model, S, P, view, O) {
+    const t0 = performance.now(), w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+    if (cv.width !== (w * dpr | 0) || cv.height !== (h * dpr | 0)) { cv.width = w * dpr; cv.height = h * dpr; }
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const bg = ctx.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#2a2540'); bg.addColorStop(1, '#171424'); ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+    const cam = E0.makeCam(S, P, view, w, h); ctx.lineJoin = 'round'; ctx.lineWidth = 0.6;
+    const st = M.paint(model, cam, { w, h }, (pts, rgb) => { const c = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; ctx.fillStyle = ctx.strokeStyle = c; ctx.beginPath(); for (let k = 0; k < 4; k++) { const s = cam.p(pts[k][0], pts[k][1], pts[k][2]); if (k) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); } ctx.closePath(); ctx.fill(); ctx.stroke(); });
+    if (O && O.hero && E0.stage) E0.stage.drawHero(ctx, cam, O.hero);
+    return Object.assign(st, { w, h, ms: performance.now() - t0, cam });
+  };
+})(window.EVO = window.EVO || {});
+
 /* EvoDun crystal viewer - POCKET (pseudo-space) of a Diorama room: the user's crystallizer for Diorama rooms.
    IDEA (user's decision): the map does not change. The FRAGMENT of the Diorama (its real tiles) is the same in the world and in the pocket; only what surrounds it changes. The pocket is bigger
    than the footprint and does not look outward (a closed scene, Hades style). The composition follows the ACTIVE camera: opts.yaw (degrees; the camera axis in map coordinates is u = (sin yaw, cos yaw), toward the camera) is set by the viewer from the camera's base yaw (P.pocketYaw in src/shape.js; Cam 1 45, Cam 2 -45, Cam 3-7 0); the default stays 45 (the Iso preset).
@@ -9624,6 +9735,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     stageUnitsOn: { ok: (c) => c.stageUnitsOn, text: 'turn on Measures in H in Stage 5 (the terrace and the sub-terrace are measured in H; with it off terH and subH are the terrain sliders)' },
     s5DirectOn: { ok: (c) => c.s5DirectOn, text: 'turn on Direct height in Stage 5 (Cam 9; the exaggeration multiplies its heights)' },
     dressRow: { ok: (c) => !c.s5Cam9 || !c.s5ConvC, text: 'use the viewer Fondo or Piso in Stage 5 (the control row c of Cam 9 has no wall dressing)' },
+    maqLam: { ok: (c) => c.maqLam, text: 'choose the example Maqueta 5F (lectura) of mode 3' },
     lamOk: { ok: (c) => c.lamOk, text: 'use Cam 6 in the window of mode 3, in an example that does not declare where the hero stands on the screen (the three throne / door examples do; Cam 8 is another camera)' },
     notCam9: { ok: (c) => !c.s5Cam9, text: 'use a perspective camera (Cam 6 or Cam 8); Cam 9 is a fixed 2.5D view with no perspective' }
   };
@@ -9779,6 +9891,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     e('stageReset', '#stageReset', '3 Stage', ALL, ['stageWin'], 'Reset: tiles per H 2, hero share 0.14 and Measures in H on.'),
     e('stageFollow', '#t-stageFollow', '3 Stage', ALL, ['stageWin'], 'Follow the hero: Cam 6 keeps the hero centre at the screen centre (clamped at the window, never on the far side). A manual pan, zoom or orbit suspends it; press it again (or double-click the view) to follow again.'),
     e('stageWindow', '#stageWindow, #stageWinDefault', '3 Stage', ALL, ['stageWin'], 'Window (M2c): the zones of the window, in order. Click a row to add or remove a zone; the order of the marks is the order of the route and the first one is where the hero starts. Zones that are not neighbours are allowed (a warning below the list; Next room jumps). Default window = the lowest zone alone.'),
+    e('maqLamRoom', '#maqLamRoom', '3 Stage', ALL, ['maqLam'], 'Maqueta 5F (reading): the room of the maqueta the hero stands in (the 20 labelled rooms; Previous / Next room walk the same list). The camera follows the hero, the lambda of the checkbox is the one of the room\'s initial.'),
     e('stagePrev', '#stagePrev', '3 Stage', ALL, ['stageWin'], 'Move the hero to the centre of the previous room of the window.'),
     e('stageNext', '#stageNext', '3 Stage', ALL, ['stageWin'], 'Move the hero to the centre of the next room of the window.'),
     // ---- 4 Curves (C)
@@ -9969,7 +10082,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
         { id: 'diorama31_stage', label: 'Diorama 31 · Stage (legacy contract)', src: 'real_map', rooms: true, preset: 'balanced', room: 31, stage: true, tech: 'B', terraces: 3, contract: true }
       ],
       camera: 'stage', cameras: CAMS, tech: 'box', techs: ['box', 'B'], compare: false, compareDefault: false,
-      main: ['stageTerraces', 'contract', 'tilesPerH', 'heroFrac', 'vScale', 'exag', 'stageUnits', 'stageBorder', 'stageObjects', 'stageVolumes', 'stageOrient', 'stagePlanes', 'stageProps', 'stageFrame', 'stageCamSpace', 'stageCamProfile', 'stageVert', 'stageCam7Depth', 'stageOnlyFront', 'stagePlatDebug', 'stageDolly', 'stageDollyGain', 'stageLam', 'stageFrameNb', 'stageHeight', 'stageCakeLego', 'stageEdge', 'stageReset', 'stageFollow', 'stageWindow', 'stagePrev', 'stageNext'], advanced: [], slice: [], fixed: [], terrain: 'folded',
+      main: ['stageTerraces', 'contract', 'tilesPerH', 'heroFrac', 'vScale', 'exag', 'stageUnits', 'stageBorder', 'stageObjects', 'stageVolumes', 'stageOrient', 'stagePlanes', 'stageProps', 'stageFrame', 'stageCamSpace', 'stageCamProfile', 'stageVert', 'stageCam7Depth', 'stageOnlyFront', 'stagePlatDebug', 'stageDolly', 'stageDollyGain', 'stageLam', 'maqLamRoom', 'stageFrameNb', 'stageHeight', 'stageCakeLego', 'stageEdge', 'stageReset', 'stageFollow', 'stageWindow', 'stagePrev', 'stageNext'], advanced: [], slice: [], fixed: [], terrain: 'folded',
       common: { shared: SHARED, overlays: true, incursion: true, diagnostics: true }
     },
     {
@@ -10072,8 +10185,8 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     const img = mode.examples.some((e) => e.images) && ctx.exampleId === 'images';
     for (const en of C.TABLE) {
       const els = [...root.querySelectorAll(en.dom)], state = vis[en.id] || 'hide';
-      const exo = (mode.examples.find((e) => e.id === ctx.exampleId) || {}).only;   // an example with `only` (the Proto maqueta 5F): Cam 9 alone, no technique, no Compare
-      if (en.id === 'cams') { els.forEach((b) => hide(b, !mode.cameras.includes(b.dataset.id) || (!!exo && b.dataset.id !== 's5'))); continue; }
+      const exe = mode.examples.find((e) => e.id === ctx.exampleId) || {}, exo = exe.only;   // an example with `only` (the Proto maqueta 5F): Cam 9 alone, no technique, no Compare; `only` + `cam` offers that one camera (the Stage maqueta: Cam 6)
+      if (en.id === 'cams') { els.forEach((b) => hide(b, !mode.cameras.includes(b.dataset.id) || (!!exo && b.dataset.id !== (exe.cam || 's5')))); continue; }
       if (en.id === 'tech') { els.forEach((b) => hide(b, !mode.techs.includes(b.dataset.id) || !!exo)); continue; }
       if (en.id === 'mode') { els.forEach((b) => hide(b, !mode.compare || !!exo)); continue; }
       if (en.id === 'reset') continue;
@@ -10147,6 +10260,11 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     /* PROTO MAQUETA 5F, PAINTING BY LAYERS (request of [U] 2026-12-09 22:50, P7; src/s5/maqueta_pintura.js, maqueta_pintura_prof.js, maqueta_pintura_view.js; the pack and its FREEZE.json: docs/crystallizers/07-stage5/proto_maqueta_5f/pintura_pack/): the capas example painted as a stack of layers (87, in the painter's order of the maqueta) with three combinations of the depth pass as layers on top of them,
        shown as a layer panel. It offers only its own panel (presets, the depth radio, the layer list); the live depth pass of P5 is NOT offered here. In construction. */
     MODES.find((m) => m.id === 'stage5').examples.push({ id: 'proto_maqueta_5f_pintura', label: 'Proto maqueta 5F · pintura (capas)', src: 'shrine_pier', maqueta: true, capas: true, pintura: true, only: ['ptPresets', 'ptDepth', 'ptLayers'], cam: 's5', stake: null, objectives: [] });
+    /* STAGE 3 · MAQUETA 5F (READING) (go stage3_maqueta_lam, [R] 2026-12-14; src/s3/maqueta.js): the frozen data of the 5F maqueta (data/proto_maqueta_5f.json + the labels file, read as they are) drawn through Cam 6 with the checkbox "HD-2D projection" (T_lambda, src/s3/lamcam.js, OFF on open: off = Cam 6 of the same drawing, on = the lambda of the hero's room
+       with heroFrac 0.097). It is NOT a DAC3 window: no E.s3.shape, the hero stands at the walkable centre of the room (at its most frequent floor height) and does not walk; Previous / Next room and a list walk the 20 labelled rooms. `maqLam` = the draw branch of src/ui.js; `only` = the controls it offers; `cam` = the one camera offered (Cam 6).
+       The lambda of a room is declared here, by the INITIAL of its name (X 0.79, Y 0.76, h 0.81, the HYPOTHESES of [R] of E.s3.lamCam.LAMBDA by role); `tools/test_maqueta_lam.js` checks the table against the names of the label file. Nothing is added to the scene (no rails, effects, props, shadows) and no height is re-quantized. */
+    { const X = [0, 3, 4, 5, 6, 9], Y = [10, 11, 12, 13, 14, 15, 16], Hh = [17, 18, 19, 20, 23, 24, 25], lam = {}; for (const id of X) lam[id] = 0.79; for (const id of Y) lam[id] = 0.76; for (const id of Hh) lam[id] = 0.81;
+      stg.examples.push({ id: 'maqueta_5f_lectura', label: 'Maqueta 5F (lectura)', src: 'shrine_pier', maqLam: true, only: ['stageLam', 'maqLamRoom', 'stagePrev', 'stageNext'], cam: 'stage', tech: 'box', roomSet: X.concat(Y, Hh), tilesPerH: 4, heroFrac: 0.097, lambdaByRoom: lam, stake: null, objectives: [] }); }
     stg.examples.push({ id: 'images', label: 'Your images (PNG + roles)', images: true, stageHero: true, stageZones: true, tech: 'box', orient: true, planes: true, props: true, stairs: { style: 0, tread: 1, preferFill: true }, display: { roomBorders: false, nowalk: false, gateMarks: false, rampLines: false, veil: false, border: false, markers: false, edgeWarn: false } }); // M2b: the window of the Stage on the ZONES of a PNG (role `zone`), the levels from the role `elevation`; the loader of the images appears with this example
     const forest = (v, label, terraces, subs) => ({ id: 'forest_' + v.toLowerCase(), label, src: 'forest_' + v.toLowerCase(), stageHero: true, stageZones: true, tech: 'box', orient: true, planes: true, props: true, terraces, subs, stairs: { style: 0, tread: 1, preferFill: true }, display: { roomBorders: false, nowalk: false, gateMarks: false, rampLines: false, veil: false, border: false, markers: false, edgeWarn: false } }); // M3a: Forest, the old map of the game with the zones of v53 (a built-in source: PNGs of docs/crystallizers/03-stage/refs/dq3/forest_plains/annotated/), terraces and sub-terraces per variant
     stg.examples.push(forest('A', 'Forest A (v53)', 2, 6), forest('B', 'Forest B (amplified relief)', 4, 3));
@@ -13472,7 +13590,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     const v = { kind: p.kind, yaw: sy0 + st.yawOff, pitch: Math.max(15, Math.min(89, p.pitch + st.pitchOff)), zoom: st.zoom, panX: st.panX, panY: st.panY, fitSc: st.fitSc, persH: st.persH };
     if (p.kind === 'persp' && p.zScale !== undefined) v.zScale = p.zScale; // Cam 8: the depth scale of the preset (absent in every other camera)
     if (p.kind === 'persp' && stageOn() && S && st.hero) v.focus = stageFocus(v); // Cam 6 hero tracking (mode 3 with a window only); absent = the camera of today
-    if (v.focus && lamOn()) { const r = orientRoom(); v.proj = E.s3.lamCam; v.lam = E.s3.lamCam.lambdaFor(r && r.id, r && r.dir, st.stage.lambdaByRoom); } // T_lambda (checkbox, Cam 6 only, no heroScreen): the projection factory the view carries (makeCam: view.proj); the lambda of the hero's room; off = the camera of today
+    if (v.focus && lamOn()) { const r = orientRoom() || maqLamRoom(); v.proj = E.s3.lamCam; v.lam = E.s3.lamCam.lambdaFor(r && r.id, r && r.dir, st.stage.lambdaByRoom); } // T_lambda (checkbox, Cam 6 only, no heroScreen): the projection factory the view carries (makeCam: view.proj); the lambda of the hero's room; off = the camera of today
     if (p.kind === 'persp' && stageOn() && st.stage.vScale !== 1) v.vScale = st.stage.vScale; // M4c-0: the vertical scale of the world (optional; absent / 1 = the camera of today)
     if (v.focus && st.follow && st.stage.heroScreen && !frameRoom()) { const hs = heroScreenPan(v); if (hs) { v.panX = hs[0]; v.panY = hs[1]; } } // M4c-1b: the example says where the hero's feet fall on the panel; computed every frame (a resize keeps the framing); a manual pan / drag / follow off = as before
     return v;
@@ -13706,6 +13824,33 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
   /* PROTO MAQUETA 5F, CONVERSION BY LAYERS (example `proto_maqueta_5f_capas`, src/s5/maqueta_capas.js): the maqueta split in five layers, each converted to the row fondo on its own and painted from the converted layers; the labels travel as a layer (data/proto_maqueta_5f_etiquetas.json) */
   const capasEx = () => !!(curEx() && curEx().capas) && !!E.s5.maqueta.capas && !!window.EVO_MAQUETA_5F_ETIQ;
   const maqLab = () => { if (st.maqL) return st.maqL; const d = maqData(); if (d && !st.maqLP) st.maqLP = E.s5.maqueta.capas.loadLabels(window.EVO_MAQUETA_5F_ETIQ, d).then((l) => { st.maqL = l; invalidate(false); }, (e) => { st.maqErr = String(e && e.message || e); invalidate(false); }); return null; };
+  /* STAGE 3 · MAQUETA 5F (READING) (example `maqueta_5f_lectura` of mode 3, src/s3/maqueta.js; go stage3_maqueta_lam): the frozen data of the maqueta (decoded by the loaders above, only read) drawn through the camera of mode 3: Cam 6, or T_lambda with the checkbox "HD-2D projection" (the lambda of the room by the initial of its name).
+     It is not a DAC3 room: no E.s3.shape. `S` holds the stand-in of E.s3.maqueta.stub (the shared hero / tracking / Previous-Next code reads it); the hero never walks (one walkable cell per room); the frame is drawn here and returns before the DAC3 pipeline of draw(). */
+  const maqLamEx = () => !NO_MODES && st.modeId === 'stage' && !!(curEx() && curEx().maqLam);
+  const maqLamOn = () => maqLamEx() && !!E.s3.maqueta && !!window.EVO_MAQUETA_5F && !!window.EVO_MAQUETA_5F_ETIQ;
+  const maqLamModel = () => { const d = maqData(), et = maqLab(); if (!d || !et) return null; if (!st.maqLM || st.maqLM.d !== d) { const model = E.s3.maqueta.prepare(d, et); st.maqLM = { d, model, S: E.s3.maqueta.stub(model) }; } return st.maqLM; };
+  const maqLamRoom = () => { if (!maqLamOn() || !S || !S.maqueta || !st.hero) return null; const i = E.stage.cellOf(S, st.hero.x - S.ox, st.hero.y - S.oy), id = i >= 0 ? S.heroRoom.get(i) : undefined; return id !== undefined ? { id } : null; };
+  const maqLamGo = (id) => { const k = st.stageRooms.indexOf(id); if (k >= 0) stageJump(k - st.stageIdx); };
+  function maqLamInfo() {
+    const m = st.maqLM, rm = maqLamRoom(), r = rm && m ? m.model.byId.get(rm.id) : null, s = st.maqLMStats, lam = r ? (st.stage.lambdaByRoom && st.stage.lambdaByRoom[r.id] !== undefined ? st.stage.lambdaByRoom[r.id] : r.lam) : null;
+    return `<b>Maqueta 5F (reading)</b> · the frozen data of data/proto_maqueta_5f.json (${m ? m.model.W + ' x ' + m.model.H + ' cells, ' + m.model.pillars.length + ' pillars, ' + m.model.rooms.length + ' rooms' : 'decoding…'}) drawn through the camera of the Stage, nothing added` +
+      (r ? ` · room <b>${r.name}</b> (${r.n} walkable cells, floor ${r.z}), the hero stands at its centre (${r.hero.x}, ${r.hero.y}); λ ${lam} by the initial “${r.initial}”` : '') + ` · projection: ${lamOn() ? 'HD-2D (Tλ)' : 'Cam 6'}` + (s ? ` · ${s.cells} cells, ${s.pillars} pillars, ${s.polys} polygons, ${s.ms.toFixed(0)} ms` : '');
+  }
+  function drawMaqLam() {
+    const stage = $('#stage'); stage.dataset.n = 1; if (!stage.children.length) { const f0 = document.createElement('figure'); f0.innerHTML = '<canvas></canvas><figcaption></figcaption>'; stage.appendChild(f0); }
+    [...stage.children].forEach((f, i) => { f.hidden = i >= 1; });
+    const f = stage.children[0], cv = f.querySelector('canvas'), cap = f.querySelector('figcaption'), pend = f.querySelector('.pending'); if (pend) pend.remove();
+    const m = maqLamModel();
+    if (!m) { S = null; E.s5.paint.empty(cv); cap.innerHTML = `<b>Maqueta 5F (reading)</b><span>${st.maqErr || 'decoding the data…'}</span>`; st.maqLMStats = null; info(); return; }
+    S = m.S; st.yawOff = 0; // the painter order is the one of the plan of the maqueta (exact at yaw 0): the orbit of the drag is not used
+    const sel = $('#maqLamRoom'); if (sel && sel.dataset.key !== String(m.model.rooms.length)) { sel.dataset.key = String(m.model.rooms.length); sel.innerHTML = m.model.rooms.map((r) => `<option value="${r.id}">${r.name}</option>`).join(''); }
+    st.persH = f.clientHeight; st.fitSc = E.fitScale(S, P, view(), f.clientWidth, f.clientHeight);
+    stageBeforeDraw(); // the hero (the centre of the first room of the window), the tracking zoom, O.hero
+    const v = view(), r = E.s3.maqueta.render(cv, m.model, S, P, v, O), rr = maqLamRoom(); if (sel && rr) sel.value = String(rr.id);
+    st.maqLMStats = r; st.timing = { cold: !!st.cold, first: r.ms, all: r.ms, techs: ['box'] };
+    cap.innerHTML = `<b>Maqueta 5F (reading) · ${lamOn() ? 'HD-2D projection' : 'Cam 6'}</b><span>${r.cells} cells · ${r.pillars} pillars · ${r.polys} polygons · ${r.ms.toFixed(0)} ms</span>`;
+    info(); $('#busy').hidden = true;
+  }
   const capasScene = (d, et) => { if (!st.maqCS) { const K = E.s5.maqueta.capas, S5 = K.split(d, et), C = K.convert(S5, 'fondo'); const scU = K.paint(C), F = K.fill(C, scU, { after: false }); st.maqCS = { sc: F.scene, C, scU, F, n: { fill: F.filled.length, pit: F.pit.length, voidPx: F.voided.length, piso: C.piso.length, etiquetas: C.etiquetas.length, muros: C.muros.length, rails: C.rails.length, escaleras: C.escaleras.length, pilares: C.pilares.length } }; } return st.maqCS; };
   /* P7 (the 5F maqueta, example `proto_maqueta_5f_pintura`): the painted stack and its depth layers as a layer panel (src/s5/maqueta_pintura*.js); the state lives in `st.pt` (session only, no manifest key) */
   const pinEx = () => !!(curEx() && curEx().pintura) && !!E.s5.maqueta.pintura && !!E.s5.maqueta.pintura.view;
@@ -13868,6 +14013,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     for (const [id, label, d] of [['stagePrev', '‹ Previous room', -1], ['stageNext', 'Next room ›', 1]]) {
       const r = document.createElement('div'); r.className = 'row'; r.innerHTML = `<button id="${id}">${label}</button>`; if (NO_MODES) r.hidden = true; r.querySelector('button').addEventListener('click', () => stageJump(d)); sl.appendChild(r);
     }
+    { const lm = document.createElement('label'); lm.className = 'sl'; lm.innerHTML = '<span>Maqueta room</span> <select id="maqLamRoom"></select>'; if (NO_MODES) lm.hidden = true; lm.querySelector('select').addEventListener('change', (e) => maqLamGo(+e.target.value)); sl.appendChild(lm); } // STAGE 3 · MAQUETA 5F (reading): the 20 rooms (filled when the data is decoded)
     { // M2c: the WINDOW list (own elements, hidden outside a window of mode 3): a row per zone, the order of the marks is the order of the window
       const r = document.createElement('div'); r.className = 'row'; r.id = 'stageWinRow'; r.hidden = true; r.innerHTML = '<span>Window (click to add / remove; the order is the route, the first is where the hero starts)</span><div id="stageWindow"></div><button id="stageWinDefault">Default window</button><div id="stageWinHelp"></div>';
       r.querySelector('#stageWinDefault').addEventListener('click', () => stageWinDefault()); sl.appendChild(r);
@@ -13876,6 +14022,8 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
 
   function draw() {
     raf = 0; st.draws = (st.draws || 0) + 1; // (a counter for the tests: the frame at rest of a pan is drawn asynchronously)
+    if (S && S.maqueta && !maqLamOn()) S = null; // the stand-in of the maqueta example is not a shape of the other examples
+    if (maqLamOn()) { drawMaqLam(); return; } // STAGE 3 · MAQUETA 5F (reading): its own frame, nothing of the DAC3 pipeline
     if (S && S.pocket && S.pocketYaw !== baseYaw()) S = null; // a pocket is composed for ONE camera axis: any way of changing the camera (preset, scenario, mode, manifest, Stage preset) that changes the base yaw rebuilds it (a world shape does not depend on the yaw)
     if (S && S.stageBorder && (S.stageBorder.yaw !== baseYaw() || S.stageBorder.tilesPerH !== st.stage.tilesPerH)) S = null; // the border depends on the camera axis (the camera side) and on the unit: a preset change or a new unit rebuilds it
     if (S && E.objectsTest && E.objectsTest.rebuildOnMove) S = null; // (MUTATION rebuildOnMove, tests only: the shape rebuilt on every frame, which the hero's move must never do)
@@ -14144,7 +14292,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
   /* the live state the control requirements are evaluated from (src/controls.js): after every recompute / redraw */
   function controlsCtx() {
     const raw = packs[st.pack] && packs[st.pack].pack, T = S && S.types ? S.types.counts : null, F = (S && S.fields) || {}, any = (a) => !!(a && a.some((v) => v));
-    return { stageWin: stageOn(), lamOk: stageOn() && st.preset === 'stage' && !st.stage.heroScreen, s5Cam9: s5ViewOn(), stageUnitsOn: s5ViewOn() && !!st.stageUnits, s5DirectOn: s5ViewOn() && !!st.s5dh.on, s5ConvC: s5ViewOn() && st.s5x.conv === 'c', s5DepthOn: s5ViewOn() && !!st.s5d.on, s5MaqCapas: maqOn() && capasEx(), s5MaqPintura: maqOn() && pinEx(), s5StillOn: s5ViewOn() && !!st.s5d.on && !!st.s5d.still, s5TaludOn: s5ViewOn() && !!st.s5t.on, s5ReliefOn: s5ViewOn() && !!st.s5r.on, s5TreadsOn: s5ViewOn() && !!st.s5r.on && !!st.s5r.treads, s5PillarOn: s5ViewOn() && !!st.s5p.on, s5PlatesOn: s5ViewOn() && !!st.s5pl.on, s5RoomTintOn: s5ViewOn() && !!st.s5c.on, s5RailsOn: s5ViewOn() && !!st.s5r.on && !!st.s5r.rails, s5TaludSubOn: s5ViewOn() && !!st.s5t.on && !!st.s5t.sub, rooms: !!P.rooms, roomsFound: !!(S && S.rooms && !S.roomsNone), cakeRooms: T ? T.cake : 0, ascRooms: T ? T.ascension : 0, dioRooms: T ? T.diorama : 0, cake: !!P.cake, ascWalls: !!P.ascWalls, pocket: !!P.pocket, dacAuto: dacOn(), dacWhole: dacOn() && !sliceSel.rooms.size, dacView: st.dacView, chainOn: !!(S && S.chain), chainView: dacChainOn(), anchors: !!P.anchors,
+    return { stageWin: stageOn(), lamOk: stageOn() && st.preset === 'stage' && !st.stage.heroScreen, maqLam: maqLamOn(), s5Cam9: s5ViewOn(), stageUnitsOn: s5ViewOn() && !!st.stageUnits, s5DirectOn: s5ViewOn() && !!st.s5dh.on, s5ConvC: s5ViewOn() && st.s5x.conv === 'c', s5DepthOn: s5ViewOn() && !!st.s5d.on, s5MaqCapas: maqOn() && capasEx(), s5MaqPintura: maqOn() && pinEx(), s5StillOn: s5ViewOn() && !!st.s5d.on && !!st.s5d.still, s5TaludOn: s5ViewOn() && !!st.s5t.on, s5ReliefOn: s5ViewOn() && !!st.s5r.on, s5TreadsOn: s5ViewOn() && !!st.s5r.on && !!st.s5r.treads, s5PillarOn: s5ViewOn() && !!st.s5p.on, s5PlatesOn: s5ViewOn() && !!st.s5pl.on, s5RoomTintOn: s5ViewOn() && !!st.s5c.on, s5RailsOn: s5ViewOn() && !!st.s5r.on && !!st.s5r.rails, s5TaludSubOn: s5ViewOn() && !!st.s5t.on && !!st.s5t.sub, rooms: !!P.rooms, roomsFound: !!(S && S.rooms && !S.roomsNone), cakeRooms: T ? T.cake : 0, ascRooms: T ? T.ascension : 0, dioRooms: T ? T.diorama : 0, cake: !!P.cake, ascWalls: !!P.ascWalls, pocket: !!P.pocket, dacAuto: dacOn(), dacWhole: dacOn() && !sliceSel.rooms.size, dacView: st.dacView, chainOn: !!(S && S.chain), chainView: dacChainOn(), anchors: !!P.anchors,
       techs: st.mode === 'compare' ? ALL_TECH : [st.tech], wallPass: P.wallPass, stairW: P.stairW, stairStyle: P.stairStyle, subs: P.subs, climb: P.climb, terraces: P.terraces, slice: !!(S && S.slice), passes: S && S.passes ? S.passes.length : 0,
       packMasks: !!S && (any(S.water) || any(S.waterfall) || any(S.cave)), markers: !!S && ((S.markers && S.markers.length > 0) || !!S.landmarks), zoneRole: !!F.zone, edgeRole: !!F.edge, maskRole: !!(F.path || F.vegetation || F.poi), images: imgs.length > 0,
       floors: E.hasFloors(raw), backdrop: !!P.backdrop, floorsView: st.floors, camKind: view().kind, preset: st.preset, macro: !!(E.volume && E.volume.has(raw)), macroView: st.macro, volOn: volActive() };
@@ -14154,6 +14302,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     document.querySelectorAll('#techs button').forEach((b) => b.classList.toggle('on', st.mode === 'single' && b.dataset.id === st.tech));
     $('#mode').textContent = st.mode === 'compare' ? 'Compare: on' : 'Compare: off';
     $('#mode').classList.toggle('on', st.mode === 'compare');
+    if (maqLamOn()) { $('#info').innerHTML = maqLamInfo(); s5ChainRefresh(); syncWindowList(); E.controls.refresh(document, controlsCtx()); modeRefresh(); return; } // STAGE 3 · MAQUETA 5F (reading): its own line (no DAC3 shape behind it), then the same end as below
     const eff = DAC().subHeight(P), note = $('#subHnote');
     note.hidden = eff >= P.subH - 1e-9;
     note.textContent = `Sub-terrace height limited to ${eff.toFixed(3)} (set ${P.subH}) so the gap to the next terrace stays above the climb limit.`;
