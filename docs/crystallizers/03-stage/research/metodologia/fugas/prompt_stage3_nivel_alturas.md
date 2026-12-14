@@ -1,0 +1,7 @@
+Eres CC. Lee COMPLETO el go `docs/crystallizers/03-stage/research/metodologia/fugas/go_stage3_nivel_alturas.md` de la rama `docs/fugas-topologia` (`git fetch origin docs/fugas-topologia` y léelo de ahí; no necesitas mergear esa rama) y ejecútalo tal como está escrito.
+
+Resumen, solo para orientarte: un archivo de datos nuevo (`data/stage3_nivel_5f_alturas.json`, copia de la maqueta 5F con los 44 pilares más altos por una suma común, el resto igual) con su script reproducible, y un ejemplo nuevo del modo 3 (`nivel_5f_alturas`) que lo lee con la vista T_λ que ya existe, con un campo opcional `maqPack`. Pruebas nuevas, hojas con 4 paneles por sala (solo imágenes nuestras) y una tabla de medidas.
+
+Reglas que no se negocian (están en el go): el viewer general no se cambia salvo la propiedad opcional `maqPack`; la maqueta, el vessel y los demás packs congelados no se tocan (hashes iguales a `main`); Stage 3 usa solo DAC3; no se añade nada a la escena (ni pilares, ni muros, ni efectos); nunca se borran imágenes de terceros; commits como Dracmire sin firmas de Claude; PR abierto SIN merge; si una prueba falla dos veces tras un arreglo, PARA y di si el fallo está en el código o en la prueba. Si la compuerta de encuadre (héroe, pivote y escala idénticos en las 20 salas) falla, PARA y dímelo antes de cambiar `src/s3/maqueta.js`.
+
+Reporta en el orden del go, sin veredicto de composición: lo juzga [U] mirando las hojas.
