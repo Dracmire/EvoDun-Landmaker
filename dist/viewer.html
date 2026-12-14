@@ -10169,6 +10169,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     if (mode.examples.some((e) => e.images) && ctx.exampleId === 'images') for (const id of COMMON.images) s[id] = 'show';
     for (const id of mode.drop || []) delete s[id]; // PR 1b: a control of the shared blocks (terrain fold, overlays...) that the mode does not offer
     const ex1 = mode.examples.find((e) => e.id === ctx.exampleId); if (ex1 && ex1.only) for (const id of Object.keys(s)) if (!ex1.only.includes(id)) delete s[id]; // an example with `only` (the Proto maqueta 5F) offers just those controls
+    if (s.maqLamRoom && !(ex1 && ex1.only && ex1.only.includes('maqLamRoom'))) delete s.maqLamRoom; // the room picker of the Maqueta 5F (lectura) belongs to that example alone: hidden (not greyed) in every other example
     return s;
   }
 
