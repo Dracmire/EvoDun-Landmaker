@@ -343,7 +343,8 @@ Se deja como interruptor, no como regla. Límite que sigue en pie: es el lambda 
 - Valores de partida (hipótesis [R], medianas de las tomas del juez DQ3 3F por rol): Z 0.76, X 0.79, Hub 0.81; sin dato, 0.75. Un ejemplo puede declarar `lambdaByRoom`. El cambio de sala es un corte, sin fundido (el costo medido de cambiar lambda en el mismo sitio es de 1.5 a 12.4 px de 1322; sección 4h).
 - Regla del viewer ([U], 14 de diciembre, 00:06): el viewer general no se cambia. Se copia (clon en `src/s3/`) para hacer la versión propia, o el cambio solo se admite si añade una propiedad genérica y opcional que todos los stages puedan aprovechar.
 - Escala pendiente: Stage 3 usa 2 tiles por H y la maqueta 4 celdas por H. Queda como informe (Parte 2 del go), sin construir.
-- Estado: go y prompt escritos (`go_stage3_vista_lambda_por_sala.md`, `prompt_stage3_vista_lambda_por_sala.md`), no lanzados. Referencia numérica para portar T_lambda a JS: `resultados/golden_tlam.json` (`tools/fugas/golden_tlam.py`).
+- Versión 2 del go (14 de diciembre, 01:30): tras la parada de CC en la lectura del renderer y la respuesta de [U] («ignora el error»), la vista pasa a ser un checkbox apagado por defecto sobre Cam 6 (no una cámara `lam`), sin tocar `src/stage.js` y con una sola línea genérica `view.proj` en `makeCam`. El desvío del `clamp` con T_lambda (λ 0.75: 0.154 tiles, 2.9 px de 745 en el borde inferior; λ 0.5: 0.663 tiles, 13 px; conservador, no deja ver vacío) se acepta y se reporta; medido con `maqueta_cam.py` (script local `clamp_error.py`, las imágenes quedan fuera del repo).
+- Estado: go (versión 2) y prompt escritos (`go_stage3_vista_lambda_por_sala.md`, `prompt_stage3_vista_lambda_por_sala.md`), no lanzados. Referencia numérica para portar T_lambda a JS: `resultados/golden_tlam.json` (`tools/fugas/golden_tlam.py`).
 
 ## 5. Límites (leer antes de usar los números)
 
