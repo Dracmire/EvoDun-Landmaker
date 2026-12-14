@@ -49,7 +49,7 @@ const PAGE = async ({ nPts, CAM }) => {
   }
 
   const out = {}; const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH;
-  const views = CAM === 'stage' ? [['stage', 0, 25, 'persp']] : CAM === 'classic' ? [['classic', 0, 0, 'oblique']] : [['oblique', 0, 50], ['oblique', 90, 50], ['oblique', 180, 50], ['oblique', 270, 50], ['iso', 45, 35], ['iso', 135, 35], ['iso', 225, 35], ['iso', 315, 35]]; // --cam stage | classic: the camera bank's Cam 6 / Cam 7 (measured, not enforced)
+  const views = CAM === 'stage' ? [['stage', 0, 25, 'persp']] : CAM === 'lam' ? [['lam 0.81', 0, 25, 'persp'], ['lam 0.5', 0, 25, 'persp']] : CAM === 'classic' ? [['classic', 0, 0, 'oblique']] : [['oblique', 0, 50], ['oblique', 90, 50], ['oblique', 180, 50], ['oblique', 270, 50], ['iso', 45, 35], ['iso', 135, 35], ['iso', 225, 35], ['iso', 315, 35]]; // --cam stage | classic: the camera bank's Cam 6 / Cam 7 (measured, not enforced)
   const configs = [['ramps', BASE], ['steps', Object.assign({}, BASE, { stairStyle: 0 })], ['ramps, no smoothing', Object.assign({}, BASE, { smooth: 0, radius: 0 })]];
   const worst = []; const fails = [], wfails = [];
   for (const [cname, P] of configs) {
@@ -58,7 +58,7 @@ const PAGE = async ({ nPts, CAM }) => {
       if (cname === 'steps' && tech === 'box' && false) continue;
       let tot = 0, ok = 0, naiveOk = 0, hidTot = 0, hidOk = 0, hidNaive = 0, wallTot = 0, wallOk = 0, filtered = 0;
       for (const [vname, yaw, pitch, kind] of views) {
-        const view = { kind, yaw, pitch, zoom: 1.6, panX: 0, panY: 0 }, cam = E.makeCam(S, P, view, CW, CH), ref = reference(S, view, cam);
+        const view = { kind, yaw, pitch, zoom: 1.6, panX: 0, panY: 0 }; if (CAM === 'lam') { view.proj = E.s3.lamCam; view.lam = +vname.split(' ')[1]; } /* T_lambda: the view carries the projection factory (--cam lam: lambda 0.81 and 0.5) */ const cam = E.makeCam(S, P, view, CW, CH), ref = reference(S, view, cam);
         const sc = cam.sc, r = 0.9 * sc, DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [.7, .7], [-.7, .7], [.7, -.7], [-.7, -.7]];
         const naive = (x, y) => { const g = cam.unp(x, y, S.levelH[0]), ix = Math.floor(g[0]), iy = Math.floor(g[1]); return ix >= 0 && iy >= 0 && ix < S.W && iy < S.H ? iy * S.W + ix : -1; };
         let tries = 0, got = 0;

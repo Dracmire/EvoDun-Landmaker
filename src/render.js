@@ -40,6 +40,7 @@
      the same affine code with sp = cp = 1) and 'persp' (Cam 6 Stage, makePersp). Every camera offers p / unp / ry / nrm / sc / fit / base; nrm takes the face position as optional extra arguments (only the
      perspective camera uses them: the facing of a face depends on where it is). */
   function makeCam(S, P, view, w, h) {
+    if (view.proj) return view.proj(S, P, view, w, h); // a projection factory carried by the view (any mode may pass its own; absent = every camera below, byte for byte)
     if (view.kind === 'persp') return makePersp(S, P, view, w, h);
     if (view.kind === 'oblique' && view.depthScale !== undefined && E.s3 && E.s3.obliqueCam) return E.s3.obliqueCam(S, P, view, w, h); // mode 3, Cam 7 with a depth scale (src/s3/camera.js, a clone of the affine branch below); absent = the original code
     const yaw = view.yaw * Math.PI / 180, pit = view.pitch * Math.PI / 180;
