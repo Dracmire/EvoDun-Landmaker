@@ -1,0 +1,51 @@
+{
+ "unidad": "H = 4 celdas",
+ "pilares": {
+  "n": 44,
+  "alto_mediana_H": 1.94,
+  "alto_min_H": 0.97,
+  "alto_max_H": 3.44,
+  "ancho_tapa_H": 1.5
+ },
+ "muros": {
+  "celdas": 7077,
+  "alto_H": 1.45,
+  "celdas_con_ese_alto": 6416
+ },
+ "pisos_distintos": 9,
+ "rango_pisos_H": 1.88,
+ "juez_DQ3_MODELO_ACTUAL_v2.5": {
+  "pilares_escalera_corredor_H": [
+   3.7,
+   5
+  ],
+  "pilares_cercanos_que_salen_del_cuadro_H": 5,
+  "muro_bajo_o_trasero_H": [
+   1.2,
+   1.3
+  ],
+  "balaustrada_H": [
+   1.0,
+   1.4
+  ]
+ },
+ "juez_3F_README_a_ojo": {
+  "pilares_cercanos_alto_H": ">=7",
+  "pilares_cercanos_ancho_H": "~3"
+ },
+ "vacio_cuadro_Stage3_limite_apagado": {
+  "bg_color": [
+   42,
+   37,
+   63
+  ],
+  "Y10": 4.5,
+  "Y11": 4.1,
+  "Y16": 1.8,
+  "h24": 2.3,
+  "X0": 12.5,
+  "X3": 10.1,
+  "X5": 8.4,
+  "regla_B11_max": 2.0
+ }
+}
