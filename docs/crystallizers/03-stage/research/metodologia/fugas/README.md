@@ -258,6 +258,45 @@ visiblemente con 1.5 y 2 fugas; con el heroe al oeste, norte o sur no hay objeto
 distinguen. Intenté medir la inclinacion visible con LSD sobre estos renders y NO la reporto: las aristas de profundidad del suelo
 y de las escaleras quedan a menos de 20 grados de la vertical en T1 y contaminan el numero (mismo problema que arriba).
 
+## 4g. A dónde empujan las 28 tomas del repo, con 2 fugas como defecto (13 de diciembre)
+
+Objecion de [U]: elegir el mejor lambda de una toma es, por construccion, tomar el mejor ajuste, y solo vale si el % es alto. Se repite
+el calculo sobre TODAS las tomas de `sets.py` (DQ3 3F 7, Najimi 13, trono 2, OT2 6 = 28), con lambda 0 a 1.5 (1 = Cam 6; sobre 1 =
+mas convergencia que la Cam 6, mismo horizonte) y tres guardas (`lambda_todos.py`, `lambda_todos_plot.py`; `resultados/lambda_todos.json`,
+`mapas/lambda_todos.png`):
+
+- bootstrap de los segmentos (200): intervalo 5-95 % del mejor lambda;
+- mitad ciega (100 repeticiones): lambda elegido con una mitad de los segmentos, medido en la otra contra lambda 1;
+- una-toma-fuera: el unico lambda que es mejor para las otras 27, aplicado a la que queda fuera, contra lambda 1.
+
+Los dos primeros solo miden el ruido de segmentos DENTRO de una imagen; lo que dice si el lambda sirve para otra toma es el tercero.
+
+| E medio (%) | lam 0 | 0.25 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | 1 (2 fugas) | 1.25 |
+|---|---|---|---|---|---|---|---|---|---|
+| DQ3 3F (7) | 66.3 | 67.7 | 71.5 | 74.6 | 77.1 | 77.9 | 76.8 | 73.8 | 67.3 |
+| Najimi (13) | 52.4 | 56.9 | 59.1 | 58.4 | 58.0 | 57.5 | 56.2 | 54.6 | 51.8 |
+| trono (2) | 37.9 | 40.3 | 52.8 | 56.0 | 53.0 | 45.1 | 40.0 | 39.0 | 37.2 |
+| OT2 (6) | 64.6 | 67.0 | 66.9 | 64.2 | 62.0 | 60.7 | 60.0 | 59.6 | 58.8 |
+| DQ3 (22) | 55.5 | 58.8 | 62.5 | 63.3 | 63.6 | 62.9 | 61.3 | 59.3 | 55.4 |
+| las 28 | 57.4 | 60.6 | 63.4 | 63.5 | 63.3 | 62.4 | 61.0 | 59.3 | 56.2 |
+
+Medido: (1) las 28 tomas tienen su mejor lambda por debajo de 0.95 (ninguna entre 0.95 y 1.05, ninguna sobre 1.05); mediana 0.54;
+por conjunto 3F 0.79, Najimi 0.42, trono 0.58, OT2 0.37; (2) la curva de DQ3 (22) es plana de 0.5 a 0.9 (62.5-63.6) y cae 4.3 puntos
+hacia 2 fugas y 8.1 hacia 1 fuga; (3) la ganancia por toma sobre 2 fugas es 8.0 puntos de media (techo, con el lambda propio de
+cada una); con el lambda elegido sin ella (una-toma-fuera) es 3.46 (DQ3 22: 4.03 contra 7.44), o sea sobrevive poco menos de la mitad;
+(4) por nivel de evidencia: E del mejor lambda >= 70 (9 tomas) mediana 0.79, mejor lambda unico 0.78 (E 80.4 contra 76.9 con 2 fugas),
+una-toma-fuera +3.42; entre 60 y 70 (12) mediana 0.41; bajo 60 (7) mediana 0.52; (5) el mejor lambda correlaciona con el nivel de
+evidencia: Spearman 0.39 con E del mejor lambda (p 0.039) y 0.41 con E de 2 fugas (p 0.030), asi que las tomas debiles empujan hacia
+abajo y la mediana de las 28 (0.54) esta tirada por ellas; (6) de las 9 tomas con E >= 70, seis son DQ3 y salen entre 0.70 y 0.91 con
+intervalos de bootstrap de 0.02 a 0.11 (X0 0.91, X3 0.79, X5 0.79, h24 0.81, Y11 0.80, Najimi 0202 0.70); `ot2_13` sale 0.39 con E 81;
+`ot2_03` y `ot2_dun0058` tienen la curva plana (rango 2.1 y 0.4 puntos) y no identifican lambda; (7) 25 de las 28 tienen curva no
+plana (rango >= 5 puntos).
+
+Limites: la celda de la camara es fija (Cam 6, pitch 25, FOV 30) y cada toma del juez tiene su propio pitch y FOV, asi que el mejor
+lambda de una toma es "cuanta inclinacion de verticales, en la Cam 6 del visor, reproduce esa imagen"; mezcla fugas con la diferencia
+de camara de cada captura y no es una propiedad del estilo. Las tomas de Najimi y del trono son capturas con mucha vegetacion o
+texturas, con pocas verticales limpias.
+
 ## 5. Límites (leer antes de usar los números)
 
 - **El pitch, el FOV y el desplazamiento del punto principal se compensan** en un ajuste con una sola prueba; por eso el pitch y el FOV de los ajustes N2/N3 no se reportan. La solución conjunta usa dos pruebas independientes, pero el horizonte sale de **dos tomas** (3F) o de **una** (piso 2, trono) y se supone que todo el conjunto es una sola cámara.
@@ -291,6 +330,8 @@ python3 tools/fugas/lambda_E.py --judge <carpeta juez_3f_*.png> --refs <carpeta 
 python3 tools/fugas/politica_fit.py --dial <resultados>/dial_fugas_jueces.json --out <resultados>          # politicas_vs_jueces.json
 python3 tools/fugas/maqueta_mapa.py --renders <carpeta con {sala}_{N0|N1|L50|N2}.png> --dial <...json> --out <carpeta>   # mapa_A / mapa_B
 python3 tools/fugas/h24_heroe.py --out <carpeta>                            # h24 con el heroe en 5 puntos x 4 modelos
+python3 tools/fugas/lambda_todos.py --judge <carpeta> --refs <refs> --out <resultados>   # 28 tomas, seccion 4g
+python3 tools/fugas/lambda_todos_plot.py --json <resultados>/lambda_todos.json --out <png>
 python3 tools/fugas/report_matrix.py --results docs/crystallizers/03-stage/research/metodologia/fugas/resultados \
         --html /tmp/vp/matriz.html                                                   # página de mapas de calor (JS en línea, sin dependencias)
 ```
@@ -299,4 +340,4 @@ Tiempos aproximados con dos núcleos: 20–90 s por imagen con 20 remuestreos; l
 
 ## 7. Archivos
 
-`tools/fugas/vp.py` (motor), `sets.py` (recortes, máscaras, polígonos de piso, fracción del héroe), `run.py`, `validate.py`, `distance.py`, `matrix.py`, `maqueta_cam.py`, `maqueta_policy.py`, `maqueta_sheet.py`, `coord_t1.py`, `lambda_E.py`, `politica_fit.py`, `maqueta_mapa.py`, `h24_heroe.py`, `capas_x.py`, `report_matrix.py`, `report.py`, `mocks/` (mock de la sala en canvas + render con Chrome); `resultados/fugas_*.json`, `resultados/distancia_juez.json`, `resultados/matriz_angulo_distancia.json`, `resultados/politica_por_rol_maqueta.json`, `resultados/capas_x_por_angulo.json`, `resultados/dial_fugas_jueces.json`, `resultados/politicas_vs_jueces.json`; `mapas/mapa_A.jpg`, `mapas/mapa_B.jpg`, `mapas/h24_heroe.jpg` (solo renders de la maqueta); `RESULTADOS.md`.
+`tools/fugas/vp.py` (motor), `sets.py` (recortes, máscaras, polígonos de piso, fracción del héroe), `run.py`, `validate.py`, `distance.py`, `matrix.py`, `maqueta_cam.py`, `maqueta_policy.py`, `maqueta_sheet.py`, `coord_t1.py`, `lambda_E.py`, `politica_fit.py`, `maqueta_mapa.py`, `h24_heroe.py`, `lambda_todos.py`, `lambda_todos_plot.py`, `capas_x.py`, `report_matrix.py`, `report.py`, `mocks/` (mock de la sala en canvas + render con Chrome); `resultados/fugas_*.json`, `resultados/distancia_juez.json`, `resultados/matriz_angulo_distancia.json`, `resultados/politica_por_rol_maqueta.json`, `resultados/capas_x_por_angulo.json`, `resultados/dial_fugas_jueces.json`, `resultados/politicas_vs_jueces.json`, `resultados/lambda_todos.json`; `mapas/mapa_A.jpg`, `mapas/mapa_B.jpg`, `mapas/h24_heroe.jpg`, `mapas/lambda_todos.png` (solo renders de la maqueta); `RESULTADOS.md`.
