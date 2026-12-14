@@ -13561,12 +13561,12 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
   const FRAME_MARGIN = 0.94;
   function roomFit(r) {
     const [w, h] = stageDims(); if (!r || !(w > 0 && h > 0 && st.fitSc > 0)) return null;
-    const key = [r.id, baseYaw(), st.yawOff, st.pitchOff, st.stage.tilesPerH, st.stage.vScale, w, h, st.fitSc.toFixed(4), st.preset].join('|'); if (st.roomFit && st.roomFit.key === key) return st.roomFit;
+    const key = [r.id, baseYaw(), st.yawOff, st.pitchOff, st.stage.tilesPerH, st.stage.vScale, w, h, st.fitSc.toFixed(4), st.preset, lamOn() ? 'lam' : ''].join('|'); if (st.roomFit && st.roomFit.key === key) return st.roomFit;
     const p = PRESETS.find((x) => x.id === st.preset), b = r.bbox, cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, hm = (r.hMin + r.hMax) / 2, pts = [];
     for (const x of [b[0], b[2]]) for (const y of [b[1], b[3]]) for (const z of [r.hMin, r.hMax]) pts.push([x, y, z]);
     let sc = 0.5 * h / Math.max(8, Math.hypot(b[2] - b[0], b[3] - b[1]));
     for (let it = 0; it < 10; it++) {
-      const v = { kind: p.kind, yaw: baseYaw() + st.yawOff, pitch: Math.max(15, Math.min(89, p.pitch + st.pitchOff)), zoom: sc / st.fitSc, panX: 0, panY: 0, fitSc: st.fitSc, persH: st.persH, focus: [cx, cy, hm], vScale: st.stage.vScale !== 1 ? st.stage.vScale : undefined, zScale: p.zScale }, cam = E.makeCam(S, P, v, w, h); let mdx = 1e-6, mdy = 1e-6;
+      const v = { kind: p.kind, yaw: baseYaw() + st.yawOff, pitch: Math.max(15, Math.min(89, p.pitch + st.pitchOff)), zoom: sc / st.fitSc, panX: 0, panY: 0, fitSc: st.fitSc, persH: st.persH, focus: [cx, cy, hm], vScale: st.stage.vScale !== 1 ? st.stage.vScale : undefined, zScale: p.zScale, proj: lamOn() ? E.s3.lamCam : undefined, lam: lamOn() ? E.s3.lamCam.lambdaFor(r.id, r.dir, st.stage.lambdaByRoom) : undefined /* T_lambda: the same projection and lambda view() puts */ }, cam = E.makeCam(S, P, v, w, h); let mdx = 1e-6, mdy = 1e-6;
       for (const q of pts) { const c = cam.p(q[0], q[1], q[2]); mdx = Math.max(mdx, Math.abs(c[0] - w / 2)); mdy = Math.max(mdy, Math.abs(c[1] - h / 2)); }
       const f = Math.min((w / 2 * FRAME_MARGIN) / mdx, (h / 2 * FRAME_MARGIN) / mdy); sc *= f; if (Math.abs(f - 1) < 0.004) break;
     }

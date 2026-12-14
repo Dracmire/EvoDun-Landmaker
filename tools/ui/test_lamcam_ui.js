@@ -84,6 +84,24 @@ const hi = process.argv.indexOf('--hashes'), HASHES = hi > 0 ? process.argv[hi +
   rep('the cut between rooms: max image movement in px of the same hero and patch if the OTHER lambdas were used (feet, head 2 H up) [lambda->other: feet px, head px]', rows.map((r) => [r.room, r.cut]));
   rep('the clamp near deviation in tiles (|ground distance to the bottom edge of the T_lambda view - the Cam 6 near distance|), panel ' + rows[0].w + ' x ' + rows[0].h, rows.map((r) => [r.room, r.lam, r.nearDev]));
 
+  // ---- Framing: Room + the checkbox: roomFit computes the fit with the same projection as view() (T_lambda) ----
+  await ev(() => { const f = document.querySelector('#stageFrame'); f.value = 'room'; f.dispatchEvent(new Event('change', { bubbles: true })); }); await idle();
+  const fr = [];
+  for (let i = 0; i < ids.length; i++) {
+    await ev((i) => { const e = window.__evo; while (e.st.stageRooms[e.st.stageIdx] !== e.st.stageRooms[i]) document.querySelector('#stageNext').click(); }, i); await idle();
+    await ev(() => window.__evo.draw()); await idle();
+    fr.push(await ev(() => {
+      const e = window.__evo, E = window.EVO, S = e.S(), P = e.P, st = e.st, cv = document.querySelector('#stage canvas'), w = cv.clientWidth, h = st.persH || cv.clientHeight, v = e.view(), r = S.orient.byId.get(st.orientId), b = r.bbox;
+      const tight = (vv) => { const c = E.makeCam(S, P, vv, w, h); let m = 0; for (const x of [b[0], b[2]]) for (const y of [b[1], b[3]]) for (const z of [r.hMin, r.hMax]) { const q = c.p(x, y, z); m = Math.max(m, Math.abs(q[0] - w / 2) / (w / 2), Math.abs(q[1] - h / 2) / (h / 2)); } return +m.toFixed(4); };
+      return { room: r.id, lam: v.lam, hasProj: !!v.proj, T_lambda: tight(v), cam6: tight(Object.assign({}, v, { proj: undefined, lam: undefined })) };
+    }));
+  }
+  ok('(h) Framing: Room + the checkbox: the 8 corners of every window room touch the 0.94 margin of the panel under the SAME T_lambda projection (' + fr.map((x) => x.room + ': ' + x.T_lambda).join(', ') + ')', fr.every((x) => x.hasProj && Math.abs(x.T_lambda - 0.94) < 0.004), fr);
+  ok('(h) the check discriminates: the same framing measured with the Cam 6 projection is off the margin in at least one room (' + fr.map((x) => x.room + ': ' + x.cam6).join(', ') + ')', fr.some((x) => Math.abs(x.cam6 - 0.94) > 0.008), fr);
+  await lamClick(false); await ev(() => window.__evo.draw()); await idle();
+  const fo = await ev(() => { const e = window.__evo, E = window.EVO, S = e.S(), st = e.st, cv = document.querySelector('#stage canvas'), w = cv.clientWidth, h = st.persH || cv.clientHeight, r = S.orient.byId.get(st.orientId), b = r.bbox, c = E.makeCam(S, e.P, e.view(), w, h); let m = 0; for (const x of [b[0], b[2]]) for (const y of [b[1], b[3]]) for (const z of [r.hMin, r.hMax]) { const q = c.p(x, y, z); m = Math.max(m, Math.abs(q[0] - w / 2) / (w / 2), Math.abs(q[1] - h / 2) / (h / 2)); } return +m.toFixed(4); });
+  ok('(h) box OFF again: the room framing is the one of Cam 6 (corners at the 0.94 margin: ' + fo + ')', Math.abs(fo - 0.94) < 0.004, fo);
+
   ok('no page errors', a.errs.length === 0, a.errs);
   console.log(`\n${pass} passed, ${fail} failed`); await a.browser.close(); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
