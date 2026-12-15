@@ -1,0 +1,440 @@
+{
+ "maqueta": {
+  "Y10": {
+   "s1auto": {
+    "pctDiffer": 60.41,
+    "pctDifferBy24": 28.67
+   },
+   "s1t0": {
+    "pctDiffer": 60.71,
+    "pctDifferBy24": 29.46
+   },
+   "s1t13": {
+    "pctDiffer": 60.67,
+    "pctDifferBy24": 29.21
+   },
+   "s2auto": {
+    "pctDiffer": 62.73,
+    "pctDifferBy24": 35.9
+   },
+   "m1auto": {
+    "pctDiffer": 62.4,
+    "pctDifferBy24": 32.87
+   }
+  },
+  "X3": {
+   "s1auto": {
+    "pctDiffer": 84.27,
+    "pctDifferBy24": 51.59
+   },
+   "s1t0": {
+    "pctDiffer": 84.08,
+    "pctDifferBy24": 51.7
+   },
+   "s1t13": {
+    "pctDiffer": 84.25,
+    "pctDifferBy24": 51.66
+   },
+   "s2auto": {
+    "pctDiffer": 85.9,
+    "pctDifferBy24": 54.26
+   },
+   "m1auto": {
+    "pctDiffer": 94.47,
+    "pctDifferBy24": 76.49
+   }
+  },
+  "h24": {
+   "s1auto": {
+    "pctDiffer": 92.28,
+    "pctDifferBy24": 64.92
+   },
+   "s1t0": {
+    "pctDiffer": 92.14,
+    "pctDifferBy24": 65.95
+   },
+   "s1t13": {
+    "pctDiffer": 92.21,
+    "pctDifferBy24": 65.42
+   },
+   "s2auto": {
+    "pctDiffer": 92.95,
+    "pctDifferBy24": 71.46
+   },
+   "m1auto": {
+    "pctDiffer": 84.05,
+    "pctDifferBy24": 52.33
+   }
+  },
+  "X5": {
+   "s1auto": {
+    "pctDiffer": 80.97,
+    "pctDifferBy24": 45.61
+   },
+   "s1t0": {
+    "pctDiffer": 81.08,
+    "pctDifferBy24": 46.07
+   },
+   "s1t13": {
+    "pctDiffer": 81.13,
+    "pctDifferBy24": 46.03
+   },
+   "s2auto": {
+    "pctDiffer": 81.9,
+    "pctDifferBy24": 49.74
+   },
+   "m1auto": {
+    "pctDiffer": 87.77,
+    "pctDifferBy24": 51.55
+   }
+  },
+  "Y11": {
+   "s1auto": {
+    "pctDiffer": 62.55,
+    "pctDifferBy24": 30.61
+   },
+   "s1t0": {
+    "pctDiffer": 62.86,
+    "pctDifferBy24": 31.46
+   },
+   "s1t13": {
+    "pctDiffer": 62.86,
+    "pctDifferBy24": 31.25
+   },
+   "s2auto": {
+    "pctDiffer": 65.47,
+    "pctDifferBy24": 38.59
+   },
+   "m1auto": {
+    "pctDiffer": 63.09,
+    "pctDifferBy24": 30.86
+   }
+  },
+  "Y16": {
+   "s1auto": {
+    "pctDiffer": 90.38,
+    "pctDifferBy24": 64.34
+   },
+   "s1t0": {
+    "pctDiffer": 89.92,
+    "pctDifferBy24": 64.59
+   },
+   "s1t13": {
+    "pctDiffer": 90.24,
+    "pctDifferBy24": 64.76
+   },
+   "s2auto": {
+    "pctDiffer": 81.6,
+    "pctDifferBy24": 61.86
+   },
+   "m1auto": {
+    "pctDiffer": 83.9,
+    "pctDifferBy24": 58.76
+   }
+  },
+  "X0": {
+   "s1auto": {
+    "pctDiffer": 62.75,
+    "pctDifferBy24": 40.56
+   },
+   "s1t0": {
+    "pctDiffer": 62.02,
+    "pctDifferBy24": 39.81
+   },
+   "s1t13": {
+    "pctDiffer": 62.32,
+    "pctDifferBy24": 40.1
+   },
+   "s2auto": {
+    "pctDiffer": 59.74,
+    "pctDifferBy24": 36.69
+   },
+   "m1auto": {
+    "pctDiffer": 80.06,
+    "pctDifferBy24": 62.03
+   }
+  }
+ },
+ "norm": {
+  "Y10": {
+   "cav0": {
+    "pctDiffer": 56.06,
+    "pctDifferBy24": 22.67
+   },
+   "loc0": {
+    "pctDiffer": 56.16,
+    "pctDifferBy24": 22.22
+   },
+   "cav1": {
+    "pctDiffer": 60.41,
+    "pctDifferBy24": 28.67
+   },
+   "loc1": {
+    "pctDiffer": 60.65,
+    "pctDifferBy24": 28.67
+   }
+  },
+  "X3": {
+   "cav0": {
+    "pctDiffer": 92.56,
+    "pctDifferBy24": 62.32
+   },
+   "loc0": {
+    "pctDiffer": 92.5,
+    "pctDifferBy24": 71.9
+   },
+   "cav1": {
+    "pctDiffer": 84.27,
+    "pctDifferBy24": 51.59
+   },
+   "loc1": {
+    "pctDiffer": 84.25,
+    "pctDifferBy24": 51.57
+   }
+  },
+  "h24": {
+   "cav0": {
+    "pctDiffer": 89.82,
+    "pctDifferBy24": 59.28
+   },
+   "loc0": {
+    "pctDiffer": 86.3,
+    "pctDifferBy24": 53.49
+   },
+   "cav1": {
+    "pctDiffer": 92.28,
+    "pctDifferBy24": 64.92
+   },
+   "loc1": {
+    "pctDiffer": 92.37,
+    "pctDifferBy24": 64.92
+   }
+  },
+  "X5": {
+   "cav0": {
+    "pctDiffer": 84.75,
+    "pctDifferBy24": 44.69
+   },
+   "loc0": {
+    "pctDiffer": 84.47,
+    "pctDifferBy24": 44.45
+   },
+   "cav1": {
+    "pctDiffer": 80.97,
+    "pctDifferBy24": 45.61
+   },
+   "loc1": {
+    "pctDiffer": 81.13,
+    "pctDifferBy24": 45.57
+   }
+  },
+  "Y11": {
+   "cav0": {
+    "pctDiffer": 56.8,
+    "pctDifferBy24": 19.89
+   },
+   "loc0": {
+    "pctDiffer": 56.9,
+    "pctDifferBy24": 19.88
+   },
+   "cav1": {
+    "pctDiffer": 62.55,
+    "pctDifferBy24": 30.61
+   },
+   "loc1": {
+    "pctDiffer": 62.79,
+    "pctDifferBy24": 30.61
+   }
+  },
+  "Y16": {
+   "cav0": {
+    "pctDiffer": 86.54,
+    "pctDifferBy24": 58.45
+   },
+   "loc0": {
+    "pctDiffer": 84.09,
+    "pctDifferBy24": 55.88
+   },
+   "cav1": {
+    "pctDiffer": 90.38,
+    "pctDifferBy24": 64.34
+   },
+   "loc1": {
+    "pctDiffer": 89.59,
+    "pctDifferBy24": 63.11
+   }
+  },
+  "X0": {
+   "cav0": {
+    "pctDiffer": 71.39,
+    "pctDifferBy24": 54.61
+   },
+   "loc0": {
+    "pctDiffer": 73.33,
+    "pctDifferBy24": 59.84
+   },
+   "cav1": {
+    "pctDiffer": 62.75,
+    "pctDifferBy24": 40.56
+   },
+   "loc1": {
+    "pctDiffer": 63.81,
+    "pctDifferBy24": 42.69
+   }
+  }
+ },
+ "examples": {
+  "throne_aliahan": {
+   "oblique": {
+    "s1auto": {
+     "pctDiffer": 69.74,
+     "pctDifferBy24": 48.56
+    },
+    "s1t0": {
+     "pctDiffer": 75.38,
+     "pctDifferBy24": 60.02
+    },
+    "s1t13": {
+     "pctDiffer": 76.14,
+     "pctDifferBy24": 56.68
+    },
+    "s2auto": {
+     "pctDiffer": 80.23,
+     "pctDifferBy24": 60.59
+    }
+   },
+   "stage": {
+    "s1auto": {
+     "pctDiffer": 85.02,
+     "pctDifferBy24": 61.89
+    },
+    "s1t0": {
+     "pctDiffer": 82.66,
+     "pctDifferBy24": 63.05
+    },
+    "s1t13": {
+     "pctDiffer": 84.15,
+     "pctDifferBy24": 62.62
+    },
+    "s2auto": {
+     "pctDiffer": 94.78,
+     "pctDifferBy24": 72.76
+    },
+    "m1auto": {
+     "pctDiffer": 86.49,
+     "pctDifferBy24": 46.01
+    }
+   }
+  },
+  "mockt_z14": {
+   "oblique": {
+    "s1auto": {
+     "pctDiffer": 50.16,
+     "pctDifferBy24": 26.12
+    },
+    "s1t0": {
+     "pctDiffer": 53.48,
+     "pctDifferBy24": 27.76
+    },
+    "s1t13": {
+     "pctDiffer": 54.47,
+     "pctDifferBy24": 28.73
+    },
+    "s2auto": {
+     "pctDiffer": 62.01,
+     "pctDifferBy24": 29.55
+    }
+   },
+   "stage": {
+    "s1auto": {
+     "pctDiffer": 65.79,
+     "pctDifferBy24": 32.73
+    },
+    "s1t0": {
+     "pctDiffer": 66.24,
+     "pctDifferBy24": 35.74
+    },
+    "s1t13": {
+     "pctDiffer": 66.03,
+     "pctDifferBy24": 34.34
+    },
+    "s2auto": {
+     "pctDiffer": 73.84,
+     "pctDifferBy24": 47.6
+    },
+    "m1auto": {
+     "pctDiffer": 71.31,
+     "pctDifferBy24": 34.96
+    }
+   }
+  },
+  "mockt_x44": {
+   "oblique": {
+    "s1auto": {
+     "pctDiffer": 59.97,
+     "pctDifferBy24": 41.64
+    },
+    "s1t0": {
+     "pctDiffer": 70.98,
+     "pctDifferBy24": 52.54
+    },
+    "s1t13": {
+     "pctDiffer": 69.34,
+     "pctDifferBy24": 50.9
+    },
+    "s2auto": {
+     "pctDiffer": 66.82,
+     "pctDifferBy24": 45.22
+    }
+   },
+   "stage": {
+    "s1auto": {
+     "pctDiffer": 54.12,
+     "pctDifferBy24": 36.77
+    },
+    "s1t0": {
+     "pctDiffer": 54.1,
+     "pctDifferBy24": 36.62
+    },
+    "s1t13": {
+     "pctDiffer": 54.27,
+     "pctDifferBy24": 37.05
+    },
+    "s2auto": {
+     "pctDiffer": 59.76,
+     "pctDifferBy24": 42.13
+    },
+    "m1auto": {
+     "pctDiffer": 62.08,
+     "pctDifferBy24": 38.13
+    }
+   }
+  }
+ },
+ "export": {
+  "Y10": {
+   "nPoly": 28762,
+   "worstPx": 0,
+   "diffPx": 0,
+   "bigDiffPx": 0,
+   "total": 935740,
+   "info": "T: \u03c3 1.00 (D 19.2 H), \u03b8 25\u00b0 \u2248 2.00 vanishing points under pitch 25\u00b0 (tilt = camera pitch), normalizer cavalier, 16013 cells culled (near plane and viewport)"
+  },
+  "X3": {
+   "nPoly": 9045,
+   "worstPx": 0,
+   "diffPx": 0,
+   "bigDiffPx": 0,
+   "total": 935740,
+   "info": "T: \u03c3 1.00 (D 19.2 H), \u03b8 25\u00b0 \u2248 2.00 vanishing points under pitch 25\u00b0 (tilt = camera pitch), normalizer cavalier, 30517 cells culled (near plane and viewport)"
+  },
+  "h24": {
+   "nPoly": 40626,
+   "worstPx": 0,
+   "diffPx": 0,
+   "bigDiffPx": 0,
+   "total": 935740,
+   "info": "T: \u03c3 1.00 (D 19.2 H), \u03b8 25\u00b0 \u2248 2.00 vanishing points under pitch 25\u00b0 (tilt = camera pitch), normalizer cavalier, 6847 cells culled (near plane and viewport)"
+  }
+ }
+}

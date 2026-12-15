@@ -1,0 +1,94 @@
+/* COORDINATE TRANSFORM T (`E.xf`; go stage3_transformacion_T, [R] 2026-12-15, approved by [U]). A NEUTRAL, PURE module (no DOM, no state): the transformation that takes the data of a base A to a new set of coordinates P that includes perspective,
+       A  ->  N_A (normalizer of the base)  ->  T(theta, p, n, lens)  ->  P (x', y', z', w), the depth w kept
+   and the cameras that draw P (the N cameras of the viewer are unchanged: they get P through the projection factory of the view).
+   THE MATHEMATICS (frame of the focus F = the pivot, the hero): a = lateral, u = ground distance TOWARD the camera, h = height above the focus; k = p * (0, cos theta, sin theta) (p = strength in 1 / length, theta = tilt of the convergence axis);
+       T(X) = X / (1 - k.X)          T^-1(X') = X' / (1 + k.X')         a 3D HOMOGRAPHY (one 4x4 matrix): it keeps lines and planes, p = 0 is the identity, T(-k) is the inverse of T(k).
+   Lines converge to a vanishing point iff k.e != 0 for their direction e: theta = 0 -> only the depth lines (1 vanishing point, the verticals stay vertical); theta > 0 -> the verticals converge too. Under a camera of pitch phi:  vanishing points = 1 + tan(theta) / tan(phi).
+   T acts on the DATA (positions, heights, sizes arrive in P) and then any camera draws it: `E.xf.cam` is the projection factory of a view (`view.proj` = E.xf.cam, `view.xf` = the parameters): p(X) = innerCam.p(T(N_A(X))), with the exact inverse unp, depth, nrm (facing by the
+   orientation of the projected face), panFor, ry, sc, fit, base, D, pivot of the inner camera. With p = 0 and no normalizer the composed camera is the inner one (the viewer only builds it when the checkbox is ON).
+   THE SINGULAR PLANE k.X = 1 (the points that reach it are at infinity): the denominator is clamped to `margin` (0.05) so the camera stays finite and the points are COUNTED (`stats.sing`); the painter's own cull (CULL_Z of E.s3.maqueta, on `depth`) removes them.
+   THE NORMALIZER of the base (N_A): `identity` (the data is 3D already: every DAC3 example) and `cavalier` (ONLY the maqueta: it is drawn with the planimetric / cavalier reading of Stage 5, row = sin 71 deg per cell, height 1:1 with the width; for a camera of pitch
+   phi to keep those proportions at the pivot: u *= sin 71 / sin phi, h /= cos phi; phi = 25: floor x2.238, height x1.103); the data is not touched, it is applied on the fly to the vertices. `cavalierLocal` (look only, not the default) stretches the floor with the distance:
+   u(j) = (D / cos phi) (1 - exp(-k cos phi j / D)), k = 2.238 (linear with slope k behind the pivot, j < 0).
+   `lens` is reserved ('rect' only: the fisheye lens is the next go). Reference numbers: docs/crystallizers/03-stage/research/metodologia/fugas (coord_t*.py); `node tools/test_xf.js`. */
+(function (E0) {
+  const X = E0.xf = {};
+  X.D_REF = 19.2374;            // H: the distance of the approved view (heroFrac 0.097): sigma = p * D_REF, so the control is a multiple of "the strength of Cam 6 at the approved distance"
+  X.MARGIN = 0.05;              // the denominator 1 - k.X is clamped here (the singular plane)
+  X.CAV = { v: 71 * Math.PI / 180, K: 2.238 };
+  X.hooks = {};                 // test-only switches (the named mutations of tools/test_xf.js): signK, invPlus, noTilt, noSing, noHeight, afterCam; absent = the shipped behaviour
+  X.fugas = (theta, phi) => 1 + Math.tan(theta) / Math.tan(phi);                 // radians in, number of vanishing points out
+  X.thetaFor = (fugas, phi) => Math.atan((fugas - 1) * Math.tan(phi));           // the inverse
+  X.pFromSigma = (sigma, tilesPerH) => sigma / (X.D_REF * tilesPerH);            // p in 1 / (viewer unit), from sigma (a multiple of 1 / D_REF in H)
+
+  /* T from { p, theta (radians) }: fwd / inv take [a, u, h] and return a new array; scaleAt = the local size factor 1 / (1 - k.X) (billboards); jac = d T / d X (3 x 3, row major); the counters in `stats` */
+  X.make = function (o) {
+    const hk = X.hooks, p = o.p, th = hk.noTilt ? 0 : o.theta, margin = X.MARGIN, kx = 0, ky = p * Math.cos(th) * (hk.signK ? -1 : 1), kz = p * Math.sin(th) * (hk.signK ? -1 : 1), stats = { sing: 0, calls: 0 };
+    const den = (a, u, h) => { const d = 1 - (kx * a + ky * u + kz * h); if (d < margin) { stats.sing++; return hk.noSing ? (Math.abs(d) < 1e-9 ? margin : d) : margin; } return d; };
+    const T = {
+      p, theta: th, k: [kx, ky, kz], stats, lens: o.lens || 'rect', identity: p === 0,
+      fwd: (V) => { stats.calls++; const d = den(V[0], V[1], V[2]); return [V[0] / d, V[1] / d, V[2] / d]; },
+      inv: (V) => { const s = hk.invPlus ? -1 : 1, d = 1 + s * (kx * V[0] + ky * V[1] + kz * V[2]); return [V[0] / d, V[1] / d, V[2] / d]; },
+      scaleAt: (V) => 1 / den(V[0], V[1], V[2]),
+      singular: (V) => 1 - (kx * V[0] + ky * V[1] + kz * V[2]) < margin,
+      jac: (V) => { const d = 1 - (kx * V[0] + ky * V[1] + kz * V[2]), k = [kx, ky, kz], J = []; for (let i = 0; i < 3; i++) { J.push([]); for (let j = 0; j < 3; j++) J[i].push((i === j ? 1 / d : 0) + V[i] * k[j] / (d * d)); } return J; }
+    };
+    return T;
+  };
+
+  /* N_A: the normalizer of the base, in the frame of the focus. Returns { us, hs, fn }: u' = fn(u), h' = h * hs (fn is the identity for `identity`, linear for `cavalier`, the exponential for `cavalierLocal`). phiDeg = the pitch of the camera; D = the distance in view units. */
+  X.norm = function (base, phiDeg, D) {
+    const phi = phiDeg * Math.PI / 180, sp = Math.sin(phi), cp = Math.cos(phi);
+    if (base === 'cavalier' || base === 'cavalierLocal') {
+      const hs = X.hooks.noHeight ? 1 : 1 / cp;
+      if (base === 'cavalier') { const us = Math.sin(X.CAV.v) / sp; return { base, us, hs, fn: (u) => u * us, inv: (u) => u / us }; }
+      const k = X.CAV.K, A = D / cp, f = (j) => (j >= 0 ? A * (1 - Math.exp(-k * cp * j / D)) : k * j), g = (v) => (v >= 0 ? -D / (k * cp) * Math.log(1 - v / A) : v / k);
+      return { base, us: k, hs, fn: f, inv: g };
+    }
+    return { base: 'identity', us: 1, hs: 1, fn: (u) => u, inv: (u) => u };
+  };
+
+  /* THE PIPELINE ALONE (no camera): A -> N_A -> T -> P for the view parameters `xv` = { p, theta, ref: [x, y, hF], base, D, lens } and the yaw / pitch of the camera (degrees; the yaw fixes the "toward the camera" axis, the pitch the cavalier proportions).
+     Returns { T, N, toP, toFrame, fromFrame }: toP(x, y, h) -> [x', y', z'] in world axes (the EXPORT: the data in P, any camera draws it). */
+  X.pipeline = function (xv, yawDeg, pitchDeg, D) {
+    const T = X.make({ p: xv.p, theta: xv.theta, lens: xv.lens }), yaw = (yawDeg || 0) * Math.PI / 180, cy = Math.cos(yaw), sy = Math.sin(yaw), [X0, Y0, hF] = xv.ref, N = X.norm(xv.base || 'identity', pitchDeg || 0, xv.D || D || 80);
+    const toFrame = (x, y, hh) => { const Xr = x - X0, Yr = y - Y0; return [cy * Xr - sy * Yr, N.fn(sy * Xr + cy * Yr), (hh - hF) * N.hs]; };       // A -> N_A, in the frame of the focus
+    const fromFrame = (V) => [X0 + cy * V[0] + sy * V[1], Y0 - sy * V[0] + cy * V[1], hF + V[2]];                                                      // a frame point (normalized, then T) back to world axes (heights as they are)
+    return { T, N, toFrame, fromFrame, cy, sy, X0, Y0, hF, toP: (x, y, hh) => fromFrame(T.fwd(toFrame(x, y, hh))) };      // A -> P
+  };
+
+  /* THE COMPOSED CAMERA (projection factory): the view carries `proj: E.xf.cam` and `xf: { p, theta, ref, base, D, lens }`. The inner camera is makeCam of the SAME view without proj / xf (same pivot, scale, fit, pan, zScale, vScale). */
+  X.cam = function (S, P, view, w, h) {
+    const xv = view.xf, base0 = Object.assign({}, view, { proj: undefined, xf: undefined }), inner = E0.makeCam(S, P, base0, w, h), pl = X.pipeline(xv, view.yaw, view.pitch, inner.D), { T, N, toFrame, fromFrame, toP, cy, sy, X0, Y0, hF } = pl;
+    const after = X.hooks.afterCam, ox = w / 2, oy = h / 2, sc = inner.sc;
+    const proj = (x, y, hh) => {
+      if (after) { const q = inner.p(...fromFrame(toFrame(x, y, hh))), V = T.fwd([(q[0] - ox) / sc, 0, -(q[1] - oy) / sc]); return [ox + V[0] * sc, oy - V[2] * sc]; }   // MUTATION: T after the camera
+      const Q = toP(x, y, hh); return inner.p(Q[0], Q[1], Q[2]);
+    };
+    const cam = {
+      sc, base: inner.base, fit: inner.fit, D: inner.D, persp: inner.persp, pivot: inner.pivot, vScale: inner.vScale, zScale: inner.zScale, xf: T, xfNorm: N, inner,
+      p: proj, toP,   // toP: A -> P (the export), exposed for the tests and the tools
+      unp: (px, py, hh) => { // exact: the ray of the pixel in P (two planes of the inner camera) against the plane h = hh of A, brought back by T^-1 and N_A^-1
+        const g1 = inner.unp(px, py, hF), g2 = inner.unp(px, py, hF + 1), toF = (g, hq) => { const Xr = g[0] - X0, Yr = g[1] - Y0; return [cy * Xr - sy * Yr, sy * Xr + cy * Yr, hq - hF]; };
+        const Q1 = toF(g1, hF), Q2 = toF(g2, hF + 1), hn = (hh - hF) * N.hs, p = T.p, ct = Math.cos(T.theta), st = Math.sin(T.theta), c1 = 1 - hn * p * st;
+        const f = (Q) => Q[2] * c1 - hn * (1 + p * ct * Q[1]), f0 = f(Q1), f1 = f(Q2) - f0; let s = Math.abs(f1) < 1e-14 ? 0 : -f0 / f1;
+        const Qs = [Q1[0] + s * (Q2[0] - Q1[0]), Q1[1] + s * (Q2[1] - Q1[1]), Q1[2] + s * (Q2[2] - Q1[2])], V = T.inv(Qs), u = N.inv(V[1]);
+        return [X0 + cy * V[0] + sy * u, Y0 - sy * V[0] + cy * u];
+      },
+      depth: (x, y, hh) => { if (inner.depth && T.singular(toFrame(x, y, hh))) return inner.D * 1e3; const Q = toP(x, y, hh); return inner.depth ? inner.depth(Q[0], Q[1], Q[2]) : 0; },   // a point on / past the singular plane is at infinity: "far behind the camera" (D - depth < 0), so the painter's near-plane cull drops it   // the depth of T(X) for the inner camera: D - depth = its camera-plane distance (the cull of M.paint follows the near plane of the inner camera on T(X))
+      ry: inner.ry,
+      panFor: (x, y, hh) => { const Q = toP(x, y, hh); return inner.panFor(Q[0], Q[1], Q[2]); }
+    };
+    X.last = cam;   // the last composed camera (the readout reads its counters)
+    /* facing of a wall: the orientation of the projected face (tangent x up) against the one of a face that looks at the camera under the inner camera at the pivot; same value range as the cameras' [shading, facing] (sin of the angle) */
+    const eps = 0.02, cross = (a, b) => a[0] * b[1] - a[1] * b[0], refN = [sy, cy];
+    const orient = (pf, nx, ny, px, py) => { const t = [-ny, nx], q0 = pf(px, py, hF), q1 = pf(px + eps * t[0], py + eps * t[1], hF), q2 = pf(px, py, hF + eps), A = [q1[0] - q0[0], q1[1] - q0[1]], B = [q2[0] - q0[0], q2[1] - q0[1]], m = Math.hypot(A[0], A[1]) * Math.hypot(B[0], B[1]); return m > 0 ? cross(A, B) / m : 0; };
+    const sig0 = Math.sign(orient(inner.p, refN[0], refN[1], X0, Y0)) || 1;
+    cam.nrm = (nx, ny, px, py) => {
+      const r = inner.nrm(nx, ny);
+      if (px === undefined || E0.camConstFacing) return r;
+      return [r[0], sig0 * orient(proj, nx, ny, px, py)];
+    };
+    return cam;
+  };
+})(window.EVO = window.EVO || {});
