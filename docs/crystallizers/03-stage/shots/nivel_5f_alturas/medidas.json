@@ -1,0 +1,436 @@
+{
+ "Y10": {
+  "frozen": {
+   "pillarPctOfPainted": 12.3,
+   "pctChangedOver24VsFrozen": 0.0,
+   "voidPctNoPolygon": 29.76,
+   "voidPctColour": 29.68,
+   "nearestPillar": {
+    "id": 6,
+    "tipo": "doble",
+    "apparentHeroHeights": 6.18,
+    "apparentPx": 456
+   },
+   "pillarsOnPanel": 16,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.78
+  },
+  "s37": {
+   "pillarPctOfPainted": 21.68,
+   "pctChangedOver24VsFrozen": 11.23,
+   "voidPctNoPolygon": 24.57,
+   "voidPctColour": 24.47,
+   "nearestPillar": {
+    "id": 6,
+    "tipo": "doble",
+    "apparentHeroHeights": 10.08,
+    "apparentPx": 744
+   },
+   "pillarsOnPanel": 16,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.78
+  },
+  "s45": {
+   "pillarPctOfPainted": 25.43,
+   "pctChangedOver24VsFrozen": 15.35,
+   "voidPctNoPolygon": 22.51,
+   "voidPctColour": 22.43,
+   "nearestPillar": {
+    "id": 6,
+    "tipo": "doble",
+    "apparentHeroHeights": 12.07,
+    "apparentPx": 890
+   },
+   "pillarsOnPanel": 16,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.78
+  },
+  "s50": {
+   "pillarPctOfPainted": 27.65,
+   "pctChangedOver24VsFrozen": 17.32,
+   "voidPctNoPolygon": 21.28,
+   "voidPctColour": 21.18,
+   "nearestPillar": {
+    "id": 6,
+    "tipo": "doble",
+    "apparentHeroHeights": 13.39,
+    "apparentPx": 988
+   },
+   "pillarsOnPanel": 16,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.78
+  }
+ },
+ "Y11": {
+  "frozen": {
+   "pillarPctOfPainted": 9,
+   "pctChangedOver24VsFrozen": 0.0,
+   "voidPctNoPolygon": 28.33,
+   "voidPctColour": 28.26,
+   "nearestPillar": {
+    "id": 26,
+    "tipo": "doble",
+    "apparentHeroHeights": 5.6,
+    "apparentPx": 413
+   },
+   "pillarsOnPanel": 18,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.78
+  },
+  "s37": {
+   "pillarPctOfPainted": 14.46,
+   "pctChangedOver24VsFrozen": 7.55,
+   "voidPctNoPolygon": 28.32,
+   "voidPctColour": 28.26,
+   "nearestPillar": {
+    "id": 26,
+    "tipo": "doble",
+    "apparentHeroHeights": 9.01,
+    "apparentPx": 665
+   },
+   "pillarsOnPanel": 18,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.78
+  },
+  "s45": {
+   "pillarPctOfPainted": 16.59,
+   "pctChangedOver24VsFrozen": 8.65,
+   "voidPctNoPolygon": 28.32,
+   "voidPctColour": 28.26,
+   "nearestPillar": {
+    "id": 26,
+    "tipo": "doble",
+    "apparentHeroHeights": 10.73,
+    "apparentPx": 791
+   },
+   "pillarsOnPanel": 18,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.78
+  },
+  "s50": {
+   "pillarPctOfPainted": 17.84,
+   "pctChangedOver24VsFrozen": 9.31,
+   "voidPctNoPolygon": 28.32,
+   "voidPctColour": 28.26,
+   "nearestPillar": {
+    "id": 26,
+    "tipo": "doble",
+    "apparentHeroHeights": 11.85,
+    "apparentPx": 875
+   },
+   "pillarsOnPanel": 18,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.78
+  }
+ },
+ "Y16": {
+  "frozen": {
+   "pillarPctOfPainted": 1.63,
+   "pctChangedOver24VsFrozen": 0.0,
+   "voidPctNoPolygon": 25.62,
+   "voidPctColour": 25.47,
+   "nearestPillar": {
+    "id": 27,
+    "tipo": "doble",
+    "apparentHeroHeights": 2.46,
+    "apparentPx": 182
+   },
+   "pillarsOnPanel": 3,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.78
+  },
+  "s37": {
+   "pillarPctOfPainted": 2.01,
+   "pctChangedOver24VsFrozen": 0.52,
+   "voidPctNoPolygon": 25.62,
+   "voidPctColour": 25.47,
+   "nearestPillar": {
+    "id": 27,
+    "tipo": "doble",
+    "apparentHeroHeights": 3.81,
+    "apparentPx": 281
+   },
+   "pillarsOnPanel": 3,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.78
+  },
+  "s45": {
+   "pillarPctOfPainted": 1.94,
+   "pctChangedOver24VsFrozen": 0.45,
+   "voidPctNoPolygon": 25.62,
+   "voidPctColour": 25.47,
+   "nearestPillar": {
+    "id": 27,
+    "tipo": "doble",
+    "apparentHeroHeights": 4.44,
+    "apparentPx": 327
+   },
+   "pillarsOnPanel": 3,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.78
+  },
+  "s50": {
+   "pillarPctOfPainted": 1.94,
+   "pctChangedOver24VsFrozen": 0.42,
+   "voidPctNoPolygon": 25.62,
+   "voidPctColour": 25.47,
+   "nearestPillar": {
+    "id": 27,
+    "tipo": "doble",
+    "apparentHeroHeights": 4.84,
+    "apparentPx": 357
+   },
+   "pillarsOnPanel": 3,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.78
+  }
+ },
+ "h24": {
+  "frozen": {
+   "pillarPctOfPainted": 3.79,
+   "pctChangedOver24VsFrozen": 0.0,
+   "voidPctNoPolygon": 3.57,
+   "voidPctColour": 3.55,
+   "nearestPillar": {
+    "id": 37,
+    "tipo": "simple",
+    "apparentHeroHeights": 2.02,
+    "apparentPx": 149
+   },
+   "pillarsOnPanel": 7,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.74
+  },
+  "s37": {
+   "pillarPctOfPainted": 6.59,
+   "pctChangedOver24VsFrozen": 3.45,
+   "voidPctNoPolygon": 3.56,
+   "voidPctColour": 3.54,
+   "nearestPillar": {
+    "id": 37,
+    "tipo": "simple",
+    "apparentHeroHeights": 3.98,
+    "apparentPx": 294
+   },
+   "pillarsOnPanel": 7,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.74
+  },
+  "s45": {
+   "pillarPctOfPainted": 6.59,
+   "pctChangedOver24VsFrozen": 3.52,
+   "voidPctNoPolygon": 3.56,
+   "voidPctColour": 3.54,
+   "nearestPillar": {
+    "id": 37,
+    "tipo": "simple",
+    "apparentHeroHeights": 4.92,
+    "apparentPx": 363
+   },
+   "pillarsOnPanel": 7,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.74
+  },
+  "s50": {
+   "pillarPctOfPainted": 6.52,
+   "pctChangedOver24VsFrozen": 3.45,
+   "voidPctNoPolygon": 3.56,
+   "voidPctColour": 3.54,
+   "nearestPillar": {
+    "id": 37,
+    "tipo": "simple",
+    "apparentHeroHeights": 5.53,
+    "apparentPx": 408
+   },
+   "pillarsOnPanel": 7,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.74
+  }
+ },
+ "X0": {
+  "frozen": {
+   "pillarPctOfPainted": 10.88,
+   "pctChangedOver24VsFrozen": 0.0,
+   "voidPctNoPolygon": 34.38,
+   "voidPctColour": 34.29,
+   "nearestPillar": {
+    "id": 1,
+    "tipo": "medio",
+    "apparentHeroHeights": 1.04,
+    "apparentPx": 77
+   },
+   "pillarsOnPanel": 6,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.76
+  },
+  "s37": {
+   "pillarPctOfPainted": 18.93,
+   "pctChangedOver24VsFrozen": 9.49,
+   "voidPctNoPolygon": 32.06,
+   "voidPctColour": 31.92,
+   "nearestPillar": {
+    "id": 1,
+    "tipo": "medio",
+    "apparentHeroHeights": 3.05,
+    "apparentPx": 225
+   },
+   "pillarsOnPanel": 6,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.76
+  },
+  "s45": {
+   "pillarPctOfPainted": 22.14,
+   "pctChangedOver24VsFrozen": 11.51,
+   "voidPctNoPolygon": 30.5,
+   "voidPctColour": 30.32,
+   "nearestPillar": {
+    "id": 1,
+    "tipo": "medio",
+    "apparentHeroHeights": 4.01,
+    "apparentPx": 296
+   },
+   "pillarsOnPanel": 6,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.76
+  },
+  "s50": {
+   "pillarPctOfPainted": 24.18,
+   "pctChangedOver24VsFrozen": 11.9,
+   "voidPctNoPolygon": 29.54,
+   "voidPctColour": 29.37,
+   "nearestPillar": {
+    "id": 1,
+    "tipo": "medio",
+    "apparentHeroHeights": 4.63,
+    "apparentPx": 342
+   },
+   "pillarsOnPanel": 6,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.76
+  }
+ },
+ "X3": {
+  "frozen": {
+   "pillarPctOfPainted": 6.14,
+   "pctChangedOver24VsFrozen": 0.0,
+   "voidPctNoPolygon": 12.07,
+   "voidPctColour": 12.01,
+   "nearestPillar": {
+    "id": 3,
+    "tipo": "medio",
+    "apparentHeroHeights": 1.11,
+    "apparentPx": 82
+   },
+   "pillarsOnPanel": 12,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.76
+  },
+  "s37": {
+   "pillarPctOfPainted": 13.84,
+   "pctChangedOver24VsFrozen": 8.86,
+   "voidPctNoPolygon": 9.68,
+   "voidPctColour": 9.57,
+   "nearestPillar": {
+    "id": 3,
+    "tipo": "medio",
+    "apparentHeroHeights": 3.25,
+    "apparentPx": 240
+   },
+   "pillarsOnPanel": 12,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.76
+  },
+  "s45": {
+   "pillarPctOfPainted": 16.69,
+   "pctChangedOver24VsFrozen": 10.83,
+   "voidPctNoPolygon": 9.65,
+   "voidPctColour": 9.56,
+   "nearestPillar": {
+    "id": 3,
+    "tipo": "medio",
+    "apparentHeroHeights": 4.29,
+    "apparentPx": 316
+   },
+   "pillarsOnPanel": 12,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.76
+  },
+  "s50": {
+   "pillarPctOfPainted": 18.13,
+   "pctChangedOver24VsFrozen": 11.86,
+   "voidPctNoPolygon": 9.2,
+   "voidPctColour": 9.1,
+   "nearestPillar": {
+    "id": 3,
+    "tipo": "medio",
+    "apparentHeroHeights": 4.96,
+    "apparentPx": 366
+   },
+   "pillarsOnPanel": 12,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.76
+  }
+ },
+ "X5": {
+  "frozen": {
+   "pillarPctOfPainted": 5.85,
+   "pctChangedOver24VsFrozen": 0.0,
+   "voidPctNoPolygon": 9.57,
+   "voidPctColour": 9.48,
+   "nearestPillar": {
+    "id": 8,
+    "tipo": "simple",
+    "apparentHeroHeights": 1.52,
+    "apparentPx": 112
+   },
+   "pillarsOnPanel": 18,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.76
+  },
+  "s37": {
+   "pillarPctOfPainted": 9.99,
+   "pctChangedOver24VsFrozen": 5.95,
+   "voidPctNoPolygon": 7.18,
+   "voidPctColour": 7.06,
+   "nearestPillar": {
+    "id": 8,
+    "tipo": "simple",
+    "apparentHeroHeights": 2.96,
+    "apparentPx": 218
+   },
+   "pillarsOnPanel": 17,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.76
+  },
+  "s45": {
+   "pillarPctOfPainted": 11.33,
+   "pctChangedOver24VsFrozen": 7.18,
+   "voidPctNoPolygon": 6.33,
+   "voidPctColour": 6.19,
+   "nearestPillar": {
+    "id": 8,
+    "tipo": "simple",
+    "apparentHeroHeights": 3.64,
+    "apparentPx": 269
+   },
+   "pillarsOnPanel": 17,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.76
+  },
+  "s50": {
+   "pillarPctOfPainted": 11.7,
+   "pctChangedOver24VsFrozen": 7.45,
+   "voidPctNoPolygon": 6.12,
+   "voidPctColour": 5.99,
+   "nearestPillar": {
+    "id": 8,
+    "tipo": "simple",
+    "apparentHeroHeights": 4.08,
+    "apparentPx": 301
+   },
+   "pillarsOnPanel": 17,
+   "heroCentreOffPx": 0,
+   "heroHpx": 73.76
+  }
+ }
+}
