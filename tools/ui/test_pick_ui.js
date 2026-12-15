@@ -18,7 +18,7 @@ const PAGE = async ({ nPts, CAM }) => {
     const W = S.W, H = S.H, ST = new Map();
     for (const st of S.stairs) if (st.ramp) for (const step of st.steps) for (const t of step.tiles) ST.set(t, st);
     const yaw = view.yaw * Math.PI / 180, pit = view.pitch * Math.PI / 180, cy = Math.cos(yaw), sy = Math.sin(yaw), sp = Math.sin(pit), cp = Math.cos(pit);
-    const zOf = cam.persp ? (x, y, h) => 1 / Math.max(cam.D - cam.depth(x, y, h), 1e-6) : (x, y, h) => ((sy * (x - W / 2) + cy * (y - H / 2)) * (view.kind === 'oblique' ? 1 : cp) + h * (view.kind === 'oblique' ? 1 : sp)); // persp: 1 / z is linear in screen space
+    const zOf = cam.persp ? (x, y, h) => 1 / Math.max(cam.D - cam.depth(x, y, h), 1e-6) : view.xf ? (x, y, h) => { const Q = cam.toP(x, y, h); return (sy * (Q[0] - W / 2) + cy * (Q[1] - H / 2)) * (view.kind === 'oblique' ? 1 : cp) + Q[2] * (view.kind === 'oblique' ? 1 : sp); } /* --cam xf: the depth of the point T moves (P, the same ortho formula) */ : (x, y, h) => ((sy * (x - W / 2) + cy * (y - H / 2)) * (view.kind === 'oblique' ? 1 : cp) + h * (view.kind === 'oblique' ? 1 : sp)); // persp: 1 / z is linear in screen space
     const zb = new Float32Array(CW * CH).fill(-1e9), own = new Int32Array(CW * CH).fill(-1), kind = new Uint8Array(CW * CH), lev = new Int32Array(CW * CH).fill(-1);
     const tri = (A, B, C, o, k, L) => {
       const x0 = Math.max(0, Math.floor(Math.min(A[0], B[0], C[0]))), x1 = Math.min(CW - 1, Math.ceil(Math.max(A[0], B[0], C[0])));
@@ -49,16 +49,16 @@ const PAGE = async ({ nPts, CAM }) => {
   }
 
   const out = {}; const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH;
-  const views = CAM === 'stage' ? [['stage', 0, 25, 'persp']] : CAM === 'lam' ? [['lam 0.81', 0, 25, 'persp'], ['lam 0.5', 0, 25, 'persp']] : CAM === 'classic' ? [['classic', 0, 0, 'oblique']] : [['oblique', 0, 50], ['oblique', 90, 50], ['oblique', 180, 50], ['oblique', 270, 50], ['iso', 45, 35], ['iso', 135, 35], ['iso', 225, 35], ['iso', 315, 35]]; // --cam stage | classic: the camera bank's Cam 6 / Cam 7 (measured, not enforced)
+  const views = CAM === 'stage' ? [['stage', 0, 25, 'persp']] : CAM === 'lam' ? [['lam 0.81', 0, 25, 'persp'], ['lam 0.5', 0, 25, 'persp']] : CAM === 'classic' ? [['classic', 0, 0, 'oblique']] : CAM === 'xf' ? [['xf oblique 50', 0, 50], ['xf iso 45', 45, 35], ['xf low 28', 0, 28], ['xf top 80', 0, 80], ['xf stage', 0, 25, 'persp'], ['xf classic', 0, 0, 'oblique']] : [['oblique', 0, 50], ['oblique', 90, 50], ['oblique', 180, 50], ['oblique', 270, 50], ['iso', 45, 35], ['iso', 135, 35], ['iso', 225, 35], ['iso', 315, 35]]; // --cam stage | classic: the camera bank's Cam 6 / Cam 7 (measured, not enforced)
   const configs = [['ramps', BASE], ['steps', Object.assign({}, BASE, { stairStyle: 0 })], ['ramps, no smoothing', Object.assign({}, BASE, { smooth: 0, radius: 0 })]];
   const worst = []; const fails = [], wfails = [];
   for (const [cname, P] of configs) {
     const S = E.shape(relief, P);
     for (const tech of ['box', 'A', 'B', 'C']) {
       if (cname === 'steps' && tech === 'box' && false) continue;
-      let tot = 0, ok = 0, naiveOk = 0, hidTot = 0, hidOk = 0, hidNaive = 0, wallTot = 0, wallOk = 0, filtered = 0;
+      const pv = {}; let tot = 0, ok = 0, naiveOk = 0, hidTot = 0, hidOk = 0, hidNaive = 0, wallTot = 0, wallOk = 0, filtered = 0;
       for (const [vname, yaw, pitch, kind] of views) {
-        const view = { kind, yaw, pitch, zoom: 1.6, panX: 0, panY: 0 }; if (CAM === 'lam') { view.proj = E.s3.lamCam; view.lam = +vname.split(' ')[1]; } /* T_lambda: the view carries the projection factory (--cam lam: lambda 0.81 and 0.5) */ const cam = E.makeCam(S, P, view, CW, CH), ref = reference(S, view, cam);
+        const view = { kind, yaw, pitch, zoom: 1.6, panX: 0, panY: 0 }; if (CAM === 'lam') { view.proj = E.s3.lamCam; view.lam = +vname.split(' ')[1]; } if (CAM === 'xf') { const hm = (S.levelH[0] + S.levelH[S.maxFine]) / 2; view.proj = E.xf.cam; view.xf = { p: E.xf.pFromSigma(1.5, 4), theta: (kind === 'oblique' ? 25 : pitch) * Math.PI / 180, ref: [S.W / 2, S.H / 2, hm], base: 'identity', D: E.xf.D_REF * 4 }; } /* --cam xf (the coordinate transform T, sigma 1.5, tilt = the camera pitch): Cam 1-7 with the composed camera */ /* T_lambda: the view carries the projection factory (--cam lam: lambda 0.81 and 0.5) */ const cam = E.makeCam(S, P, view, CW, CH), ref = reference(S, view, cam);
         const sc = cam.sc, r = 0.9 * sc, DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [.7, .7], [-.7, .7], [.7, -.7], [-.7, -.7]];
         const naive = (x, y) => { const g = cam.unp(x, y, S.levelH[0]), ix = Math.floor(g[0]), iy = Math.floor(g[1]); return ix >= 0 && iy >= 0 && ix < S.W && iy < S.H ? iy * S.W + ix : -1; };
         let tries = 0, got = 0;
@@ -81,7 +81,7 @@ const PAGE = async ({ nPts, CAM }) => {
             let same = true; for (const [dx, dy] of DIRS) { const x2 = Math.round(px + dx * 2.5), y2 = Math.round(py + dy * 2.5); if (x2 < 0 || y2 < 0 || x2 >= CW || y2 >= CH || ref.own[y2 * CW + x2] !== ref.own[q]) { same = false; break; } } // not within 1.5 px of an edge
             if (!same) continue;
           }
-          const t = E.pickTile(S, P, tech, view, CW, CH, px, py); tot++; got++;
+          const t = E.pickTile(S, P, tech, view, CW, CH, px, py); tot++; got++; const pc1 = pv[vname] || (pv[vname] = { tot: 0, ok: 0 }); pc1.tot++; if (t.tile === ref.own[q]) pc1.ok++;
           if (t.tile === ref.own[q]) ok++; else if (tech === 'box') { const ky = (t2) => cam.ry(t2 % S.W + 0.5, ((t2 / S.W) | 0) + 0.5); (out.__boxFails || (out.__boxFails = [])).push(ky(t.tile) > ky(ref.own[q]) ? 'painter-later' : 'painter-earlier'); if (fails.length < 12) fails.push(`${cname}|${tech}|${vname} box cap at (${px.toFixed(1)},${py.toFixed(1)}): ref tile ${ref.own[q]} drawn ${ky(t.tile) > ky(ref.own[q]) ? 'before' : 'after'} the picked one ${t.tile}`); } else if (fails.length < 12) fails.push(`${cname}|${tech}|${vname} cap at (${px.toFixed(1)},${py.toFixed(1)}): got ${t.tile} (${t.kind}) want ${ref.own[q]} kind ${ref.kind[q]} (xy ${ref.own[q] % S.W},${(ref.own[q] / S.W) | 0}; got ${t.tile % S.W},${(t.tile / S.W) | 0}) fine ${S.fine[ref.own[q]]}/${S.fine[t.tile]}`);
           if (naive(px, py) === ref.own[q]) naiveOk++;
         }
@@ -97,7 +97,7 @@ const PAGE = async ({ nPts, CAM }) => {
           hidTot++; const t = E.pickTile(S, P, tech, view, CW, CH, p[0], p[1]); if (t.tile === ref.own[q]) hidOk++; else if (fails.length < 12) fails.push(`${cname}|${tech}|${vname} hidden centre of ${i} at (${p[0].toFixed(1)},${p[1].toFixed(1)}): got ${t.tile} (${t.kind}) want ${ref.own[q]} kind ${ref.kind[q]}`); if (naive(p[0], p[1]) === ref.own[q]) hidNaive++;
         }
       }
-      out[`${cname} | ${tech}`] = { tot, ok, naiveOk, hidTot, hidOk, hidNaive, wallTot, wallOk };
+      out[`${cname} | ${tech}`] = { tot, ok, naiveOk, hidTot, hidOk, hidNaive, wallTot, wallOk, pv };
     }
   }
   out.__fails = fails.concat(wfails); out.__bf = out.__boxFails; delete out.__boxFails;
@@ -113,6 +113,7 @@ const PAGE = async ({ nPts, CAM }) => {
   for (const [k, v] of Object.entries(r)) {
     const [c, t] = k.split(' | '), pc = (x, y) => (y ? (100 * x / y).toFixed(1) + ' %' : '-'), okf = t === 'C' ? okC : okf0; // technique C: MEASURED, not enforced (the tile shown is the owner of the cell, which lies up to 0.55 tile from the reference tile under the point)
     console.log(`| ${c} | ${t} | ${v.tot} | ${v.ok} (${pc(v.ok, v.tot)}) | ${pc(v.naiveOk, v.tot)} | ${v.hidTot ? `${v.hidOk}/${v.hidTot} / ${v.hidNaive}/${v.hidTot}` : '-'} | ${v.wallTot ? `${v.wallOk}/${v.wallTot}` : '-'} |`);
+    if (v.pv && process.argv.includes('--cam')) console.log(`   per camera (cap / ramp points correct): ` + Object.entries(v.pv).map(([n, c]) => `${n} ${(100 * c.ok / Math.max(1, c.tot)).toFixed(1)} % (${c.ok}/${c.tot})`).join(', '));
     okf(`${k}: >= 98 % of the cap/ramp points resolve to the tile that the reference shows (the rest are 1-2 px edge cases, see header)`, v.tot > 100 && v.ok >= 0.98 * v.tot, `${v.ok}/${v.tot}`);
     okf(`${k}: the naive picker (control) is clearly worse`, v.naiveOk < 0.9 * v.tot, `${v.naiveOk}/${v.tot}`);
     if (v.hidTot) okf(`${k}: tiles hidden behind higher terrain are not picked (>= 75 %)`, v.hidOk >= 0.75 * v.hidTot, `${v.hidOk}/${v.hidTot}`);

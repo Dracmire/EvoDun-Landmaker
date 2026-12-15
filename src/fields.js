@@ -287,6 +287,10 @@
         if (g.lam !== undefined && typeof g.lam !== 'boolean') bad('lam (true or false)');
         if (g.lamOffset !== undefined && !(typeof g.lamOffset === 'number' && Number.isFinite(g.lamOffset) && g.lamOffset >= -1 && g.lamOffset <= 1)) bad('lamOffset (a number from -1 to 1)');
         if (g.maqClamp !== undefined && typeof g.maqClamp !== 'boolean') bad('maqClamp (true or false)');
+        if (g.xf !== undefined && typeof g.xf !== 'boolean') bad('xf (true or false)');
+        if (g.xfSigma !== undefined && !(typeof g.xfSigma === 'number' && Number.isFinite(g.xfSigma) && g.xfSigma >= -2 && g.xfSigma <= 3)) bad('xfSigma (a number from -2 to 3)');
+        if (g.xfTilt !== undefined && !(typeof g.xfTilt === 'number' && Number.isFinite(g.xfTilt) && g.xfTilt >= 0 && g.xfTilt <= 90)) bad('xfTilt (a number from 0 to 90 degrees)');
+        if (g.xfBase !== undefined && !['identity', 'cavalier', 'cavalierLocal'].includes(g.xfBase)) bad('xfBase ("identity", "cavalier" or "cavalierLocal")');
         if (g.units !== undefined && typeof g.units !== 'boolean') bad('units (true or false: Measures in H)');
         if (g.border !== undefined && !['off', 'island', 'quebrada'].includes(g.border)) bad('border ("off", "island" or "quebrada")');
         if (g.objects !== undefined && !['off', 'on'].includes(g.objects)) bad('objects ("off" or "on")');
