@@ -44,5 +44,7 @@
   L.LAMBDA = { Z: 0.76, X: 0.79, Hub: 0.81 };
   L.DEFAULT = 0.75;
   L.HERO_FRAC = 0.097;   // the scale of the approved view: D = 19.2374 H (E.stage.dist(0.097, tilesPerH) / tilesPerH)
-  L.lambdaFor = (roomId, role, byRoom) => (byRoom && byRoom[roomId] !== undefined ? byRoom[roomId] : (L.LAMBDA[role] !== undefined ? L.LAMBDA[role] : L.DEFAULT));
+  /* The COMMON OFFSET of the lambda of every room (go stage3_lam_offset): lambda_eff = clamp(lambda + offset, 0, 1); 1 is exactly Cam 6, 0 is one vanishing point. ONE named function, the only place that saturates. */
+  L.lambdaEff = (lam, offset) => Math.min(1, Math.max(0, lam + (offset || 0)));
+  L.lambdaFor = (roomId, role, byRoom, offset) => { const l = byRoom && byRoom[roomId] !== undefined ? byRoom[roomId] : (L.LAMBDA[role] !== undefined ? L.LAMBDA[role] : L.DEFAULT); return offset ? L.lambdaEff(l, offset) : l; }; // the 4th argument is OPTIONAL: absent / 0 = the lambda of the room, as before
 })(window.EVO = window.EVO || {});

@@ -213,6 +213,13 @@ const zoneImg = (extra) => rgba(W, H, (x, y) => {
       let n = 0; for (const bad of [{ tilesPerH: 1 }, { tilesPerH: 5 }, { tilesPerH: '2' }, { heroFrac: 0.05 }, { heroFrac: 0.3 }, { follow: 'yes' }, { units: 'yes' }, 3, [], null]) { try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { stage: bad } }); } catch (e) { if (/viewer\.stage/.test(e.message)) n++; } }
       ok('manifest viewer block: out-of-range or wrong-type stage values are rejected with a clear error', n === 10, n);
     }
+    { // stage lamOffset (go stage3_lam_offset): a number in [-1, 1]; maqClamp: a boolean; both optional, round trip, a clear error, absent = fine
+      const vo = { mode: 'stage', stage: { lam: true, lamOffset: -0.35, maqClamp: true } }, rto = E.parseManifest(JSON.parse(JSON.stringify(E.buildManifest({ name: 'v', roles: {}, viewer: vo }))));
+      ok('manifest viewer block: stage.lamOffset and stage.maqClamp survive a round trip', rto.viewer.stage.lamOffset === -0.35 && rto.viewer.stage.maqClamp === true, JSON.stringify(rto.viewer));
+      let no = 0; for (const bad of [{ lamOffset: 1.05 }, { lamOffset: -1.2 }, { lamOffset: '0.5' }, { lamOffset: null }, { lamOffset: NaN }, { maqClamp: 'on' }, { maqClamp: 1 }]) { try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { stage: bad } }); } catch (e) { if (/viewer\.stage\.(lamOffset|maqClamp)/.test(String(e.message))) no++; } }
+      ok('manifest viewer block: a lamOffset outside [-1, 1] or a non-boolean maqClamp is rejected with a clear error', no === 7, no);
+      ok('manifest viewer block: lamOffset -1, 0 and 1 are valid', [-1, 0, 1].every((x) => { try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { stage: { lamOffset: x } } }); return true; } catch (e) { return false; } }));
+    }
     { // stage border (PR S2): "off" | "island" | "quebrada", round trip, a clear error, absent = fine
       const vb = { mode: 'stage', stage: { border: 'quebrada' } }, rtb = E.parseManifest(JSON.parse(JSON.stringify(E.buildManifest({ name: 'v', roles: {}, viewer: vb }))));
       ok('manifest viewer block: stage.border survives a round trip', rtb.viewer.stage.border === 'quebrada', JSON.stringify(rtb.viewer));
