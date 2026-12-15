@@ -1030,7 +1030,10 @@
   const s5ViewOn = () => !NO_MODES && st.modeId === 'stage5' && st.preset === 's5' && !!S && !!E.s5 && !!E.s5.paint; // Cam 9 in mode 7: the panel shows the 2.5D scene (V2), not the terrain
   /* PROTO MAQUETA 5F (example `proto_maqueta_5f` of mode 7, src/s5/maqueta.js): the maqueta's data decoded once (async, zlib), one scene per conversion row; it is not a room of the DAC3 window */
   const maqOn = () => s5ViewOn() && !!(curEx() && curEx().maqueta) && !!E.s5.maqueta && !!window.EVO_MAQUETA_5F;
-  const maqData = () => { if (st.maqD) return st.maqD; if (!st.maqP) st.maqP = E.s5.maqueta.load(window.EVO_MAQUETA_5F).then((d) => { st.maqD = d; invalidate(false); }, (e) => { st.maqErr = String(e && e.message || e); invalidate(false); }); return null; };
+  /* `maqPack` (optional field of an example, mode 3 maqueta examples): the NAME of the window global that holds the maqueta pack; absent = EVO_MAQUETA_5F. The caches that hang from the pack are dropped when the name changes (key = the name). */
+  const maqKey = () => (curEx() && curEx().maqPack) || 'EVO_MAQUETA_5F';
+  const maqData = () => { const key = maqKey(); if (st.maqKey !== undefined && st.maqKey !== key) { for (const k of ['maqD', 'maqP', 'maqL', 'maqLP', 'maqLM', 'maqS', 'maqCS', 'maqDX']) st[k] = undefined; } st.maqKey = key; if (st.maqD) return st.maqD;
+    if (!st.maqP) st.maqP = E.s5.maqueta.load(window[key]).then((d) => { if (st.maqKey === key) { st.maqD = d; invalidate(false); } }, (e) => { if (st.maqKey === key) { st.maqErr = String(e && e.message || e); invalidate(false); } }); return null; };
   const maqScene = (d, conv) => { st.maqS = st.maqS || {}; return st.maqS[conv] || (st.maqS[conv] = E.s5.maqueta.build(d, { conv })); };
   /* PROTO MAQUETA 5F, CONVERSION BY LAYERS (example `proto_maqueta_5f_capas`, src/s5/maqueta_capas.js): the maqueta split in five layers, each converted to the row fondo on its own and painted from the converted layers; the labels travel as a layer (data/proto_maqueta_5f_etiquetas.json) */
   const capasEx = () => !!(curEx() && curEx().capas) && !!E.s5.maqueta.capas && !!window.EVO_MAQUETA_5F_ETIQ;
@@ -1038,13 +1041,14 @@
   /* STAGE 3 · MAQUETA 5F (READING) (example `maqueta_5f_lectura` of mode 3, src/s3/maqueta.js; go stage3_maqueta_lam): the frozen data of the maqueta (decoded by the loaders above, only read) drawn through the camera of mode 3: Cam 6, or T_lambda with the checkbox "HD-2D projection" (the lambda of the room by the initial of its name).
      It is not a DAC3 room: no E.s3.shape. `S` holds the stand-in of E.s3.maqueta.stub (the shared hero / tracking / Previous-Next code reads it); the hero never walks (one walkable cell per room); the frame is drawn here and returns before the DAC3 pipeline of draw(). */
   const maqLamEx = () => !NO_MODES && st.modeId === 'stage' && !!(curEx() && curEx().maqLam);
-  const maqLamOn = () => maqLamEx() && !!E.s3.maqueta && !!window.EVO_MAQUETA_5F && !!window.EVO_MAQUETA_5F_ETIQ;
+  const maqLamOn = () => maqLamEx() && !!E.s3.maqueta && !!window[maqKey()] && !!window.EVO_MAQUETA_5F_ETIQ;
   const maqLamModel = () => { const d = maqData(), et = maqLab(); if (!d || !et) return null; if (!st.maqLM || st.maqLM.d !== d) { const model = E.s3.maqueta.prepare(d, et); st.maqLM = { d, model, S: E.s3.maqueta.stub(model) }; } return st.maqLM; };
   const maqLamRoom = () => { if (!maqLamOn() || !S || !S.maqueta || !st.hero) return null; const i = E.stage.cellOf(S, st.hero.x - S.ox, st.hero.y - S.oy), id = i >= 0 ? S.heroRoom.get(i) : undefined; return id !== undefined ? { id } : null; };
   const maqLamGo = (id) => { const k = st.stageRooms.indexOf(id); if (k >= 0) stageJump(k - st.stageIdx); };
   function maqLamInfo() {
     const m = st.maqLM, rm = maqLamRoom(), r = rm && m ? m.model.byId.get(rm.id) : null, s = st.maqLMStats, lam = r ? (st.stage.lambdaByRoom && st.stage.lambdaByRoom[r.id] !== undefined ? st.stage.lambdaByRoom[r.id] : r.lam) : null, off = lamOn() ? st.stage.lamOffset : 0, lamTxt = r ? (off ? `${lam} + offset ${off.toFixed(2)} = ${+lamOfRoom(r).toFixed(4)}` : `${lam}`) : '';
-    return `<b>Maqueta 5F (reading)</b> · the frozen data of data/proto_maqueta_5f.json (${m ? m.model.W + ' x ' + m.model.H + ' cells, ' + m.model.pillars.length + ' pillars, ' + m.model.rooms.length + ' rooms' : 'decoding…'}) drawn through the camera of the Stage, nothing added` +
+    const pk = window[maqKey()], file = 'data/' + (pk && pk.id || 'proto_maqueta_5f') + '.json';
+    return `<b>Maqueta 5F (reading)</b> · the ${maqKey() === 'EVO_MAQUETA_5F' ? 'frozen' : 'derived'} data of ${file} (${m ? m.model.W + ' x ' + m.model.H + ' cells, ' + m.model.pillars.length + ' pillars, ' + m.model.rooms.length + ' rooms' : 'decoding…'}) drawn through the camera of the Stage, nothing added` +
       (r ? ` · room <b>${r.name}</b> (${r.n} walkable cells, floor ${r.z}), the hero stands at its centre (${r.hero.x}, ${r.hero.y}); λ ${lamTxt} by the initial “${r.initial}”` : '') + ` · projection: ${lamOn() ? 'HD-2D (Tλ)' : 'Cam 6'}` + xfText() + (s ? ` · ${s.cells} cells, ${s.pillars} pillars, ${s.polys} polygons, ${s.ms.toFixed(0)} ms` : '');
   }
   function drawMaqLam() {
