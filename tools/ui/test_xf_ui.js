@@ -6,6 +6,7 @@
    (h) the maqueta in the page: finite differences at the pivot with T "off" (sigma 0 + the 'cavalier' base): row / width = sin 71 and height / width = 1 (<= 1e-3);
    CULL (maqueta, Cam 6, 7 rooms x 4 states): REPORTED per state: cells culled, polygons drawn, the near-plane share; ENFORCED: nothing behind the inner camera and nothing past the singular plane is drawn;
    PAINTER (maqueta, Cam 6): MEASURED, NOT ENFORCED against a per-pixel z-buffer (CLAUDE.md limitation 15), T off / sigma 1 / sigma -1; BILLBOARDS: REPORTED, which sprites scale (E.stage.depthScale) against the true local magnification of the composed camera.
+   (m) the per-room EFFECTIVE table (go stage3_ajuste_T_por_sala): with T ON and the T controls untouched the maqueta reads xfByRoom[id].eff of the example (7 rooms 'toma', the rest 'rol'); the 7 rooms in the page = ortho(25) o T_k_eff to <= 1e-9 px (an independent ortho camera), the same under an orthographic camera (k_cam = 0); the info line names the origin; touching a T control bypasses the table (manual sliders), T OFF returns to it;
    "OFF = identical to origin/main" is the canvas-hash table: `node tools/ui/test_lamcam_ui.js --hashes out.json` and the m2 / s3 tables (EVO_ROOT=<dir> runs another checkout).
      NODE_PATH=$(npm root -g) node tools/ui/test_xf_ui.js */
 const crypto = require('crypto');

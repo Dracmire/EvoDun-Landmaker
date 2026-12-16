@@ -9,6 +9,10 @@
    (h) the maqueta normalizer: T off (p = 0) with base 'cavalier' in Cam 6: finite differences at the pivot give row / width = sin 71 = 0.9455 and height / width = 1.000 (<= 1e-3 relative); cavalierLocal is the cavalier at j = 0 and
        the data files of the maqueta are the ones of origin/main (sha256, pinned values).
    MUTATIONS (the checks above must turn red): the sign of k inverted; T applied AFTER the camera; the inverse with +k; the height without 1 / cos(phi) in the normalizer; the tilt ignored (theta always 0); the singular plane without discard.
+   (j) THE GROUP PROPERTY (go stage3_ajuste_T_por_sala): T_k2(T_k1(X)) = T_(k1 + k2)(X) and T_-k o T_k = identity (<= 1e-12, 5000 points, k a vector); adding sigma and theta separately is not the sum;
+   (k) `xf.eff` (the EFFECTIVE sigma, theta of a room): the composed camera over Cam 6 subtracts the camera's own k (E.xf.camK / E.xf.sub) and reads as ortho(pitch) o T_k_eff (<= 1e-9 px, the 7 declared rooms + 5 known cases); over an orthographic camera (k = 0) too;
+   (l) the table the two maqueta examples declare (src/modes.js, xfByRoom) = docs/.../fugas/resultados/ajuste_T_por_sala.json (20 rooms: 7 'toma', 13 'rol' = the per-component median of the role).
+   MUTATIONS of the eff path (must turn (k) red): the camera k added with the opposite sign; sigma and theta subtracted separately instead of as vectors; eff ignored (a plain T over Cam 6). The fourth named mutation (the judge pitch instead of the cell pitch in the fugas reading) lives in tools/fugas/test_ajuste_T.py.
      NODE_PATH=$(npm root -g) node tools/test_xf.js */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..');
