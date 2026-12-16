@@ -6,6 +6,7 @@
    (h) the maqueta in the page: finite differences at the pivot with T "off" (sigma 0 + the 'cavalier' base): row / width = sin 71 and height / width = 1 (<= 1e-3);
    CULL (maqueta, Cam 6, 7 rooms x 4 states): REPORTED per state: cells culled, polygons drawn, the near-plane share; ENFORCED: nothing behind the inner camera and nothing past the singular plane is drawn;
    PAINTER (maqueta, Cam 6): MEASURED, NOT ENFORCED against a per-pixel z-buffer (CLAUDE.md limitation 15), T off / sigma 1 / sigma -1; BILLBOARDS: REPORTED, which sprites scale (E.stage.depthScale) against the true local magnification of the composed camera.
+   (m) the per-room EFFECTIVE table (go stage3_ajuste_T_por_sala): with T ON and the T controls untouched the maqueta reads xfByRoom[id].eff of the example (7 rooms 'toma', the rest 'rol'); the 7 rooms in the page = ortho(25) o T_k_eff to <= 1e-9 px (an independent ortho camera), the same under an orthographic camera (k_cam = 0); the info line names the origin; touching a T control bypasses the table (manual sliders), T OFF returns to it;
    "OFF = identical to origin/main" is the canvas-hash table: `node tools/ui/test_lamcam_ui.js --hashes out.json` and the m2 / s3 tables (EVO_ROOT=<dir> runs another checkout).
      NODE_PATH=$(npm root -g) node tools/ui/test_xf_ui.js */
 const crypto = require('crypto');
@@ -99,6 +100,32 @@ const ROOMS = ['Y10', 'X3', 'h24', 'X5', 'Y11', 'Y16', 'X0'], ZROOMS = ['Y10', '
     await click('#t-stageXfTiltAuto', false); await setRange('#stageXfTilt', 40); const t3 = await infoText(); const m3 = /θ ([\d.]+)° ≈ ([\d.]+) vanishing points under pitch ([\d.]+)°/.exec(t3);
     ok('(i) tilt slider 40 deg under pitch 25: the readout says θ 40° and 1 + tan 40 / tan 25 = ' + (1 + Math.tan(40 * Math.PI / 180) / Math.tan(25 * Math.PI / 180)).toFixed(2), !!m3 && +m3[1] === 40 && Math.abs(+m3[2] - (1 + Math.tan(40 * Math.PI / 180) / Math.tan(25 * Math.PI / 180))) < 0.006, m3);
     await click('#t-stageXfTiltAuto', true); await setRange('#stageXfP', 1); }
+
+  // ---- (m) the per-room EFFECTIVE table (go stage3_ajuste_T_por_sala): xfByRoom[id].eff of the example is read with T ON until a T control is touched; the camera's own k is subtracted ----
+  { await click('#t-stageXf', false); await click('#t-stageXf', true);       // OFF resets the manual flag; ON with the sliders untouched = the table
+    const dec = await ev(() => { const st = window.__evo.st, t = st.stage.xfByRoom; return t ? Object.fromEntries(Object.entries(t).map(([k, v]) => [k, [v.eff.sigma, v.eff.theta, v.origen]])) : null; }), ids = await ev(() => Object.fromEntries(window.__evo.st.maqLM.model.rooms.map((r) => [r.name, r.id])));
+    ok('(m) the example declares xfByRoom for the 20 rooms (7 "toma", 13 "rol") and T is OFF on open (the view carries no factory before the click)', !!dec && Object.keys(dec).length === 20 && Object.values(dec).filter((v) => v[2] === 'toma').length === 7, dec && Object.keys(dec).length);
+    let worstP = 0, nP = 0, worstO = 0, okInfo = 0, nRooms = 0, txt = [];
+    for (const n of ROOMS) { await goRoom(n); nRooms++;
+      const res = await ev(({ id }) => { const e = window.__evo, E = window.EVO, S = e.S(), cv = document.querySelector('#stage canvas'), w = cv.clientWidth, h = cv.clientHeight, v = e.view(), cam = E.makeCam(S, e.P, v, w, h), xe = v.xf.eff, ref = v.xf.ref;
+        const mkO = (pitch) => { const vo = { kind: 'ortho', yaw: v.yaw, pitch, zoom: 1, fitSc: cam.sc, panX: 0, panY: 0 }, c0 = E.makeCam(S, e.P, vo, w, h), pf = c0.panFor(ref[0], ref[1], ref[2]); vo.panX = pf[0]; vo.panY = pf[1]; vo.proj = E.xf.cam; vo.xf = { p: xe.p, theta: xe.theta, ref, base: v.xf.base, D: v.xf.D, lens: 'rect' }; return E.makeCam(S, e.P, vo, w, h); };
+        const rc = mkO(v.pitch); let wP = 0, wO = 0, n = 0; const rnd = (() => { let s = 7; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); })();
+        for (let i = 0; i < 400; i++) { const x = ref[0] + (rnd() - 0.5) * 24, y = ref[1] + (rnd() - 0.5) * 24, hh = ref[2] + (rnd() - 0.5) * 6, a = rc.p(x, y, hh), b = cam.p(x, y, hh); wP = Math.max(wP, Math.hypot(a[0] - b[0], a[1] - b[1])); n++; }
+        // an orthographic camera of the same pitch carrying the SAME declaration (k_cam = 0): the effective T is applied as it is
+        const vo2 = { kind: 'ortho', yaw: v.yaw, pitch: v.pitch, zoom: 1, fitSc: cam.sc, panX: 0, panY: 0 }, c02 = E.makeCam(S, e.P, vo2, w, h), pf2 = c02.panFor(ref[0], ref[1], ref[2]); vo2.panX = pf2[0]; vo2.panY = pf2[1]; vo2.proj = E.xf.cam; vo2.xf = Object.assign({}, v.xf); const c2 = E.makeCam(S, e.P, vo2, w, h);
+        for (let i = 0; i < 200; i++) { const x = ref[0] + (rnd() - 0.5) * 24, y = ref[1] + (rnd() - 0.5) * 24, hh = ref[2] + (rnd() - 0.5) * 6, a = rc.p(x, y, hh), b = c2.p(x, y, hh); wO = Math.max(wO, Math.hypot(a[0] - b[0], a[1] - b[1])); }
+        return { wP, wO, n, info: document.querySelector('#info').textContent, hasEff: !!v.xf.eff }; }, { id: ids[n] });
+      worstP = Math.max(worstP, res.wP); worstO = Math.max(worstO, res.wO); nP += res.n; txt.push([n, res.info.match(/T \(effective\).*?(?= · applied)/)]); okInfo += /T \(effective\): σ_eff [\d.]+ \(D_eff [\d.]+ H\), θ_eff [\d.]+° ≈ [\d.]+ vanishing points at the cell pitch 25° · (fitted to the shot [YXh]\d+|role median, ASSUMED) · applied after the camera's own k: σ [\d.]+, θ -?[\d.]+°/.test(res.info) ? 1 : 0; }
+    ok(`(m) the 7 rooms under Cam 6 in the page (cavalier normalizer): the view with the declared eff = ortho(25) o T_k_eff (an independent ortho camera, the same pivot and scale): ${nP} points worst ${worstP.toExponential(2)} px`, worstP <= 1e-9 && nP > 2500, worstP);
+    ok(`(m) an orthographic camera of the same pitch carrying the same declaration (k_cam = 0, the effective T applied as it is) draws the same pixels: worst ${worstO.toExponential(2)} px`, worstO <= 1e-9, worstO);
+    ok('(m) the info line of the 7 rooms: "T (effective): σ_eff .. (D_eff .. H), θ_eff ..° ≈ .. vanishing points at the cell pitch 25° · fitted to the shot ..  · applied after the camera\'s own k: σ .., θ .."', okInfo === nRooms, txt.slice(0, 2).map((x) => x[1] && x[1][0]));
+    await goRoom('Y10'); const infoY10 = await infoText(); ok('(m) Y10 says "fitted to the shot Y10" and its own value (σ_eff 0.90, θ_eff 27.5)', /σ_eff 0\.90 .*θ_eff 27\.5° .*fitted to the shot Y10/.test(infoY10), infoY10.slice(-300));
+    // a room without a shot of its own: the role median, flagged as an assumption (room 12 = Y12)
+    const r12 = await ev(() => { const r = window.__evo.st.maqLM.model.rooms.find((q) => q.name === 'Y12'); return r && r.id; }); await page.selectOption('#maqLamRoom', String(r12)); await idle(); await ev(() => window.__evo.redraw()); await idle(); const iY12 = await infoText();
+    ok('(m) Y12 (no shot): the role median of Y (σ_eff 0.90, θ_eff 25°), flagged "role median, ASSUMED"', /σ_eff 0\.90 .*θ_eff 25° .*role median, ASSUMED/.test(iY12), iY12.slice(-300));
+    // touching a T control hands the control to the sliders (the table is bypassed, and says so); T OFF returns to the table
+    await setRange('#stageXfP', 1); const iM = await infoText(); ok('(m) moving the sigma slider bypasses the table: the readout is the plain "T: σ 1.00 ..." and says "manual sliders (the declared per-room table is bypassed)"', /T: σ 1\.00 .*manual sliders \(the declared per-room table is bypassed\)/.test(iM) && !/T \(effective\)/.test(iM), iM.slice(-300));
+    await click('#t-stageXf', false); await click('#t-stageXf', true); const iB = await infoText(); ok('(m) T OFF then ON returns to the table', /T \(effective\)/.test(iB), iB.slice(-200)); await click('#t-stageXf', false); }
 
   // ---- CULL per state ----
   const cull = {}, singBy = {}; let sPanelTot = 0, behind = 0, singular = 0, nPoly = 0;

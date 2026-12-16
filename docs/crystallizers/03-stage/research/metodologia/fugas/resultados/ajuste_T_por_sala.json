@@ -1,0 +1,359 @@
+{
+ "phi": 25.0,
+ "rooms": {
+  "0": {
+   "D_eff": 12.02,
+   "E_best": 87.9,
+   "E_default": 86.5,
+   "fugas": 1.575,
+   "held": 1.17,
+   "origen": "toma",
+   "phi27": [
+    1.7,
+    12.5
+   ],
+   "prior": [
+    1.0,
+    22.5
+   ],
+   "region_sigma": [
+    1.0,
+    1.6
+   ],
+   "region_theta": [
+    15.0,
+    22.5
+   ],
+   "ridge": true,
+   "sigma": 1.6,
+   "theta": 15.0,
+   "toma": "X0"
+  },
+  "10": {
+   "D_eff": 21.37,
+   "E_best": 89.4,
+   "E_default": 67.8,
+   "fugas": 2.116,
+   "held": 21.54,
+   "origen": "toma",
+   "phi27": [
+    0.9,
+    20.0
+   ],
+   "prior": [
+    0.9,
+    27.5
+   ],
+   "region_sigma": [
+    0.8,
+    0.9
+   ],
+   "region_theta": [
+    10.0,
+    27.5
+   ],
+   "ridge": false,
+   "sigma": 0.9,
+   "theta": 27.5,
+   "toma": "Y10"
+  },
+  "11": {
+   "D_eff": 21.37,
+   "E_best": 89.0,
+   "E_default": 71.6,
+   "fugas": 2.0,
+   "held": 16.82,
+   "origen": "toma",
+   "phi27": [
+    0.9,
+    20.0
+   ],
+   "prior": [
+    0.9,
+    25.0
+   ],
+   "region_sigma": [
+    0.9,
+    0.9
+   ],
+   "region_theta": [
+    22.5,
+    25.0
+   ],
+   "ridge": false,
+   "sigma": 0.9,
+   "theta": 25.0,
+   "toma": "Y11"
+  },
+  "12": {
+   "D_eff": 21.37,
+   "de": [
+    "Y10",
+    "Y11",
+    "Y16"
+   ],
+   "fugas": 2.0,
+   "origen": "rol",
+   "rol": "Y",
+   "sigma": 0.9,
+   "theta": 25.0
+  },
+  "13": {
+   "D_eff": 21.37,
+   "de": [
+    "Y10",
+    "Y11",
+    "Y16"
+   ],
+   "fugas": 2.0,
+   "origen": "rol",
+   "rol": "Y",
+   "sigma": 0.9,
+   "theta": 25.0
+  },
+  "14": {
+   "D_eff": 21.37,
+   "de": [
+    "Y10",
+    "Y11",
+    "Y16"
+   ],
+   "fugas": 2.0,
+   "origen": "rol",
+   "rol": "Y",
+   "sigma": 0.9,
+   "theta": 25.0
+  },
+  "15": {
+   "D_eff": 21.37,
+   "de": [
+    "Y10",
+    "Y11",
+    "Y16"
+   ],
+   "fugas": 2.0,
+   "origen": "rol",
+   "rol": "Y",
+   "sigma": 0.9,
+   "theta": 25.0
+  },
+  "16": {
+   "D_eff": 24.05,
+   "E_best": 67.7,
+   "E_default": 47.4,
+   "fugas": 1.575,
+   "held": 19.72,
+   "origen": "toma",
+   "phi27": [
+    0.9,
+    15.0
+   ],
+   "prior": [
+    0.8,
+    15.0
+   ],
+   "region_sigma": [
+    0.8,
+    0.8
+   ],
+   "region_theta": [
+    12.5,
+    17.5
+   ],
+   "ridge": false,
+   "sigma": 0.8,
+   "theta": 15.0,
+   "toma": "Y16"
+  },
+  "17": {
+   "D_eff": 21.37,
+   "de": [
+    "h24"
+   ],
+   "fugas": 1.888,
+   "origen": "rol",
+   "rol": "h",
+   "sigma": 0.9,
+   "theta": 22.5
+  },
+  "18": {
+   "D_eff": 21.37,
+   "de": [
+    "h24"
+   ],
+   "fugas": 1.888,
+   "origen": "rol",
+   "rol": "h",
+   "sigma": 0.9,
+   "theta": 22.5
+  },
+  "19": {
+   "D_eff": 21.37,
+   "de": [
+    "h24"
+   ],
+   "fugas": 1.888,
+   "origen": "rol",
+   "rol": "h",
+   "sigma": 0.9,
+   "theta": 22.5
+  },
+  "20": {
+   "D_eff": 21.37,
+   "de": [
+    "h24"
+   ],
+   "fugas": 1.888,
+   "origen": "rol",
+   "rol": "h",
+   "sigma": 0.9,
+   "theta": 22.5
+  },
+  "23": {
+   "D_eff": 21.37,
+   "de": [
+    "h24"
+   ],
+   "fugas": 1.888,
+   "origen": "rol",
+   "rol": "h",
+   "sigma": 0.9,
+   "theta": 22.5
+  },
+  "24": {
+   "D_eff": 21.37,
+   "E_best": 86.6,
+   "E_default": 84.1,
+   "fugas": 1.888,
+   "held": 1.6,
+   "origen": "toma",
+   "phi27": [
+    1.0,
+    20.0
+   ],
+   "prior": [
+    0.9,
+    22.5
+   ],
+   "region_sigma": [
+    0.9,
+    1.0
+   ],
+   "region_theta": [
+    20.0,
+    22.5
+   ],
+   "ridge": false,
+   "sigma": 0.9,
+   "theta": 22.5,
+   "toma": "h24"
+  },
+  "25": {
+   "D_eff": 21.37,
+   "de": [
+    "h24"
+   ],
+   "fugas": 1.888,
+   "origen": "rol",
+   "rol": "h",
+   "sigma": 0.9,
+   "theta": 22.5
+  },
+  "3": {
+   "D_eff": 21.37,
+   "E_best": 91.0,
+   "E_default": 85.8,
+   "fugas": 1.888,
+   "held": 4.69,
+   "origen": "toma",
+   "phi27": [
+    1.9,
+    10.0
+   ],
+   "prior": [
+    0.9,
+    22.5
+   ],
+   "region_sigma": [
+    0.9,
+    1.9
+   ],
+   "region_theta": [
+    10.0,
+    22.5
+   ],
+   "ridge": true,
+   "sigma": 0.9,
+   "theta": 22.5,
+   "toma": "X3"
+  },
+  "4": {
+   "D_eff": 21.37,
+   "de": [
+    "X0",
+    "X3",
+    "X5"
+   ],
+   "fugas": 1.888,
+   "origen": "rol",
+   "rol": "X",
+   "sigma": 0.9,
+   "theta": 22.5
+  },
+  "5": {
+   "D_eff": 21.37,
+   "E_best": 87.6,
+   "E_default": 73.0,
+   "fugas": 1.888,
+   "held": 14.62,
+   "origen": "toma",
+   "phi27": [
+    0.9,
+    22.5
+   ],
+   "prior": [
+    0.9,
+    22.5
+   ],
+   "region_sigma": [
+    0.8,
+    0.9
+   ],
+   "region_theta": [
+    22.5,
+    25.0
+   ],
+   "ridge": false,
+   "sigma": 0.9,
+   "theta": 22.5,
+   "toma": "X5"
+  },
+  "6": {
+   "D_eff": 21.37,
+   "de": [
+    "X0",
+    "X3",
+    "X5"
+   ],
+   "fugas": 1.888,
+   "origen": "rol",
+   "rol": "X",
+   "sigma": 0.9,
+   "theta": 22.5
+  },
+  "9": {
+   "D_eff": 21.37,
+   "de": [
+    "X0",
+    "X3",
+    "X5"
+   ],
+   "fugas": 1.888,
+   "origen": "rol",
+   "rol": "X",
+   "sigma": 0.9,
+   "theta": 22.5
+  }
+ },
+ "rule": "toma if the shot identifies (E range >= 5); otherwise the per-component median of the role among the fitted rooms (ASSUMPTION)"
+}
