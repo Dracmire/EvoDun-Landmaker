@@ -1,0 +1,100 @@
+{
+ "maqueta_5f_lectura_Y10": {
+  "capsInView": {
+   "simple": 26,
+   "medio": 12,
+   "doble": 6
+  },
+  "railsInView": 128,
+  "polygons": {
+   "today": 18733,
+   "types": 18733,
+   "rails": 19629,
+   "both": 19629
+  }
+ },
+ "maqueta_5f_lectura_h24": {
+  "capsInView": {
+   "simple": 26,
+   "medio": 12,
+   "doble": 6
+  },
+  "railsInView": 252,
+  "polygons": {
+   "today": 34593,
+   "types": 34593,
+   "rails": 36357,
+   "both": 36357
+  }
+ },
+ "maqueta_5f_lectura_X3": {
+  "capsInView": {
+   "simple": 21,
+   "medio": 11,
+   "doble": 2
+  },
+  "railsInView": 28,
+  "polygons": {
+   "today": 10505,
+   "types": 10505,
+   "rails": 10701,
+   "both": 10701
+  }
+ },
+ "maqueta_5f_lectura_Y12": {
+  "capsInView": {
+   "simple": 22,
+   "medio": 12,
+   "doble": 2
+  },
+  "railsInView": 72,
+  "polygons": {
+   "today": 10378,
+   "types": 10378,
+   "rails": 10882,
+   "both": 10882
+  }
+ },
+ "maqueta_5f_lectura_X0": {
+  "capsInView": {
+   "simple": 21,
+   "medio": 11,
+   "doble": 1
+  },
+  "railsInView": 16,
+  "polygons": {
+   "today": 5578,
+   "types": 5578,
+   "rails": 5690,
+   "both": 5690
+  }
+ },
+ "nivel_5f_alturas_Y12": {
+  "capsInView": {
+   "simple": 22,
+   "medio": 12,
+   "doble": 2
+  },
+  "railsInView": 72,
+  "polygons": {
+   "today": 11842,
+   "types": 11842,
+   "rails": 12346,
+   "both": 12346
+  }
+ },
+ "nivel_5f_alturas_X3": {
+  "capsInView": {
+   "simple": 21,
+   "medio": 11,
+   "doble": 2
+  },
+  "railsInView": 28,
+  "polygons": {
+   "today": 11887,
+   "types": 11887,
+   "rails": 12083,
+   "both": 12083
+  }
+ }
+}

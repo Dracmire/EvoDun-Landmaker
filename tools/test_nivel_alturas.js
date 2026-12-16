@@ -53,8 +53,8 @@ let pass = 0, fail = 0; const ok = (n, c, x) => { if (c) { pass++; console.log('
 { for (const [f, h] of Object.entries(SHA)) { ok(`(e) sha256 of ${f} = main 9b02cb6c`, sha256(fs.readFileSync(path.join(ROOT, f))) === h);
     const g = cp.spawnSync('git', ['show', 'origin/main:' + f], { cwd: ROOT, maxBuffer: 1 << 26 }); if (g.status === 0) ok(`(e) ${f} equals origin/main byte for byte`, sha256(g.stdout) === h); else console.log(`  (git cannot say: origin/main:${f})`); }
   const dg = cp.spawnSync('git', ['diff', '--name-only', 'origin/main'], { cwd: ROOT, encoding: 'utf8' });
-  if (dg.status === 0) { const names = dg.stdout.split('\n').filter(Boolean), FROZEN_RE = /^(src\/s5\/maqueta[^/]*\.js|data\/proto_maqueta_5f(_etiquetas)?\.json|docs\/crystallizers\/07-stage5\/proto_maqueta_5f\/(capas_pack|profundidad_pack|pintura_pack)\/.*|docs\/crystallizers\/07-stage5\/proto_maqueta_5f\/vessel_prueba_B_5F\.npz|src\/s3\/maqueta\.js)$/;
-    ok('(e) git diff origin/main shows no line in the frozen files (data, npz, src/s5/maqueta*.js, capas_pack, profundidad_pack, pintura_pack) nor in src/s3/maqueta.js', !names.some((n) => FROZEN_RE.test(n)), names.filter((n) => FROZEN_RE.test(n))); } }
+  if (dg.status === 0) { const names = dg.stdout.split('\n').filter(Boolean), FROZEN_RE = /^(src\/s5\/maqueta[^/]*\.js|data\/proto_maqueta_5f(_etiquetas)?\.json|docs\/crystallizers\/07-stage5\/proto_maqueta_5f\/(capas_pack|profundidad_pack|pintura_pack)\/.*|docs\/crystallizers\/07-stage5\/proto_maqueta_5f\/vessel_prueba_B_5F\.npz)$/;
+    ok('(e) git diff origin/main shows no line in the frozen files (data, npz, src/s5/maqueta*.js, capas_pack, profundidad_pack, pintura_pack) (EXPECTATION CHANGED ON PURPOSE in go stage3_maqueta_tipos_barandas: src/s3/maqueta.js is the module of that go and is no longer in this guard; the frozen data is)', !names.some((n) => FROZEN_RE.test(n)), names.filter((n) => FROZEN_RE.test(n))); } }
 
 // ---- the named mutations: each one must turn a check red ----
 const clone = () => JSON.parse(JSON.stringify(fresh));
