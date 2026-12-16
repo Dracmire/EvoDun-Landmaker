@@ -21,7 +21,7 @@ El centro de proyección implícito de T es `D·k̂` (`D = 1/p`), el punto donde
 | **Tilt-shift / profundidad de campo** | no es una perspectiva | | es el pase HD-2D (paso 6): lee `w`, la profundidad de P |
 
 ## 3. Qué recomiendo (decide [U])
-1. **Mundo curvo primero**: es un mapa sencillo `(a, u, h) → (a, u, h − a_c·(u − u0)²)`, con inversa exacta en cerrada (`u` no cambia), compone con T y ataca algo que T no toca (dónde cae el horizonte y cuánto «vacío» queda arriba, el problema del fondo de las salas Y10 y X0).
+1. **Mundo curvo primero**: es un mapa sencillo `(a, u, h) → (a, u, h − a_c·(u − u0)²)`, con inversa exacta en cerrada (`u` no cambia), compone con T y podría atacar algo que T no toca: dónde cae el horizonte y cuánto «vacío» queda arriba (hipótesis de [R], sin medir; el vacío de Y10 y X0 también viene del contenido del cuarto).
 2. **Panini después**: una perilla `d` (0 = hoy), inversa cerrada, mantiene las verticales verticales con campo ancho.
 3. **Ojo de pez al final**: curva todas las rectas; solo tiene sentido como extremo de la escala, y su inversa radial es monótona pero hay que cuidar el recorte (ángulos > 90°).
 Los tres son mapas de datos con inversa exacta (hace falta para el clic y el pick), y los tres con el parámetro en 0 son la identidad, así que se pueden agregar sin cambiar un píxel de lo actual.
