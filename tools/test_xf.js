@@ -53,6 +53,26 @@ function runChecks(E, extra) {
     if (yaw === 0) { const g = GOLDEN.lams['1']; for (let i = 0; i < GOLDEN.points.length; i++) { const [xr, gr, h] = GOLDEN.points[i], [x, y, hh] = toWorld(xr, gr, h), q = cc.p(x, y, hh), e = g.uvz[i]; wg = Math.max(wg, Math.hypot(q[0] - e[0], q[1] - e[1])); } }
     ok(`(c) T(sigma 1, theta = phi) + ortho pitch ${PHI} = Cam 6 pinhole at yaw ${yaw}: ${n} random points worst ${w.toExponential(2)} px` + (yaw === 0 ? `; the 100 points of golden_tlam.json (lambda 1) worst ${wg.toExponential(2)} px` : ''), w <= 1e-6 && wg <= 1e-6, [w, wg]); }
 
+  // (j) THE GROUP PROPERTY (go stage3_ajuste_T_por_sala): T_k2(T_k1(X)) = T_(k1 + k2)(X) and T_-k = T_k^-1, k a VECTOR (k_u, k_h); the sum of the strengths and the tilts separately is NOT this
+  { let w = 0, wi = 0, n = 0, wsep = 0; const D = X.D_REF;
+    for (let i = 0; i < 5000; i++) { const s1 = (rnd() - 0.5) * 1.6, s2 = (rnd() - 0.5) * 1.6, t1 = rnd() * 90 * RAD, t2 = rnd() * 90 * RAD, V = [(rnd() - 0.5) * 40, (rnd() - 0.5) * 40, (rnd() - 0.5) * 20];
+      const k1 = [s1 / D * Math.cos(t1), s1 / D * Math.sin(t1)], k2 = [s2 / D * Math.cos(t2), s2 / D * Math.sin(t2)], ks = [k1[0] + k2[0], k1[1] + k2[1]];
+      const mk = (k) => X.make({ p: Math.hypot(k[0], k[1]), theta: Math.atan2(k[1], k[0]) }), T1 = mk(k1), T2 = mk(k2), Ts = mk(ks);
+      const d1 = 1 - (k1[0] * V[1] + k1[1] * V[2]); if (d1 < 0.25) continue; const Y = T1.fwd(V), d2 = 1 - (k2[0] * Y[1] + k2[1] * Y[2]), ds = 1 - (ks[0] * V[1] + ks[1] * V[2]); if (d2 < 0.25 || ds < 0.25) continue;
+      const A = T2.fwd(Y), B = Ts.fwd(V), sc = 1 + Math.hypot(...V); w = Math.max(w, Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]) / sc);
+      const Ti = mk([-k2[0], -k2[1]]), C = Ti.fwd(A); wi = Math.max(wi, Math.hypot(C[0] - Y[0], C[1] - Y[1], C[2] - Y[2]) / sc);                                        // T_-k2 o T_k2 = identity
+      const ps = X.make({ p: Math.hypot(k1[0], k1[1]) + Math.hypot(k2[0], k2[1]), theta: t1 + t2 }), Q = ps.fwd(V); wsep = Math.max(wsep, Math.hypot(Q[0] - B[0], Q[1] - B[1], Q[2] - B[2]) / sc); n++; }
+    ok(`(j) group property T_k2(T_k1(X)) = T_(k1 + k2)(X): worst ${w.toExponential(2)} over ${n} points (k a vector); T_-k o T_k = identity: ${wi.toExponential(2)}; adding sigma and theta separately differs by up to ${wsep.toExponential(1)} (it is NOT the sum)`, w <= 1e-12 && wi <= 1e-12 && wsep > 1e-3 && n > 3500, [w, wi, wsep, n]); }
+
+  // (k) xf.eff: the viewer subtracts the camera's own k. With `eff` = (sigma_eff, theta_eff) the composed camera over Cam 6 (the pinhole) must read as ortho(pitch) o T_k_eff (<= 1e-9 px), and over an orthographic camera of the same pitch (k_cam = 0) too
+  { const cases = (extra && extra.effCases) || [[1, 25], [0.8, 12], [1.3, 25], [1, 0], [0.5, 40], [1.5, 60], [2, 30]]; let wP = 0, wO = 0, wI = 0, n = 0;
+    for (const [sg, th] of cases) { const e = { p: sg / DT, theta: th * RAD }, ref = comp(orthoV(0), e), ov = persp(0), v6 = Object.assign({}, ov, { proj: X.cam, xf: { ref: PIV, base: 'identity', D: DT, p: e.p, theta: e.theta, eff: e } }), c6e = E.makeCam(S, P, v6, PW, PH),
+        vo = Object.assign(orthoV(0), { proj: X.cam, xf: { ref: PIV, base: 'identity', D: DT, p: e.p, theta: e.theta, eff: e } }), coe = E.makeCam(S, P, vo, PW, PH);
+      for (const [x, y, h] of randPts(300, 30)) { const a = ref.p(x, y, h); if (Math.abs(1 - (e.p * (Math.cos(e.theta) * (PIV[1] - y) + Math.sin(e.theta) * (h - PIV[2])))) < 0.25) continue; wP = Math.max(wP, pmax(a, c6e.p(x, y, h))); wO = Math.max(wO, pmax(a, coe.p(x, y, h))); n++; }
+      wI = Math.max(wI, Math.abs(c6e.xf.p - Math.hypot(e.p * Math.cos(e.theta) - Math.cos(PHI * RAD) / c6e.inner.D, e.p * Math.sin(e.theta) - Math.sin(PHI * RAD) / c6e.inner.D))); }
+    ok(`(k) xf.eff over Cam 6 (the camera's k6 subtracted) = ortho(${PHI}) o T_k_eff: ${n} points x ${cases.length} cases worst ${wP.toExponential(2)} px; over an orthographic camera of pitch ${PHI} (k_cam = 0): ${wO.toExponential(2)} px; the applied |k| = |k_eff - k6|: ${wI.toExponential(1)}`, wP <= 1e-9 && wO <= 1e-9 && wI <= 1e-12 && n > 1500, [wP, wO, wI, n]);
+    const k6 = X.camK(c6, PHI), o6 = X.camK(E.makeCam(S, P, orthoV(0), PW, PH), PHI); ok(`(k) k of the cameras: Cam 6 = (cos ${PHI}, sin ${PHI}) / D (${k6[0].toExponential(4)}, ${k6[1].toExponential(4)}; sigma ${(Math.hypot(...k6) * DT).toFixed(6)} of D_REF x tilesPerH), an orthographic camera = 0`, Math.abs(Math.hypot(...k6) * DT - 1) < 1e-6 && o6[0] === 0 && o6[1] === 0, [k6, o6]); }
+
   // (d) cancellation
   for (const yaw of [0, 30]) { const cc = comp(persp(yaw), { p: -1 / DT, theta: PHI * RAD }), ref = E.makeCam(S, P, orthoV(yaw), PW, PH); let w = 0, n = 0;
     for (const [x, y, h] of randPts(2000, 45)) { w = Math.max(w, pmax(cc.p(x, y, h), ref.p(x, y, h))); n++; }
@@ -105,14 +125,21 @@ function runChecks(E, extra) {
   ctxLoad(); const E = window.EVO, MQ = E.s5.maqueta, M = E.s3.maqueta;
   const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/proto_maqueta_5f.json'), 'utf8')), etq = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/proto_maqueta_5f_etiquetas.json'), 'utf8'));
   const d = await MQ.load(pack), et = await MQ.capas.loadLabels(etq, d), model = M.prepare(d, et);
-  const extra = { maq: { M, model } };
+  const JSONP = path.join(ROOT, 'docs/crystallizers/03-stage/research/metodologia/fugas/resultados/ajuste_T_por_sala.json'), EFFJ = JSON.parse(fs.readFileSync(JSONP, 'utf8')).rooms;
+  const extra = { maq: { M, model }, effCases: ['0', '3', '5', '10', '11', '16', '24'].map((k) => [EFFJ[k].sigma, EFFJ[k].theta]).concat([[1, 25], [0.8, 12], [1.3, 25], [1, 0], [0.5, 40]]) };
   const base = runChecks(E, extra);
   // the data of the maqueta is untouched
   { const bad = []; for (const [f, h] of Object.entries(PINNED)) { const p = path.join(ROOT, f); if (!fs.existsSync(p)) continue; if (sha(fs.readFileSync(p)) !== h) bad.push(f); }
     let git = 'n/a'; try { const o = cp.execSync('git diff --name-only origin/main -- data/proto_maqueta_5f.json data/proto_maqueta_5f_etiquetas.json src/s5 src/s3/maqueta.js', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); git = o ? o : 'none'; } catch (e) { /* no origin/main */ }
     base.push({ name: `(h) the data of the maqueta and the Stage 5 modules = the pinned sha256 (${Object.keys(PINNED).length} files, ${bad.length} differ); git diff against origin/main: ${git}`, ok: bad.length === 0 && (git === 'n/a' || git === 'none' || git === 'src/s3/maqueta.js' || git.split('\n').every((l) => l === 'src/s3/maqueta.js')) }); }
+  // (l) the table the two maqueta examples declare (src/modes.js xfByRoom) = the JSON of the fit (tools/fugas/declare_eff.py): 20 rooms, the 7 with a DQ3 shot 'toma', the other 13 the per-component median of their role 'rol'
+  { const lm = fs.readFileSync(path.join(ROOT, 'src/modes.js'), 'utf8'), ctx = { console }; ctx.window = ctx; vm.createContext(ctx); vm.runInContext(lm, ctx); const exs = ctx.EVO.modes.byId('stage').examples.filter((e) => e.maqLam), med = (a) => { const b = a.slice().sort((x, y) => x - y), n = b.length; return n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2; };
+    const names = { 0: 'X', 3: 'X', 4: 'X', 5: 'X', 6: 'X', 9: 'X', 10: 'Y', 11: 'Y', 12: 'Y', 13: 'Y', 14: 'Y', 15: 'Y', 16: 'Y', 17: 'h', 18: 'h', 19: 'h', 20: 'h', 23: 'h', 24: 'h', 25: 'h' };
+    for (const ex of exs) { const t = ex.xfByRoom || {}, ids = Object.keys(names); let same = ids.every((k) => t[k] && t[k].eff && Math.abs(t[k].eff.sigma - EFFJ[k].sigma) <= 1e-9 && Math.abs(t[k].eff.theta - EFFJ[k].theta) <= 1e-9 && t[k].origen === EFFJ[k].origen);
+      const toma = ids.filter((k) => EFFJ[k].origen === 'toma'), rolOk = ids.filter((k) => EFFJ[k].origen === 'rol').every((k) => { const f = toma.filter((q) => names[q] === names[k]); return f.length && Math.abs(med(f.map((q) => EFFJ[q].sigma)) - EFFJ[k].sigma) < 1e-2 && Math.abs(med(f.map((q) => EFFJ[q].theta)) - EFFJ[k].theta) < 1e-2; });
+      base.push({ name: `(l) ${ex.id}: xfByRoom declares the ${ids.length} rooms exactly as ajuste_T_por_sala.json (${toma.length} 'toma', ${ids.length - toma.length} 'rol' = the per-component median of the role among the fitted); T stays OFF by default (the table is read only with the checkbox ON)`, ok: same && rolOk && toma.length === 7 && Object.keys(t).length === 20 && ex.xfBase === 'cavalier' }); } }
   let fail = 0; for (const r of base) { console.log((r.ok ? 'PASS ' : 'FAIL ') + r.name + (r.ok ? '' : ' ' + JSON.stringify(r.extra))); if (!r.ok) fail++; }
-  const MUT = [['the sign of k inverted', 'signK'], ['T applied AFTER the camera', 'afterCam'], ['the inverse with +k', 'invPlus'], ['the height without 1 / cos(phi) in the normalizer', 'noHeight'], ['the tilt ignored (theta always 0)', 'noTilt'], ['the singular plane without discard', 'noSing']];
+  const MUT = [['the sign of k inverted', 'signK'], ['T applied AFTER the camera', 'afterCam'], ['the inverse with +k', 'invPlus'], ['the height without 1 / cos(phi) in the normalizer', 'noHeight'], ['the tilt ignored (theta always 0)', 'noTilt'], ['the singular plane without discard', 'noSing'], ['eff: the camera k subtracted with the opposite sign', 'effAddCam'], ['eff: sigma and theta subtracted separately instead of as vectors', 'effSeparate'], ['eff ignored (taken as a plain T over Cam 6)', 'effIgnore']];
   let mutFail = 0;
   for (const [name, hook] of MUT) { E.xf.hooks[hook] = true; let res; try { res = runChecks(E, extra); } catch (e) { res = [{ name: 'throws ' + e.message, ok: false }]; } delete E.xf.hooks[hook];
     const red = res.filter((r) => !r.ok); if (red.length) console.log(`PASS mutation "${name}": ${red.length} check(s) red (${red[0].name.slice(0, 70)}...)`); else { console.log(`FAIL mutation "${name}": nothing turned red`); mutFail++; } }

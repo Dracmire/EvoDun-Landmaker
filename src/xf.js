@@ -20,6 +20,16 @@
   X.fugas = (theta, phi) => 1 + Math.tan(theta) / Math.tan(phi);                 // radians in, number of vanishing points out
   X.thetaFor = (fugas, phi) => Math.atan((fugas - 1) * Math.tan(phi));           // the inverse
   X.pFromSigma = (sigma, tilesPerH) => sigma / (X.D_REF * tilesPerH);            // p in 1 / (viewer unit), from sigma (a multiple of 1 / D_REF in H)
+  /* THE GROUP PROPERTY (go stage3_ajuste_T_por_sala; tools/test_xf.js (j), tools/fugas/coord_tk.py): T_k2 o T_k1 = T_(k1 + k2) and T_(-k) is the inverse of T_k (a homography of the family T(X) = X / (1 - k.X) is a one-parameter group in the VECTOR k).
+     Cam 6 (the pinhole of the view) = ortho(pitch) o T_k6 with k6 = (cos pitch, sin pitch) / D (sigma 1, theta = the pitch at the approved distance); an orthographic camera is k = 0. So a viewer T of vector k under Cam 6 reads EFFECTIVELY as k6 + k (a vector sum, not a sum of sigma and theta).
+     What is measured against a judge shot is that effective k (sigma_eff, theta_eff); the view then declares `xf.eff` and the camera subtracts its own k: k = k_eff - k_cam (`X.sub`). */
+  X.camK = (inner, pitchDeg) => { if (!inner || !inner.persp) return [0, 0]; const ph = pitchDeg * Math.PI / 180; return [Math.cos(ph) / inner.D, Math.sin(ph) / inner.D]; };    // [k_u, k_h] of the camera's own pinhole (viewer units: D is in tiles)
+  X.sub = (eff, inner, pitchDeg) => {    // the k the view applies so that camera + T read as eff = { p, theta (radians) }: returns { p, theta }
+    const hk = X.hooks, kc = X.camK(inner, pitchDeg), s = hk.effAddCam ? -1 : 1;
+    if (hk.effSeparate) { const pc = Math.hypot(kc[0], kc[1]), tc = Math.atan2(kc[1], kc[0]); return { p: eff.p - pc, theta: eff.theta - tc }; }   // MUTATION: sigma and theta subtracted separately
+    const ku = eff.p * Math.cos(eff.theta) - s * kc[0], kh = eff.p * Math.sin(eff.theta) - s * kc[1];
+    return { p: Math.hypot(ku, kh), theta: Math.atan2(kh, ku) };
+  };
 
   /* T from { p, theta (radians) }: fwd / inv take [a, u, h] and return a new array; scaleAt = the local size factor 1 / (1 - k.X) (billboards); jac = d T / d X (3 x 3, row major); the counters in `stats` */
   X.make = function (o) {
@@ -59,7 +69,10 @@
 
   /* THE COMPOSED CAMERA (projection factory): the view carries `proj: E.xf.cam` and `xf: { p, theta, ref, base, D, lens }`. The inner camera is makeCam of the SAME view without proj / xf (same pivot, scale, fit, pan, zScale, vScale). */
   X.cam = function (S, P, view, w, h) {
-    const xv = view.xf, base0 = Object.assign({}, view, { proj: undefined, xf: undefined }), inner = E0.makeCam(S, P, base0, w, h), pl = X.pipeline(xv, view.yaw, view.pitch, inner.D), { T, N, toFrame, fromFrame, toP, cy, sy, X0, Y0, hF } = pl;
+    let xv = view.xf;
+    const base0 = Object.assign({}, view, { proj: undefined, xf: undefined }), inner = E0.makeCam(S, P, base0, w, h);
+    if (xv.eff && !X.hooks.effIgnore) xv = Object.assign({}, xv, X.sub(xv.eff, inner, view.pitch));    // `eff` = the EFFECTIVE (sigma, theta) of the scene (p in viewer units, theta in radians): the camera's own k is subtracted
+    const pl = X.pipeline(xv, view.yaw, view.pitch, inner.D), { T, N, toFrame, fromFrame, toP, cy, sy, X0, Y0, hF } = pl;
     const after = X.hooks.afterCam, ox = w / 2, oy = h / 2, sc = inner.sc;
     const proj = (x, y, hh) => {
       if (after) { const q = inner.p(...fromFrame(toFrame(x, y, hh))), V = T.fwd([(q[0] - ox) / sc, 0, -(q[1] - oy) / sc]); return [ox + V[0] * sc, oy - V[2] * sc]; }   // MUTATION: T after the camera
