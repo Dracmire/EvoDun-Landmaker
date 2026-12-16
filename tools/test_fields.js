@@ -213,6 +213,13 @@ const zoneImg = (extra) => rgba(W, H, (x, y) => {
       let n = 0; for (const bad of [{ tilesPerH: 1 }, { tilesPerH: 5 }, { tilesPerH: '2' }, { heroFrac: 0.05 }, { heroFrac: 0.3 }, { follow: 'yes' }, { units: 'yes' }, 3, [], null]) { try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { stage: bad } }); } catch (e) { if (/viewer\.stage/.test(e.message)) n++; } }
       ok('manifest viewer block: out-of-range or wrong-type stage values are rejected with a clear error', n === 10, n);
     }
+    { // stage maqTypeTint / maqRails (go stage3_maqueta_tipos_barandas): optional booleans (written by the viewer only when false), round trip, a clear error, absent = fine
+      const vo = { mode: 'stage', stage: { maqTypeTint: false, maqRails: false } }, rto = E.parseManifest(JSON.parse(JSON.stringify(E.buildManifest({ name: 'v', roles: {}, viewer: vo }))));
+      ok('manifest viewer block: stage.maqTypeTint and stage.maqRails survive a round trip', rto.viewer.stage.maqTypeTint === false && rto.viewer.stage.maqRails === false, JSON.stringify(rto.viewer));
+      let no = 0; for (const bad of [{ maqTypeTint: 'off' }, { maqTypeTint: 0 }, { maqRails: 'on' }, { maqRails: null }]) { try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { stage: bad } }); } catch (e) { if (/viewer\.stage\.(maqTypeTint|maqRails)/.test(String(e.message))) no++; } }
+      ok('manifest viewer block: a non-boolean maqTypeTint / maqRails is rejected with a clear error', no === 4, no);
+      ok('manifest viewer block: absent maqTypeTint / maqRails is valid', (() => { try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { stage: { lam: true } } }); return true; } catch (e) { return false; } })());
+    }
     { // stage lamOffset (go stage3_lam_offset): a number in [-1, 1]; maqClamp: a boolean; both optional, round trip, a clear error, absent = fine
       const vo = { mode: 'stage', stage: { lam: true, lamOffset: -0.35, maqClamp: true } }, rto = E.parseManifest(JSON.parse(JSON.stringify(E.buildManifest({ name: 'v', roles: {}, viewer: vo }))));
       ok('manifest viewer block: stage.lamOffset and stage.maqClamp survive a round trip', rto.viewer.stage.lamOffset === -0.35 && rto.viewer.stage.maqClamp === true, JSON.stringify(rto.viewer));

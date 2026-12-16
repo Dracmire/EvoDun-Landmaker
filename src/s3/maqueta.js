@@ -3,16 +3,20 @@
    It is NOT a DAC3 room: no `E.shape`, `E.rooms`, `E.roomTypes`, `E.pocket` (nothing of the DAC pipeline is called); the shared Stage machinery (hero, tracking, Previous / Next room) reads a SMALL STAND-IN of the shape
    (`M.stub`): W, H, the level list = the DISTINCT heights of the data (nothing is re-quantized: `levelH` holds the very numbers of the cells), a room map, and ONE walkable cell per room (the hero's; every other cell blocks, so the hero never walks).
    The painter is the rule set of the Python reference (docs/crystallizers/03-stage/research/metodologia/fugas, tools/fugas/maqueta_cam.py: the same data under the same T_lambda), rule for rule, with the flat palette of E.s5.paint (PAL, RELIEF.TERR, TALUD.LATERAL) and the
-   classes / heights of E.s5.maqueta.classes (floors with the terrace tone and the +-6 % checker, stairs, walls, the cara cells as wall, the 44 pillars: a 6 x 6 cap over a shaft that flares quadratically; no rails, no effects, no props, no shadows):
+   classes / heights of E.s5.maqueta.classes (floors with the terrace tone and the +-6 % checker, stairs, walls, the cara cells as wall, the 44 pillars: a 6 x 6 cap over a shaft that flares quadratically; no effects, no props, no shadows; the TWO OPTIONAL passes below are off unless `o.tint` / `o.rails` ask for them):
        - the order is the tile order of the maqueta's own plan: ROW first (the camera looks north: rows grow toward it), then the cells FARTHEST from the camera column first (-|lateral|); a pillar goes in the row of its south edge, keyed by its nearest cap column + 1e-3;
        - a cell is a top (4 corners at its own height), the SOUTH face down to the height of the cell below it (y + 1; a missing neighbour = the wall base, or 2 cells under a floor) and the lateral face on the side of the camera column, both in slices of at most 1 cell with the tone
          running from FRONT_TOP (0.92) at the lip to FRONT_FOOT (0.30) at the foot of the face; the lateral face is x LATERAL (0.70);
        - the painter order is the one of a plan view, exact for the yaw 0 of the camera; under perspective it is NOT an exact depth order (CLAUDE.md limitation 15): `M.plan` returns the primitives in paint order with their depth so a z-buffer can measure it (tools/ui/test_maqueta_lam_ui.js: measured, not enforced).
+   OPTIONAL PASS 1, PILLAR TYPES (go stage3_maqueta_tipos_barandas, [R] 2026-12-16; `o.tint`, switch "Pillar types", `M.TYPE_TINT`): the data carries three pillar types (simple 26 / medio 12 / doble 6, `tipo`; heights 1.94 / 0.97 / 3.44 H) that the painter drew with ONE palette; with the pass the cap and the shaft of each type take the colours of the table
+   (simple = the palette of today, the reference). Shapes and heights do not change (the cap stays 6 cells = 1.5 H, [U]'s rule). OPTIONAL PASS 2, RAILS (`o.rails`, switch "Rails", `M.RAIL_T`): the 373 rails of the data (`rails` = [row, col, lado]) as a SHORT WALL of `baranda_alto` (3.0 cells = 0.75 H) on the edge of the floor / stair cell
+   [row, col]: `lado` 0 = north (row - 1), 1 = south (row + 1), 2 = east (col + 1), 3 = west (col - 1), the edge the rail stands on (read from src/s5/maqueta_capas.js and the data: with this reading the cell across every rail is a wall, a cara or a lower / higher floor, never void; mirrored it is a same-height floor for all 373); a strip of `M.RAIL_T`
+   cells inside the cell, flush with that edge, from the height of the cell up; top + south face + the lateral face of the camera side, with the tone rule and colours of the walls (PAL[4], front 0.92 -> 0.30 over its own 3 cells, lateral x 0.70); it is painted right after its own cell (key + 5e-4: before the cells nearer the camera column and the pillars of the row).
    Heights come straight from the data (classes + `altura`), the unit is the cell = the tile; 1 H = 4 cells (`unidad_H_celdas`). Nothing of this goes to Unity. `node tools/test_maqueta_lam.js`, `tools/ui/test_maqueta_lam_ui.js`. */
 (function (E0) {
   const E = E0.s3 || (E0.s3 = Object.create(E0));
   const M = E.maqueta = {};
-  M.hooks = {};   // test-only switches (the named mutations of tools/test_maqueta_lam.js): noFlare, noLateral, lamOne; absent = the shipped behaviour
+  M.hooks = {};   // test-only switches (the named mutations of tools/test_maqueta_lam.js and tools/test_maqueta_tipos.js): noFlare, noLateral, lamOne, tintOne (one tint for the three types), railWallH (the rail as tall as a wall), railNone (rails not painted), railMirror (lado mirrored); absent = the shipped behaviour
   /* the lambda by the INITIAL of the room's name (go 1.4: the same HYPOTHESES as E.s3.lamCam.LAMBDA by role: X 0.79, Y 0.76, h 0.81); an unknown initial = 0.75, no E.orient here */
   M.LAMBDA_BY_INITIAL = { X: 0.79, Y: 0.76, h: 0.81 };
   M.LAMBDA_DEFAULT = 0.75;
@@ -20,6 +24,13 @@
   M.lambdaOfName = (name) => { if (M.hooks.lamOne) return 1; const v = M.LAMBDA_BY_INITIAL[M.initialOf(name)]; return v === undefined ? M.LAMBDA_DEFAULT : v; };
   M.ROOM_NAME = /^[XYh]\d+$/;   // the 20 labelled rooms (the connector groups of the label file, "X0-h17"... , are not rooms)
   const FRONT_TOP = 0.92, FRONT_FOOT = 0.30, CHECK = [0.94, 0.06], CULL_Z = 0.12, CULL_PX = 80, SLICE = 1.0, PIL_SLICE = 0.5;   // paint.js / the Python reference (FRONT_TOP, FRONT_FOOT: not exported by paint.js, repeated)
+  /* PILLAR TYPES (PROV, [U] chooses by looking): the colours of the cap and of the shaft per `tipo`; `simple` is null = the palette of today (E.s5.paint.PAL[5]). medio = green (the v4.3 image of [U]), doble = saturated violet: the cap of the palette is already a grey violet, so the doble is the
+     brighter, more saturated one; the cap stays darker than its shaft as in the palette (luma 87 / 143). */
+  M.TYPE_TINT = { simple: null, medio: { cap: [78, 150, 88], shaft: [104, 182, 104] }, doble: { cap: [138, 78, 206], shaft: [170, 134, 214] } };
+  M.TYPE_ORDER = ['simple', 'medio', 'doble'];
+  /* the RAIL: a strip of RAIL_T cells inside the cell, flush with the edge `lado` (PROV: 0.25 cell = 2 px of the 8 px cell, the bar and post width of the maqueta's own layered painter, E.s5.maqueta.pintura MAT.RAIL; the DAC3 stair rails of E.s5.scene are 3 px of a 16 px tile = 0.1875) */
+  M.RAIL_T = 0.25;
+  M.LADO = ['N', 'S', 'E', 'W'];
   const r3 = (v) => Math.round(v * 1000) / 1000;
   const shade = (c, k) => [Math.max(0, Math.min(255, Math.trunc(c[0] * k))), Math.max(0, Math.min(255, Math.trunc(c[1] * k))), Math.max(0, Math.min(255, Math.trunc(c[2] * k)))];
 
@@ -33,7 +44,8 @@
     for (const r of rooms) { if (!r.n) continue; r.cx /= r.n; r.cy /= r.n; let best = 0, bk = 0; for (const [k, c] of cnt.get(r.id)) if (c > best || (c === best && k < bk)) { best = c; bk = k; } r.z = bk;   // the modal floor height
       let bd = Infinity; for (let i = 0; i < N; i++) if (lab[i] === r.id && walk[i] > 0 && r3(d.a.altura[i]) === r.z) { const dd = (i % W + 0.5 - r.cx) ** 2 + (Math.floor(i / W) + 0.5 - r.cy) ** 2; if (dd < bd) { bd = dd; r.cell = i; } }   // the walkable cell of the modal height nearest to the centroid: where the hero stands
       r.hero = { x: r.cell % W + 0.5, y: Math.floor(r.cell / W) + 0.5, feet: cl.HT[r.cell] }; }
-    return { d, W, H, N, CL: cl.CL, HT: cl.HT, BASE: cl.BASE, ter: cl.ter, pillars: MQ.pillars(d), rooms: rooms.filter((r) => r.n > 0), byId, lab };
+    const rails = [], rr = d.a.rails; for (let k = 0; k + 2 < rr.length; k += 3) rails.push({ f: rr[k], c: rr[k + 1], lado: rr[k + 2], i: rr[k] * W + rr[k + 1] });   // the data's rails [row, col, lado] (373), in file order
+    return { d, W, H, N, CL: cl.CL, HT: cl.HT, BASE: cl.BASE, ter: cl.ter, pillars: MQ.pillars(d), rails, railH: d.baranda_alto, rooms: rooms.filter((r) => r.n > 0), byId, lab };
   };
 
   /* the stand-in of the shape for the shared Stage helpers and the camera (see the header): `levelH` = the distinct heights of the cells (exact), `fine` = the index of each cell's own height; the room map for "which room is the hero in";
@@ -62,8 +74,13 @@
     for (let q = 0; q < pillars.length; q++) { const p = pillars[q], hw = p.hw; if (zOf(p.cx, p.cy + hw, p.top) <= CULL_Z * D) continue;
       const row = Math.ceil(p.cy + hw - 1e-9) - 1, x0 = Math.floor(p.cx - hw + 1e-9), x1 = Math.ceil(p.cx + hw - 1e-9) - 1; let lat = Infinity; for (let x = x0; x <= x1; x++) lat = Math.min(lat, Math.abs(x + 0.5 - xc));
       keys.push(row * 1024 - (lateral ? lat : 0) + 1e-3); kind.push(1); ref.push(q); }
+    const wantRails = o.rails === true && !M.hooks.railNone, railsOf = [];   // RAILS (optional pass 2): kind 2 = a rail of the data, keyed right after its own cell; a rail of a culled cell is not listed
+    if (wantRails) { const live = new Set(); for (let n = 0; n < kind.length; n++) if (kind[n] === 0) live.add(ref[n]);
+      for (const r of model.rails) { if (!live.has(r.i)) continue; const row = Math.floor(r.i / W), x = r.i % W; keys.push(row * 1024 - (lateral ? Math.abs(x + 0.5 - xc) : 0) + 5e-4); kind.push(2); ref.push(railsOf.length); railsOf.push(r); } }
     const ord = Array.from(keys.keys()).sort((a, b) => keys[a] - keys[b]);   // stable: equal keys keep the list order (cells row by row, then the pillars)
     const cnt = { cells: 0, pillars: 0, polys: 0, culled, listed: ord.length };
+    if (wantRails) cnt.rails = 0;
+    if (o.tint === true) cnt.tint = { simple: 0, medio: 0, doble: 0 };
     const E_ = (pts, rgb, tag) => { emit(pts, rgb, tag); cnt.polys++; };
     for (const n of ord) {
       if (kind[n] === 0) {
@@ -75,8 +92,9 @@
         if (hs < hh - 1e-6) band((z, e) => [x + e, y + 1, z], hh, hs, 1.0, 'south');
         if (he < hh - 1e-6) { const xe = west ? x : x + 1; band((z, e) => [xe, y + e, z], hh, he, LAT, 'lateral'); }
         cnt.cells++;
-      } else {
-        const p = pillars[ref[n]], top = p.top, zb = p.z_base, cx = p.cx, cy = p.cy, hw = p.hw, pb = p.pbase, left = cx >= xc, sg = left ? -1 : 1, PA = PAL[5];
+      } else if (kind[n] === 1) {
+        const p = pillars[ref[n]], top = p.top, zb = p.z_base, cx = p.cx, cy = p.cy, hw = p.hw, pb = p.pbase, left = cx >= xc, sg = left ? -1 : 1, tn = M.hooks.tintOne ? 'medio' : p.tipo, tt = o.tint === true ? M.TYPE_TINT[tn] : null, PA = tt ? [tt.cap, tt.shaft] : PAL[5];   // PA: [cap, shaft] (the palette's, or the colours of the type with the pass on)
+        if (cnt.tint && cnt.tint[p.tipo] !== undefined) cnt.tint[p.tipo]++;
         const wat = (z) => (M.hooks.noFlare ? hw * pb : hw * (pb + (1 - pb) * Math.max(0, 1 - ((top - z) / HYP.PILLAR_H) / FL) ** 2));
         const m = Math.max(2, Math.ceil((top - zb) / PIL_SLICE));
         for (let j = 0; j < m; j++) { const zt = top - (top - zb) * j / m, zl = top - (top - zb) * (j + 1) / m, wt = wat(zt), wl = wat(zl), k = FRONT_TOP - FRONT_FOOT * ((j + 0.5) / m);
@@ -84,26 +102,36 @@
           E_([[cx + sg * wt, cy - wt, zt], [cx + sg * wt, cy + wt, zt], [cx + sg * wl, cy + wl, zl], [cx + sg * wl, cy - wl, zl]], shade(PA[1], k * LAT), { k: 'shaft-l', i: p.id }); }
         E_([[cx - hw, cy - hw, top], [cx + hw, cy - hw, top], [cx + hw, cy + hw, top], [cx - hw, cy + hw, top]], PA[0].slice(), { k: 'cap', i: p.id });
         cnt.pillars++;
+      } else {
+        /* a RAIL: a strip of RAIL_T cells inside its cell, flush with the edge `lado`, from the cell's height up by `baranda_alto` (a wall: the same face rules and colours as the cells above) */
+        const r = railsOf[ref[n]], i = r.i, x = i % W, y = (i - x) / W, z0 = HT[i], z1 = z0 + (M.hooks.railWallH ? model.d.muro_alto : model.railH), t = M.RAIL_T, lado = M.hooks.railMirror ? [1, 0, 3, 2][r.lado] : r.lado;
+        const bx0 = lado === 2 ? x + 1 - t : x, bx1 = lado === 3 ? x + t : x + 1, by0 = lado === 1 ? y + 1 - t : y, by1 = lado === 0 ? y + t : y + 1, fc = PAL[4][1];
+        E_([[bx0, by0, z1], [bx1, by0, z1], [bx1, by1, z1], [bx0, by1, z1]], PAL[4][0].slice(), { k: 'rail-top', i, side: r.lado });
+        const m = Math.max(1, Math.ceil((z1 - z0) / SLICE));
+        const band = (face, toneK, k) => { for (let j = 0; j < m; j++) { const h1 = z1 - (z1 - z0) * j / m, h2 = z1 - (z1 - z0) * (j + 1) / m, tj = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * tj) * toneK), { k, i, side: r.lado }); } };
+        band((z, e) => [bx0 + (bx1 - bx0) * e, by1, z], 1.0, 'rail-south');
+        { const xe = (bx0 + bx1) / 2 >= xc ? bx0 : bx1; band((z, e) => [xe, by0 + (by1 - by0) * e, z], LAT, 'rail-lateral'); }
+        cnt.rails++;
       }
     }
     return cnt;
   };
 
   /* the paint list as data (tests): [{ pts: [[sx, sy, z] x4], rgb, tag }] in paint order, z = the camera-plane distance of the vertex (1 / z is affine on the screen: a z-buffer can interpolate it) */
-  M.plan = function (model, cam, o) {
+  M.plan = function (model, cam, o) {   // o = { w, h, tint?, rails? }
     const list = [], zOf = (x, y, hh) => cam.D - cam.depth(x, y, hh);
     const st = M.paint(model, cam, o, (pts, rgb, tag) => { list.push({ pts: pts.map(([x, y, z]) => { const s = cam.p(x, y, z); return [s[0], s[1], zOf(x, y, z)]; }), rgb, tag }); });
     return { list, stats: st };
   };
 
   /* the canvas render: same panel setup as E.render (DPR, vertical gradient), the data painted through `makeCam(view)` (Cam 6 / T_lambda), the hero last; seams between neighbouring polygons are closed with a 0.6 px stroke of the same colour */
-  M.render = function (cv, model, S, P, view, O) {
+  M.render = function (cv, model, S, P, view, O, X) {   // X = { tint, rails }: the two optional passes (absent = off = the picture of before)
     const t0 = performance.now(), w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
     if (cv.width !== (w * dpr | 0) || cv.height !== (h * dpr | 0)) { cv.width = w * dpr; cv.height = h * dpr; }
     const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const bg = ctx.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#2a2540'); bg.addColorStop(1, '#171424'); ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
     const cam = E0.makeCam(S, P, view, w, h); ctx.lineJoin = 'round'; ctx.lineWidth = 0.6;
-    const st = M.paint(model, cam, { w, h }, (pts, rgb) => { const c = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; ctx.fillStyle = ctx.strokeStyle = c; ctx.beginPath(); for (let k = 0; k < 4; k++) { const s = cam.p(pts[k][0], pts[k][1], pts[k][2]); if (k) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); } ctx.closePath(); ctx.fill(); ctx.stroke(); });
+    const st = M.paint(model, cam, { w, h, tint: !!(X && X.tint), rails: !!(X && X.rails) }, (pts, rgb) => { const c = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; ctx.fillStyle = ctx.strokeStyle = c; ctx.beginPath(); for (let k = 0; k < 4; k++) { const s = cam.p(pts[k][0], pts[k][1], pts[k][2]); if (k) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); } ctx.closePath(); ctx.fill(); ctx.stroke(); });
     if (O && O.hero && E0.stage) E0.stage.drawHero(ctx, cam, O.hero);
     return Object.assign(st, { w, h, ms: performance.now() - t0, cam });
   };
