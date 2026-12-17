@@ -292,6 +292,9 @@
         if (g.maqLowWalls !== undefined && typeof g.maqLowWalls !== 'boolean') bad('maqLowWalls (true or false)');
         if (g.maqLowWallH !== undefined && !(typeof g.maqLowWallH === 'number' && Number.isFinite(g.maqLowWallH) && g.maqLowWallH >= 0.25 && g.maqLowWallH <= 1.45)) bad('maqLowWallH (a number from 0.25 to 1.45, in H)');
         if (g.maqLowWallW !== undefined && !(typeof g.maqLowWallW === 'number' && Number.isFinite(g.maqLowWallW) && g.maqLowWallW >= 0.25 && g.maqLowWallW <= 1)) bad('maqLowWallW (a number from 0.25 to 1, the factor of today\'s width)');
+        if (g.bend !== undefined && typeof g.bend !== 'boolean') bad('bend (true or false)');
+        if (g.bendC !== undefined && !(typeof g.bendC === 'number' && Number.isFinite(g.bendC) && g.bendC >= -0.04 && g.bendC <= 0.04)) bad('bendC (a number from -0.04 to 0.04, in H per H squared)');
+        if (g.bendD0 !== undefined && !(typeof g.bendD0 === 'number' && Number.isFinite(g.bendD0) && g.bendD0 >= 0 && g.bendD0 <= 20)) bad('bendD0 (a number from 0 to 20, in H)');
         if (g.xf !== undefined && typeof g.xf !== 'boolean') bad('xf (true or false)');
         if (g.xfSigma !== undefined && !(typeof g.xfSigma === 'number' && Number.isFinite(g.xfSigma) && g.xfSigma >= -2 && g.xfSigma <= 3)) bad('xfSigma (a number from -2 to 3)');
         if (g.xfTilt !== undefined && !(typeof g.xfTilt === 'number' && Number.isFinite(g.xfTilt) && g.xfTilt >= 0 && g.xfTilt <= 90)) bad('xfTilt (a number from 0 to 90 degrees)');
