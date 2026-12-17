@@ -1,11 +1,11 @@
-"""Stage 3 SONDA HD-2D: the sheets of the probe (Pillow). Reads tools/ui/out/sonda_hd2d/ (made by run.js), writes docs/crystallizers/03-stage/shots/sonda_hd2d/ (our own panels only)
-and, for the judge's panel (a third-party image, never committed), tools/ui/out/sonda_hd2d/juez/. Usage: python3 tools/sonda_hd2d/sheets.py"""
-import json, os
+"""Stage 3 SONDA HD-2D: the sheets of the probe (Pillow). Reads SONDA_OUT (default tools/ui/out/sonda_hd2d/, made by run.js), writes docs/crystallizers/03-stage/shots/sonda_hd2d/<SONDA_SHEETS> (our own panels only)
+and, for the judge's panel (a third-party image, never committed), <SONDA_OUT>/juez/. Usage: python3 tools/sonda_hd2d/sheets.py   (round 2: SONDA_OUT=tools/ui/out/sonda_hd2d_y10 SONDA_SHEETS=y10)"""
+import json, os, base64
 from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-OUT = os.path.join(ROOT, 'tools/ui/out/sonda_hd2d'); DOC = os.path.join(ROOT, 'docs/crystallizers/03-stage/shots/sonda_hd2d')
+OUT = os.path.abspath(os.environ.get('SONDA_OUT') or os.path.join(ROOT, 'tools/ui/out/sonda_hd2d')); DOC = os.path.join(ROOT, 'docs/crystallizers/03-stage/shots/sonda_hd2d', os.environ.get('SONDA_SHEETS', ''))
 os.makedirs(DOC, exist_ok=True)
-M = json.load(open(os.path.join(OUT, 'medidas.json')))
+M = json.load(open(os.path.join(OUT, 'medidas.json'))); ROOM = M['room']['name'] if isinstance(M.get('room'), dict) else str(M.get('room'))
 try: FONT = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 15)
 except Exception: FONT = ImageFont.load_default()
 BG = (30, 30, 38); PW = 584
@@ -21,12 +21,19 @@ def fit(im, w=PW):
         bg = checker(*im.size).convert('RGBA'); bg.alpha_composite(im); im = bg.convert('RGB')
     elif im.mode != 'RGB': im = im.convert('RGB')
     return im.resize((w, round(im.size[1] * w / im.size[0])), Image.LANCZOS)
-def sheet(rows, title, name, w=PW, gap=8, cap=24):
+def wrap(text, w):
+    words, lines, cur = text.split(' '), [], ''
+    for t in words:
+        q = (cur + ' ' + t).strip()
+        if FONT.getlength(q) <= w - 6: cur = q
+        else: lines.append(cur); cur = t
+    lines.append(cur); return lines
+def sheet(rows, title, name, w=PW, gap=8, cap=42):
     ims = [[(fit(i, w), c) for (i, c) in r] for r in rows]; cols = max(len(r) for r in ims); ph = max(i.size[1] for r in ims for (i, c) in r)
-    W = cols * w + (cols + 1) * gap; H = 30 + len(ims) * (ph + cap + gap) + gap; S = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(S); d.text((gap, 7), title, fill=(235, 235, 240), font=FONT)
+    W = cols * w + (cols + 1) * gap; H = 48 + len(ims) * (ph + cap + gap) + gap; S = Image.new('RGB', (W, H + 18), BG); d = ImageDraw.Draw(S); [d.text((gap, 5 + 18 * li), ln, fill=(235, 235, 240), font=FONT) for li, ln in enumerate(wrap(title, W)[:2])]
     for ri, r in enumerate(ims):
         for ci, (i, c) in enumerate(r):
-            x = gap + ci * (w + gap); y = 30 + ri * (ph + cap + gap); S.paste(i, (x, y + cap)); d.text((x + 2, y + 3), c, fill=(210, 210, 220), font=FONT)
+            x = gap + ci * (w + gap); y = 48 + ri * (ph + cap + gap); S.paste(i, (x, y + cap)); [d.text((x + 2, y + 2 + 18 * li), ln, fill=(210, 210, 220), font=FONT) for li, ln in enumerate(wrap(c, w)[:2])]
     S.save(os.path.join(DOC, name)); return S
 def zimg(p):  # grey Z map -> a visible image (near = bright), no data = dark blue
     g = load(p).convert('L'); im = Image.merge('RGB', (g, g, g)); px = im.load(); gp = g.load()
@@ -40,7 +47,7 @@ cl = ['piso', 'muros', 'barandas', 'pilares']
 r1 = [(load('f1/frame_page.png'), 'F0: the panel of the viewer (canvas, hero by drawHero)'), (load('f1/frame_F0r.png'), 'F0r: the probe\'s raster of the same paint list'), (zimg('f1/z_visible.png'), 'Z of the visible polygon (grey = near)')]
 r2 = [(load('f1/%s.png' % c), 'layer %s (full footprint, %d px; %d visible)' % (c, F1['perClass'][i]['footprint'], F1['perClass'][i]['visible'])) for i, c in enumerate(cl[:3])]
 r3 = [(load('f1/%s.png' % cl[3]), 'layer pilares (%d px; %d visible)' % (F1['perClass'][3]['footprint'], F1['perClass'][3]['visible'])), (load('f1/heroe.png'), 'layer héroe (%d px)' % F1['hero_px']), (zimg('f1/piso_z.png'), 'Z of the layer piso (full footprint)')]
-sheet([r1, r2, r3], 'F1 CAPAS · h24 · %d slices; stack = frame: %d bytes differ; reversed order: %d differ; Z vs z-buffer: %s %% of %d px' % (F1['slices'], F1['identity_bytes_differing'], F1['reversed_bytes_differing'], F1['z_vs_zbuffer']['pct'], F1['z_vs_zbuffer']['covered']), 'f1_capas.png')
+sheet([r1, r2, r3], 'F1 CAPAS · '+ROOM+' · %d slices; stack = frame: %d bytes differ; reversed order: %d differ; Z vs z-buffer: %s %% of %d px' % (F1['slices'], F1['identity_bytes_differing'], F1['reversed_bytes_differing'], F1['z_vs_zbuffer']['pct'], F1['z_vs_zbuffer']['covered']), 'f1_capas.png')
 # ---- F2
 P = {tuple(p['pose']): p for p in F2['poses']}
 rows = []
@@ -61,14 +68,26 @@ sheet(rows, 'F3 PINTURA · P7 materials (frozen) on the layers · unpainted cove
 f = {fr['tag']: fr for fr in F4['frames']}
 rows = []
 for tag, lab in (('p00', 'pose (0, 0), halo 0'), ('p10_halo', 'pose (1, 0), halo +0.4')):
-    rows.append([(load('f4/%s_foco_%s.png' % (tag, R)), '%s · focus %s' % (lab, 'OFF' if R == 0 else '%s px' % R)) for R in (0, 1.5, 3)])
+    rows.append([(load('f4/%s_foco_%s.png' % (tag, R)), '%s · focus %s' % (lab, 'OFF' if R == 0 else '%s px (max sigma %.1f px)' % (R, [o for o in f[tag]['outs'] if o['R'] == R][0]['sigma_max_px']))) for R in [o['R'] for o in f[tag]['outs']]])
 sheet(rows, 'F4 HD-2D · F3 painted layers + A1 (K=3) + focus (depth of field per depth layer, minimum at the hero plane, hero sharp) · OFF = the F3 + F2 frame', 'f4_hd2d.png')
-# ---- judge's panel: only in tools/ui/out (third-party image, never committed)
-jp = os.path.join(OUT, 'juez/juez_3f_H24.png')
-if os.path.exists(jp):
-    judge = Image.open(jp).convert('RGB'); a = load('f1/frame_page.png').convert('RGB'); b = load('f4/p00_foco_1.5.png').convert('RGB'); w = 520
-    ims = [(judge, 'judge (third-party reference, not in the repo)'), (a, 'F0: Stage 3 h24 as the viewer opens it'), (b, 'sonda HD-2D (F4, pose 0, focus 1.5 px)')]; ims = [(i.resize((w, round(i.size[1] * w / i.size[0])), Image.LANCZOS), c) for i, c in ims]
-    H = max(i.size[1] for i, c in ims) + 60; S3 = Image.new('RGB', (3 * w + 32, H), BG); d = ImageDraw.Draw(S3)
-    for k, (i, c) in enumerate(ims): S3.paste(i, (8 + k * (w + 8), 40)); d.text((10 + k * (w + 8), 12), c, fill=(220, 220, 230), font=FONT)
-    S3.save(os.path.join(OUT, 'juez/hoja_juez_3_paneles.png'))
+# ---- ROUND 2: the perspective sheet. Our panels: T off (the live canvas of the viewer with T switched off, hero included), T on (the declared table, the dump's F0), F4 final (focus 6 px, edges off, pose (0, 0)).
+D0 = json.load(open(os.path.join(OUT, 'f0.json'))); mon, moff = D0['measOn'], D0['measOff']
+off = Image.frombytes('RGBA', (moff['w'], moff['h']), base64.b64decode(D0['liveOff'])).convert('RGB'); off.save(os.path.join(OUT, 'f1/frame_page_Toff.png'))
+def box(im, W, H):  # contain-fit into W x H (no distortion), letterbox in the background colour
+    im = im.convert('RGB'); k = min(W / im.size[0], H / im.size[1]); r = im.resize((round(im.size[0] * k), round(im.size[1] * k)), Image.LANCZOS)
+    c = Image.new('RGB', (W, H), (12, 12, 16)); c.paste(r, ((W - r.size[0]) // 2, (H - r.size[1]) // 2)); return c
+PH = round(PW * moff['h'] / moff['w']); fo = [o for o in f['p00']['outs'] if o['R'] == 6][0]
+def figs(m): return 'hero %.3f of the panel, feet %.3f from the top, tile depth/width %.2f' % (m['hero']['heightFrac'], m['hero']['feetFrac'], m['tile']['depthOverWidth'])
+own = [(off, 'Cam 6, T off · ' + figs(moff)), (load('f1/frame_page.png'), 'Cam 6, T on (declared table of ' + ROOM + ') · ' + figs(mon)), (load('f4/p00_foco_6.png'), 'F4 final: A1 pose (0, 0) + focus 6 px (max sigma %.1f px), edges off (crop of 26 px a side)' % fo['sigma_max_px'])]
+def sheet3(panels, title, path):
+    gap, cap = 8, 60; W = len(panels) * PW + (len(panels) + 1) * gap; S = Image.new('RGB', (W, 48 + PH + cap + gap), BG); d = ImageDraw.Draw(S)
+    [d.text((gap, 5 + 18 * li), ln, fill=(235, 235, 240), font=FONT) for li, ln in enumerate(wrap(title, W)[:2])]
+    for k, (im, c) in enumerate(panels):
+        x = gap + k * (PW + gap); S.paste(box(im, PW, PH), (x, 48 + cap)); [d.text((x + 2, 48 + 2 + 18 * li), ln, fill=(210, 210, 220), font=FONT) for li, ln in enumerate(wrap(c, PW)[:3])]
+    S.save(path)
+sheet3(own, 'PERSPECTIVA ' + ROOM + ' · same-size panels (contain-fit): Cam 6 T off | Cam 6 T on | F4 final. Measured, not required.', os.path.join(DOC, 'perspectiva.png'))
+jp = os.path.join(OUT, 'juez/juez_3f_%s.png' % ROOM); os.makedirs(os.path.join(OUT, 'juez'), exist_ok=True)
+if os.path.exists(jp):  # the judge's panel is third-party: this 4-panel sheet goes ONLY to tools/ui/out
+    sheet3([(Image.open(jp), 'judge shot (third-party reference, read by eye: hero about 0.097, feet about 0.67, tile depth/width about 0.45)')] + own, 'PERSPECTIVA ' + ROOM + ' · judge | Cam 6 T off | Cam 6 T on | F4 final (same-size panels, contain-fit)', os.path.join(OUT, 'juez/hoja_perspectiva_4_paneles.png'))
+json.dump({'room': ROOM, 'panel': [moff['w'], moff['h']], 'T_off': moff, 'T_on': mon, 'judge_by_eye': {'hero': 0.097, 'feet_from_top': 0.67, 'tile_depth_over_width': 0.45}}, open(os.path.join(DOC, 'perspectiva.json'), 'w'), indent=1)
 print('sheets ->', DOC)
