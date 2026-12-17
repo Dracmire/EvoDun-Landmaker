@@ -1,0 +1,1273 @@
+{
+ "X3_off": {
+  "bend": false,
+  "info": "",
+  "culled": 30848,
+  "sing": 0,
+  "verts": 35192,
+  "far": {
+   "dH": 28.25,
+   "dropH": 0,
+   "shiftPx": 0,
+   "at": [
+    1013,
+    -66
+   ],
+   "atNo": [
+    1013,
+    -66
+   ]
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 8798,
+   "covered": 928007,
+   "diff": 14460,
+   "pct": 1.558
+  }
+ },
+ "X3_p02": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.02, d0 0 H (the top edge of the view is 25.8 H from the hero and drops 13.3 H)",
+  "culled": 30786,
+  "sing": 0,
+  "verts": 35584,
+  "far": {
+   "dH": 28.25,
+   "dropH": 15.96,
+   "shiftPx": 487.8,
+   "at": [
+    966,
+    419
+   ],
+   "atNo": [
+    1013,
+    -66
+   ]
+  },
+  "topEdge": {
+   "dH": 25.8,
+   "dropH": 13.31
+  },
+  "grid": {
+   "n": 960,
+   "two": 640,
+   "none": 320
+  },
+  "zbuf": {
+   "prims": 8896,
+   "covered": 691455,
+   "diff": 15527,
+   "pct": 2.246
+  }
+ },
+ "X3_p04": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.04, d0 0 H (the top edge of the view is 25.8 H from the hero and drops 26.6 H)",
+  "culled": 30721,
+  "sing": 0,
+  "verts": 35892,
+  "far": {
+   "dH": 28.25,
+   "dropH": 31.91,
+   "shiftPx": 874.8,
+   "at": [
+    929,
+    805
+   ],
+   "atNo": [
+    1013,
+    -66
+   ]
+  },
+  "topEdge": {
+   "dH": 25.8,
+   "dropH": 26.62
+  },
+  "grid": {
+   "n": 960,
+   "two": 560,
+   "none": 400
+  },
+  "zbuf": {
+   "prims": 8973,
+   "covered": 566579,
+   "diff": 4684,
+   "pct": 0.827
+  }
+ },
+ "X3_m02": {
+  "bend": true,
+  "info": "\u00b7 bend c -0.02, d0 0 H (the top edge of the view is 11.8 H from the hero and rises 2.8 H)",
+  "culled": 32300,
+  "sing": 0,
+  "verts": 26680,
+  "far": {
+   "dH": 26.57,
+   "dropH": -14.12,
+   "shiftPx": 576.4,
+   "at": [
+    1025,
+    -650
+   ],
+   "atNo": [
+    975,
+    -76
+   ]
+  },
+  "topEdge": {
+   "dH": 11.82,
+   "dropH": -2.8
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 6670,
+   "covered": 935740,
+   "diff": 4563,
+   "pct": 0.488
+  }
+ },
+ "X3_m04": {
+  "bend": true,
+  "info": "\u00b7 bend c -0.04, d0 0 H (the top edge of the view is 9.1 H from the hero and rises 3.3 H)",
+  "culled": 33288,
+  "sing": 0,
+  "verts": 21368,
+  "far": {
+   "dH": 26.57,
+   "dropH": -28.23,
+   "shiftPx": 1334.2,
+   "at": [
+    1090,
+    -1405
+   ],
+   "atNo": [
+    975,
+    -76
+   ]
+  },
+  "topEdge": {
+   "dH": 9.13,
+   "dropH": -3.33
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 5342,
+   "covered": 935740,
+   "diff": 188,
+   "pct": 0.02
+  }
+ },
+ "X3_p04d4": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.04, d0 4 H (the top edge of the view is 25.8 H from the hero and drops 19.0 H)",
+  "culled": 30792,
+  "sing": 0,
+  "verts": 35560,
+  "far": {
+   "dH": 28.25,
+   "dropH": 23.51,
+   "shiftPx": 681.6,
+   "at": [
+    948,
+    612
+   ],
+   "atNo": [
+    1013,
+    -66
+   ]
+  },
+  "topEdge": {
+   "dH": 25.8,
+   "dropH": 19
+  },
+  "grid": {
+   "n": 960,
+   "two": 680,
+   "none": 280
+  },
+  "zbuf": {
+   "prims": 8890,
+   "covered": 709165,
+   "diff": 16826,
+   "pct": 2.373
+  }
+ },
+ "Y10_off": {
+  "bend": false,
+  "info": "",
+  "culled": 23957,
+  "sing": 0,
+  "verts": 67320,
+  "far": {
+   "dH": 82.5,
+   "dropH": 0,
+   "shiftPx": 0,
+   "at": [
+    1092,
+    -240
+   ],
+   "atNo": [
+    1092,
+    -240
+   ]
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 16830,
+   "covered": 636042,
+   "diff": 0,
+   "pct": 0
+  }
+ },
+ "Y10_p02": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.02, d0 0 H (the top edge of the view is 24.7 H from the hero and drops 12.2 H)",
+  "culled": 26254,
+  "sing": 0,
+  "verts": 58736,
+  "far": {
+   "dH": 82.5,
+   "dropH": 136.12,
+   "shiftPx": 1516.5,
+   "at": [
+    898,
+    1264
+   ],
+   "atNo": [
+    1092,
+    -240
+   ]
+  },
+  "topEdge": {
+   "dH": 24.7,
+   "dropH": 12.2
+  },
+  "grid": {
+   "n": 960,
+   "two": 640,
+   "none": 320
+  },
+  "zbuf": {
+   "prims": 14684,
+   "covered": 438102,
+   "diff": 50,
+   "pct": 0.011
+  }
+ },
+ "Y10_p04": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.04, d0 0 H (the top edge of the view is 24.7 H from the hero and drops 24.4 H)",
+  "culled": 31508,
+  "sing": 0,
+  "verts": 31416,
+  "far": {
+   "dH": 82.5,
+   "dropH": 272.25,
+   "shiftPx": 2163.8,
+   "at": [
+    816,
+    1906
+   ],
+   "atNo": [
+    1092,
+    -240
+   ]
+  },
+  "topEdge": {
+   "dH": 24.7,
+   "dropH": 24.4
+  },
+  "grid": {
+   "n": 960,
+   "two": 560,
+   "none": 400
+  },
+  "zbuf": {
+   "prims": 7854,
+   "covered": 383876,
+   "diff": 0,
+   "pct": 0
+  }
+ },
+ "Y10_m02": {
+  "bend": true,
+  "info": "\u00b7 bend c -0.02, d0 0 H (the top edge of the view is 11.6 H from the hero and rises 2.7 H)",
+  "culled": 33905,
+  "sing": 0,
+  "verts": 19040,
+  "far": {
+   "dH": 82.5,
+   "dropH": -136.12,
+   "shiftPx": 7711.6,
+   "at": [
+    2076,
+    -7888
+   ],
+   "atNo": [
+    1092,
+    -240
+   ]
+  },
+  "topEdge": {
+   "dH": 11.59,
+   "dropH": -2.69
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 4760,
+   "covered": 643880,
+   "diff": 0,
+   "pct": 0
+  }
+ },
+ "Y10_m04": {
+  "bend": true,
+  "info": "\u00b7 bend c -0.04, d0 0 H (the top edge of the view is 9.0 H from the hero and rises 3.2 H)",
+  "culled": 34424,
+  "sing": 0,
+  "verts": 14156,
+  "far": {
+   "dH": 64.32,
+   "dropH": -165.49,
+   "shiftPx": 226582.5,
+   "at": [
+    48360,
+    -221864
+   ],
+   "atNo": [
+    1395,
+    -202
+   ]
+  },
+  "topEdge": {
+   "dH": 8.98,
+   "dropH": -3.22
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 3539,
+   "covered": 647012,
+   "diff": 0,
+   "pct": 0
+  }
+ },
+ "Y10_p04d4": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.04, d0 4 H (the top edge of the view is 24.7 H from the hero and drops 17.1 H)",
+  "culled": 30230,
+  "sing": 0,
+  "verts": 37436,
+  "far": {
+   "dH": 82.5,
+   "dropH": 246.49,
+   "shiftPx": 2071.4,
+   "at": [
+    828,
+    1815
+   ],
+   "atNo": [
+    1092,
+    -240
+   ]
+  },
+  "topEdge": {
+   "dH": 24.7,
+   "dropH": 17.14
+  },
+  "grid": {
+   "n": 960,
+   "two": 680,
+   "none": 280
+  },
+  "zbuf": {
+   "prims": 9359,
+   "covered": 450039,
+   "diff": 0,
+   "pct": 0
+  }
+ },
+ "Y11_off": {
+  "bend": false,
+  "info": "",
+  "culled": 24158,
+  "sing": 0,
+  "verts": 68056,
+  "far": {
+   "dH": 75.79,
+   "dropH": 0,
+   "shiftPx": 0,
+   "at": [
+    122,
+    -220
+   ],
+   "atNo": [
+    122,
+    -220
+   ]
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 17014,
+   "covered": 662428,
+   "diff": 2597,
+   "pct": 0.392
+  }
+ },
+ "Y11_p02": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.02, d0 0 H (the top edge of the view is 25.3 H from the hero and drops 12.8 H)",
+  "culled": 26171,
+  "sing": 0,
+  "verts": 59388,
+  "far": {
+   "dH": 75.79,
+   "dropH": 114.88,
+   "shiftPx": 1424.9,
+   "at": [
+    294,
+    1195
+   ],
+   "atNo": [
+    122,
+    -220
+   ]
+  },
+  "topEdge": {
+   "dH": 25.26,
+   "dropH": 12.76
+  },
+  "grid": {
+   "n": 960,
+   "two": 640,
+   "none": 320
+  },
+  "zbuf": {
+   "prims": 14847,
+   "covered": 484693,
+   "diff": 751,
+   "pct": 0.155
+  }
+ },
+ "Y11_p04": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.04, d0 0 H (the top edge of the view is 25.3 H from the hero and drops 25.5 H)",
+  "culled": 31571,
+  "sing": 0,
+  "verts": 31592,
+  "far": {
+   "dH": 75.79,
+   "dropH": 229.75,
+   "shiftPx": 2107.2,
+   "at": [
+    376,
+    1872
+   ],
+   "atNo": [
+    122,
+    -220
+   ]
+  },
+  "topEdge": {
+   "dH": 25.26,
+   "dropH": 25.52
+  },
+  "grid": {
+   "n": 960,
+   "two": 560,
+   "none": 400
+  },
+  "zbuf": {
+   "prims": 7898,
+   "covered": 434488,
+   "diff": 3245,
+   "pct": 0.747
+  }
+ },
+ "Y11_m02": {
+  "bend": true,
+  "info": "\u00b7 bend c -0.02, d0 0 H (the top edge of the view is 11.7 H from the hero and rises 2.7 H)",
+  "culled": 33752,
+  "sing": 0,
+  "verts": 19308,
+  "far": {
+   "dH": 75.79,
+   "dropH": -114.88,
+   "shiftPx": 4827.1,
+   "at": [
+    -461,
+    -5012
+   ],
+   "atNo": [
+    122,
+    -220
+   ]
+  },
+  "topEdge": {
+   "dH": 11.71,
+   "dropH": -2.74
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 4827,
+   "covered": 672076,
+   "diff": 3569,
+   "pct": 0.531
+  }
+ },
+ "Y11_m04": {
+  "bend": true,
+  "info": "\u00b7 bend c -0.04, d0 0 H (the top edge of the view is 9.1 H from the hero and rises 3.3 H)",
+  "culled": 34395,
+  "sing": 0,
+  "verts": 15768,
+  "far": {
+   "dH": 64.6,
+   "dropH": -166.94,
+   "shiftPx": 32757.1,
+   "at": [
+    -5330,
+    -32521
+   ],
+   "atNo": [
+    -42,
+    -193
+   ]
+  },
+  "topEdge": {
+   "dH": 9.06,
+   "dropH": -3.28
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 3942,
+   "covered": 675705,
+   "diff": 4498,
+   "pct": 0.666
+  }
+ },
+ "Y11_p04d4": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.04, d0 4 H (the top edge of the view is 25.3 H from the hero and drops 18.1 H)",
+  "culled": 30322,
+  "sing": 0,
+  "verts": 40260,
+  "far": {
+   "dH": 75.79,
+   "dropH": 206.14,
+   "shiftPx": 1997.6,
+   "at": [
+    363,
+    1763
+   ],
+   "atNo": [
+    122,
+    -220
+   ]
+  },
+  "topEdge": {
+   "dH": 25.26,
+   "dropH": 18.08
+  },
+  "grid": {
+   "n": 960,
+   "two": 680,
+   "none": 280
+  },
+  "zbuf": {
+   "prims": 10065,
+   "covered": 510049,
+   "diff": 913,
+   "pct": 0.179
+  }
+ },
+ "h19_off": {
+  "bend": false,
+  "info": "",
+  "culled": 18522,
+  "sing": 0,
+  "verts": 96260,
+  "far": {
+   "dH": 83.06,
+   "dropH": 0,
+   "shiftPx": 0,
+   "at": [
+    902,
+    -220
+   ],
+   "atNo": [
+    902,
+    -220
+   ]
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 24065,
+   "covered": 926708,
+   "diff": 0,
+   "pct": 0
+  }
+ },
+ "h19_p02": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.02, d0 0 H (the top edge of the view is 25.8 H from the hero and drops 13.3 H)",
+  "culled": 23130,
+  "sing": 0,
+  "verts": 77636,
+  "far": {
+   "dH": 83.06,
+   "dropH": 137.98,
+   "shiftPx": 1540,
+   "at": [
+    799,
+    1317
+   ],
+   "atNo": [
+    902,
+    -220
+   ]
+  },
+  "topEdge": {
+   "dH": 25.8,
+   "dropH": 13.31
+  },
+  "grid": {
+   "n": 960,
+   "two": 640,
+   "none": 320
+  },
+  "zbuf": {
+   "prims": 19409,
+   "covered": 636399,
+   "diff": 0,
+   "pct": 0
+  }
+ },
+ "h19_p04": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.04, d0 0 H (the top edge of the view is 25.8 H from the hero and drops 26.6 H)",
+  "culled": 29397,
+  "sing": 7476,
+  "verts": 41808,
+  "far": {
+   "dH": 68.52,
+   "dropH": 187.78,
+   "shiftPx": 1973.5,
+   "at": [
+    730,
+    1800
+   ],
+   "atNo": [
+    834,
+    -170
+   ]
+  },
+  "topEdge": {
+   "dH": 25.8,
+   "dropH": 26.62
+  },
+  "grid": {
+   "n": 960,
+   "two": 560,
+   "none": 400
+  },
+  "zbuf": {
+   "prims": 10452,
+   "covered": 553321,
+   "diff": 0,
+   "pct": 0
+  }
+ },
+ "h19_m02": {
+  "bend": true,
+  "info": "\u00b7 bend c -0.02, d0 0 H (the top edge of the view is 11.8 H from the hero and rises 2.8 H)",
+  "culled": 32380,
+  "sing": 0,
+  "verts": 27768,
+  "far": {
+   "dH": 83.06,
+   "dropH": -137.98,
+   "shiftPx": 5191.1,
+   "at": [
+    1248,
+    -5399
+   ],
+   "atNo": [
+    902,
+    -220
+   ]
+  },
+  "topEdge": {
+   "dH": 11.82,
+   "dropH": -2.8
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 6942,
+   "covered": 935740,
+   "diff": 0,
+   "pct": 0
+  }
+ },
+ "h19_m04": {
+  "bend": true,
+  "info": "\u00b7 bend c -0.04, d0 0 H (the top edge of the view is 9.1 H from the hero and rises 3.3 H)",
+  "culled": 33252,
+  "sing": 0,
+  "verts": 20980,
+  "far": {
+   "dH": 71.87,
+   "dropH": -206.63,
+   "shiftPx": 42660.3,
+   "at": [
+    5129,
+    -42660
+   ],
+   "atNo": [
+    1030,
+    -197
+   ]
+  },
+  "topEdge": {
+   "dH": 9.13,
+   "dropH": -3.33
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 5245,
+   "covered": 935740,
+   "diff": 0,
+   "pct": 0
+  }
+ },
+ "h19_p04d4": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.04, d0 4 H (the top edge of the view is 25.8 H from the hero and drops 19.0 H)",
+  "culled": 27667,
+  "sing": 5782,
+  "verts": 51564,
+  "far": {
+   "dH": 71.87,
+   "dropH": 184.27,
+   "shiftPx": 1940,
+   "at": [
+    840,
+    1734
+   ],
+   "atNo": [
+    1030,
+    -197
+   ]
+  },
+  "topEdge": {
+   "dH": 25.8,
+   "dropH": 19
+  },
+  "grid": {
+   "n": 960,
+   "two": 680,
+   "none": 280
+  },
+  "zbuf": {
+   "prims": 12891,
+   "covered": 650037,
+   "diff": 0,
+   "pct": 0
+  }
+ },
+ "h20_off": {
+  "bend": false,
+  "info": "",
+  "culled": 18615,
+  "sing": 0,
+  "verts": 95444,
+  "far": {
+   "dH": 83.06,
+   "dropH": 0,
+   "shiftPx": 0,
+   "at": [
+    326,
+    -220
+   ],
+   "atNo": [
+    326,
+    -220
+   ]
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 23861,
+   "covered": 926162,
+   "diff": 5266,
+   "pct": 0.569
+  }
+ },
+ "h20_p02": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.02, d0 0 H (the top edge of the view is 25.8 H from the hero and drops 13.3 H)",
+  "culled": 23137,
+  "sing": 0,
+  "verts": 76812,
+  "far": {
+   "dH": 83.06,
+   "dropH": 137.98,
+   "shiftPx": 1539.8,
+   "at": [
+    426,
+    1317
+   ],
+   "atNo": [
+    326,
+    -220
+   ]
+  },
+  "topEdge": {
+   "dH": 25.8,
+   "dropH": 13.31
+  },
+  "grid": {
+   "n": 960,
+   "two": 640,
+   "none": 320
+  },
+  "zbuf": {
+   "prims": 19203,
+   "covered": 648801,
+   "diff": 5989,
+   "pct": 0.923
+  }
+ },
+ "h20_p04": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.04, d0 0 H (the top edge of the view is 25.8 H from the hero and drops 26.6 H)",
+  "culled": 29371,
+  "sing": 7476,
+  "verts": 41784,
+  "far": {
+   "dH": 68.52,
+   "dropH": 187.78,
+   "shiftPx": 1973.3,
+   "at": [
+    496,
+    1800
+   ],
+   "atNo": [
+    396,
+    -170
+   ]
+  },
+  "topEdge": {
+   "dH": 25.8,
+   "dropH": 26.62
+  },
+  "grid": {
+   "n": 960,
+   "two": 560,
+   "none": 400
+  },
+  "zbuf": {
+   "prims": 10446,
+   "covered": 556483,
+   "diff": 5016,
+   "pct": 0.901
+  }
+ },
+ "h20_m02": {
+  "bend": true,
+  "info": "\u00b7 bend c -0.02, d0 0 H (the top edge of the view is 11.8 H from the hero and rises 2.8 H)",
+  "culled": 32289,
+  "sing": 0,
+  "verts": 28332,
+  "far": {
+   "dH": 83.06,
+   "dropH": -137.98,
+   "shiftPx": 5190.4,
+   "at": [
+    -10,
+    -5399
+   ],
+   "atNo": [
+    326,
+    -220
+   ]
+  },
+  "topEdge": {
+   "dH": 11.82,
+   "dropH": -2.8
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 7083,
+   "covered": 935740,
+   "diff": 2477,
+   "pct": 0.265
+  }
+ },
+ "h20_m04": {
+  "bend": true,
+  "info": "\u00b7 bend c -0.04, d0 0 H (the top edge of the view is 9.1 H from the hero and rises 3.3 H)",
+  "culled": 33229,
+  "sing": 0,
+  "verts": 21428,
+  "far": {
+   "dH": 71.87,
+   "dropH": -206.63,
+   "shiftPx": 42651.8,
+   "at": [
+    -3811,
+    -42660
+   ],
+   "atNo": [
+    200,
+    -197
+   ]
+  },
+  "topEdge": {
+   "dH": 9.13,
+   "dropH": -3.33
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 5357,
+   "covered": 935740,
+   "diff": 2477,
+   "pct": 0.265
+  }
+ },
+ "h20_p04d4": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.04, d0 4 H (the top edge of the view is 25.8 H from the hero and drops 19.0 H)",
+  "culled": 27650,
+  "sing": 5782,
+  "verts": 51168,
+  "far": {
+   "dH": 71.87,
+   "dropH": 184.27,
+   "shiftPx": 1939.6,
+   "at": [
+    385,
+    1734
+   ],
+   "atNo": [
+    200,
+    -197
+   ]
+  },
+  "topEdge": {
+   "dH": 25.8,
+   "dropH": 19
+  },
+  "grid": {
+   "n": 960,
+   "two": 680,
+   "none": 280
+  },
+  "zbuf": {
+   "prims": 12792,
+   "covered": 664359,
+   "diff": 6530,
+   "pct": 0.983
+  }
+ },
+ "h25_off": {
+  "bend": false,
+  "info": "",
+  "culled": 14286,
+  "sing": 0,
+  "verts": 112884,
+  "far": {
+   "dH": 108.79,
+   "dropH": 0,
+   "shiftPx": 0,
+   "at": [
+    749,
+    -221
+   ],
+   "atNo": [
+    749,
+    -221
+   ]
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 28221,
+   "covered": 935581,
+   "diff": 100,
+   "pct": 0.011
+  }
+ },
+ "h25_p02": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.02, d0 0 H (the top edge of the view is 25.8 H from the hero and drops 13.3 H)",
+  "culled": 22519,
+  "sing": 10538,
+  "verts": 74400,
+  "far": {
+   "dH": 90.05,
+   "dropH": 162.18,
+   "shiftPx": 1613.8,
+   "at": [
+    422,
+    1416
+   ],
+   "atNo": [
+    308,
+    -194
+   ]
+  },
+  "topEdge": {
+   "dH": 25.8,
+   "dropH": 13.31
+  },
+  "grid": {
+   "n": 960,
+   "two": 640,
+   "none": 320
+  },
+  "zbuf": {
+   "prims": 18600,
+   "covered": 652139,
+   "diff": 80,
+   "pct": 0.012
+  }
+ },
+ "h25_p04": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.04, d0 0 H (the top edge of the view is 25.8 H from the hero and drops 26.6 H)",
+  "culled": 29287,
+  "sing": 23500,
+  "verts": 39736,
+  "far": {
+   "dH": 66.28,
+   "dropH": 175.72,
+   "shiftPx": 1959.1,
+   "at": [
+    823,
+    1764
+   ],
+   "atNo": [
+    998,
+    -188
+   ]
+  },
+  "topEdge": {
+   "dH": 25.8,
+   "dropH": 26.62
+  },
+  "grid": {
+   "n": 960,
+   "two": 560,
+   "none": 400
+  },
+  "zbuf": {
+   "prims": 9934,
+   "covered": 581160,
+   "diff": 80,
+   "pct": 0.014
+  }
+ },
+ "h25_m02": {
+  "bend": true,
+  "info": "\u00b7 bend c -0.02, d0 0 H (the top edge of the view is 11.8 H from the hero and rises 2.8 H)",
+  "culled": 31454,
+  "sing": 0,
+  "verts": 32764,
+  "far": {
+   "dH": 108.79,
+   "dropH": -236.7,
+   "shiftPx": 12709.2,
+   "at": [
+    1152,
+    -12924
+   ],
+   "atNo": [
+    749,
+    -221
+   ]
+  },
+  "topEdge": {
+   "dH": 11.82,
+   "dropH": -2.8
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 8191,
+   "covered": 935740,
+   "diff": 2253,
+   "pct": 0.241
+  }
+ },
+ "h25_m04": {
+  "bend": true,
+  "info": "\u00b7 bend c -0.04, d0 0 H (the top edge of the view is 9.1 H from the hero and rises 3.3 H)",
+  "culled": 32829,
+  "sing": 0,
+  "verts": 23664,
+  "far": {
+   "dH": 76.35,
+   "dropH": -233.16,
+   "shiftPx": 142856,
+   "at": [
+    12715,
+    -142546
+   ],
+   "atNo": [
+    967,
+    -174
+   ]
+  },
+  "topEdge": {
+   "dH": 9.13,
+   "dropH": -3.33
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  },
+  "zbuf": {
+   "prims": 5916,
+   "covered": 935740,
+   "diff": 80,
+   "pct": 0.009
+  }
+ },
+ "h25_p04d4": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.04, d0 4 H (the top edge of the view is 25.8 H from the hero and drops 19.0 H)",
+  "culled": 27578,
+  "sing": 21698,
+  "verts": 47248,
+  "far": {
+   "dH": 69.64,
+   "dropH": 172.32,
+   "shiftPx": 1858.9,
+   "at": [
+    756,
+    1715
+   ],
+   "atNo": [
+    868,
+    -141
+   ]
+  },
+  "topEdge": {
+   "dH": 25.8,
+   "dropH": 19
+  },
+  "grid": {
+   "n": 960,
+   "two": 680,
+   "none": 280
+  },
+  "zbuf": {
+   "prims": 11812,
+   "covered": 687019,
+   "diff": 80,
+   "pct": 0.012
+  }
+ },
+ "dac_stage_off": {
+  "bend": false,
+  "info": "",
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  }
+ },
+ "dac_stage_p04": {
+  "bend": true,
+  "info": "\u00b7 bend c 0.04, d0 0 H (the top edge of the view is 310.1 H from the hero and drops 3846.1 H)skeleton_heightmap_256.png",
+  "topEdge": {
+   "dH": 310.09,
+   "dropH": 3846.14
+  },
+  "grid": {
+   "n": 960,
+   "two": 600,
+   "none": 360
+  }
+ },
+ "dac_stage_m04": {
+  "bend": true,
+  "info": "\u00b7 bend c -0.04, d0 0 H (the top edge of the view is 8.9 H from the hero and rises 3.2 H)skeleton_heightmap_256.png",
+  "topEdge": {
+   "dH": 8.89,
+   "dropH": -3.16
+  },
+  "grid": {
+   "n": 960,
+   "two": 0,
+   "none": 0
+  }
+ }
+}

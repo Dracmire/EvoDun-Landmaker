@@ -222,6 +222,10 @@ const zoneImg = (extra) => rgba(W, H, (x, y) => {
       ok('manifest viewer block: stage.maqLowWalls / maqLowWallH / maqLowWallW survive a round trip', rtl.viewer.stage.maqLowWalls === false && rtl.viewer.stage.maqLowWallH === 1 && rtl.viewer.stage.maqLowWallW === 0.75, JSON.stringify(rtl.viewer));
       let nl = 0; for (const bad of [{ maqLowWalls: 'off' }, { maqLowWallH: 0.1 }, { maqLowWallH: 2 }, { maqLowWallH: '1' }, { maqLowWallW: 0 }, { maqLowWallW: 1.5 }]) { try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { stage: bad } }); } catch (e) { if (/viewer\.stage\.maqLow/.test(String(e.message))) nl++; } }
       ok('manifest viewer block: a bad maqLowWalls / maqLowWallH / maqLowWallW is rejected with a clear error', nl === 6, nl);
+      const vb = { mode: 'stage', stage: { bend: true, bendC: -0.03, bendD0: 4.5 } }, rtb = E.parseManifest(JSON.parse(JSON.stringify(E.buildManifest({ name: 'v', roles: {}, viewer: vb }))));
+      ok('manifest viewer block: stage.bend / bendC / bendD0 (the world bend of T) survive a round trip', rtb.viewer.stage.bend === true && rtb.viewer.stage.bendC === -0.03 && rtb.viewer.stage.bendD0 === 4.5, JSON.stringify(rtb.viewer));
+      let nb = 0; for (const bad of [{ bend: 'on' }, { bendC: 0.05 }, { bendC: -0.05 }, { bendC: '0.02' }, { bendD0: -1 }, { bendD0: 21 }]) { try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { stage: bad } }); } catch (e) { if (/viewer\.stage\.bend/.test(String(e.message))) nb++; } }
+      ok('manifest viewer block: a bad bend / bendC / bendD0 is rejected with a clear error', nb === 6, nb);
       ok('manifest viewer block: absent maqTypeTint / maqRails is valid', (() => { try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { stage: { lam: true } } }); return true; } catch (e) { return false; } })());
     }
     { // stage lamOffset (go stage3_lam_offset): a number in [-1, 1]; maqClamp: a boolean; both optional, round trip, a clear error, absent = fine
