@@ -12,11 +12,15 @@
    (simple = the palette of today, the reference). Shapes and heights do not change (the cap stays 6 cells = 1.5 H, [U]'s rule). OPTIONAL PASS 2, RAILS (`o.rails`, switch "Rails", `M.RAIL_T`): the 373 rails of the data (`rails` = [row, col, lado]) as a SHORT WALL of `baranda_alto` (3.0 cells = 0.75 H) on the edge of the floor / stair cell
    [row, col]: `lado` 0 = north (row - 1), 1 = south (row + 1), 2 = east (col + 1), 3 = west (col - 1), the edge the rail stands on (read from src/s5/maqueta_capas.js and the data: with this reading the cell across every rail is a wall, a cara or a lower / higher floor, never void; mirrored it is a same-height floor for all 373); a strip of `M.RAIL_T`
    cells inside the cell, flush with that edge, from the height of the cell up; top + south face + the lateral face of the camera side, with the tone rule and colours of the walls (PAL[4], front 0.92 -> 0.30 over its own 3 cells, lateral x 0.70); it is painted right after its own cell (key + 5e-4: before the cells nearer the camera column and the pillars of the row).
+   OPTIONAL PASS 3, LOW INTERIOR WALLS (go stage3_maqueta_muros_bajos, [R] / [U] 2026-12-16; `o.low` = { h, w }, switch "Low interior walls" + sliders "Low wall height" / "Low wall width", `M.lowWalls`, `M.LOW_WALL_EXTRA`): the walls BETWEEN ROOMS (a wall cell whose run of wall / cara cells, in x or y, is at most 2 cells thick and ends on walkable cells on both sides: 478 cells of the data)
+   and the north wall of H25 (the second floor, 174 cells, declared by [U]) are drawn LOW and THIN: the foot stays (`soporte`), the top is the foot + h H (default `baranda_alto` = 0.75 H, under the hero), and the thickness is the factor w of today's (default 0.5) measured on the short axis of the run, around the same centre and over the same length (a free-standing
+   block, the 9 cells where both axes qualify, is thinned on both). Where the thin wall meets a high wall, a cara, a stair or a wall of another run, the end half-cell keeps the full width (no slit). Nothing of the data changes: the strip each side of a thinned wall is filled in the floor tone at the height of the wall's foot (`soporte`: flush where the two floors are equal,
+   a plinth in the wall colour down to the lower floor where they are not); `clase`, `altura`, `caminable`, the pillars, the rails, the cara cells and the other walls are not touched. With h = the wall height (1.45 H) and w = 1 the polygons are those of the pass off (pts and colours).
    Heights come straight from the data (classes + `altura`), the unit is the cell = the tile; 1 H = 4 cells (`unidad_H_celdas`). Nothing of this goes to Unity. `node tools/test_maqueta_lam.js`, `tools/ui/test_maqueta_lam_ui.js`. */
 (function (E0) {
   const E = E0.s3 || (E0.s3 = Object.create(E0));
   const M = E.maqueta = {};
-  M.hooks = {};   // test-only switches (the named mutations of tools/test_maqueta_lam.js and tools/test_maqueta_tipos.js): noFlare, noLateral, lamOne, tintOne (one tint for the three types), railWallH (the rail as tall as a wall), railNone (rails not painted), railMirror (lado mirrored); absent = the shipped behaviour
+  M.hooks = {};   // test-only switches (the named mutations of tools/test_maqueta_lam.js and tools/test_maqueta_tipos.js): noFlare, noLateral, lamOne, tintOne (one tint for the three types), railW, and the low-wall ones of tools/test_maqueta_muros_bajos.js: lowNoExtra, lowExtraWest, lowInvert, lowHIgnored, lowWIgnored, lowShiftCentre, lowFootLow, lowFillMatrixallH (the rail as tall as a wall), railNone (rails not painted), railMirror (lado mirrored); absent = the shipped behaviour
   /* the lambda by the INITIAL of the room's name (go 1.4: the same HYPOTHESES as E.s3.lamCam.LAMBDA by role: X 0.79, Y 0.76, h 0.81); an unknown initial = 0.75, no E.orient here */
   M.LAMBDA_BY_INITIAL = { X: 0.79, Y: 0.76, h: 0.81 };
   M.LAMBDA_DEFAULT = 0.75;
@@ -60,11 +64,74 @@
     return { name: 'Maqueta 5F', W, H, ox: 0, oy: 0, mapW: W, mapH: H, levelH, fine, maxFine: levelH.length - 1, baseH: lo - 1, fitH: [lo - 1, hi + 1.5], sliceBox: null, block, roomMap, heroRoom, maqueta: true };
   };
 
+  /* LOW INTERIOR WALLS (optional pass 3). THE SET comes from the matrices of the data alone (`clase` 3 = wall, 4 = cara, 1 / 2 = floor / stair; `altura` = top, `soporte` = foot): a wall cell is a wall BETWEEN ROOMS when the longest run of wall / cara cells through it, in x or in y, is at most 2 cells and the two cells just beyond the ends of that run
+     are walkable (floor or stair); the cara cells are never lowered. [R] found the rule by the SHAPE of the walls [U] approved on the class map (the red ones); it is not a design criterion. M.LOW_WALL_EXTRA = the walls [U] declared by hand (PROV): the north wall of H25, the second floor (soporte 6, top 11.81, rows 182-186, cols 70-109; the 75 cells west of it have soporte 0
+     and stay high). `ax`: 0 = the thickness is along x (the wall runs along y), 1 = along y, 2 = both axes qualify with the same thickness (a free-standing block: thinned on both). */
+  M.LOW_WALL_EXTRA = [{ name: 'H25 north wall', r0: 182, r1: 186, c0: 70, c1: 109, soporte: 6, tope: 11.81 }];
+  M.lowWalls = function (model) {
+    if (model.lowSet) return model.lowSet;
+    const { W, H, N } = model, a = model.d.a, K = a.clase, AL = a.altura, SO = a.soporte, kc = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? 0 : K[y * W + x]);
+    const solid = (x, y) => { const c = kc(x, y); return c === 3 || c === 4; }, walk = (x, y) => { const c = kc(x, y); return c === 1 || c === 2; };
+    const run = (x, y, axis) => { const dx = axis === 0 ? 1 : 0, dy = 1 - dx; let p = 0; while (solid(x - dx * (p + 1), y - dy * (p + 1))) p++; let q = 0; while (solid(x + dx * (q + 1), y + dy * (q + 1))) q++; return { L: p + q + 1, lo: [x - dx * (p + 1), y - dy * (p + 1)], hi: [x + dx * (q + 1), y + dy * (q + 1)] }; };
+    const kind = new Uint8Array(N), ax = new Uint8Array(N), st = { between: 0, thick1: 0, thick2: 0, sameH: 0, diffH: 0, ties: 0, extra: 0 };
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if (kc(x, y) !== 3) continue; let best = null, tie = false;
+      for (const axis of [0, 1]) { const r = run(x, y, axis); if (r.L <= 2 && walk(r.lo[0], r.lo[1]) && walk(r.hi[0], r.hi[1])) { if (!best || r.L < best.L) { best = { axis, L: r.L, lo: r.lo, hi: r.hi }; tie = false; } else if (r.L === best.L) tie = true; } }
+      if (!best) continue; const i = y * W + x; kind[i] = 1; ax[i] = tie ? 2 : best.axis; st.between++; if (best.L === 1) st.thick1++; else st.thick2++; if (tie) st.ties++;
+      if (Math.abs(AL[best.lo[1] * W + best.lo[0]] - AL[best.hi[1] * W + best.hi[0]]) < 1e-6) st.sameH++; else st.diffH++; }
+    if (!M.hooks.lowNoExtra) for (const g of M.LOW_WALL_EXTRA) for (let y = g.r0; y <= g.r1; y++) for (let x = (M.hooks.lowExtraWest ? 0 : g.c0); x <= g.c1; x++) { const i = y * W + x; if (K[i] === 3 && !kind[i] && (M.hooks.lowExtraWest || (Math.abs(SO[i] - g.soporte) < 0.02 && Math.abs(AL[i] - g.tope) < 0.02))) { kind[i] = 2; ax[i] = 1; st.extra++; } }
+    if (M.hooks.lowInvert) for (let i = 0; i < N; i++) if (K[i] === 3) { if (kind[i] === 1) kind[i] = 0; else if (!kind[i]) { kind[i] = 1; ax[i] = 0; } }   // MUTATION: the rule inverted (the thick walls are lowered)
+    return (model.lowSet = { kind, ax, stats: st, total: st.between + st.extra });
+  };
+  /* the geometry of the selected cells for a given height h (in H) and width factor w: per cell the sub-rectangles of its footprint (wall boxes and the freed strips) with their tops. Cached per (h, w). */
+  M.lowGeom = function (model, p) {
+    const key = p.h + '|' + p.w; if (model.lowG && model.lowG.key === key) return model.lowG;
+    const L = M.lowWalls(model), { W, H } = model, a = model.d.a, K = a.clase, HT = model.HT, BASE = model.BASE, kind = L.kind, ax = L.ax, f = M.hooks.lowWIgnored ? 1 : Math.max(0.05, Math.min(1, p.w)), hCells = (M.hooks.lowHIgnored ? model.d.muro_alto / model.d.H : p.h) * model.d.H;
+    const full = hCells >= model.d.muro_alto - 0.02, rec = new Map(), EPS = 1e-9;
+    const selAx = (x, y, v) => x >= 0 && y >= 0 && x < W && y < H && kind[y * W + x] > 0 && ax[y * W + x] === v;
+    const thin = (x, y, t) => { const i = y * W + x, v = ax[i]; if (!(v === 2 || v === t)) return [t === 0 ? x : y, (t === 0 ? x : y) + 1];   // not thinned on this axis: the whole cell
+      const c0 = t === 0 ? x : y; let lo = c0, hi = c0; while (t === 0 ? selAx(lo - 1, y, v) : selAx(x, lo - 1, v)) lo--; while (t === 0 ? selAx(hi + 1, y, v) : selAx(x, hi + 1, v)) hi++; hi += 1;
+      const c = (lo + hi) / 2 + (M.hooks.lowShiftCentre ? 0.25 : 0), hf = f * (hi - lo) / 2; return [Math.max(c0, c - hf), Math.min(c0 + 1, c + hf)]; };
+    const build = (x, y) => { const i = y * W + x, v = ax[i], rects = [], ix = thin(x, y, 0), iy = thin(x, y, 1);
+      if (ix[1] - ix[0] > EPS && iy[1] - iy[0] > EPS) { rects.push({ x0: ix[0], x1: ix[1], y0: iy[0], y1: iy[1] });
+        if (v === 0 || v === 1) { const t = v, long = 1 - t;   // thickness axis t, long axis `long`
+          for (const sg of [-1, 1]) { const nx = x + (long === 0 ? sg : 0), ny = y + (long === 1 ? sg : 0); let blk = null;   // the end of this cell along its long axis
+            if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue; const nk = K[ny * W + nx];
+            if (kind[ny * W + nx] > 0 && ax[ny * W + nx] === v) { const nI = thin(nx, ny, t), own = t === 0 ? ix : iy, c0 = t === 0 ? x : y; if (Math.abs(nI[0] - own[0]) > EPS || Math.abs(nI[1] - own[1]) > EPS) blk = [Math.max(c0, Math.min(own[0], nI[0])), Math.min(c0 + 1, Math.max(own[1], nI[1]))]; }
+            else if (kind[ny * W + nx] > 0 || nk === 3 || nk === 4 || nk === 2) blk = t === 0 ? [x, x + 1] : [y, y + 1];   // a high wall, a cara, a stair or a wall of another run: the full width of the cell at this end
+            if (!blk) continue; { const own = t === 0 ? ix : iy; if (blk[0] >= own[0] - EPS && blk[1] <= own[1] + EPS) continue; }   // the end block adds nothing when the thin wall already covers it (w = 1)
+            const lo = long === 0 ? x : y, e0 = sg < 0 ? lo : lo + 0.5, e1 = sg < 0 ? lo + 0.5 : lo + 1;
+            rects.push(t === 0 ? { x0: blk[0], x1: blk[1], y0: e0, y1: e1 } : { x0: e0, x1: e1, y0: blk[0], y1: blk[1] }); } } }
+      const xs = [x, x + 1], ys = [y, y + 1]; for (const r of rects) { xs.push(r.x0, r.x1); ys.push(r.y0, r.y1); }
+      const uq = (arr, lo, hi) => { const o = arr.filter((v) => v >= lo - EPS && v <= hi + EPS).sort((p1, p2) => p1 - p2), r = []; for (const v of o) if (!r.length || v - r[r.length - 1] > 1e-7) r.push(v); return r; };
+      let foot = BASE[i]; if (M.hooks.lowFootLow) { const t = v === 2 ? 0 : v, dx = t === 0 ? 1 : 0, dy = 1 - dx; let lo = null, hi = null; for (let k = 1; k <= 3 && lo === null; k++) { const xx = x - dx * k, yy = y - dy * k; if (xx >= 0 && yy >= 0 && K[yy * W + xx] <= 2 && K[yy * W + xx] > 0) lo = a.altura[yy * W + xx]; } for (let k = 1; k <= 3 && hi === null; k++) { const xx = x + dx * k, yy = y + dy * k; if (xx < W && yy < H && K[yy * W + xx] <= 2 && K[yy * W + xx] > 0) hi = a.altura[yy * W + xx]; } if (lo !== null && hi !== null) foot = Math.min(lo, hi); }   // MUTATION: the foot anchored to the LOW floor
+      const X = uq(xs, x, x + 1), Y = uq(ys, y, y + 1), wallTop = full ? model.d.a.altura[i] : foot + hCells, subs = [];
+      for (let b = 0; b + 1 < Y.length; b++) for (let c = 0; c + 1 < X.length; c++) { const mx = (X[c] + X[c + 1]) / 2, my = (Y[b] + Y[b + 1]) / 2, wall = rects.some((r) => mx > r.x0 && mx < r.x1 && my > r.y0 && my < r.y1);
+        subs.push({ x0: X[c], x1: X[c + 1], y0: Y[b], y1: Y[b + 1], wall, top: wall ? wallTop : foot }); }
+      return { i, x, y, xs: X, ys: Y, subs, base: foot, hasWall: subs.some((q) => q.wall) }; };
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (kind[y * W + x]) rec.set(y * W + x, build(x, y));
+    if (M.hooks.lowFillMatrix) for (const i of rec.keys()) a.caminable[i] = 1;   // MUTATION: the visual fill writes the data (the freed cells become walkable)
+    return (model.lowG = { key, rec, full });
+  };
+
   /* THE PAINTER. `emit(world4, rgb, tag)` receives each polygon (4 world points [x, y, z]) in paint order; `tag` = { k: 'top' | 'south' | 'lateral' | 'shaft-s' | 'shaft-l' | 'cap', i: cell | pillar id }. Returns the counts. */
   M.paint = function (model, cam, o, emit) {
     const { W, H, CL, HT, BASE, ter, pillars } = model, PNT = E0.s5.paint, PAL = PNT.PAL, TERR = PNT.RELIEF.TERR, LAT = PNT.TALUD.LATERAL, HYP = E0.s5.scene.HYP, FL = E0.s5.scene.TALUD.PILLAR_FLARE;
     const xc = cam.pivot[0], D = cam.D, w = o.w, h = o.h, zOf = (x, y, hh) => D - cam.depth(x, y, hh), P = cam.p, lateral = !M.hooks.noLateral;
     const edge = (i, hh, c, nb) => (Number.isNaN(nb) ? (c === 4 ? BASE[i] : hh - 2.0) : nb);
+    const LW = o.low ? M.lowGeom(model, o.low) : null, LE = 1e-9;   // LOW INTERIOR WALLS (optional pass 3): null = the pass is off = the painter of before
+    const nbT = (j, side) => { if (!LW) return HT[j]; const r = LW.rec.get(j); if (!r) return HT[j]; let m = Infinity; for (const q of r.subs) if (side === 'N' ? q.y0 <= r.y + LE : side === 'E' ? q.x1 >= r.x + 1 - LE : q.x0 <= r.x + LE) m = Math.min(m, q.top); return m; };   // the height a neighbouring cell's face drops to: of a thinned wall, the lowest top along the shared edge
+    const topAt = (r, px, py) => { for (const q of r.subs) if (px >= q.x0 - LE && px <= q.x1 + LE && py >= q.y0 - LE && py <= q.y1 + LE) return q.top; return r.base; };
+    const spans = (a0, a1, j, bps, probe) => { if (j < 0) return [{ a: a0, b: a1, nb: NaN }]; const r = LW.rec.get(j); if (!r) return [{ a: a0, b: a1, nb: HT[j] }];
+      const cut = [a0, ...bps.filter((v) => v > a0 + LE && v < a1 - LE), a1], out = []; for (let k = 0; k + 1 < cut.length; k++) out.push({ a: cut[k], b: cut[k + 1], nb: probe(r, (cut[k] + cut[k + 1]) / 2) }); return out; };
+    const paintLow = (r) => { const i = r.i, x = r.x, y = r.y, chk = CHECK[0] + CHECK[1] * ((x + y) & 1), fc = PAL[4][1], ter0 = r.base < -0.75 ? 1 : r.base < 3 ? 2 : 3;
+      const subs = r.subs.slice().sort((p1, q1) => (p1.y0 - q1.y0) || (Math.abs((q1.x0 + q1.x1) / 2 - xc) - Math.abs((p1.x0 + p1.x1) / 2 - xc)) || (p1.top - q1.top));
+      for (const q of subs) { const wall = q.wall, top = q.top, mx = (q.x0 + q.x1) / 2, my = (q.y0 + q.y1) / 2, pre = wall ? '' : 'strip-', col = wall ? PAL[4][0].slice() : shade(PAL[2][0], (1 + TERR * (ter0 - 2)) * chk);
+        E_([[q.x0, q.y0, top], [q.x1, q.y0, top], [q.x1, q.y1, top], [q.x0, q.y1, top]], col, { k: pre + 'top', i, lw: LW.full ? undefined : 1 }); cnt.low[wall ? 'walls' : 'strips']++;
+        const bandL = (face, hi, lo, toneK, k) => { const m = Math.max(1, Math.ceil((hi - lo) / SLICE)); for (let j = 0; j < m; j++) { const h1 = hi - (hi - lo) * j / m, h2 = hi - (hi - lo) * (j + 1) / m, t = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * t) * toneK), { k, i, lw: LW.full ? undefined : 1 }); } };
+        { const py = q.y1 + 1e-4, nx = Math.floor(mx), ny = Math.floor(py), j = ny < H && nx >= 0 && nx < W ? ny * W + nx : -1, rr = j >= 0 ? LW.rec.get(j) : null;   // the SOUTH face, down to what lies south of the plane
+          for (const sp of spans(q.x0, q.x1, j, rr ? rr.xs : [], (rc, m) => topAt(rc, m, py))) { const lo = Number.isNaN(sp.nb) ? (wall ? r.base : top - 2.0) : sp.nb; if (lo < top - 1e-6) bandL((z, e) => [sp.a + (sp.b - sp.a) * e, q.y1, z], top, lo, 1.0, pre + 'south'); } }
+        { const west = mx >= xc, px = west ? q.x0 : q.x1, qx = west ? px - 1e-4 : px + 1e-4, nx = Math.floor(qx), ny = Math.floor(my), j = nx >= 0 && nx < W ? ny * W + nx : -1, rr = j >= 0 ? LW.rec.get(j) : null;   // the LATERAL face on the side of the camera column
+          for (const sp of spans(q.y0, q.y1, j, rr ? rr.ys : [], (rc, m) => topAt(rc, qx, m))) { const lo = Number.isNaN(sp.nb) ? (wall ? r.base : top - 2.0) : sp.nb; if (lo < top - 1e-6) bandL((z, e) => [px, sp.a + (sp.b - sp.a) * e, z], top, lo, LAT, pre + 'lateral'); } } } };
     const keys = [], kind = [], ref = [];   // the paint list: a key (row, lateral), what it is (0 cell, 1 pillar) and which
     let culled = 0;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, hh = HT[i]; if (Number.isNaN(hh)) continue;
@@ -81,13 +148,15 @@
     const cnt = { cells: 0, pillars: 0, polys: 0, culled, listed: ord.length };
     if (wantRails) cnt.rails = 0;
     if (o.tint === true) cnt.tint = { simple: 0, medio: 0, doble: 0 };
+    if (LW) cnt.low = { cells: 0, walls: 0, strips: 0 };
     const E_ = (pts, rgb, tag) => { emit(pts, rgb, tag); cnt.polys++; };
     for (const n of ord) {
       if (kind[n] === 0) {
         const i = ref[n], x = i % W, y = (i - x) / W, hh = HT[i], c = CL[i], chk = CHECK[0] + CHECK[1] * ((x + y) & 1);
+        if (LW && LW.rec.has(i)) { paintLow(LW.rec.get(i)); cnt.low.cells++; cnt.cells++; continue; }   // a low interior wall: its own boxes (top, south, lateral) and the freed strips
         let col; if (c === 1 || c === 2) col = shade(PAL[2][0], (1 + TERR * (ter[i] - 2)) * chk); else if (c === 3) col = shade(PAL[3][0], chk); else col = PAL[4][0].slice();
         E_([[x, y, hh], [x + 1, y, hh], [x + 1, y + 1, hh], [x, y + 1, hh]], col, { k: 'top', i });
-        const hs = edge(i, hh, c, y + 1 < H ? HT[i + W] : NaN), west = x + 0.5 >= xc, he = edge(i, hh, c, west ? (x > 0 ? HT[i - 1] : NaN) : (x + 1 < W ? HT[i + 1] : NaN)), fc = PAL[c in PAL ? c : 1][1];
+        const hs = edge(i, hh, c, y + 1 < H ? nbT(i + W, 'N') : NaN), west = x + 0.5 >= xc, he = edge(i, hh, c, west ? (x > 0 ? nbT(i - 1, 'E') : NaN) : (x + 1 < W ? nbT(i + 1, 'W') : NaN)), fc = PAL[c in PAL ? c : 1][1];
         const band = (face, hi, lo, toneK, k) => { const m = Math.max(1, Math.ceil((hi - lo) / SLICE)); for (let j = 0; j < m; j++) { const h1 = hi - (hi - lo) * j / m, h2 = hi - (hi - lo) * (j + 1) / m, t = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * t) * toneK), { k, i }); } };
         if (hs < hh - 1e-6) band((z, e) => [x + e, y + 1, z], hh, hs, 1.0, 'south');
         if (he < hh - 1e-6) { const xe = west ? x : x + 1; band((z, e) => [xe, y + e, z], hh, he, LAT, 'lateral'); }
@@ -118,20 +187,20 @@
   };
 
   /* the paint list as data (tests): [{ pts: [[sx, sy, z] x4], rgb, tag }] in paint order, z = the camera-plane distance of the vertex (1 / z is affine on the screen: a z-buffer can interpolate it) */
-  M.plan = function (model, cam, o) {   // o = { w, h, tint?, rails? }
+  M.plan = function (model, cam, o) {   // o = { w, h, tint?, rails?, low? }
     const list = [], zOf = (x, y, hh) => cam.D - cam.depth(x, y, hh);
     const st = M.paint(model, cam, o, (pts, rgb, tag) => { list.push({ pts: pts.map(([x, y, z]) => { const s = cam.p(x, y, z); return [s[0], s[1], zOf(x, y, z)]; }), rgb, tag }); });
     return { list, stats: st };
   };
 
   /* the canvas render: same panel setup as E.render (DPR, vertical gradient), the data painted through `makeCam(view)` (Cam 6 / T_lambda), the hero last; seams between neighbouring polygons are closed with a 0.6 px stroke of the same colour */
-  M.render = function (cv, model, S, P, view, O, X) {   // X = { tint, rails }: the two optional passes (absent = off = the picture of before)
+  M.render = function (cv, model, S, P, view, O, X) {   // X = { tint, rails, low }: the three optional passes (absent = off = the picture of before; low = { h, w } in H and the width factor)
     const t0 = performance.now(), w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
     if (cv.width !== (w * dpr | 0) || cv.height !== (h * dpr | 0)) { cv.width = w * dpr; cv.height = h * dpr; }
     const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const bg = ctx.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#2a2540'); bg.addColorStop(1, '#171424'); ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
     const cam = E0.makeCam(S, P, view, w, h); ctx.lineJoin = 'round'; ctx.lineWidth = 0.6;
-    const st = M.paint(model, cam, { w, h, tint: !!(X && X.tint), rails: !!(X && X.rails) }, (pts, rgb) => { const c = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; ctx.fillStyle = ctx.strokeStyle = c; ctx.beginPath(); for (let k = 0; k < 4; k++) { const s = cam.p(pts[k][0], pts[k][1], pts[k][2]); if (k) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); } ctx.closePath(); ctx.fill(); ctx.stroke(); });
+    const st = M.paint(model, cam, { w, h, tint: !!(X && X.tint), rails: !!(X && X.rails), low: X && X.low ? X.low : null }, (pts, rgb) => { const c = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; ctx.fillStyle = ctx.strokeStyle = c; ctx.beginPath(); for (let k = 0; k < 4; k++) { const s = cam.p(pts[k][0], pts[k][1], pts[k][2]); if (k) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); } ctx.closePath(); ctx.fill(); ctx.stroke(); });
     if (O && O.hero && E0.stage) E0.stage.drawHero(ctx, cam, O.hero);
     return Object.assign(st, { w, h, ms: performance.now() - t0, cam });
   };

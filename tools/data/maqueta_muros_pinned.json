@@ -1,0 +1,20 @@
+{
+ "off_fake": "8f95f2506278ed6a48f59756be5f5980fcf6780910f808d7d06e3e0b782a4610",
+ "off_oblique": "cc9665df924b0c4a0f6da1ef9a1a839a66ab4a8bff82e1d6945811981f547fdb",
+ "frozen": {
+  "data/proto_maqueta_5f.json": "0e8799026e6fb9f922d3d14d14d90e46bfadaf13d31a1fe4153101d938b7242b",
+  "data/proto_maqueta_5f_etiquetas.json": "ecf28c48aa86e24b83e870472fc7334f21e88c0a393b419ea69104037fea58b7",
+  "src/s5/maqueta.js": "5929b9ad92ab723c95863e5a5f142a6399eecc1814ce2b5f38f1dcfc59f5e0e1",
+  "src/s5/maqueta_capas.js": "edea209d1eb2b9d06e9f08fb7c190c601baaddcfec2292fd932482703ccfe70e",
+  "src/s5/maqueta_depth.js": "9db1d7f998597ba53556c11bd69670c960bfcb03f16ce0a05f514d6cdaf83761",
+  "src/s5/maqueta_pintura.js": "41cdca9bdc18fffb81423cd5f8cc8cb0e6adccc924e43cb80eea6a39783b360f",
+  "src/s5/maqueta_pintura_prof.js": "bc350f098ccee81b1bf256c285579aeb4922da3321a9ed2c5ea91c50b6dedf24",
+  "src/s5/maqueta_pintura_view.js": "c52c057a9ea3ef965b2a147715df4c995e7ac0395e67a39678e8edd127473bdf",
+  "docs/crystallizers/07-stage5/proto_maqueta_5f/vessel_prueba_B_5F.npz": "f977a8b800bbaf94c6ff0ecd033d00bb865b6a138eba5aa3ef75a6c6ed1f5f86",
+  "docs/crystallizers/07-stage5/proto_maqueta_5f/pilares_v46.csv": "4a4e0d6a562b7098caa4b21591e9ca20c7f36ffaa5e5e2e622167cc0a6dac022",
+  "docs/crystallizers/07-stage5/proto_maqueta_5f/capas_pack/elementos/pilares.json": "3dd4b015b767e124cc43717c93052e3d974003f2eeeed517cb07a8e8878d0b69",
+  "docs/crystallizers/07-stage5/proto_maqueta_5f/capas_pack/elementos/muros.json": "d8d7004694b4c5f47c1285ce1abdbb0f79592c5419dabb23bf6efa7ddf6dc5a5"
+ },
+ "floor_sha": "479a3e826b81211ed88d87ed01142d8f538c099f3d11a48cfbc89e43b3742d04",
+ "walkable": 29538
+}

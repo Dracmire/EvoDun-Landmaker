@@ -218,6 +218,10 @@ const zoneImg = (extra) => rgba(W, H, (x, y) => {
       ok('manifest viewer block: stage.maqTypeTint and stage.maqRails survive a round trip', rto.viewer.stage.maqTypeTint === false && rto.viewer.stage.maqRails === false, JSON.stringify(rto.viewer));
       let no = 0; for (const bad of [{ maqTypeTint: 'off' }, { maqTypeTint: 0 }, { maqRails: 'on' }, { maqRails: null }]) { try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { stage: bad } }); } catch (e) { if (/viewer\.stage\.(maqTypeTint|maqRails)/.test(String(e.message))) no++; } }
       ok('manifest viewer block: a non-boolean maqTypeTint / maqRails is rejected with a clear error', no === 4, no);
+      const vl = { mode: 'stage', stage: { maqLowWalls: false, maqLowWallH: 1, maqLowWallW: 0.75 } }, rtl = E.parseManifest(JSON.parse(JSON.stringify(E.buildManifest({ name: 'v', roles: {}, viewer: vl }))));
+      ok('manifest viewer block: stage.maqLowWalls / maqLowWallH / maqLowWallW survive a round trip', rtl.viewer.stage.maqLowWalls === false && rtl.viewer.stage.maqLowWallH === 1 && rtl.viewer.stage.maqLowWallW === 0.75, JSON.stringify(rtl.viewer));
+      let nl = 0; for (const bad of [{ maqLowWalls: 'off' }, { maqLowWallH: 0.1 }, { maqLowWallH: 2 }, { maqLowWallH: '1' }, { maqLowWallW: 0 }, { maqLowWallW: 1.5 }]) { try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { stage: bad } }); } catch (e) { if (/viewer\.stage\.maqLow/.test(String(e.message))) nl++; } }
+      ok('manifest viewer block: a bad maqLowWalls / maqLowWallH / maqLowWallW is rejected with a clear error', nl === 6, nl);
       ok('manifest viewer block: absent maqTypeTint / maqRails is valid', (() => { try { E.parseManifest({ format: 'evodun-pack/0.3', roles: {}, viewer: { stage: { lam: true } } }); return true; } catch (e) { return false; } })());
     }
     { // stage lamOffset (go stage3_lam_offset): a number in [-1, 1]; maqClamp: a boolean; both optional, round trip, a clear error, absent = fine
