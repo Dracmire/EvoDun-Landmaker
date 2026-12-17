@@ -7,7 +7,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = require('zlib'), crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '../..'), S = exports;
-S.ROOT = ROOT; S.OUT = process.env.SONDA_OUT ? path.resolve(process.env.SONDA_OUT) : path.join(ROOT, 'tools/ui/out/sonda_hd2d');   // SONDA_OUT = the folder of another room (round 2: tools/ui/out/sonda_hd2d_y10)
+S.ROOT = ROOT; S.OUT = path.join(ROOT, 'tools/ui/out/sonda_hd2d');
 
 /* ------------------------------------------------------------------------------------------------------------------------------------ PROV constants of the probe (named, none tuned) */
 S.HYP = {
@@ -21,7 +21,7 @@ S.HYP = {
   HALOS: [-0.4, 0, 0.4],                                           // the signed halo of the pass: shadow | none | backlight
   STILL_HALO: -0.4
 };
-S.FOCUS = { R_MAX: 12, R_STEPS: [0, 6, 12], N_SIDE: 6, SIGMA_MIN: 0.35, R_FACTOR: 0.5 };   // F4: the maximum blur radius (px; PROV, round 2: the sheet shows OFF | 6 | 12; round 1 had 1.5 | 3, too small to see), the depth bins on each side of the hero plane, the floor of a non-zero sigma, sigma = R * R_FACTOR
+S.FOCUS = { R_MAX: 3, R_STEPS: [0, 1.5, 3], N_SIDE: 6, SIGMA_MIN: 0.35, R_FACTOR: 0.5 };   // F4: the maximum blur radius (px; PROV, the sheet shows OFF | 1.5 | 3), the depth bins on each side of the hero plane, the floor of a non-zero sigma, sigma = R * R_FACTOR
 S.hooks = {};                                                       // the named mutations of tools/sonda_hd2d/test_sonda.js; absent = the shipped behaviour
 
 /* ------------------------------------------------------------------------------------------------------------------------------------ the engine (executed, read-only) */
@@ -171,7 +171,7 @@ S.a1input = function (D, F, cls, model, heroRgba, o) {
   return { H: h, W: w, rgb, prof, nrm, ids, heroFeet: [D.hero.base[0], D.hero.base[1]], Zh: Math.fround(zh), zNear: ZN, box: [0, h, 0, w], zmin, ht: null };
 };
 S.PT = () => S.engine().s5.maqueta.pintura;
-S.KW = (light) => { const kw = Object.assign({}, S.PT().KW, light === undefined ? {} : { light }); if (!S.hooks.edgeKIgnored) kw.edgeK = 0; return kw; };   // round 2: edgeK 0 = no outline of the silhouette (the viewer's default since P5b, [U]: "no silhouette outline"); the round 1 left A1's lines on by omission   // the settings of the viewer / P7 (read-only), the signed halo = `light`
+S.KW = (light) => Object.assign({}, S.PT().KW, light === undefined ? {} : { light });   // the settings of the viewer / P7 (read-only), the signed halo = `light`
 
 /* holes of one pose with P4's definitions (tools/maqueta_profundidad.js, read-only): the visible fragments (the winner of every pixel, Z on A1's scale), the hidden ones (every other polygon pixel: the data behind), the silhouette = the painted pixels */
 S.P4 = () => require(path.join(S.ROOT, 'tools/maqueta_profundidad.js'));
@@ -247,7 +247,7 @@ const blurPlane = (src, w, h, sigma) => {
 S.focus = function (rgb, w, h, u, uh, heroMask, R) {
   const F = S.FOCUS; if (S.hooks.focusOffTiny && !R) R = 0.001; if (!R) return { rgb: Uint8Array.from(rgb), skipped: true, bins: 0 };
   const N = w * h; let umax = 0; for (let p = 0; p < N; p++) { const d = Math.abs(u[p] - uh); if (u[p] > 0 && d > umax) umax = d; }
-  const bin = new Int8Array(N), used = new Map(), sigmas = [];
+  const bin = new Int8Array(N), used = new Map();
   for (let p = 0; p < N; p++) { if (!(u[p] > 0)) { bin[p] = 0; continue; } const q = Math.min(1, Math.abs(u[p] - uh) / umax), k = S.hooks.focusUniform ? F.N_SIDE : Math.round(q * F.N_SIDE); bin[p] = (u[p] < uh ? -k : k); }
   if (S.hooks.focusHero) for (let p = 0; p < N; p++) if (heroMask[p]) bin[p] = F.N_SIDE + 1;   // (mutation: the hero is one more layer, blurred like the nearest one and composited last)
   const heroBlur = !!S.hooks.focusHero; let acc = null; const order = []; for (let k = -F.N_SIDE; k <= F.N_SIDE + 1; k++) order.push(k);   // far (u small) -> near (u large)
@@ -255,11 +255,11 @@ S.focus = function (rgb, w, h, u, uh, heroMask, R) {
   const A = new Float32Array(N), P = [new Float32Array(N), new Float32Array(N), new Float32Array(N)]; const tmpA = new Float32Array(N);
   for (const k of order) { let cnt = 0; const m = new Float32Array(N); for (let p = 0; p < N; p++) if (bin[p] === k && (heroBlur || !heroMask[p])) { m[p] = 1; cnt++; } if (!cnt) continue; used.set(k, cnt);
     const sigma = k === 0 && !S.hooks.focusUniform ? 0 : Math.max(F.SIGMA_MIN, R * F.R_FACTOR * Math.abs(k) / F.N_SIDE), pc = [0, 1, 2].map((c) => { const a = new Float32Array(N); for (let p = 0; p < N; p++) a[p] = m[p] * rgb[p * 3 + c]; return a; });
-    sigmas.push(+sigma.toFixed(3)); const ba = sigma ? blurPlane(m, w, h, sigma) : m, bc = pc.map((a) => (sigma ? blurPlane(a, w, h, sigma) : a));
+    const ba = sigma ? blurPlane(m, w, h, sigma) : m, bc = pc.map((a) => (sigma ? blurPlane(a, w, h, sigma) : a));
     for (let p = 0; p < N; p++) { const a = ba[p]; if (a <= 0) continue; for (let c = 0; c < 3; c++) P[c][p] = P[c][p] * (1 - a) + bc[c][p]; A[p] = A[p] * (1 - a) + a; } }
   const out = new Uint8Array(N * 3);
   for (let p = 0; p < N; p++) { if (!heroBlur && heroMask[p]) { for (let c = 0; c < 3; c++) out[p * 3 + c] = rgb[p * 3 + c]; continue; } const a = A[p]; for (let c = 0; c < 3; c++) out[p * 3 + c] = a > 1e-6 ? Math.round(Math.max(0, Math.min(255, P[c][p] / a))) : rgb[p * 3 + c]; }
-  return { rgb: out, skipped: false, bins: used.size, umax, sigmaMax: sigmas.length ? Math.max(...sigmas) : 0, sigmaNominalMax: R * F.R_FACTOR };
+  return { rgb: out, skipped: false, bins: used.size, umax };
 };
 
 /* ================================================================================================================================ F2 · the second mode: STILL scene (E.s5.still.layer, the shadow / light-edge model of V17, executed unchanged through an adapter) */

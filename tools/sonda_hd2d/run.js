@@ -71,7 +71,7 @@ const rgbaToRgb = S.rgbaToRgb, eqBytes = (a, b) => { let d = 0; for (let i = 0; 
     const base = rgbaToRgb(r.rgba); S.writePng(J(`f4/${tag}_a1.png`), w2, h2, base, 3);
     const fr0 = { tag, pose: [tx, ty], halo, a1_ms: tA, outs: [] };
     for (const Rr of S.FOCUS.R_STEPS) { const t2 = ms(), o = S.focus(base, w2, h2, uC, rmP.uh, hC, Rr), dt = ms() - t2, off = eqBytes(o.rgb, base);
-      S.writePng(J(`f4/${tag}_foco_${Rr}.png`), w2, h2, o.rgb, 3); fr0.outs.push({ R: Rr, ms: dt, skipped: o.skipped, bins: o.bins, sigma_max_px: o.sigmaMax === undefined ? 0 : o.sigmaMax, sigma_nominal_max_px: o.sigmaNominalMax === undefined ? 0 : o.sigmaNominalMax, bytes_differing_from_A1_frame: off }); }
+      S.writePng(J(`f4/${tag}_foco_${Rr}.png`), w2, h2, o.rgb, 3); fr0.outs.push({ R: Rr, ms: dt, skipped: o.skipped, bins: o.bins, bytes_differing_from_A1_frame: off }); }
     med.F4.frames.push(fr0); }
   // the base of the final sheets: the F3 + F2 frame at pose (0, 0) (focus off) is f4/p00_a1.png; the hero in it comes from the sprite
   fs.writeFileSync(J('medidas.json'), JSON.stringify(med, null, 1)); console.log(JSON.stringify({ F1: med.F1, F2: med.F2.poses.map((p) => [p.pose, p.p4.pct, p.p4.grieta, p.p4.ancho, p.p4.withData, p.fx_ms]), F3: med.F3, F4: med.F4.frames.map((f) => [f.tag, f.outs.map((o) => [o.R, o.bytes_differing_from_A1_frame, o.ms])]), time }, null, 1));
