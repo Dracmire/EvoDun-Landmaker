@@ -1,0 +1,215 @@
+{
+ "judge": {
+  "D_eff": 21.37488888888889,
+  "E_at_declared": 89.38029972693035,
+  "E_best": 89.38029972693035,
+  "E_default": 67.83103866862035,
+  "declared": [
+   0.9,
+   27.5
+  ],
+  "fugas": 2.116359642497469,
+  "range": 41.535078712640626,
+  "region": {
+   "box_cells": 16,
+   "box_frac": 0.047,
+   "corr_boot": 0.977,
+   "sigma": [
+    0.8,
+    0.9,
+    0.9
+   ],
+   "theta": [
+    10.0,
+    27.5,
+    27.5
+   ]
+  },
+  "shape": {
+   "cells": 1,
+   "corr_sigma_theta": null,
+   "elong": null,
+   "frac": 0.0029,
+   "kind": "point"
+  },
+  "sigma": 0.9,
+  "theta": 27.5
+ },
+ "renders": [
+  {
+   "E_best": 99.90509645510001,
+   "id": "s2.238",
+   "range": 32.65019473216617,
+   "ratio": 0.9917751634730134,
+   "region": {
+    "box_cells": 24,
+    "box_frac": 0.07,
+    "corr_boot": 0.997,
+    "sigma": [
+     0.8,
+     0.9,
+     0.9
+    ],
+    "theta": [
+     0.0,
+     27.5,
+     27.5
+    ]
+   },
+   "s": 2.238,
+   "shape": "ridge",
+   "sigma": 0.9,
+   "theta": 27.5
+  },
+  {
+   "E_best": 99.43236903438536,
+   "id": "s1.75",
+   "range": 31.325610495374548,
+   "ratio": 0.7755167721527132,
+   "region": {
+    "box_cells": 1,
+    "box_frac": 0.003,
+    "corr_boot": null,
+    "sigma": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "theta": [
+     27.5,
+     27.5,
+     27.5
+    ]
+   },
+   "s": 1.75,
+   "shape": "ridge",
+   "sigma": 0.9,
+   "theta": 27.5
+  },
+  {
+   "E_best": 99.00325138321259,
+   "id": "s1.5",
+   "range": 37.72223031749861,
+   "ratio": 0.6647286618451846,
+   "region": {
+    "box_cells": 1,
+    "box_frac": 0.003,
+    "corr_boot": null,
+    "sigma": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "theta": [
+     27.5,
+     27.5,
+     27.5
+    ]
+   },
+   "s": 1.5,
+   "shape": "point",
+   "sigma": 0.9,
+   "theta": 27.5
+  },
+  {
+   "E_best": 98.52087797457028,
+   "id": "s1.25",
+   "range": 38.504291519626875,
+   "ratio": 0.5539405515376534,
+   "region": {
+    "box_cells": 1,
+    "box_frac": 0.003,
+    "corr_boot": null,
+    "sigma": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "theta": [
+     27.5,
+     27.5,
+     27.5
+    ]
+   },
+   "s": 1.25,
+   "shape": "point",
+   "sigma": 0.9,
+   "theta": 27.5
+  },
+  {
+   "E_best": 98.96056098650757,
+   "id": "s1",
+   "range": 38.13996617587725,
+   "ratio": 0.4431524412301264,
+   "region": {
+    "box_cells": 1,
+    "box_frac": 0.003,
+    "corr_boot": null,
+    "sigma": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "theta": [
+     27.5,
+     27.5,
+     27.5
+    ]
+   },
+   "s": 1,
+   "shape": "point",
+   "sigma": 0.9,
+   "theta": 27.5
+  },
+  {
+   "E_best": 99.05547939108645,
+   "id": "identity",
+   "range": 32.07558605940048,
+   "ratio": 0.4412520485260609,
+   "region": {
+    "box_cells": 1,
+    "box_frac": 0.003,
+    "corr_boot": null,
+    "sigma": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "theta": [
+     27.5,
+     27.5,
+     27.5
+    ]
+   },
+   "s": 1,
+   "shape": "point",
+   "sigma": 0.9,
+   "theta": 27.5
+  },
+  {
+   "E_best": 99.90211886671904,
+   "id": "K_noop",
+   "range": 32.90045223683434,
+   "ratio": 0.9914594397303964,
+   "region": {
+    "box_cells": 24,
+    "box_frac": 0.07,
+    "corr_boot": 0.995,
+    "sigma": [
+     0.8,
+     0.9,
+     0.9
+    ],
+    "theta": [
+     0.0,
+     27.5,
+     27.5
+    ]
+   },
+   "s": 2.238,
+   "shape": "ridge",
+   "sigma": 0.9,
+   "theta": 27.5
+  }
+ ]
+}
