@@ -279,3 +279,28 @@ S.stillAdapter = function (D, F, model) {
   return { sc: { T, HT, Wc: model.W, Hc: model.H, paint: { under: null }, WTOP: null, sideDir: 1 }, fl: { face, tid, Wp: D.w, ht: null } };
 };
 S.stillFrame = function (ad, base, rm, pose, halo) { const ST = S.engine().s5.still; return ST.layer(ad.sc, ad.fl, base, rm, pose, halo, {}); };
+
+/* ROUND 3, part B (go stage3_sonda_hd2d_ronda3, authorised by [U]): LIGHT AND COLOUR, three steps of the tool AFTER A1 and the focus (A1 and the focus are not touched), each one with OFF. The constants are PROV and named, one starting value each, not tuned by eye.
+   1. EXPOSURE: ONE gain on the whole frame (keeps the contrast between layers). The starting gain undoes the global darkening of A1: mean luma of the F3 painted frame over the covered pixels / mean luma of A1's output over the same pixels (hero excluded). The go names F2 and F3;
+      F2 is A1 over the FLAT frame, so F3 / F2 mixes the paint with the darkening: the figure of that literal ratio is reported next to the one used (`exposureGain`).
+   2. GRADING: saturation x LOOK.SAT around the luma and a soft split tone (lights toward warm, shadows toward cool) of ONE intensity LOOK.TONE.
+   3. BLOOM: the pixels at or above the percentile LOOK.BLOOM_PCT of the frame luma (the whole frame, hero excluded from the source), a gaussian of sigma LOOK.BLOOM_SIGMA x the panel height, added with LOOK.BLOOM.
+   The hero (heroMask) is never modified (its pixels are copied back after every step). Hooks (the named mutations): `expHero` (the exposure also takes the hero), `bloomTiny` (OFF runs the bloom with intensity 0.01: 0.001 cannot change a byte of an 8-bit frame), `satInvert` (the saturation is 2 - SAT). */
+S.LOOK = { SAT: 1.3, TONE: 0.06, WARM: [1, 0.45, -0.8], COOL: [-0.7, -0.1, 1], BLOOM: 0.35, BLOOM_PCT: 95, BLOOM_SIGMA: 0.02 };
+const lumaOf = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b, clamp8 = (v) => (v < 0 ? 0 : v > 255 ? 255 : Math.round(v));
+S.meanLuma = (rgb, mask) => { let a = 0, n = 0; for (let p = 0; p < rgb.length / 3; p++) if (mask[p]) { a += lumaOf(rgb[p * 3], rgb[p * 3 + 1], rgb[p * 3 + 2]); n++; } return { mean: n ? a / n : 0, n }; };
+S.look = function (rgb, w, h, heroMask, ops) {
+  const L = S.LOOK, N = w * h, out = Float32Array.from(rgb), info = { steps: [] }, restoreHero = (arr) => { for (let p = 0; p < N; p++) if (heroMask[p]) for (let c = 0; c < 3; c++) arr[p * 3 + c] = rgb[p * 3 + c]; };
+  if (ops.exposure) { const g = ops.exposure; for (let p = 0; p < N; p++) if (!heroMask[p] || S.hooks.expHero) for (let c = 0; c < 3; c++) out[p * 3 + c] = clamp8(out[p * 3 + c] * g); info.steps.push('exposure x' + g.toFixed(4)); }
+  if (ops.grade) {
+    const sat = S.hooks.satInvert ? 2 - L.SAT : L.SAT, T = L.TONE * 255, ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    for (let p = 0; p < N; p++) { if (heroMask[p]) continue; let r = out[p * 3], g = out[p * 3 + 1], b = out[p * 3 + 2]; const y = lumaOf(r, g, b); r = y + (r - y) * sat; g = y + (g - y) * sat; b = y + (b - y) * sat;
+      const t = y / 255, wh = ss(0.5, 1, t), wl = 1 - ss(0, 0.5, t); out[p * 3] = clamp8(r + T * (wh * L.WARM[0] + wl * L.COOL[0])); out[p * 3 + 1] = clamp8(g + T * (wh * L.WARM[1] + wl * L.COOL[1])); out[p * 3 + 2] = clamp8(b + T * (wh * L.WARM[2] + wl * L.COOL[2])); }
+    info.steps.push('grade sat ' + sat + ' tone ' + L.TONE); }
+  const bk = ops.bloom ? L.BLOOM : S.hooks.bloomTiny ? 0.01 : 0;
+  if (bk) {
+    const ys = new Float32Array(N); for (let p = 0; p < N; p++) ys[p] = lumaOf(out[p * 3], out[p * 3 + 1], out[p * 3 + 2]); const sorted = Float32Array.from(ys).sort(), thr = sorted[Math.min(N - 1, Math.floor(N * L.BLOOM_PCT / 100))];
+    const src = [0, 1, 2].map((c) => { const a = new Float32Array(N); for (let p = 0; p < N; p++) a[p] = !heroMask[p] && ys[p] >= thr ? out[p * 3 + c] : 0; return a; }), sg = L.BLOOM_SIGMA * h, bl = src.map((a) => blurPlane(a, w, h, sg));
+    for (let p = 0; p < N; p++) if (!heroMask[p]) for (let c = 0; c < 3; c++) out[p * 3 + c] = clamp8(out[p * 3 + c] + bk * bl[c][p]); info.steps.push(`bloom thr ${thr.toFixed(1)} sigma ${sg.toFixed(2)} px k ${bk}`); info.bloomThr = thr; info.bloomSigmaPx = sg; }
+  const res = new Uint8Array(N * 3); for (let i = 0; i < res.length; i++) res[i] = out[i]; if (!ops.exposure && !ops.grade && !bk) return { rgb: res, info }; if (!S.hooks.expHero) restoreHero(res); return { rgb: res, info };
+};

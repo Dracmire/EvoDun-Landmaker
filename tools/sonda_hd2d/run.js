@@ -63,7 +63,7 @@ const rgbaToRgb = S.rgbaToRgb, eqBytes = (a, b) => { let d = 0; for (let i = 0; 
   // ---------------- F4: A1 over the PAINTED frame (F3 colours, F1's Z)
   t = ms(); const inpP = S.a1input(D, Fp, cls, model, hero), rmP = DEP.prepare(inpP, { K: S.HYP.K }); lap('F4_input_prepare', t);
   const heroC = (hh) => crop(hh, D.w, D.h, CROP, 1);
-  med.F4 = { frames: [] };
+  med.F4 = { frames: [] }; let p00 = null;
   const hmFull = new Uint8Array(N); for (let p = 0; p < N; p++) hmFull[p] = inpP.ids[p] === 7 ? 1 : 0;
   for (const [tag, tx, ty, halo] of [['p00', 0, 0, 0], ['p10_halo', S.HYP.WIDE[0], S.HYP.WIDE[1], 0.4]]) {
     const t1 = ms(), r = DEP.fx(rmP, tx, ty, S.KW(halo)), tA = ms() - t1, wp = DEP.warp(rmP, tx, ty), w2 = r.w, h2 = r.h;
@@ -71,8 +71,19 @@ const rgbaToRgb = S.rgbaToRgb, eqBytes = (a, b) => { let d = 0; for (let i = 0; 
     const base = rgbaToRgb(r.rgba); S.writePng(J(`f4/${tag}_a1.png`), w2, h2, base, 3);
     const fr0 = { tag, pose: [tx, ty], halo, a1_ms: tA, outs: [] };
     for (const Rr of S.FOCUS.R_STEPS) { const t2 = ms(), o = S.focus(base, w2, h2, uC, rmP.uh, hC, Rr), dt = ms() - t2, off = eqBytes(o.rgb, base);
-      S.writePng(J(`f4/${tag}_foco_${Rr}.png`), w2, h2, o.rgb, 3); fr0.outs.push({ R: Rr, ms: dt, skipped: o.skipped, bins: o.bins, sigma_max_px: o.sigmaMax === undefined ? 0 : o.sigmaMax, sigma_nominal_max_px: o.sigmaNominalMax === undefined ? 0 : o.sigmaNominalMax, bytes_differing_from_A1_frame: off }); }
+      S.writePng(J(`f4/${tag}_foco_${Rr}.png`), w2, h2, o.rgb, 3); fr0.outs.push({ rgb: o.rgb, R: Rr, ms: dt, skipped: o.skipped, bins: o.bins, sigma_max_px: o.sigmaMax === undefined ? 0 : o.sigmaMax, sigma_nominal_max_px: o.sigmaNominalMax === undefined ? 0 : o.sigmaNominalMax, bytes_differing_from_A1_frame: off }); }
+    if (tag === 'p00') { const o6 = fr0.outs.find((q) => q.R === 6); p00 = { base, w2, h2, hC, rgb6: o6.rgb, uC }; }
+    fr0.outs.forEach((q) => { delete q.rgb; });
     med.F4.frames.push(fr0); }
+  // ---------------- F5 (round 3, part B): light and colour on the F4 frame with the focus of 6 px (pose (0, 0), halo 0): exposure -> grading -> bloom, each one with OFF; the hero is never touched
+  { const { w2, h2, hC } = p00, n2 = w2 * h2, t5 = ms(), covered = new Uint8Array(n2), f3c = crop(Fp.rgb, D.w, D.h, CROP, 3), cv = crop(Int32Array.from(Fp.vis), D.w, D.h, CROP, 1); for (let p = 0; p < n2; p++) covered[p] = cv[p] >= 0 && !hC[p] ? 1 : 0;
+    const lA1 = S.meanLuma(p00.base, covered), lF3 = S.meanLuma(f3c, covered), gain = lF3.mean / lA1.mean, lF2 = S.meanLuma(rgbaToRgb(DEP.fx(rm, 0, 0, S.KW(0)).rgba), covered), gainLiteral = lF3.mean / lF2.mean;
+    const f6 = p00.rgb6, off = S.look(f6, w2, h2, hC, {}), e1 = S.look(f6, w2, h2, hC, { exposure: gain }), e2 = S.look(f6, w2, h2, hC, { exposure: gain, grade: true }), e3 = S.look(f6, w2, h2, hC, { exposure: gain, grade: true, bloom: true });
+    S.writePng(J('f5/foco6.png'), w2, h2, f6, 3); S.writePng(J('f5/exposicion.png'), w2, h2, e1.rgb, 3); S.writePng(J('f5/gradacion.png'), w2, h2, e2.rgb, 3); S.writePng(J('f5/resplandor.png'), w2, h2, e3.rgb, 3);
+    const heroChanged = (a) => { let d = 0; for (let p = 0; p < n2; p++) if (hC[p]) for (let c = 0; c < 3; c++) if (a[p * 3 + c] !== f6[p * 3 + c]) { d++; break; } return d; };
+    med.F5 = { LOOK: S.LOOK, exposureGain: gain, exposureGainLiteralF3overF2: gainLiteral, lumaCovered: { F3: lF3.mean, A1out: lA1.mean, F2: lF2.mean, afterExposure: S.meanLuma(e1.rgb, covered).mean, final: S.meanLuma(e3.rgb, covered).mean, pixels: lF3.n }, bloom: { threshold: e3.info.bloomThr, sigmaPx: e3.info.bloomSigmaPx },
+      offBytesDiffering: eqBytes(off.rgb, f6), bytesChangedByStep: [eqBytes(e1.rgb, f6), eqBytes(e2.rgb, e1.rgb), eqBytes(e3.rgb, e2.rgb)], heroPixels: hC.reduce((a, b) => a + b, 0), heroChanged: heroChanged(e3.rgb), ms: ms() - t5 }; lap('F5_look', t5); }
+  med.time = time;
   // the base of the final sheets: the F3 + F2 frame at pose (0, 0) (focus off) is f4/p00_a1.png; the hero in it comes from the sprite
   fs.writeFileSync(J('medidas.json'), JSON.stringify(med, null, 1)); console.log(JSON.stringify({ F1: med.F1, F2: med.F2.poses.map((p) => [p.pose, p.p4.pct, p.p4.grieta, p.p4.ancho, p.p4.withData, p.fx_ms]), F3: med.F3, F4: med.F4.frames.map((f) => [f.tag, f.outs.map((o) => [o.R, o.bytes_differing_from_A1_frame, o.ms])]), time }, null, 1));
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -1,15 +1,15 @@
 /* STAGE 3 · SONDA HD-2D: the checks of the probe on room h24 (needs tools/ui/out/sonda_hd2d/f0.json; it is made here by tools/sonda_hd2d/dump_f0.js, headless Chromium, when it is missing).
-   node tools/sonda_hd2d/test_sonda.js [--mutate NAME]. NAMES (tools/sonda_hd2d/test_sonda_mut.js runs them all and demands a failure of each): reverseOrder (F1), zFlip (F1 + F2), edgeKIgnored (F2, round 2), noMaterial (F3), swapMat (F3), focusUniform (F4), focusHero (F4), focusOffTiny (F4).
+   node tools/sonda_hd2d/test_sonda.js [--mutate NAME]. NAMES (tools/sonda_hd2d/test_sonda_mut.js runs them all and demands a failure of each): reverseOrder (F1), zFlip (F1 + F2), edgeKIgnored (F2, round 2), noMaterial (F3), swapMat (F3), focusUniform (F4), focusHero (F4), focusOffTiny (F4), and of round 3: expHero (F5, the exposure also takes the hero), bloomTiny (F5, the OFF bloom runs at 0.01), satInvert (F5, the saturation goes the other way), sKnobIgnored (the s table, see test_sonda_mut.js).
    NO new thresholds: the identities are exact (0 bytes), what is only measured (Z against the z-buffer, the holes, F0r against the canvas) is printed and not asserted; the ONE pinned count (the P4 holes of pose (1, 0)) is the figure of this probe's run, it detects a drift of the frame or of A1. */
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process'), S = require('./sonda.js');
 const mut = process.argv.includes('--mutate') ? process.argv[process.argv.indexOf('--mutate') + 1] : null;
-const PIN_ROOMS = { Y10: [5874, 2076, 3798] };   // holes, grietas, anchos of pose (1, 0): the figures of each room's own first run (the pin per room is a change of expectation announced in the PR)
+const PIN_ROOMS = { Y10: [5874, 2076, 3798], 'Y10/identity': [7409, 1603, 5806] };   // round 3: the floor of Y10 without the depth stretch (base identity, 'Y10/identity') is another frame: its own pin (announced change of expectation)   // holes, grietas, anchos of pose (1, 0): the figures of each room's own first run (the pin per room is a change of expectation announced in the PR)
 let fails = 0, checks = 0; const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL ' + m); } else console.log('  ok   ' + m); };
 const eq = (a, b) => { let d = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) d++; return d; };
 (async () => {
   if (!fs.existsSync(path.join(S.OUT, 'f0.json'))) { console.log('f0.json missing: dumping F0 of h24 with headless Chromium'); cp.execFileSync('node', [path.join(__dirname, 'dump_f0.js')], { stdio: 'inherit', env: process.env }); }
-  if (mut) { const h = { reverseOrder: 'reverseOrder', zFlip: 'zFlip', edgeKIgnored: 'edgeKIgnored', noMaterial: 'noMaterial', swapMat: 'swapMat', focusUniform: 'focusUniform', focusHero: 'focusHero', focusOffTiny: 'focusOffTiny' }[mut]; if (!h) throw new Error('unknown mutation ' + mut); S.hooks[h] = h === 'noMaterial' ? 2 : true; console.log('MUTATION ' + mut); }
+  if (mut) { const h = { reverseOrder: 'reverseOrder', zFlip: 'zFlip', edgeKIgnored: 'edgeKIgnored', noMaterial: 'noMaterial', swapMat: 'swapMat', focusUniform: 'focusUniform', focusHero: 'focusHero', focusOffTiny: 'focusOffTiny', expHero: 'expHero', bloomTiny: 'bloomTiny', satInvert: 'satInvert', sKnobIgnored: '__table' }[mut]; if (!h) throw new Error('unknown mutation ' + mut); S.hooks[h] = h === 'noMaterial' ? 2 : true; console.log('MUTATION ' + mut); }
   const model = await S.model(), D = S.readDump(), R = S.raster(D), N = D.w * D.h, hero = D.heroRgba, DEP = S.engine().s5.depth, PT = S.PT();
   const cls = S.classify(D, model), F0 = S.paintFrame(D, R);
 
@@ -24,8 +24,8 @@ const eq = (a, b) => { let d = 0; for (let i = 0; i < a.length; i++) if (a[i] !=
   console.log('F2 · depth (A1 unchanged)'); const rm = DEP.prepare(inp, { K: S.HYP.K }), fr = S.fragments(D, F0, R, inp);
   const h00 = S.holeStats(D, fr, inp, rm, 0, 0), h10 = S.holeStats(D, fr, inp, rm, 1, 0);
   ok(h00.holes === 0, `F2 pose (0, 0): 0 hole pixels (${h00.holes})`);
-  const PIN = { h24: [3264, 1359, 1905] }[D.room.name]; if (!PIN) console.log(`  (no pinned hole count for room ${D.room.name}: round 2 pins the one of the first run, see PIN_ROOMS)`); const pin = PIN || PIN_ROOMS[D.room.name];
-  ok(!!pin && h10.holes === pin[0] && h10.grieta === pin[1] && h10.ancho === pin[2], `F2 room ${D.room.name} pose (1, 0) in the crop: P4 holes ${h10.holes} = ${h10.grieta} grietas + ${h10.ancho} anchos (pinned to the figures of this probe: ${pin})`);
+  const PIN = { h24: [3264, 1359, 1905] }[D.room.name]; if (!PIN) console.log(`  (no pinned hole count for room ${D.room.name}: round 2 pins the one of the first run, see PIN_ROOMS)`); const roomKey = D.room.name + (D.state.xfBase === 'identity' ? '/identity' : ''), pin = PIN && D.state.xfBase !== 'identity' ? PIN : PIN_ROOMS[roomKey];
+  ok(!!pin && h10.holes === pin[0] && h10.grieta === pin[1] && h10.ancho === pin[2], `F2 room ${roomKey} pose (1, 0) in the crop: P4 holes ${h10.holes} = ${h10.grieta} grietas + ${h10.ancho} anchos (pinned to the figures of this probe: ${pin})`);
   ok(h10.withData + h10.noData === h10.holes, `F2 data behind + no data = holes (${h10.withData} + ${h10.noData})`);
   const near = (() => { let best = -1; for (let p = 0; p < N; p++) if (F0.vis[p] >= 0 && inp.ids[p] !== 7 && (best < 0 || inp.prof[p] < inp.prof[best])) best = p; return best; })(), far = (() => { let best = -1; for (let p = 0; p < N; p++) if (F0.vis[p] >= 0 && inp.ids[p] !== 7 && (best < 0 || inp.prof[p] > inp.prof[best])) best = p; return best; })();
   { const sn = DEP.shiftOf(rm, near % D.w, (near / D.w) | 0, 1, 0)[0], sf = DEP.shiftOf(rm, far % D.w, (far / D.w) | 0, 1, 0)[0]; ok(sn * sf < 0, `F2 the nearest and the farthest pixel move in opposite directions (${sn.toFixed(2)} px and ${sf.toFixed(2)} px at tx = 1)`); }
@@ -51,5 +51,21 @@ const eq = (a, b) => { let d = 0; for (let i = 0; i < a.length; i++) if (a[i] !=
     const W2 = 90, H2 = 30, rgb = new Uint8Array(W2 * H2 * 3), u = new Float32Array(W2 * H2), uh = 0.01, hm = new Uint8Array(W2 * H2); for (let y = 0; y < H2; y++) for (let x = 0; x < W2; x++) { const p = y * W2 + x, z = Math.floor(x / 30), v = (x + y) % 2 ? 240 : 20; rgb[p * 3] = rgb[p * 3 + 1] = rgb[p * 3 + 2] = v; u[p] = z === 0 ? uh : z === 1 ? uh * 0.8 : uh * 0.4; }
     const o = S.focus(rgb, W2, H2, u, uh, hm, 3), dev = (x0, x1) => { let a = 0, n = 0; for (let y = 5; y < 25; y++) for (let x = x0; x < x1; x++) { a += Math.abs(o.rgb[(y * W2 + x) * 3] - rgb[(y * W2 + x) * 3]); n++; } return a / n; };
     const d0 = dev(5, 25), d1 = dev(35, 55), d2 = dev(65, 85); ok(d0 === 0 && d1 > 0 && d2 > d1, `F4 the blur is minimum at the hero plane and grows with |1/Z - 1/Zh| (mean change ${d0.toFixed(2)} < ${d1.toFixed(2)} < ${d2.toFixed(2)})`); }
+
+  console.log('F5 · light and colour (round 3, each step with OFF)');
+  { const f6 = S.focus(base, w2, h2, uC, rmP.uh, hC, 6).rgb, n2 = w2 * h2, cov = new Uint8Array(n2), f3c = new Uint8Array(n2 * 3);
+    for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) { const i = (y + CROP) * D.w + x + CROP, q = y * w2 + x; cov[q] = Fp.vis[i] >= 0 && !hC[q] ? 1 : 0; for (let c = 0; c < 3; c++) f3c[q * 3 + c] = Fp.rgb[i * 3 + c]; }
+    const gain = S.meanLuma(f3c, cov).mean / S.meanLuma(base, cov).mean, off = S.look(f6, w2, h2, hC, {}), e1 = S.look(f6, w2, h2, hC, { exposure: gain }), e2 = S.look(f6, w2, h2, hC, { exposure: gain, grade: true }), e3 = S.look(f6, w2, h2, hC, { exposure: gain, grade: true, bloom: true });
+    ok(eq(off.rgb, f6) === 0, `F5 exposure, grading and bloom OFF = the F4 frame with the focus of 6 px, 0 bytes (${eq(off.rgb, f6)} differ)`);
+    const lum = S.meanLuma(e1.rgb, cov).mean, l3 = S.meanLuma(f3c, cov).mean; ok(gain > 1.05 && Math.abs(lum - l3) / l3 < 0.01, `F5 the exposure gain ${gain.toFixed(3)} brings the mean luma of A1's output (${S.meanLuma(f6, cov).mean.toFixed(1)}) to the F3 one: ${lum.toFixed(1)} against ${l3.toFixed(1)}`);
+    let hd = 0, hn = 0; for (let p = 0; p < n2; p++) if (hC[p]) { hn++; for (let c = 0; c < 3; c++) if (e3.rgb[p * 3 + c] !== f6[p * 3 + c]) { hd++; break; } } ok(hn > 500 && hd === 0, `F5 the hero is untouched by the three steps (${hd} of ${hn} hero pixels changed)`);
+    const chroma = (a) => { let t = 0, n = 0; for (let p = 0; p < n2; p++) if (cov[p]) { t += Math.max(a[p * 3], a[p * 3 + 1], a[p * 3 + 2]) - Math.min(a[p * 3], a[p * 3 + 1], a[p * 3 + 2]); n++; } return t / n; };
+    ok(chroma(e2.rgb) > chroma(e1.rgb) * 1.1, `F5 the grading raises the saturation (mean chroma ${chroma(e1.rgb).toFixed(1)} -> ${chroma(e2.rgb).toFixed(1)})`);
+    ok(eq(e3.rgb, e2.rgb) > 1000 && e3.info.bloomThr > 100, `F5 the bloom changes the frame around the brightest pixels (${eq(e3.rgb, e2.rgb)} bytes, threshold luma ${e3.info.bloomThr.toFixed(0)})`); }
+  { const TD = process.env.SONDA_TABLE || S.OUT, tp = path.join(TD, 's_table/table.json');
+    if (!fs.existsSync(tp)) console.log('  (no s table in ' + TD + ': run tools/sonda_hd2d/dump_s_table.js)'); else { const T = JSON.parse(fs.readFileSync(tp, 'utf8')), g = (id) => T.rows.find((q) => q.id === id).tile.depthOverWidth, ss = [2.238, 1.75, 1.5, 1.25, 1].map((v) => g('s' + v));
+      ok(ss.every((v, i) => i === 0 || v < ss[i - 1]) && Math.abs(ss[4] / ss[0] - 1 / 2.238) < 0.02, `S table: the tile ratio follows the depth stretch s (s = 2.238 ... 1: ${ss.map((v) => v.toFixed(3)).join(', ')})`);
+      ok(Math.abs(g('K_noop') - g('s2.238')) < 1e-6, `S table: X.CAV.K is not read by the cavalier base (K 3.5: ${g('K_noop').toFixed(3)} = ${g('s2.238').toFixed(3)})`);
+      const chosen = D.measOn.tile.depthOverWidth; ok(chosen >= Math.min(...ss, g('identity')) - 1e-9 && chosen <= Math.max(...ss) + 1e-9, `S table: the tile ratio of the chosen configuration (${chosen.toFixed(3)}, base ${D.state.xfNow ? 'T on' : '?'}) is inside the table`); } }
   console.log(fails ? `\n${fails} of ${checks} checks FAILED` + (mut ? ' (expected: mutation ' + mut + ')' : '') : `\nall ${checks} checks passed`); process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(2); });
