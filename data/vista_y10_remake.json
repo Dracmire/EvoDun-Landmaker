@@ -1,0 +1,102 @@
+{
+ "about": "Camera of the Y10 view of the remake: six numbers ESTIMATED from a judge shot (tools/vista/estimar.py) and applied to our Y10 by the closed loop (tools/vista/loop.py). Derived numbers only: no third-party image is stored here.",
+ "shot": {
+  "id": "juez_3f_Y10",
+  "room": "Y10",
+  "frame_px": [
+   1323,
+   742
+  ],
+  "cropped_px": [
+   1320,
+   740
+  ],
+  "six": {
+   "pitch": 23.226505818024425,
+   "fov": 24.332018807365813,
+   "stretch": 1.1000669162871768,
+   "hero_size": 0.10675675675675676,
+   "feet_x": 0.48409090909090907,
+   "feet_y": 0.6351351351351351
+  },
+  "sd": {
+   "pitch": 2.865779717138275,
+   "fov": 3.0387869748956082,
+   "stretch": 0.01780653796595527,
+   "hero_size": 0.0005,
+   "feet_x": 0.0005,
+   "feet_y": 0.0005
+  },
+  "lean_deg_at_edge": {
+   "derived": 9.371243446053011,
+   "derived_sd": 1.440429004657518,
+   "measured": 0.16313709713068703,
+   "measured_lo": -2.222270409382946,
+   "measured_hi": 6.901966967201406,
+   "n": 30,
+   "note": "coupled to pitch and FOV for a centred pinhole: not a free number"
+  },
+  "manual": {
+   "hero_box_px": "tools/vista/tomas/juez_3f_Y10.json",
+   "declared": "the only manual annotation: the box of the party leader (hero) in the shot"
+  }
+ },
+ "method": {
+  "estimator": "tools/vista/estimar.py",
+  "loop": "tools/vista/loop.py (Levenberg-Marquardt, no hand)",
+  "units": {
+   "pitch": "deg",
+   "fov": "deg vertical",
+   "stretch": "ground depth stretch (view.zScale of the viewer renders it)",
+   "hero_size": "hero height / frame height",
+   "feet": "fractions of the frame"
+  }
+ },
+ "final_loop": {
+  "six": {
+   "pitch": 23.185538292848676,
+   "fov": 24.302855632642625,
+   "stretch": 1.1004282051046204,
+   "hero_size": 0.10675613625778317,
+   "feet_x": 0.4840908924788737,
+   "feet_y": 0.6351351642703185
+  },
+  "error": {
+   "pitch": -0.04096752517574842,
+   "fov": -0.029163174723187524,
+   "stretch": 0.00036128881744357244,
+   "hero_size": -6.20498973591399e-07,
+   "feet_x": -1.6612035358409827e-08,
+   "feet_y": 2.9135183376993723e-08
+  },
+  "evals": 35,
+  "iterations": 4,
+  "seconds": 225.24421787261963
+ },
+ "initial": {
+  "six": {
+   "pitch": 24.83631535288316,
+   "fov": 29.8117531755784,
+   "stretch": 0.9967904105239149,
+   "hero_size": 0.09594837291511484,
+   "feet_x": 0.5,
+   "feet_y": 0.5435000000000001
+  }
+ },
+ "vista": {
+  "pitch": 23.36584085,
+  "persK": 1.23335435,
+  "zScale": 1.10258209,
+  "heroFrac": 0.09908411,
+  "heroScreen": [
+   0.48409089,
+   0.63513516
+  ],
+  "tex": {
+   "kind": "medallion",
+   "dx": 5,
+   "dy": 2.5,
+   "r": 3.2
+  }
+ }
+}
