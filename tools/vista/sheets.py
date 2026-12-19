@@ -54,7 +54,9 @@ def table_lines():
     V = T['verticals']; a, b = V['derived'], V['edges']; js, rs, rw = b['judge']['all'], b['render']['all'], b['render']['without_outliers']
     ls.append('%-44s %-26s %-26s %+8.2f %s: %s' % ('verticals (a) derived lean at the edge (deg)', '%.2f' % a['judge'], '%.2f' % a['render'], a['diff'], a['rule'], 'yes' if a['inside'] else 'OUT'))
     f = lambda d: 'n %d mean %+.2f rms %.2f max %.2f, %d of %d inside' % (d['n'], d['mean'], d['rms'], d['max'], d['inside'], d['n'])
-    ls.append('verticals (b) long edges (>= 0.08 H), residual to each image\'s pinhole, deg  rule: %s -> %s' % (b['rule'], 'yes' if b['inside'] else 'OUT'))
+    ls.append('verticals (b) long edges (>= 0.08 H), residual to each image\'s pinhole, deg. Two readings:')
+    ls.append('    MEDIAN (PROV, chosen after seeing the result): median abs residual of the render <= 1 deg -> %s' % ('yes' if b['inside'] else 'OUT'))
+    ls.append('    STRICT (every long edge <= 1 deg) -> %s%s' % ('yes' if b['strict_all_inside'] else 'OUT', (' (' + ', '.join('x%.0f' % e['x_px'] for e in b['render']['edges'] if not e['inside']) + ' outside)') if not b['strict_all_inside'] else ''))
     ls += ['    judge  %s' % f(js), '    render %s' % f(rs), '    render without its %d robust outlier (x863, red circle; reported, not used for the mark): %s' % (b['render']['n_outliers'], f(rw))]
     g = V['regression']; ls.append('info (not marked): regression of the lean on x: judge %.2f (CI %.1f..%.1f, n%d, %d left), render %.2f (CI %.1f..%.1f, n%d, %d left).' % (g['judge']['value'], *g['judge']['ci'], g['judge']['n'], g['judge']['n_left'], g['render']['value'], *g['render']['ci'], g['render']['n'], g['render']['n_left']))
     ls.append('    the judge\'s own derived lean (9.37) lies outside his own CI, so a perfect replica could not be inside it')

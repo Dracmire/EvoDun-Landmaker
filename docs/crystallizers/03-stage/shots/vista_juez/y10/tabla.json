@@ -1,5 +1,5 @@
 {
- "status": "PROV: PROVISIONAL. These values are NOT chosen by the tool: [U] sets them. Nothing here was fitted or moved to make a row pass; the table only marks inside / outside against this file. The verticals tolerance of 1 deg per long edge is a PROPOSAL of [R] (2026-12-19); the derived-lean tolerance (1 deg) and the row rule (median |residual|) are proposals of CC for [U] to move.",
+ "status": "PROV: PROVISIONAL. These values are NOT chosen by the tool: [U] sets them. Nothing here was fitted or moved to make a row pass; the table only marks inside / outside against this file. The verticals tolerance of 1 deg per long edge is a PROPOSAL of [R] (2026-12-19); the derived-lean tolerance (1 deg) and the row rule (median abs residual, chosen after seeing the result) are proposals of CC; [U] accepted both on 2026-12-19, with the median reading to be withdrawn if x863 is a railing post.",
  "rows": [
   {
    "id": "pitch",
