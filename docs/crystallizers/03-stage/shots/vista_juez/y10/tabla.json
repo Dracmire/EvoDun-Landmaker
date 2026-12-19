@@ -1,0 +1,370 @@
+{
+ "status": "PROV: PROVISIONAL. These values are NOT chosen by the tool: [U] sets them. Nothing here was fitted or moved to make a row pass; the table only marks inside / outside against this file.",
+ "rows": [
+  {
+   "id": "pitch",
+   "label": "pitch (deg)",
+   "judge": 23.226505818024425,
+   "judge_band": [
+    21.521640361510634,
+    23.848901298292454
+   ],
+   "initial": 24.83631535288316,
+   "render": 23.24592169343401,
+   "render_band": [
+    23.06751727955312,
+    23.749077280874744
+   ],
+   "closure": {
+    "asked": 23.226505818024425,
+    "error": 0.019415875409585226,
+    "tol": 0.5,
+    "inside": true
+   },
+   "fidelity": {
+    "diff": 0.019415875409585226,
+    "rule": "inside the judge band",
+    "inside": true
+   },
+   "method": "centred pinhole N2c, vp.score maximised; band = p05-p95 of 120 bootstrap refits"
+  },
+  {
+   "id": "fov",
+   "label": "convergence: vertical FOV (deg)",
+   "judge": 24.332018807365813,
+   "judge_band": [
+    22.38102417842129,
+    25.018438848440308
+   ],
+   "initial": 29.8117531755784,
+   "render": 24.389350549822247,
+   "render_band": [
+    24.128523672514966,
+    24.99124744333654
+   ],
+   "closure": {
+    "asked": 24.332018807365813,
+    "error": 0.05733174245643369,
+    "tol": 0.5,
+    "inside": true
+   },
+   "fidelity": {
+    "diff": 0.05733174245643369,
+    "rule": "inside the judge band",
+    "inside": true
+   },
+   "method": "same fit (pitch and FOV are one coupled pair)"
+  },
+  {
+   "id": "stretch",
+   "label": "depth stretch",
+   "judge": 1.1000669162871768,
+   "judge_band": [
+    1.0732446201382952,
+    1.1828389275299136
+   ],
+   "initial": 0.9967904105239149,
+   "render": 1.1008780605553137,
+   "render_band": [
+    1.0794305489454503,
+    1.1091333277692188
+   ],
+   "closure": {
+    "asked": 1.1000669162871768,
+    "error": 0.0008111442681368874,
+    "tol": 0.01,
+    "inside": true
+   },
+   "fidelity": {
+    "diff": 0.0008111442681368874,
+    "rule": "inside the judge band",
+    "inside": true
+   },
+   "method": "ellipse of a floor circle against the camera prediction; band = the bootstrap cameras on the same ellipse"
+  },
+  {
+   "id": "hero_size",
+   "label": "hero size (hero height / frame height)",
+   "judge": 0.10675675675675676,
+   "judge_band": [
+    0.10405405405405406,
+    0.10945945945945947
+   ],
+   "initial": 0.0972972972972973,
+   "render": 0.10675675675675676,
+   "render_band": [
+    0.10405405405405406,
+    0.10945945945945947
+   ],
+   "closure": {
+    "asked": 0.10675675675675676,
+    "error": 0.0,
+    "tol": 0.005,
+    "inside": true
+   },
+   "fidelity": {
+    "diff": 0.0,
+    "rule": "|diff| <= 0.02",
+    "inside": true
+   },
+   "method": "box of the hero (judge: drawn by hand; render: bbox of the sprite pixels); band = box edges +-1 px"
+  },
+  {
+   "id": "feet_x",
+   "label": "hero on screen: feet x (frame)",
+   "judge": 0.48409090909090907,
+   "judge_band": [
+    0.48333333333333334,
+    0.48484848484848486
+   ],
+   "initial": 0.5,
+   "render": 0.48409090909090907,
+   "render_band": [
+    0.48333333333333334,
+    0.48484848484848486
+   ],
+   "closure": {
+    "asked": 0.48409090909090907,
+    "error": 0.0,
+    "tol": 0.005,
+    "inside": true
+   },
+   "fidelity": {
+    "diff": 0.0,
+    "rule": "|diff| <= 0.02",
+    "inside": true
+   },
+   "method": "bottom-centre of the same box; band +-1 px"
+  },
+  {
+   "id": "feet_y",
+   "label": "hero on screen: feet y (frame)",
+   "judge": 0.6351351351351351,
+   "judge_band": [
+    0.6337837837837837,
+    0.6364864864864865
+   ],
+   "initial": 0.5445945945945946,
+   "render": 0.6351351351351351,
+   "render_band": [
+    0.6337837837837837,
+    0.6364864864864865
+   ],
+   "closure": {
+    "asked": 0.6351351351351351,
+    "error": 0.0,
+    "tol": 0.005,
+    "inside": true
+   },
+   "fidelity": {
+    "diff": 0.0,
+    "rule": "|diff| <= 0.02",
+    "inside": true
+   },
+   "method": "bottom of the same box; band +-1 px"
+  }
+ ],
+ "lean": {
+  "id": "verticals",
+  "label": "tilt of the verticals (deg at the frame edge, + = converge downward)",
+  "judge": 0.16313709713068703,
+  "judge_ci": [
+   -2.222270409382946,
+   6.901966967201406
+  ],
+  "judge_n": 30,
+  "judge_derived": 9.371243446053011,
+  "render": 9.438573575720218,
+  "render_ci": [
+   8.700764608530216,
+   10.367905739907302
+  ],
+  "render_n": 23,
+  "render_derived": 9.402227489579431,
+  "diff": 9.275436478589532,
+  "rule": "render's measure inside the judge's 95 % interval",
+  "inside": false,
+  "method": "vp.vertical_lean (Huber regression of the lean on x, min length 0.045 H), the same call on both images",
+  "long_segments": {
+   "judge": [
+    {
+     "x_px": 758.6276245117188,
+     "y_px": 149.38718795776364,
+     "len_px": 190.0653732691155,
+     "lean_deg": 1.3889468468293873,
+     "pred_deg": 1.412735556755499
+    },
+    {
+     "x_px": 729.8609619140625,
+     "y_px": 141.25800323486328,
+     "len_px": 131.31454259048104,
+     "lean_deg": 0.9435309120961092,
+     "pred_deg": 1.0007848393760883
+    },
+    {
+     "x_px": 1104.7347412109375,
+     "y_px": 298.16680908203125,
+     "len_px": 102.96908849362434,
+     "lean_deg": 6.629806408372508,
+     "pred_deg": 6.345569818150233
+    },
+    {
+     "x_px": 981.5956420898438,
+     "y_px": 33.10185381770134,
+     "len_px": 65.39731647178914,
+     "lean_deg": 4.736237871306725,
+     "pred_deg": 4.59755527358125
+    },
+    {
+     "x_px": 1100.0942993164062,
+     "y_px": 275.5037307739258,
+     "len_px": 60.32462704989302,
+     "lean_deg": 5.99034639620112,
+     "pred_deg": 6.279890756630666
+    }
+   ],
+   "render": [
+    {
+     "x_px": 480.6355285644531,
+     "y_px": 113.72185516357422,
+     "len_px": 151.4890185981855,
+     "lean_deg": -2.5357428896214875,
+     "pred_deg": -2.5766376744509625
+    },
+    {
+     "x_px": 520.9957885742188,
+     "y_px": 113.15205383300781,
+     "len_px": 147.50711890542735,
+     "lean_deg": -1.7623301418805435,
+     "pred_deg": -1.9973851428591685
+    },
+    {
+     "x_px": 1064.0469970703125,
+     "y_px": 681.2830505371094,
+     "len_px": 114.57294583266236,
+     "lean_deg": 6.349835176239764,
+     "pred_deg": 5.78842822238464
+    },
+    {
+     "x_px": 1039.5155029296875,
+     "y_px": 640.5738830566406,
+     "len_px": 113.32170735172679,
+     "lean_deg": 6.0226484659906365,
+     "pred_deg": 5.439162012213705
+    },
+    {
+     "x_px": 1158.2040405273438,
+     "y_px": 701.2610778808594,
+     "len_px": 74.77113624589661,
+     "lean_deg": 7.977516949785433,
+     "pred_deg": 7.124763657178391
+    },
+    {
+     "x_px": 1296.6072387695312,
+     "y_px": 66.39825439453125,
+     "len_px": 74.04335687446174,
+     "lean_deg": 8.583221438995322,
+     "pred_deg": 9.074623098023347
+    },
+    {
+     "x_px": 1245.1731567382812,
+     "y_px": 65.56426429748535,
+     "len_px": 70.70825336928063,
+     "lean_deg": 7.65614075453868,
+     "pred_deg": 8.35223351844529
+    },
+    {
+     "x_px": 862.6520080566406,
+     "y_px": 138.77609634399414,
+     "len_px": 66.42483135280396,
+     "lean_deg": -3.1574068015622094,
+     "pred_deg": 2.910629567381581
+    }
+   ]
+  }
+ },
+ "free_py": {
+  "judge": {
+   "pitch": 26.161419251503368,
+   "fov": 22.3351542054125,
+   "py": 0.2488295123086262,
+   "E": 0.6324251409352506
+  },
+  "render": {
+   "pitch": 9.971342651932709,
+   "fov": 49.363682880335794,
+   "py": -0.8025248852334876,
+   "E": 0.9579859929312381
+  },
+  "note": "the same score with the principal point FREE: a separate number, never the applied camera (pitch, FOV and py trade off)"
+ },
+ "boot": {
+  "judge": 120,
+  "render": 120
+ },
+ "corner": {
+  "judge": 4,
+  "render": 0
+ },
+ "bands_main_branch": {
+  "judge": {
+   "pitch": {
+    "sd": 0.6684509152887481,
+    "p05": 22.19957304353013,
+    "p95": 23.84989166122606
+   },
+   "fov": {
+    "sd": 0.7541704708795545,
+    "p05": 23.183363666198556,
+    "p95": 25.02466023217809
+   },
+   "stretch": {
+    "sd": 0.03352943437467659,
+    "p05": 1.0731908333717113,
+    "p95": 1.1481017599701968
+   }
+  },
+  "render": {
+   "pitch": {
+    "sd": 0.2302263196236635,
+    "p05": 23.06751727955312,
+    "p95": 23.749077280874744
+   },
+   "fov": {
+    "sd": 0.264777392623935,
+    "p05": 24.128523672514966,
+    "p95": 24.99124744333654
+   },
+   "stretch": {
+    "sd": 0.01013547364805346,
+    "p05": 1.0794305489454503,
+    "p95": 1.1091333277692188
+   }
+  }
+ },
+ "hero_box_gap_px": {
+  "max": 1.5530747007327363,
+  "n": 79,
+  "rule": "max |sprite pixel box - renderer box| over every edge and every render"
+ },
+ "panel": {
+  "client": [
+   1320,
+   740
+  ],
+  "bitmap": [
+   1320,
+   740
+  ],
+  "shot_frame": [
+   1320,
+   740
+  ]
+ },
+ "loop": {
+  "evals": 77,
+  "iterations": 8,
+  "seconds": 480.53690576553345,
+  "scales_rule": "band"
+ }
+}

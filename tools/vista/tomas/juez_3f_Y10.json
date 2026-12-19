@@ -1,0 +1,6 @@
+{
+  "toma": "juez_3f_Y10.png (1323 x 742, Dreamers' Tower 3F, the remake; third-party image: NOT in the repo, branch docs/juez-5f-remake)",
+  "hero_box_px": [625, 393, 659, 472],
+  "hero_box_note": "THE ONLY MANUAL DATUM of the go: the box (x0, y0, x1, y1, px of the 1323 x 742 image) of the party's LEADER (the top-left character, dark hair, grey shield), head to feet. The other three characters of the party are not annotated.",
+  "hero_candidates_not_used": "the red-haired character: feet y 495; the blue-hatted one: feet y 560; the yellow-caped one: feet y 600 (by eye, for the record)"
+}
