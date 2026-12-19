@@ -94,14 +94,20 @@ def lean_segments(seg, fit, min_len_long=0.08, max_lean=18.0):
     for i in np.where(sel)[0]:
         rows.append(dict(x_px=float(m[i, 0] * H + W / 2), y_px=float(m[i, 1] * H + H / 2), len_px=float(L[i] * H), lean_deg=float(-ang[i]),
                          pred_deg=float(np.degrees(np.arctan(m[i, 0] / (f / np.tan(fit['pitch'] * DEG)))))))
+        rows[-1]['res_deg'] = rows[-1]['lean_deg'] - rows[-1]['pred_deg']   # measured - the centred-pinhole prediction of THIS image at that x (the quantity the table's verticals row judges)
     rows.sort(key=lambda r: -r['len_px']); return rows
 
 
-def lean_measured(seg, fit):
+def lean_measured(seg, fit, min_len=0.045, boot=120):
+    """The regression of the lean on x (vp.vertical_lean). INFORMATIVE only (the table judges the long edges and the derived lean): it depends on the minimum length (judge: 0.045 -> 0.16 deg, 0.06 -> 1.94, 0.08 -> None)
+    because the many short stone-joint edges, mostly on one side of the frame, dominate it. `n_left` = how many of the selected segments lie left of the centre."""
     asg, _ = vp.assign_families(seg, dict(theta=fit['pitch'], psi=0.0, fov=fit['fov'], py=0.0))
-    vl = vp.vertical_lean(seg, exclude=(asg == 1), boot=120, min_len=0.045)
+    vl = vp.vertical_lean(seg, exclude=(asg == 1), boot=boot, min_len=min_len)
     if vl is None: return None
-    return dict(edge=-vl['edge'], lo=-vl['hi'] * seg['W'] / seg['H'] / 2, hi=-vl['lo'] * seg['W'] / seg['H'] / 2, n=vl['n'])   # + = the verticals converge downward (a camera looking down)
+    u, m, L = seg['u'], seg['m'], seg['len']
+    ang = np.degrees(np.arctan2(u[:, 0] * np.sign(u[:, 1] + 1e-12), np.abs(u[:, 1])))
+    sel = (np.abs(ang) < 18.0) & (L >= min_len) & ~(asg == 1)
+    return dict(edge=-vl['edge'], lo=-vl['hi'] * seg['W'] / seg['H'] / 2, hi=-vl['lo'] * seg['W'] / seg['H'] / 2, n=vl['n'], n_left=int((m[sel, 0] < 0).sum()), min_len=min_len)   # + = the verticals converge downward (a camera looking down)
 
 
 # ---------------------------------------------------------------- the floor circle: the ellipse of the medallion
@@ -269,6 +275,7 @@ def estimate(img, hero=None, boot=40, seed=0, stretch=True, overlay=None, ell_hi
     Bm = Bp[~corner] if (~corner).sum() >= 3 else Bp
     band = lambda v: dict(p05=float(np.percentile(v, 5)), p95=float(np.percentile(v, 95)))
     lm = lean_measured(seg, fit) if not fast else None
+    lsweep = {('%.3f' % ml): lean_measured(seg, fit, ml) for ml in (0.045, 0.06, 0.08)} if not fast else None
     out = dict(frame=dict(w=W, h=H, crop_origin=[ox, oy]), segments=n, E=fit['E'], E_free_py=free['E'],
                model='N2c: centred pinhole (pitch, FOV), yaw 0, py = 0; fit = vp.score (tau 2.5 deg) maximised on a grid + Nelder-Mead',
                free_py=dict(pitch=free['theta'], fov=free['fov'], py=free['py'], E=free['E']))
@@ -277,7 +284,7 @@ def estimate(img, hero=None, boot=40, seed=0, stretch=True, overlay=None, ell_hi
                               scale_ratio=float(np.sin(np.radians(min(89, fit['pitch'] + fit['fov'] / 2))) / np.sin(np.radians(max(1, fit['pitch'] - fit['fov'] / 2)))))
     lp = [lean_pred(b['pitch'], b['fov'], W, H) for b in B]
     if fast: lp = [lp[0], lp[0]]
-    out['lean'] = dict(value=lm['edge'] if lm else None, lo=lm['lo'] if lm else None, hi=lm['hi'] if lm else None, n=lm['n'] if lm else 0, unit='deg at the frame edge (+ = converge downward)',
+    out['lean'] = dict(value=lm['edge'] if lm else None, lo=lm['lo'] if lm else None, hi=lm['hi'] if lm else None, n=lm['n'] if lm else 0, n_left=lm['n_left'] if lm else 0, min_len_sweep=lsweep, unit='deg at the frame edge (+ = converge downward)',
                        pred=lean_pred(fit['pitch'], fit['fov'], W, H), pred_sd=float(np.std(lp)), coupled='the prediction of (pitch, FOV) for a centred pinhole: 2 DOF, not independent', long_segments=(lean_segments(seg, fit) if not fast else None))
     if hb is not None:
         out['hero_size'] = dict(value=(hb[3] - hb[1]) / H, p05=(hb[3] - hb[1] - 2) / H, p95=(hb[3] - hb[1] + 2) / H, unit='hero height / frame height; band = the box with each edge +-1 px (the resolution of a box, not a statistic)', box=[hb[0], hb[1], hb[2], hb[3]])

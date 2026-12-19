@@ -1,7 +1,7 @@
 {
-  "status": "PROV: PROVISIONAL. These values are NOT chosen by the tool: [U] sets them. Nothing here was fitted or moved to make a row pass; the table only marks inside / outside against this file.",
+  "status": "PROV: PROVISIONAL. These values are NOT chosen by the tool: [U] sets them. Nothing here was fitted or moved to make a row pass; the table only marks inside / outside against this file. The verticals tolerance of 1 deg per long edge is a PROPOSAL of [R] (2026-12-19); the derived-lean tolerance (1 deg) and the row rule (median |residual|) are proposals of CC for [U] to move.",
   "closure": {
-    "what": "loop closure: the re-read of the final render against what was asked (the six numbers estimated on the judge shot)",
+    "what": "loop closure: the re-read of the final render against what was asked (the six numbers estimated on the judge shot). The three hero rows are an INPUT DATUM (the box is drawn by hand on the judge; the loop puts the sprite in it): they measure the closure, not the fidelity",
     "pitch_deg": 0.5,
     "fov_deg": 0.5,
     "stretch": 0.01,
@@ -10,13 +10,17 @@
     "feet_y_frame": 0.005
   },
   "fidelity": {
-    "what": "render against the judge: pitch, FOV and stretch must lie inside the judge's p05-p95 band; hero size and feet within a distance of the frame; the measured tilt of the verticals inside the judge's confidence interval",
+    "what": "render against the judge: pitch, FOV and stretch must lie inside the judge's p05-p95 band; verticals: (a) the DERIVED lean of each image against the other's (the lean at the frame edge that its own pitch and FOV imply), (b) the residual of each LONG edge (>= 0.08 H) = measured lean - the centred-pinhole prediction of that image at that x. The hero rows are NOT fidelity rows (they are in the closure block)",
     "pitch_deg": "inside the p05-p95 band of the judge (all bootstrap resamples, boot >= 120)",
     "fov_deg": "inside the p05-p95 band of the judge (all bootstrap resamples, boot >= 120)",
     "stretch": "inside the p05-p95 band of the judge",
-    "hero_size_frame": 0.02,
-    "feet_x_frame": 0.02,
-    "feet_y_frame": 0.02,
-    "verticals": "the render's measured lean inside the judge's 95 % interval"
+    "verticals": {
+      "edge_residual_deg": 1.0,
+      "edge_min_len_frame": 0.08,
+      "derived_diff_deg": 1.0,
+      "row_rule": "(b) inside when the MEDIAN of |residual| over the long edges is <= edge_residual_deg (nothing is excluded; the share of edges inside and the figures with and without the robust outliers are printed next to it); all_edges_inside is also stored",
+      "outlier_rule": "reporting only: an edge is a robust outlier when |residual - median| > 5 x 1.4826 x MAD (needs >= 4 edges); the mark of the row does not use it",
+      "informative": "the Huber regression of the lean on x (vertical_lean: value, CI, n, n left of the centre, minimum length 0.045 / 0.06 / 0.08) is data only, never marked: the judge's own derived lean (9.37) lies outside the judge's own CI (-2.22 .. 6.90), so 'the render inside the judge's CI' cannot be passed by a perfect replica"
+    }
   }
 }

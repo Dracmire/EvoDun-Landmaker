@@ -13,17 +13,26 @@ ap = argparse.ArgumentParser(); ap.add_argument('--loop', default=os.path.join(R
 OUT = os.path.join(ROOT, 'tools/ui/out/vista_juez_y10'); SON = os.path.join(OUT, 'sonda'); LOOP = os.path.abspath(a.loop)
 DOC = os.path.join(ROOT, 'docs/crystallizers/03-stage/shots/vista_juez/y10'); os.makedirs(DOC, exist_ok=True); os.makedirs(os.path.join(OUT, 'juez'), exist_ok=True)
 CROP = 26
-import tabla as TB, estimar as E, cv2
-T = TB.build(LOOP); json.dump(T, open(os.path.join(DOC, 'tabla.json'), 'w'), indent=1); open(os.path.join(DOC, 'tabla.md'), 'w').write(TB.markdown(T))
+import tabla as TB, estimar as E, cv2, shutil
+# R3: our final render and the estimator's reading of it live in the repo (the table of the render is rebuilt from them); only the judge's reading stays in tools/ui/out
+shutil.copy(os.path.join(LOOP, 'render_final.png'), os.path.join(DOC, 'render_final.png')); shutil.copy(os.path.join(LOOP, 'render_final.json'), os.path.join(DOC, 'render_final.json'))
+T = TB.build(LOOP, render_dir=DOC); json.dump(T, open(os.path.join(DOC, 'tabla.json'), 'w'), indent=1); open(os.path.join(DOC, 'tabla.md'), 'w').write(TB.markdown(T))
 D = json.load(open(os.path.join(SON, 'f0.json'))); V = json.load(open(os.path.join(ROOT, 'data/vista_y10_remake.json'))); L = json.load(open(os.path.join(LOOP, 'loop.json')))
 live = Image.frombytes('RGBA', (D['w'], D['h']), base64.b64decode(D['live'])).convert('RGB'); live.save(os.path.join(OUT, 'corr/live_uncropped.png'))
 hd = Image.open(os.path.join(SON, 'f5/resplandor.png')).convert('RGB'); jp = os.path.join(OUT, 'juez/juez_3f_Y10.png')
 box_hero = L['final_hero']['sprite']['box']; toma = json.load(open(os.path.join(ROOT, 'tools/vista/tomas/juez_3f_Y10.json')))
-def overlay(img_path, hero, dst):
-    r = E.estimate(cv2.imread(img_path, cv2.IMREAD_UNCHANGED), hero, boot=0, overlay=dst); return Image.open(dst).convert('RGB'), r
-ov_j, rj = overlay(jp, toma['hero_box_px'], os.path.join(OUT, 'corr/ov_juez.png')) if os.path.exists(jp) else (None, None)
+def overlay(img_path, hero, dst, edges=None):
+    r = E.estimate(cv2.imread(img_path, cv2.IMREAD_UNCHANGED), hero, boot=0, overlay=dst); im = Image.open(dst).convert('RGB')
+    if edges:   # the long edges the verticals row judges (frame coordinates of the estimator's crop): cyan, the robust outlier circled in red
+        d = ImageDraw.Draw(im)
+        for e in edges:
+            t = np.tan(np.radians(e['lean_deg'])); h = e['len_px'] / 2; x, y = e['x_px'], e['y_px']
+            d.line([(x + h * t, y - h), (x - h * t, y + h)], fill=(0, 255, 255), width=3)
+            if e['outlier']: d.ellipse([x - 22, y - h - 8, x + 22, y + h + 8], outline=(255, 40, 40), width=3)
+    return im, r
+ov_j, rj = overlay(jp, toma['hero_box_px'], os.path.join(OUT, 'corr/ov_juez.png'), T['verticals']['edges']['judge']['edges']) if os.path.exists(jp) else (None, None)
 live_png = os.path.join(OUT, 'corr/live_uncropped.png')
-ov_g, rg = overlay(live_png, box_hero, os.path.join(OUT, 'corr/ov_grey.png'))
+ov_g, rg = overlay(live_png, box_hero, os.path.join(OUT, 'corr/ov_grey.png'), T['verticals']['edges']['render']['edges'])
 hd_png = os.path.join(SON, 'f5/resplandor.png'); ov_h, rh = overlay(hd_png, None, os.path.join(OUT, 'corr/ov_hd.png'))
 cr = lambda im: im.crop((CROP, CROP, im.size[0] - CROP, im.size[1] - CROP)) if im.size[0] > 1300 else im
 grey, hd2 = cr(live), hd; assert grey.size == hd2.size == (1268, 688), (grey.size, hd2.size)
@@ -37,11 +46,19 @@ def wrap(t, w, f=FONT):
         else: ls.append(c); c = x
     ls.append(c); return ls
 def table_lines():
-    ls = ['CLOSURE (final render re-read, boot %d) against what was asked        PROV tolerances: tools/vista/tolerancia.json' % T['boot']['render'], '%-34s %9s %9s %9s %8s %7s %s' % ('number', 'asked', 'initial', 'final', 'error', 'tol', 'in')]
-    for r in T['rows']: ls.append('%-34s %9.4f %9.4f %9.4f %+8.4f %7g %s' % (r['label'][:34], r['judge'], r['initial'], r['render'], r['closure']['error'], r['closure']['tol'], 'yes' if r['closure']['inside'] else 'OUT'))
-    ls += ['', 'FIDELITY (render against the judge; judge band = p05-p95 of %d refits)' % T['boot']['judge'], '%-34s %-22s %-22s %8s %s' % ('number', 'judge (band)', 'render (band)', 'diff', 'rule / in')]
-    for r in T['rows']: ls.append('%-34s %-22s %-22s %+8.4f %s: %s' % (r['label'][:34], '%.4f (%.3f-%.3f)' % (r['judge'], *r['judge_band']), '%.4f (%.3f-%.3f)' % (r['render'], *r['render_band']), r['fidelity']['diff'], r['fidelity']['rule'], 'yes' if r['fidelity']['inside'] else 'OUT'))
-    l = T['lean']; ls.append('%-34s %-22s %-22s %+8.2f %s: %s' % ('tilt of the verticals (deg, edge)', '%.2f (CI %.1f..%.1f n%d)' % (l['judge'], *l['judge_ci'], l['judge_n']), '%.2f (CI %.1f..%.1f n%d)' % (l['render'], *l['render_ci'], l['render_n']), l['diff'], l['rule'], 'yes' if l['inside'] else 'OUT')); return ls
+    ls = ['CLOSURE (final render re-read, boot %d) against what was asked        PROV tolerances: tools/vista/tolerancia.json' % T['boot']['render'], '%-44s %9s %9s %9s %8s %7s %s' % ('number', 'asked', 'initial', 'final', 'error', 'tol', 'in')]
+    for r in T['rows']: ls.append('%-44s %9.4f %9.4f %9.4f %+8.4f %7g %s' % ((r['id'] + ' [input datum, not fidelity]') if r['id'] in TB.HERO else r['label'][:44], r['judge'], r['initial'], r['render'], r['closure']['error'], r['closure']['tol'], 'yes' if r['closure']['inside'] else 'OUT'))
+    ls += ['', 'FIDELITY (render against the judge; judge band = p05-p95 of %d refits)' % T['boot']['judge'], '%-44s %-26s %-26s %8s %s' % ('number', 'judge (band)', 'render (band)', 'diff', 'rule / in')]
+    for r in T['rows']:
+        if r['fidelity']: ls.append('%-44s %-26s %-26s %+8.4f %s: %s' % (r['label'][:44], '%.4f (%.3f-%.3f)' % (r['judge'], *r['judge_band']), '%.4f (%.3f-%.3f)' % (r['render'], *r['render_band']), r['fidelity']['diff'], r['fidelity']['rule'], 'yes' if r['fidelity']['inside'] else 'OUT'))
+    V = T['verticals']; a, b = V['derived'], V['edges']; js, rs, rw = b['judge']['all'], b['render']['all'], b['render']['without_outliers']
+    ls.append('%-44s %-26s %-26s %+8.2f %s: %s' % ('verticals (a) derived lean at the edge (deg)', '%.2f' % a['judge'], '%.2f' % a['render'], a['diff'], a['rule'], 'yes' if a['inside'] else 'OUT'))
+    f = lambda d: 'n %d mean %+.2f rms %.2f max %.2f, %d of %d inside' % (d['n'], d['mean'], d['rms'], d['max'], d['inside'], d['n'])
+    ls.append('verticals (b) long edges (>= 0.08 H), residual to each image\'s pinhole, deg  rule: %s -> %s' % (b['rule'], 'yes' if b['inside'] else 'OUT'))
+    ls += ['    judge  %s' % f(js), '    render %s' % f(rs), '    render without its %d robust outlier (x863, red circle; reported, not used for the mark): %s' % (b['render']['n_outliers'], f(rw))]
+    g = V['regression']; ls.append('info (not marked): regression of the lean on x: judge %.2f (CI %.1f..%.1f, n%d, %d left), render %.2f (CI %.1f..%.1f, n%d, %d left).' % (g['judge']['value'], *g['judge']['ci'], g['judge']['n'], g['judge']['n_left'], g['render']['value'], *g['render']['ci'], g['render']['n'], g['render']['n_left']))
+    ls.append('    the judge\'s own derived lean (9.37) lies outside his own CI, so a perfect replica could not be inside it')
+    return ls
 def sheet(panels, title, path, PW, with_table=True):
     gap, cap = 8, 50; PH = round(PW * panels[0][0].size[1] / panels[0][0].size[0]); W = len(panels) * PW + (len(panels) + 1) * gap
     tl = table_lines() if with_table else []; th = 16 * len(tl) + 12 if tl else 0
