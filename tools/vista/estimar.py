@@ -29,6 +29,7 @@ import vp
 from scipy.optimize import minimize
 
 DEG = np.pi / 180.0
+CORNER = 5.5              # a bootstrap fit below this pitch or FOV (deg) is on the lower bound (5 deg) of the search box
 HOOKS = {}               # test-only mutations (tools/vista/test_vista.py): 'sign' (the pitch and the lean with the sign flipped), 'stretch' (the stretch ignored = 1), 'hero_width' (the hero measured against the frame WIDTH)
 SAFE = (0.15, 0.85)      # an ellipse of the floor must have its centre in the central 70 % of the frame (title-safe: the HUD is outside it)
 RATIO = (0.27, 0.88)     # and its axis ratio strictly inside the searched range (0.25-0.9)
@@ -80,6 +81,20 @@ def lean_pred(pitch, fov, W, H):
     """Lean (degrees) of a vertical line at the left / right edge of the frame, at the vertical centre, for the centred pinhole: its vanishing point is the nadir (0, f / tan(pitch)), f in H units."""
     f = 0.5 / np.tan(fov * DEG / 2)
     return float(np.degrees(np.arctan((W / H / 2) / (f / np.tan(pitch * DEG)))))
+
+
+def lean_segments(seg, fit, min_len_long=0.08, max_lean=18.0):
+    """The LONG near-vertical segments (the pillars) of the frame, one by one: position, length and the individual lean (deg, + = the vertical converges downward, the sign of `lean_measured`) next to what the centred pinhole
+    of the fit predicts at that x. The same selection as vp.vertical_lean (|angle| < max_lean, not assigned to depth) with a longer minimum (min_len_long x H)."""
+    asg, _ = vp.assign_families(seg, dict(theta=fit['pitch'], psi=0.0, fov=fit['fov'], py=0.0))
+    u, m, L = seg['u'], seg['m'], seg['len']
+    ang = np.degrees(np.arctan2(u[:, 0] * np.sign(u[:, 1] + 1e-12), np.abs(u[:, 1])))
+    sel = (np.abs(ang) < max_lean) & (L >= min_len_long) & ~(asg == 1)
+    f = 0.5 / np.tan(fit['fov'] * DEG / 2); W, H = seg['W'], seg['H']; rows = []
+    for i in np.where(sel)[0]:
+        rows.append(dict(x_px=float(m[i, 0] * H + W / 2), y_px=float(m[i, 1] * H + H / 2), len_px=float(L[i] * H), lean_deg=float(-ang[i]),
+                         pred_deg=float(np.degrees(np.arctan(m[i, 0] / (f / np.tan(fit['pitch'] * DEG)))))))
+    rows.sort(key=lambda r: -r['len_px']); return rows
 
 
 def lean_measured(seg, fit):
@@ -250,20 +265,23 @@ def estimate(img, hero=None, boot=40, seed=0, stretch=True, overlay=None, ell_hi
         B.append(fit_centred(resample(seg, idx)))
     if fast: B = [fit]
     Bp = np.array([[b['pitch'], b['fov']] for b in B])
+    corner = (Bp[:, 0] < CORNER) | (Bp[:, 1] < CORNER)   # resamples whose fit sits on the lower bound of the search box (pitch = FOV = 5 deg): the second, degenerate branch of the score surface (README, "Judge's view": 1d)
+    Bm = Bp[~corner] if (~corner).sum() >= 3 else Bp
+    band = lambda v: dict(p05=float(np.percentile(v, 5)), p95=float(np.percentile(v, 95)))
     lm = lean_measured(seg, fit) if not fast else None
     out = dict(frame=dict(w=W, h=H, crop_origin=[ox, oy]), segments=n, E=fit['E'], E_free_py=free['E'],
                model='N2c: centred pinhole (pitch, FOV), yaw 0, py = 0; fit = vp.score (tau 2.5 deg) maximised on a grid + Nelder-Mead',
                free_py=dict(pitch=free['theta'], fov=free['fov'], py=free['py'], E=free['E']))
-    out['pitch'] = dict(value=fit['pitch'], sd=float(Bp[:, 0].std()), p05=float(np.percentile(Bp[:, 0], 5)), p95=float(np.percentile(Bp[:, 0], 95)), unit='deg')
-    out['convergence'] = dict(value=fit['fov'], sd=float(Bp[:, 1].std()), p05=float(np.percentile(Bp[:, 1], 5)), p95=float(np.percentile(Bp[:, 1], 95)), unit='deg (vertical FOV)',
+    out['pitch'] = dict(value=fit['pitch'], sd=float(Bp[:, 0].std()), p05=float(np.percentile(Bp[:, 0], 5)), p95=float(np.percentile(Bp[:, 0], 95)), main_branch=dict(sd=float(Bm[:, 0].std()), **band(Bm[:, 0])), n_boot=len(B), n_corner=int(corner.sum()), unit='deg')
+    out['convergence'] = dict(value=fit['fov'], sd=float(Bp[:, 1].std()), p05=float(np.percentile(Bp[:, 1], 5)), p95=float(np.percentile(Bp[:, 1], 95)), main_branch=dict(sd=float(Bm[:, 1].std()), **band(Bm[:, 1])), unit='deg (vertical FOV)',
                               scale_ratio=float(np.sin(np.radians(min(89, fit['pitch'] + fit['fov'] / 2))) / np.sin(np.radians(max(1, fit['pitch'] - fit['fov'] / 2)))))
     lp = [lean_pred(b['pitch'], b['fov'], W, H) for b in B]
     if fast: lp = [lp[0], lp[0]]
     out['lean'] = dict(value=lm['edge'] if lm else None, lo=lm['lo'] if lm else None, hi=lm['hi'] if lm else None, n=lm['n'] if lm else 0, unit='deg at the frame edge (+ = converge downward)',
-                       pred=lean_pred(fit['pitch'], fit['fov'], W, H), pred_sd=float(np.std(lp)), coupled='the prediction of (pitch, FOV) for a centred pinhole: 2 DOF, not independent')
+                       pred=lean_pred(fit['pitch'], fit['fov'], W, H), pred_sd=float(np.std(lp)), coupled='the prediction of (pitch, FOV) for a centred pinhole: 2 DOF, not independent', long_segments=(lean_segments(seg, fit) if not fast else None))
     if hb is not None:
-        out['hero_size'] = dict(value=(hb[3] - hb[1]) / H, unit='hero height / frame height', box=[hb[0], hb[1], hb[2], hb[3]])
-        out['feet'] = dict(x=(hb[0] + hb[2]) / 2 / W, y=hb[3] / H, unit='fractions of the frame (x / width, y / height)')
+        out['hero_size'] = dict(value=(hb[3] - hb[1]) / H, p05=(hb[3] - hb[1] - 2) / H, p95=(hb[3] - hb[1] + 2) / H, unit='hero height / frame height; band = the box with each edge +-1 px (the resolution of a box, not a statistic)', box=[hb[0], hb[1], hb[2], hb[3]])
+        out['feet'] = dict(x=(hb[0] + hb[2]) / 2 / W, y=hb[3] / H, x_band=[((hb[0] + hb[2]) / 2 - 1) / W, ((hb[0] + hb[2]) / 2 + 1) / W], y_band=[(hb[3] - 1) / H, (hb[3] + 1) / H], unit='fractions of the frame (x / width, y / height)')
         out['hero_vs_width'] = (hb[3] - hb[1]) / W   # (only for the mutation of the tests: the hero measured against the width)
     ell = None
     if stretch:
@@ -294,9 +312,10 @@ def estimate(img, hero=None, boot=40, seed=0, stretch=True, overlay=None, ell_hi
         if ell is not None:
             s, rp = stretch_of(fit['pitch'], fit['fov'], ell, W, H)
             # uncertainty: the pitch / FOV of the bootstrap
-            ss = [stretch_of(b['pitch'], b['fov'], ell, W, H)[0] for b in B[:20]]
-            ss = [x for x in ss if np.isfinite(x)]
-            out['stretch'] = dict(value=s, sd=float(np.std(ss)) if ss else None, measured_ratio=ell['b'] / ell['a'], implied_ratio=rp,
+            sa = [stretch_of(b['pitch'], b['fov'], ell, W, H)[0] if not fast else s for b in B]
+            ss = [x for x in sa if np.isfinite(x)]
+            sm = [x for x, c in zip(sa, corner) if np.isfinite(x) and not c] or ss
+            out['stretch'] = dict(value=s, sd=float(np.std(ss)) if ss else None, p05=float(np.percentile(ss, 5)) if ss else None, p95=float(np.percentile(ss, 95)) if ss else None, main_branch=dict(sd=float(np.std(sm)), **band(sm)) if sm else None, band_note='the camera uncertainty only (the bootstrap fits of pitch and FOV applied to the same measured ellipse)', measured_ratio=ell['b'] / ell['a'], implied_ratio=rp,
                                   ellipse=dict(cx=ell['cx'] / W, cy=ell['cy'] / H, a=ell['a'] / H, b=ell['b'] / H, angle=ell['angle'], n=ell['n'], score=res[0][0], cx_px=ell['cx'], cy_px=ell['cy'], a_px=ell['a'], b_px=ell['b']),
                                   unit='x (1 = the camera alone explains the foreshortening of the floor circle)')
         else:

@@ -40,9 +40,9 @@ def truth(c):
 
 def recover(srv, c, png):
     v = dict(pitch=c[0], persK=c[1], zScale=c[2], heroFrac=c[3], heroScreen=[c[4], c[5]], tex=L.TEX)
-    rep = srv.shoot(v, png); est = L.read_est(png, rep['hero']['box'], 0)
+    rep = srv.shoot(v, png); est = L.read_est(png, L.hbox(rep), 0)
     m = dict(zip(NAMES, [float(x) for x in L.six(est)]))
-    t = truth(c); bx = rep['hero']['box']; t['hero_size'] = (bx[3] - bx[1]) / rep['h']   # the box the renderer drew, over the canvas height
+    t = truth(c); bx = L.hbox(rep); t['hero_size'] = (bx[3] - bx[1]) / rep['h']   # the box of the sprite pixels, over the canvas height
     return m, t, est
 
 
@@ -66,7 +66,7 @@ def t3():
 
 
 def check_camera_against_shot(srv, vista, six_shot, hero_box_of_render=True):
-    png = os.path.join(OUT, 'r_t3.png'); rep = srv.shoot(vista, png); est = L.read_est(png, rep['hero']['box'], 0)
+    png = os.path.join(OUT, 'r_t3.png'); rep = srv.shoot(vista, png); est = L.read_est(png, L.hbox(rep), 0)
     m = dict(zip(NAMES, [float(x) for x in L.six(est)])); err = {n: m[n] - six_shot[n] for n in NAMES}
     bad = [n for n in NAMES if not (abs(err[n]) <= TOL[n])]
     return m, err, bad

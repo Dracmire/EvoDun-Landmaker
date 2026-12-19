@@ -1,0 +1,22 @@
+{
+  "status": "PROV: PROVISIONAL. These values are NOT chosen by the tool: [U] sets them. Nothing here was fitted or moved to make a row pass; the table only marks inside / outside against this file.",
+  "closure": {
+    "what": "loop closure: the re-read of the final render against what was asked (the six numbers estimated on the judge shot)",
+    "pitch_deg": 0.5,
+    "fov_deg": 0.5,
+    "stretch": 0.01,
+    "hero_size_frame": 0.005,
+    "feet_x_frame": 0.005,
+    "feet_y_frame": 0.005
+  },
+  "fidelity": {
+    "what": "render against the judge: pitch, FOV and stretch must lie inside the judge's p05-p95 band; hero size and feet within a distance of the frame; the measured tilt of the verticals inside the judge's confidence interval",
+    "pitch_deg": "inside the p05-p95 band of the judge (all bootstrap resamples, boot >= 120)",
+    "fov_deg": "inside the p05-p95 band of the judge (all bootstrap resamples, boot >= 120)",
+    "stretch": "inside the p05-p95 band of the judge",
+    "hero_size_frame": 0.02,
+    "feet_x_frame": 0.02,
+    "feet_y_frame": 0.02,
+    "verticals": "the render's measured lean inside the judge's 95 % interval"
+  }
+}

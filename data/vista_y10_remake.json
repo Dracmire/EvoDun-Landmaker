@@ -19,22 +19,65 @@
    "feet_x": 0.48409090909090907,
    "feet_y": 0.6351351351351351
   },
-  "sd": {
-   "pitch": 2.865779717138275,
-   "fov": 3.0387869748956082,
-   "stretch": 0.01780653796595527,
-   "hero_size": 0.0005,
-   "feet_x": 0.0005,
-   "feet_y": 0.0005
+  "bands_p05_p95": {
+   "pitch": [
+    21.521640361510634,
+    23.848901298292454
+   ],
+   "fov": [
+    22.38102417842129,
+    25.018438848440308
+   ],
+   "stretch": [
+    1.0732446201382952,
+    1.1828389275299136
+   ],
+   "hero_size": [
+    0.10405405405405406,
+    0.10945945945945947
+   ],
+   "feet_x": [
+    0.48333333333333334,
+    0.48484848484848486
+   ],
+   "feet_y": [
+    0.6337837837837837,
+    0.6364864864864865
+   ]
   },
+  "bands_main_branch": {
+   "pitch": {
+    "sd": 0.6684509152887481,
+    "p05": 22.19957304353013,
+    "p95": 23.84989166122606
+   },
+   "fov": {
+    "sd": 0.7541704708795545,
+    "p05": 23.183363666198556,
+    "p95": 25.02466023217809
+   },
+   "stretch": {
+    "sd": 0.03352943437467659,
+    "p05": 1.0731908333717113,
+    "p95": 1.1481017599701968
+   }
+  },
+  "n_boot": 120,
+  "n_corner_resamples": 4,
   "lean_deg_at_edge": {
    "derived": 9.371243446053011,
-   "derived_sd": 1.440429004657518,
+   "derived_sd": 1.6832076384289292,
    "measured": 0.16313709713068703,
    "measured_lo": -2.222270409382946,
    "measured_hi": 6.901966967201406,
    "n": 30,
    "note": "coupled to pitch and FOV for a centred pinhole: not a free number"
+  },
+  "free_principal_point": {
+   "pitch": 26.161419251503368,
+   "fov": 22.3351542054125,
+   "py": 0.2488295123086262,
+   "E": 0.6324251409352506
   },
   "manual": {
    "hero_box_px": "tools/vista/tomas/juez_3f_Y10.json",
@@ -43,7 +86,22 @@
  },
  "method": {
   "estimator": "tools/vista/estimar.py",
-  "loop": "tools/vista/loop.py (Levenberg-Marquardt, no hand)",
+  "loop": "tools/vista/loop.py (Levenberg-Marquardt, no hand; residual weights = band)",
+  "render_panel_px": {
+   "client": [
+    1320,
+    740
+   ],
+   "bitmap": [
+    1320,
+    740
+   ],
+   "shot_frame": [
+    1320,
+    740
+   ]
+  },
+  "hero_box": "bbox of the sprite pixels of the render",
   "units": {
    "pitch": "deg",
    "fov": "deg vertical",
@@ -54,43 +112,44 @@
  },
  "final_loop": {
   "six": {
-   "pitch": 23.185538292848676,
-   "fov": 24.302855632642625,
-   "stretch": 1.1004282051046204,
-   "hero_size": 0.10675613625778317,
-   "feet_x": 0.4840908924788737,
-   "feet_y": 0.6351351642703185
+   "pitch": 23.24592169343401,
+   "fov": 24.389350549822247,
+   "stretch": 1.1008780605553137,
+   "hero_size": 0.10675675675675676,
+   "feet_x": 0.48409090909090907,
+   "feet_y": 0.6351351351351351
   },
   "error": {
-   "pitch": -0.04096752517574842,
-   "fov": -0.029163174723187524,
-   "stretch": 0.00036128881744357244,
-   "hero_size": -6.20498973591399e-07,
-   "feet_x": -1.6612035358409827e-08,
-   "feet_y": 2.9135183376993723e-08
+   "pitch": 0.019415875409585226,
+   "fov": 0.05733174245643369,
+   "stretch": 0.0008111442681368874,
+   "hero_size": 0.0,
+   "feet_x": 0.0,
+   "feet_y": 0.0
   },
-  "evals": 35,
-  "iterations": 4,
-  "seconds": 225.24421787261963
+  "evals": 77,
+  "iterations": 8,
+  "seconds": 480.53690576553345,
+  "note": "the six numbers of the PNG of the final render re-read with the estimator (boot 120)"
  },
  "initial": {
   "six": {
    "pitch": 24.83631535288316,
    "fov": 29.8117531755784,
    "stretch": 0.9967904105239149,
-   "hero_size": 0.09594837291511484,
+   "hero_size": 0.0972972972972973,
    "feet_x": 0.5,
-   "feet_y": 0.5435000000000001
+   "feet_y": 0.5445945945945946
   }
  },
  "vista": {
-  "pitch": 23.36584085,
-  "persK": 1.23335435,
-  "zScale": 1.10258209,
-  "heroFrac": 0.09908411,
+  "pitch": 23.46383308,
+  "persK": 1.22689528,
+  "zScale": 1.10285648,
+  "heroFrac": 0.09667279,
   "heroScreen": [
-   0.48409089,
-   0.63513516
+   0.48407968,
+   0.63345152
   ],
   "tex": {
    "kind": "medallion",

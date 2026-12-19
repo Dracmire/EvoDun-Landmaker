@@ -49,6 +49,22 @@ class Server:
         except Exception: self.p.kill()
 
 
+MUT = {}
+
+
+def hbox(rep):
+    """The hero box of a render: the bbox of the PIXELS of the sprite (head to feet, outline included; render_y10.js draws the hero alone and takes alpha >= 128: the contact shade at 0.35 is not the figure), the way the judge's box is drawn on the sprite.
+    The renderer's own number (`hero.box`, from the projection of the feet and the height in px) is only kept to check that both agree (<= 2 px, section 2b of the correction go)."""
+    sp = rep.get('sprite')
+    bx = sp['box'] if sp else rep['hero']['box']
+    return [bx[0] + MUT.get('box_shift', 0), bx[1], bx[2] + MUT.get('box_shift', 0), bx[3]]   # (MUT: test-only mutation, tools/vista/test_vista_corr.py)
+
+
+def box_gap(rep):
+    sp = rep.get('sprite')
+    return max(abs(a - b) for a, b in zip(sp['box'], rep['hero']['box'])) if sp else None
+
+
 def read_est(png, hero, boot, hint=None, minlen=0.03):
     im = cv2.imread(png, cv2.IMREAD_UNCHANGED)
     return E.estimate(im, hero, boot=boot, ell_hint=hint, minlen=minlen)
@@ -57,7 +73,8 @@ def read_est(png, hero, boot, hint=None, minlen=0.03):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--shot', required=True); ap.add_argument('--toma', required=True); ap.add_argument('--out', required=True)
-    ap.add_argument('--viewport', default='1600x873'); ap.add_argument('--maxit', type=int, default=10); ap.add_argument('--boot', type=int, default=40)
+    ap.add_argument('--viewport', default='1600x873'); ap.add_argument('--maxit', type=int, default=10); ap.add_argument('--boot', type=int, default=120, help='resamples of every FULL read (the shot, the initial and the final render); the loop\'s own evaluations are fast reads without bootstrap')
+    ap.add_argument('--scales', default='band', choices=['band', 'sd'], help='the weights of the residuals: half of the p05-p95 band of the shot on the main branch (default) or its bootstrap sd (the first version; it depends on the number of resamples)')
     ap.add_argument('--start', default=None, help='JSON x0 of the first render (default: Cam 6 of the example as it opens)')
     ap.add_argument('--target', default=None, help='use this shot-estimate JSON instead of estimating the shot (the synthetic tests give theirs)')
     a = ap.parse_args()
@@ -68,16 +85,21 @@ def main():
     else:
         shot = read_est(a.shot, hero, a.boot); json.dump(shot, open(os.path.join(a.out, 'shot.json'), 'w'), indent=1)
     T = six(shot)
-    sd = np.array([shot['pitch']['sd'], shot['convergence']['sd'], (shot['stretch'].get('sd') or 0), 0, 0, 0])
+    if a.scales == 'sd': sd = np.array([shot['pitch']['sd'], shot['convergence']['sd'], (shot['stretch'].get('sd') or 0), 0, 0, 0])
+    else:
+        hw = lambda d: 0.5 * (d['p95'] - d['p05'])
+        sd = np.array([hw(shot['pitch']['main_branch']), hw(shot['convergence']['main_branch']), hw(shot['stretch']['main_branch']) if shot['stretch'].get('main_branch') else 0, 0, 0, 0])
     SC = np.array([max(sd[i], FLOOR[n]) for i, n in enumerate(NAMES)])
     print('shot', dict(zip(NAMES, np.round(T, 4))), 'scales', dict(zip(NAMES, np.round(SC, 4))), '%.0fs' % (time.time() - t0), flush=True)
     srv = Server(a.viewport)
-    log = []; hint = [None]
+    PANEL = (shot['frame']['w'], shot['frame']['h'])   # the render panel (canvas clientWidth x clientHeight) must be EXACTLY the frame of the shot, cropped as the estimator crops it (1320x740 for the judge's 1323x742)
+    log = []; hint = [None]; gaps = []
     png = os.path.join(a.out, 'eval.png')
 
     def evaluate(x, full=False):
-        v = vista_of(x); rep = srv.shoot(v, png)
-        est = read_est(png, rep['hero']['box'], a.boot if full else 0, None if full else hint[0])
+        v = vista_of(x); rep = srv.shoot(v, png); gaps.append(box_gap(rep))
+        if (rep['w'], rep['h']) != PANEL: raise RuntimeError('the render panel is %dx%d (clientWidth x clientHeight), the frame of the shot is %dx%d: choose the viewport so that they agree' % (rep['w'], rep['h'], PANEL[0], PANEL[1]))
+        est = read_est(png, hbox(rep), a.boot if full else 0, None if full else hint[0])
         if est['stretch'].get('value') is None: return None, est, rep, v
         el = est['stretch']['ellipse']; W, H = est['frame']['w'], est['frame']['h']
         hint[0] = (el['cx'] * W, el['cy'] * H, el['a'] * H, el['b'] * H)
@@ -121,7 +143,7 @@ def main():
     cv2.imwrite(os.path.join(a.out, 'render_final.png'), cv2.imread(png)); json.dump(estb, open(os.path.join(a.out, 'render_final.json'), 'w'), indent=1)
     srv.close()
     out = dict(shot=shot, initial=dict(six=m0.tolist(), x=x0.tolist(), vista=v0), final=dict(six=mb.tolist(), x=xb.tolist(), vista=vb), scales=SC.tolist(), names=NAMES, evals=len(log), nit=int(res.nit), jacobians=Js, converged=bool(res.success), message=str(res.message),
-               seconds=time.time() - t0, log=log, targets=T.tolist())
+               seconds=time.time() - t0, log=log, targets=T.tolist(), scales_rule=a.scales, boot=a.boot, panel=dict(client=[repb['w'], repb['h']], bitmap=[repb['cw'], repb['ch']], shot_frame=list(PANEL)), final_hero=dict(repb['hero'], sprite=repb.get('sprite')), hero_box_gap_px=dict(max=max(g for g in gaps if g is not None), n=len(gaps), rule='max |sprite pixel box - renderer box| over every edge and every render'))
     json.dump(out, open(os.path.join(a.out, 'loop.json'), 'w'), indent=1)
     print('\n%-10s %10s %10s %10s %10s' % ('number', 'shot', 'initial', 'final', 'error'))
     for i, n in enumerate(NAMES):
