@@ -1,0 +1,301 @@
+{
+ "toma": "tools/vista/tomas/juez_3f_Y10.json",
+ "game": "juez_3f_Y10",
+ "steps": [
+  {
+   "n": 1,
+   "kind": "manual",
+   "id": "box",
+   "text": "hand box of hero (x0,y0,x1,y1 px) [625, 393, 659, 472], good to ~2 px",
+   "status": "ok",
+   "value": [
+    625,
+    393,
+    659,
+    472
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "auto",
+   "id": "image",
+   "text": "load the frame tools/ui/out/vista_juez_y10/juez/juez_3f_Y10.png: 1323 x 742",
+   "status": "ok",
+   "value": [
+    1323,
+    742
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "auto",
+   "id": "crop",
+   "text": "cut the uniform border: frame read 1320 x 740 (origin 3, 2)",
+   "status": "ok",
+   "value": [
+    1320,
+    740,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 4,
+   "kind": "auto",
+   "id": "band",
+   "text": "measure the sharp rows: 242-742 of 742 (informative only, no row mask is applied: this toma has no party)",
+   "status": "ok",
+   "value": [
+    242,
+    742
+   ]
+  },
+  {
+   "n": 5,
+   "kind": "auto",
+   "id": "segments",
+   "text": "line segments (LSD) on the frame: 360",
+   "status": "ok",
+   "value": 360
+  },
+  {
+   "n": 6,
+   "kind": "auto",
+   "id": "fit",
+   "text": "centred pinhole fit: pitch 23.227 deg, FOV 24.332 deg (40 bootstrap resamples; bands p05-p95 pitch 22.17-23.85, FOV 23.13-25.01)",
+   "status": "ok",
+   "value": [
+    23.226505818024425,
+    24.332018807365813
+   ]
+  },
+  {
+   "n": 7,
+   "kind": "auto",
+   "id": "viewer",
+   "text": "pitch against the viewer clamp [15, 89] (src/ui.js): 23.227 deg, 8.227 deg from the lower limit; closure tolerance 0.5 deg (tolerancia.json)",
+   "status": "ok",
+   "value": 8.226505818024425
+  },
+  {
+   "n": 8,
+   "kind": "auto",
+   "id": "loop_cmd",
+   "text": "command for the closed loop: python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_3f_Y10.json --out <dir>",
+   "status": "ok",
+   "value": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_3f_Y10.json --out <dir>"
+  },
+  {
+   "n": 9,
+   "kind": "auto",
+   "id": "serves",
+   "text": "the frame serves: 3 depth direction clusters (>= 2 wanted), 5 long vertical edges (>= 3 wanted) at x 730-1105",
+   "status": "ok",
+   "value": [
+    3,
+    5
+   ]
+  },
+  {
+   "n": 10,
+   "kind": "auto",
+   "id": "lean",
+   "text": "lean of the verticals derived from the fit: 9.37 deg at the frame edge",
+   "status": "ok",
+   "value": 9.371243446053011
+  },
+  {
+   "n": 11,
+   "kind": "auto",
+   "id": "stretch",
+   "text": "depth stretch 1.100",
+   "status": "ok",
+   "value": 1.1000669162871768
+  },
+  {
+   "n": 12,
+   "kind": "auto",
+   "id": "hero",
+   "text": "hero numbers from the box hero: size 0.1068 of the frame height, feet (0.4841, 0.6351) - an input datum, not a measurement of the frame",
+   "status": "ok",
+   "value": [
+    0.10675675675675676,
+    0.48409090909090907,
+    0.6351351351351351
+   ]
+  },
+  {
+   "n": 13,
+   "kind": "auto",
+   "id": "repro",
+   "text": "reproducible: a second read gives the same numbers",
+   "status": "ok",
+   "value": true
+  }
+ ],
+ "blocks": [],
+ "warnings": [],
+ "notes": [
+  "1 of 40 bootstrap resamples sit on that degenerate branch (the table uses the main branch for its bands)",
+  "floor-circle candidates the estimator ranked (implied stretch, rank): 1.100 (0.70), 0.807 (0.46), 1.048 (0.45); the chosen one is the first",
+  "the stretch cannot be tested against the hero mask: the other characters are not annotated in this toma"
+ ],
+ "numbers": {
+  "pitch": 23.226505818024425,
+  "fov": 24.332018807365813,
+  "stretch": 1.1000669162871768,
+  "hero_size": 0.10675675675675676,
+  "feet_x": 0.48409090909090907,
+  "feet_y": 0.6351351351351351,
+  "bands": {
+   "pitch": [
+    22.171810061876002,
+    23.85051715801866
+   ],
+   "fov": [
+    23.128255274427044,
+    25.00991891938711
+   ],
+   "stretch": [
+    1.0731446761905592,
+    1.149016802605537
+   ],
+   "hero_size": [
+    0.10405405405405406,
+    0.10945945945945947
+   ],
+   "feet_x": [
+    0.48333333333333334,
+    0.48484848484848486
+   ],
+   "feet_y": [
+    0.6337837837837837,
+    0.6364864864864865
+   ]
+  },
+  "bands_main_branch": {
+   "pitch": [
+    22.209264558229844,
+    23.85238060847827
+   ],
+   "fov": [
+    23.214359614920294,
+    25.017911914318532
+   ],
+   "stretch": [
+    1.07302421868393,
+    1.1480040298189567
+   ]
+  },
+  "n_boot": 40,
+  "n_corner": 1
+ },
+ "limits": {
+  "view_lo": 15.0,
+  "view_hi": 89.0,
+  "loop_lo_default": 15.5,
+  "loop_hi": 88.0,
+  "corner": 5.5,
+  "ratio_lo": 0.27,
+  "ratio_hi": 0.88,
+  "margin": 0.5
+ },
+ "boxes": {
+  "hero": [
+   625,
+   393,
+   659,
+   472
+  ]
+ },
+ "derived_lean_edge_deg": 9.371243446053011,
+ "loop_command": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_3f_Y10.json --out <dir>",
+ "frame_check": {
+  "segments": 360,
+  "families": {
+   "lateral": 258,
+   "depth": 63,
+   "vertical": 39
+  },
+  "depth_segments": 63,
+  "depth_directions": [
+   {
+    "n": 15,
+    "angle_min": -15.74542352837825,
+    "angle_max": -7.805668085820672,
+    "angle_mean": -12.788806372413452
+   },
+   {
+    "n": 7,
+    "angle_min": 16.721789508003567,
+    "angle_max": 19.964335282973167,
+    "angle_mean": 18.581941925451936
+   },
+   {
+    "n": 39,
+    "angle_min": 28.069126040292243,
+    "angle_max": 43.78311044601151,
+    "angle_mean": 35.86203661938948
+   }
+  ],
+  "n_depth_directions": 3,
+  "long_vertical_edges": 5,
+  "long_vertical_y_range_px": [
+   33.10185381770134,
+   298.16680908203125
+  ],
+  "sharp_band_crop_px": [
+   -2,
+   740
+  ],
+  "frame": [
+   1320,
+   740
+  ],
+  "x_range_long_vertical": [
+   729.8609619140625,
+   1104.7347412109375
+  ]
+ },
+ "stretch": {
+  "value": 1.1000669162871768,
+  "candidates": [
+   {
+    "cx": 855.4,
+    "cy": 519.7,
+    "implied_s": 1.1000669162871768,
+    "rank": 0.6992829594002902
+   },
+   {
+    "cx": 1015.0,
+    "cy": 475.89999999999986,
+    "implied_s": 0.8072036853845247,
+    "rank": 0.46075266667881304
+   },
+   {
+    "cx": 678.28,
+    "cy": 417.4840000000001,
+    "implied_s": 1.0484154920400552,
+    "rank": 0.453987084531552
+   }
+  ],
+  "ellipse_px": [
+   851.768310546875,
+   520.5881958007812,
+   61.63486862182617,
+   32.02410125732422
+  ],
+  "axis_ratio": 0.5195776672100154,
+  "rule": [
+   0.27,
+   0.88
+  ],
+  "margin_to_rule": 0.2495776672100154,
+  "reliable": true
+ },
+ "n_manual": 1,
+ "n_auto": 12,
+ "exit": 0,
+ "seconds": 56.786752462387085,
+ "boot": 40
+}

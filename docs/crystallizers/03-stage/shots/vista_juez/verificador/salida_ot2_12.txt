@@ -1,0 +1,26 @@
+TOMA tools/vista/tomas/juez_OT2_12.json   (game: Octopath Traveler 2)
+   1 manual [ok   ] hand box of left (x0,y0,x1,y1 px) [452, 250, 484, 322], good to ~2 px
+   2 manual [ok   ] hand box of centre (x0,y0,x1,y1 px) [649, 242, 681, 311], good to ~2 px
+   3 manual [ok   ] hand box of right (x0,y0,x1,y1 px) [697, 248, 725, 302], good to ~2 px
+   4 manual [ok   ] declaration of the hero: centre
+   5 auto   [ok   ] load the frame docs/crystallizers/03-stage/refs/oct2/oct2_12_venetian_plaza_stairs_to_water.png: 1327 x 640
+   6 auto   [ok   ] cut the uniform border: frame read 1322 x 634 (origin 5, 6)
+   7 auto   [ok   ] measure the sharp rows: 26-586 of 640 (applied: the rows outside and the non-hero characters are masked)
+   8 auto   [ok   ] line segments (LSD) on the frame inside the band, party masked: 658
+   9 auto   [ok   ] centred pinhole fit: pitch 15.003 deg, FOV 18.768 deg (40 bootstrap resamples; bands p05-p95 pitch 14.78-15.27, FOV 18.48-19.05)
+  10 auto   [block] pitch against the viewer clamp [15, 89] (src/ui.js): 15.003 deg, 0.003 deg from the lower limit; closure tolerance 0.5 deg (tolerancia.json)
+  11 auto   [ok   ] command for the closed loop: python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_12.json --out <dir> --pitch-min 15 (the default search box starts at 15.5 deg, above this pitch: --pitch-min is added, from the viewer clamp)
+  12 auto   [ok   ] the frame serves: 5 depth direction clusters (>= 2 wanted), 35 long vertical edges (>= 3 wanted) at x 17-1317
+  13 auto   [ok   ] lean of the verticals derived from the fit: 5.28 deg at the frame edge
+  14 auto   [warn ] depth stretch 1.143 - NOT RELIABLE: the measured axis ratio 0.276 is 0.006 from the bound of the estimator's rule (0.27-0.88), less than one pixel of the ellipse (0.032): the candidate could as well have been rejected (a half-round stoop, not a full floor circle, is the usual case); the stretch depends on which character is the hero: centre 1.143, left 1.000, right 1.000 (the padded mask of a non-hero character covers the candidate circle)
+  15 auto   [ok   ] hero numbers from the box centre: size 0.1088 of the frame height, feet (0.4992, 0.4811) - an input datum, not a measurement of the frame
+  16 auto   [ok   ] reproducible: a second read gives the same numbers
+  six numbers: pitch 15.003  FOV 18.768  stretch 1.143  hero size 0.1088  feet 0.4992 / 0.4811
+  STEPS: 4 manual, 12 automatic
+  BLOCK   pitch 15.003 deg is 0.003 deg from the viewer's lower limit (15), closer than the closure tolerance (0.5 deg): the render can only err to one side
+  WARNING stretch: the measured axis ratio 0.276 is 0.006 from the bound of the estimator's rule (0.27-0.88), less than one pixel of the ellipse (0.032): the candidate could as well have been rejected (a half-round stoop, not a full floor circle, is the usual case)
+  WARNING stretch: the stretch depends on which character is the hero: centre 1.143, left 1.000, right 1.000 (the padded mask of a non-hero character covers the candidate circle)
+  note    the free 3-DOF fit is degenerate on this frame (pitch 2.57, FOV 85.42, py -0.79 H, E 0.656): the data do not identify FOV and the principal point apart; the table keeps the centred fit
+  note    floor-circle candidates the estimator ranked (implied stretch, rank): 1.143 (0.70), 1.000 (0.57), 1.235 (0.46); the chosen one is the first
+  EXIT 1 (BLOCK: the loop cannot be run on this toma)   89 s
+exit 1

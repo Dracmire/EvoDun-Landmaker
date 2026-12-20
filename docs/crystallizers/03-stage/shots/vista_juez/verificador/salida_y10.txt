@@ -1,0 +1,21 @@
+TOMA tools/vista/tomas/juez_3f_Y10.json   (game: juez_3f_Y10)
+   1 manual [ok   ] hand box of hero (x0,y0,x1,y1 px) [625, 393, 659, 472], good to ~2 px
+   2 auto   [ok   ] load the frame tools/ui/out/vista_juez_y10/juez/juez_3f_Y10.png: 1323 x 742
+   3 auto   [ok   ] cut the uniform border: frame read 1320 x 740 (origin 3, 2)
+   4 auto   [ok   ] measure the sharp rows: 242-742 of 742 (informative only, no row mask is applied: this toma has no party)
+   5 auto   [ok   ] line segments (LSD) on the frame: 360
+   6 auto   [ok   ] centred pinhole fit: pitch 23.227 deg, FOV 24.332 deg (40 bootstrap resamples; bands p05-p95 pitch 22.17-23.85, FOV 23.13-25.01)
+   7 auto   [ok   ] pitch against the viewer clamp [15, 89] (src/ui.js): 23.227 deg, 8.227 deg from the lower limit; closure tolerance 0.5 deg (tolerancia.json)
+   8 auto   [ok   ] command for the closed loop: python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_3f_Y10.json --out <dir>
+   9 auto   [ok   ] the frame serves: 3 depth direction clusters (>= 2 wanted), 5 long vertical edges (>= 3 wanted) at x 730-1105
+  10 auto   [ok   ] lean of the verticals derived from the fit: 9.37 deg at the frame edge
+  11 auto   [ok   ] depth stretch 1.100
+  12 auto   [ok   ] hero numbers from the box hero: size 0.1068 of the frame height, feet (0.4841, 0.6351) - an input datum, not a measurement of the frame
+  13 auto   [ok   ] reproducible: a second read gives the same numbers
+  six numbers: pitch 23.227  FOV 24.332  stretch 1.100  hero size 0.1068  feet 0.4841 / 0.6351
+  STEPS: 1 manual, 12 automatic
+  note    1 of 40 bootstrap resamples sit on that degenerate branch (the table uses the main branch for its bands)
+  note    floor-circle candidates the estimator ranked (implied stretch, rank): 1.100 (0.70), 0.807 (0.46), 1.048 (0.45); the chosen one is the first
+  note    the stretch cannot be tested against the hero mask: the other characters are not annotated in this toma
+  EXIT 0 (no problem)   57 s
+exit 0

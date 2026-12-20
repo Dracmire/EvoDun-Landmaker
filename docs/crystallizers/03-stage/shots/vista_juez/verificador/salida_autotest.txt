@@ -1,0 +1,6 @@
+SAME   juez_3f_Y10  pitch 23.226506 vs 23.226506; fov 24.332019 vs 24.332019; stretch 1.100067 vs 1.100067; hero_size 0.106757 vs 0.106757; feet_x 0.484091 vs 0.484091; feet_y 0.635135 vs 0.635135; bands compared (max |diff| 0)
+SAME   juez_OT2_12  pitch 15.003047 vs 15.003047; fov 18.768229 vs 18.768229; stretch 1.143224 vs 1.143224; hero_size 0.108833 vs 0.108833; feet_x 0.499244 vs 0.499244; feet_y 0.481073 vs 0.481073; bands compared (max |diff| 0)
+       tools/vista/tomas/juez_3f_Y10.json: exit 0, 1 manual / 12 automatic steps
+       tools/vista/tomas/juez_OT2_12.json: exit 1, 4 manual / 12 automatic steps
+AUTOTEST OK: the tool gives the committed numbers
+exit 0
