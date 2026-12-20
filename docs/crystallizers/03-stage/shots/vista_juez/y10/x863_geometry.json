@@ -1,0 +1,323 @@
+{
+ "live_vs_render_final": {
+  "max_abs": 2,
+  "px_differing": 29
+ },
+ "edges": [
+  {
+   "x_px": 480.6355285644531,
+   "y_px": 113.72185516357422,
+   "len_px": 151.4890185981855,
+   "lean_deg": -2.5357428896214875,
+   "pred_deg": -2.5766376744509625,
+   "res_deg": 0.04089478482947495,
+   "world_vertical_pieces": 10,
+   "other_pieces": 0,
+   "world_vertical_overlap_px": 73.01922150356894,
+   "other_overlap_px": 0.0,
+   "kinds_world_vertical": {
+    "south": 3,
+    "shaft-s": 7
+   },
+   "kinds_other": {},
+   "rail_polygons_near": [],
+   "topmost_kinds": {
+    "shaft-s": 13,
+    "background": 18
+   },
+   "pieces": null,
+   "P0": [
+    483.9899484124178,
+    37.977345864481464
+   ],
+   "P1": [
+    477.28110871648846,
+    189.46636446266697
+   ]
+  },
+  {
+   "x_px": 520.9957885742188,
+   "y_px": 113.15205383300781,
+   "len_px": 147.50711890542735,
+   "lean_deg": -1.7623301418805435,
+   "pred_deg": -1.9973851428591685,
+   "res_deg": 0.23505500097862497,
+   "world_vertical_pieces": 34,
+   "other_pieces": 1,
+   "world_vertical_overlap_px": 242.87679059929408,
+   "other_overlap_px": 3.513544199715388,
+   "kinds_world_vertical": {
+    "shaft-s": 13,
+    "south": 6,
+    "shaft-l": 15
+   },
+   "kinds_other": {
+    "shaft-l": 1
+   },
+   "rail_polygons_near": [],
+   "topmost_kinds": {
+    "shaft-l": 12,
+    "shaft-s": 18
+   },
+   "pieces": null,
+   "P0": [
+    523.2650504212666,
+    39.39849438029414
+   ],
+   "P1": [
+    518.726526727171,
+    186.90561328572147
+   ]
+  },
+  {
+   "x_px": 1064.0469970703125,
+   "y_px": 681.2830505371094,
+   "len_px": 114.57294583266236,
+   "lean_deg": 6.349835176239764,
+   "pred_deg": 5.78842822238464,
+   "res_deg": 0.5614069538551236,
+   "world_vertical_pieces": 16,
+   "other_pieces": 2,
+   "world_vertical_overlap_px": 204.31330156710314,
+   "other_overlap_px": 26.24704696231121,
+   "kinds_world_vertical": {
+    "shaft-s": 8,
+    "shaft-l": 8
+   },
+   "kinds_other": {
+    "shaft-s": 1,
+    "shaft-l": 1
+   },
+   "rail_polygons_near": [],
+   "topmost_kinds": {
+    "shaft-l": 24
+   },
+   "pieces": null,
+   "P0": [
+    1070.421921809615,
+    623.9965776207782
+   ],
+   "P1": [
+    1057.67207233101,
+    738.5695234534405
+   ]
+  },
+  {
+   "x_px": 1039.5155029296875,
+   "y_px": 640.5738830566406,
+   "len_px": 113.32170735172679,
+   "lean_deg": 6.0226484659906365,
+   "pred_deg": 5.439162012213705,
+   "res_deg": 0.5834864537769313,
+   "world_vertical_pieces": 10,
+   "other_pieces": 0,
+   "world_vertical_overlap_px": 113.95065817104863,
+   "other_overlap_px": 0.0,
+   "kinds_world_vertical": {
+    "shaft-l": 10
+   },
+   "kinds_other": {},
+   "rail_polygons_near": [],
+   "topmost_kinds": {
+    "top": 23
+   },
+   "pieces": null,
+   "P0": [
+    1045.4934444755875,
+    583.9130293807773
+   ],
+   "P1": [
+    1033.5375613837875,
+    697.234736732504
+   ]
+  },
+  {
+   "x_px": 1158.2040405273438,
+   "y_px": 701.2610778808594,
+   "len_px": 74.77113624589661,
+   "lean_deg": 7.977516949785433,
+   "pred_deg": 7.124763657178391,
+   "res_deg": 0.8527532926070416,
+   "world_vertical_pieces": 6,
+   "other_pieces": 0,
+   "world_vertical_overlap_px": 75.50179699816745,
+   "other_overlap_px": 0.0,
+   "kinds_world_vertical": {
+    "shaft-s": 6
+   },
+   "kinds_other": {},
+   "rail_polygons_near": [],
+   "topmost_kinds": {
+    "shaft-s": 16
+   },
+   "pieces": null,
+   "P0": [
+    1163.443280320722,
+    663.8755097579111
+   ],
+   "P1": [
+    1152.9648007339656,
+    738.6466460038076
+   ]
+  },
+  {
+   "x_px": 1296.6072387695312,
+   "y_px": 66.39825439453125,
+   "len_px": 74.04335687446174,
+   "lean_deg": 8.583221438995322,
+   "pred_deg": 9.074623098023347,
+   "res_deg": -0.4914016590280248,
+   "world_vertical_pieces": 6,
+   "other_pieces": 0,
+   "world_vertical_overlap_px": 74.06270107370312,
+   "other_overlap_px": 0.0,
+   "kinds_world_vertical": {
+    "south": 6
+   },
+   "kinds_other": {},
+   "rail_polygons_near": [],
+   "topmost_kinds": {
+    "top": 1,
+    "south": 14
+   },
+   "pieces": null,
+   "P0": [
+    1302.1951522711495,
+    29.376575957300382
+   ],
+   "P1": [
+    1291.019325267913,
+    103.41993283176211
+   ]
+  },
+  {
+   "x_px": 1245.1731567382812,
+   "y_px": 65.56426429748535,
+   "len_px": 70.70825336928063,
+   "lean_deg": 7.65614075453868,
+   "pred_deg": 8.35223351844529,
+   "res_deg": -0.6960927639066101,
+   "world_vertical_pieces": 12,
+   "other_pieces": 0,
+   "world_vertical_overlap_px": 142.68850711519514,
+   "other_overlap_px": 0.0,
+   "kinds_world_vertical": {
+    "south": 6,
+    "lateral": 6
+   },
+   "kinds_other": {},
+   "rail_polygons_near": [],
+   "topmost_kinds": {
+    "lateral": 15
+   },
+   "pieces": null,
+   "P0": [
+    1249.925667157954,
+    30.21013761284504
+   ],
+   "P1": [
+    1240.4206463186085,
+    100.91839098212566
+   ]
+  },
+  {
+   "x_px": 862.6520080566406,
+   "y_px": 138.77609634399414,
+   "len_px": 66.42483135280396,
+   "lean_deg": -3.1574068015622094,
+   "pred_deg": 2.910629567381581,
+   "res_deg": -6.06803636894379,
+   "world_vertical_pieces": 4,
+   "other_pieces": 0,
+   "world_vertical_overlap_px": 43.9165824479603,
+   "other_overlap_px": 0.0,
+   "kinds_world_vertical": {
+    "south": 4
+   },
+   "kinds_other": {},
+   "rail_polygons_near": [],
+   "topmost_kinds": {
+    "top": 7,
+    "south": 7
+   },
+   "pieces": [
+    {
+     "poly": 15482,
+     "kind": "south",
+     "overlap_px": 14.627040133215685,
+     "length_px": 14.705857922710525,
+     "screen_lean_deg": 2.7772927115659587,
+     "world_a": [
+      33.0,
+      127.0,
+      10.8100004196167
+     ],
+     "world_b": [
+      33.0,
+      127.0,
+      9.8100004196167
+     ]
+    },
+    {
+     "poly": 15615,
+     "kind": "south",
+     "overlap_px": 14.639065506178188,
+     "length_px": 14.718699362498606,
+     "screen_lean_deg": 2.8053595144885803,
+     "world_a": [
+      33.0,
+      128.0,
+      9.8100004196167
+     ],
+     "world_b": [
+      33.0,
+      128.0,
+      8.8100004196167
+     ]
+    },
+    {
+     "poly": 15744,
+     "kind": "south",
+     "overlap_px": 7.3383245488047635,
+     "length_px": 7.378629847326778,
+     "screen_lean_deg": 2.8339989170732887,
+     "world_a": [
+      33.0,
+      129.0,
+      8.8100004196167
+     ],
+     "world_b": [
+      33.0,
+      129.0,
+      8.31000018119812
+     ]
+    },
+    {
+     "poly": 15745,
+     "kind": "south",
+     "overlap_px": 7.3121522597616675,
+     "length_px": 7.352313808587709,
+     "screen_lean_deg": 2.833998917073696,
+     "world_a": [
+      33.0,
+      129.0,
+      8.31000018119812
+     ],
+     "world_b": [
+      33.0,
+      129.0,
+      7.809999942779541
+     ]
+    }
+   ],
+   "P0": [
+    860.8199117223455,
+    105.56368066759217
+   ],
+   "P1": [
+    864.4841043909357,
+    171.98851202039612
+   ]
+  }
+ ]
+}
