@@ -293,9 +293,10 @@
   "margin_to_rule": 0.2495776672100154,
   "reliable": true
  },
+ "apply_band": false,
  "n_manual": 1,
  "n_auto": 12,
  "exit": 0,
- "seconds": 56.786752462387085,
+ "seconds": 54.6359121799469,
  "boot": 40
 }

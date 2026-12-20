@@ -108,7 +108,7 @@
    "kind": "auto",
    "id": "viewer",
    "text": "pitch against the viewer clamp [15, 89] (src/ui.js): 15.003 deg, 0.003 deg from the lower limit; closure tolerance 0.5 deg (tolerancia.json)",
-   "status": "warn",
+   "status": "block",
    "value": 0.0030474764883443584
   },
   {
@@ -167,9 +167,10 @@
    "value": true
   }
  ],
- "blocks": [],
+ "blocks": [
+  "pitch 15.003 deg is 0.003 deg from the viewer's lower limit (15), closer than the closure tolerance (0.5 deg) (strict rule)"
+ ],
  "warnings": [
-  "pitch 15.003 deg is 0.003 deg from the viewer's lower limit (15), closer than the closure tolerance (0.5 deg): the render can only err to one side",
   "stretch: the measured axis ratio 0.276 is 0.006 from the bound of the estimator's rule (0.27-0.88), less than one pixel of the ellipse (0.032): the candidate could as well have been rejected (a half-round stoop, not a full floor circle, is the usual case)",
   "stretch: the stretch depends on which character is the hero: centre 1.143, left 1.000, right 1.000 (the padded mask of a non-hero character covers the candidate circle)"
  ],
@@ -359,9 +360,10 @@
   },
   "reliable": false
  },
+ "apply_band": false,
  "n_manual": 4,
  "n_auto": 12,
- "exit": 2,
- "seconds": 79.69395065307617,
+ "exit": 1,
+ "seconds": 83.70459127426147,
  "boot": 40
 }

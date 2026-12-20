@@ -17,5 +17,5 @@ TOMA tools/vista/tomas/juez_3f_Y10.json   (game: juez_3f_Y10)
   note    1 of 40 bootstrap resamples sit on that degenerate branch (the table uses the main branch for its bands)
   note    floor-circle candidates the estimator ranked (implied stretch, rank): 1.100 (0.70), 0.807 (0.46), 1.048 (0.45); the chosen one is the first
   note    the stretch cannot be tested against the hero mask: the other characters are not annotated in this toma
-  EXIT 0 (no problem)   57 s
+  EXIT 0 (no problem)   55 s
 exit 0

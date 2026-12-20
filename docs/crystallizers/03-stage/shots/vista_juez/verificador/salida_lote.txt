@@ -1,8 +1,8 @@
 toma                               game       manual   auto    pitch     FOV stretch   exit  reasons
 ----------------------------------------------------------------------------------------------------
 juez_3f_Y10.json                   juez_3f_Y1      1     12   23.227  24.332 1.100     0     
-juez_OT2_12.json                   Octopath T      4     12   15.003  18.768 1.143 (!) 1     BLOCK pitch at the viewer limit; stretch: ratio at the rule bound; stretch: depends on the hero
+juez_OT2_12.json                   Octopath T      4     12   15.003  18.768 1.143 (!) 2     pitch at the limit (clip in band); stretch: ratio at the rule bound; stretch: depends on the hero
 COHERENCE  game Octopath Traveler 2 n/a       only one processable toma of this game: nothing to compare
 COHERENCE  game juez_3f_Y10 n/a       only one processable toma of this game: nothing to compare
-BATCH EXIT 1
-exit 1
+BATCH EXIT 2
+exit 2

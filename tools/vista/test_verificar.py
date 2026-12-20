@@ -5,8 +5,9 @@
 
   V1 the limits are READ from their sources: a temporary tree whose src/ui.js clamps at [16, 88], whose loop.py / estimar.py / tolerancia.json carry other numbers, gives THOSE numbers; the real tree gives 15 / 89 / 15.5 / 88 / CORNER / RATIO / 0.5
                                                                                                                                                            M1 the limits typed in -> RED
-  V2 the pitch against the viewer: outside -> block; 0.003 deg from the limit (closer than the closure tolerance) -> block as written and warn with `--margin warn`; 8 deg away -> ok; the upper limit the same
-                                                                                                                                                           M2 the margin ignored -> RED
+  V2 the pitch rule (round 2: the margin no longer blocks by itself): a pitch outside [15, 89] or within the closure tolerance of a limit is judged by the viewer's CLIP (nearest allowed value) against the judge's p05-p95 band: clip outside = block, inside = warning
+     with the text "en el borde: el visor recorta a X, dentro de la banda del juez". Cases: 14.6 / 14.3-14.9 block; 15.003 / 14.78-15.27 warn; 14.9 / 14.8-15.2 warn; fit outside [15, 89] with the band outside too block; clear of the limits ok; --margin block = the strict old rule
+                                                                                                                                                           M2 the band rule ignored -> RED
   V3 the manual steps are counted from the toma: OT2 nº 12 = 3 hand boxes + the declaration of the hero (4), Y10 = 1 box; two boxes with no declaration is a block; a toma with no box is a block (exit 1 before anything is read)
                                                                                                                                                            M3 the box check dropped -> RED
   V4 the degenerate fit (pitch or FOV below CORNER) is a block
@@ -14,7 +15,7 @@
                                                                                                                                                            M4 the hero test dropped -> RED
   V6 exit code: blocks win over warnings; warnings alone give 2; nothing gives 0
   V7 the coherence row: two tomas of one game with overlapping bands -> coherent; disjoint -> DIFFERENT; a single toma -> n/a; two games are never mixed
-  V8 the two committed tomas, preflight at boot 8: the six numbers equal their committed tabla.json (judge column) to 1e-9 (--autotest); Y10 exits 0 and has 1 manual step, OT2 nº 12 exits 1 with 4 manual steps (3 boxes + hero), 2 with `--margin warn`;
+  V8 the two committed tomas, preflight at boot 8: the six numbers equal their committed tabla.json (judge column) to 1e-9 (--autotest); Y10 exits 0 and has 1 manual step, OT2 nº 12 exits 2 with 4 manual steps (3 boxes + hero) (round 2; 1 with `--margin block`);
      the stretch of OT2 is flagged and Y10's is not                                                                                                            M5 a tampered committed table -> DIFFER (RED)   M6 the reproducibility step dropped -> RED"""
 import os, sys, json, shutil, tempfile, argparse
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..')); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'fugas'))
@@ -55,13 +56,20 @@ def test_V1_mut():
 
 
 def test_V2():
-    clear(); L, _ = V.read_limits(); g = lambda p, m='block': V.pitch_check(p, L, m)[0]
-    ok = g(14.9) == 'block' and g(89.3) == 'block' and g(15.003) == 'block' and g(15.003, 'warn') == 'warn' and g(88.8) == 'block' and g(88.8, 'warn') == 'warn' and g(23.2) == 'ok' and g(15.6) == 'ok' and g(88.4) == 'ok' and g(30) == 'ok'
-    check('V2 pitch vs the viewer: outside = block; within the closure tolerance of a limit = block as written / warn with --margin warn; clear of it = ok', ok, '15.003 -> %s / %s, 23.2 -> %s' % (g(15.003), g(15.003, 'warn'), g(23.2)))
+    clear(); L, _ = V.read_limits(); g = lambda p, band, m='band': V.pitch_check(p, L, band, m)
+    cases = [('14.6 band 14.3-14.9 (clip 15 outside the band)', g(14.6, (14.3, 14.9))[0], 'block'), ('15.003 band 14.78-15.27 (at the edge, clip inside)', g(15.003, (14.78, 15.27))[0], 'warn'),
+             ('14.9 band 14.8-15.2 (outside, clip 15 inside the band)', g(14.9, (14.8, 15.2))[0], 'warn'), ('fit 12.0 outside [15, 89], band 11.5-12.5', g(12.0, (11.5, 12.5))[0], 'block'),
+             ('fit 89.6 outside, band 89.4-89.8', g(89.6, (89.4, 89.8))[0], 'block'), ('89.3 band 88.9-89.6 (upper edge, clip 89 inside)', g(89.3, (88.9, 89.6))[0], 'warn'),
+             ('23.2 band 22.2-23.8 (clear of the limits)', g(23.2, (22.2, 23.8))[0], 'ok'), ('15.6 band 15.2-16.0 (0.6 from the limit)', g(15.6, (15.2, 16.0))[0], 'ok'),
+             ('strict: 15.003 band 14.78-15.27', g(15.003, (14.78, 15.27), 'block')[0], 'block'), ('strict: 14.9 band 14.8-15.2', g(14.9, (14.8, 15.2), 'block')[0], 'block'), ('strict: 23.2', g(23.2, (22.2, 23.8), 'block')[0], 'ok')]
+    msg = g(15.003, (14.78, 15.27))[1]; txt = 'en el borde: el visor recorta a 15.003, dentro de la banda del juez' in msg
+    bad = [c for c, got, want in cases if got != want]
+    check('V2 pitch rule (round 2): the viewer\'s clip outside the judge band = block; at the edge with the clip inside = warning with the announced text; strict mode keeps the old rule', not bad and txt, '%d cases%s' % (len(cases), ('; WRONG: %s' % bad) if bad else ''))
 
 
 def test_V2_mut():
-    clear(); V.HOOKS['no_margin'] = True; L, _ = V.read_limits(); r = V.pitch_check(15.003, L, 'block')[0]; clear(); return r == 'block'
+    """the band rule ignored: 14.9 with band 14.8-15.2 must warn (the clip, 15, is inside the band); ignoring the band blocks it"""
+    clear(); V.HOOKS['band_ignored'] = True; L, _ = V.read_limits(); r = V.pitch_check(14.9, L, (14.8, 15.2))[0]; r2 = V.pitch_check(15.003, L, (14.78, 15.27))[0]; clear(); return r == 'warn' and r2 == 'warn'
 
 
 def test_V3():
@@ -113,10 +121,10 @@ def test_V7():
 def test_V8(fast):
     if fast: print('SKIP V8 (--fast)'); return
     if V.find_image(V.load_toma(TOMA_Y10)) is None: print('SKIP V8: the Y10 frame is third-party and not in the repo (tools/ui/out/vista_juez_y10/juez/)'); return
-    clear(); res, rows = V.autotest(8); y, o = rows; ow = V.preflight(TOMA_OT2, boot=8, margin_mode='warn')
+    clear(); res, rows = V.autotest(8); y, o = rows; ow = V.preflight(TOMA_OT2, boot=8, margin_mode='block')
     same = all(ok for _, ok, _ in res)
-    ok = same and y['exit'] == 0 and y['n_manual'] == 1 and o['exit'] == 1 and o['n_manual'] == 4 and ow['exit'] == 2 and not o['stretch']['reliable'] and y['stretch']['reliable'] and all(any(x['id'] == 'repro' and x['status'] == 'ok' for x in r['steps']) for r in rows) and abs(o['numbers']['pitch'] - 15.0) < 0.01 and V.pitch_check(o['numbers']['pitch'], o['limits'])[2] < 0.01
-    check('V8 the two committed tomas: numbers equal their tabla.json; Y10 exit 0 / 1 manual; OT2 nº 12 exit 1 (as written) / 2 with --margin warn / 4 manual; OT2 stretch not reliable, Y10 reliable', ok, '; '.join('%s %s' % (k, 'SAME' if s else 'DIFFER') for k, s, _ in res) + '; exits Y10 %d, OT2 %d, OT2 warn %d' % (y['exit'], o['exit'], ow['exit']))
+    ok = same and y['exit'] == 0 and y['n_manual'] == 1 and o['exit'] == 2 and o['n_manual'] == 4 and ow['exit'] == 1 and not o['stretch']['reliable'] and y['stretch']['reliable'] and all(any(x['id'] == 'repro' and x['status'] == 'ok' for x in r['steps']) for r in rows) and abs(o['numbers']['pitch'] - 15.0) < 0.01 and V.pitch_check(o['numbers']['pitch'], o['limits'], o['numbers']['bands']['pitch'])[0] == 'warn'
+    check('V8 the two committed tomas: numbers equal their tabla.json; Y10 exit 0 / 1 manual; OT2 nº 12 exit 2 (round 2: the clip is inside the band) / 1 with --margin block (strict) / 4 manual; OT2 stretch not reliable, Y10 reliable', ok, '; '.join('%s %s' % (k, 'SAME' if s else 'DIFFER') for k, s, _ in res) + '; exits Y10 %d, OT2 %d, OT2 strict %d' % (y['exit'], o['exit'], ow['exit']))
     return rows
 
 
@@ -136,7 +144,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--mut', action='store_true'); ap.add_argument('--fast', action='store_true'); a = ap.parse_args()
     test_V1(); test_V2(); test_V3(); test_V4(); test_V5(); test_V6(); test_V7(); test_V8(a.fast)
     if a.mut:
-        M = [('M1 limits typed in', test_V1_mut, 'V1'), ('M2 margin ignored', test_V2_mut, 'V2'), ('M3 box check dropped', test_V3_mut, 'V3'), ('M4 hero test dropped', test_V5_mut, 'V5')]
+        M = [('M1 limits typed in', test_V1_mut, 'V1'), ('M2 the band rule ignored', test_V2_mut, 'V2'), ('M3 box check dropped', test_V3_mut, 'V3'), ('M4 hero test dropped', test_V5_mut, 'V5')]
         if not a.fast: M += [('M5 tampered committed table', test_V8_mut, 'V8'), ('M6 reproducibility step dropped', test_V8_mut_repro, 'V8')]
         for n, f, t in M:
             ok = f(); check('MUTATION %s turns %s RED' % (n, t), not ok)
