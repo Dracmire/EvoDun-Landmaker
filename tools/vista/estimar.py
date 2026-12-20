@@ -246,8 +246,10 @@ def stretch_of(pitch, fov, ell, W, H):
 
 
 # ---------------------------------------------------------------- the estimator
-def estimate(img, hero=None, boot=40, seed=0, stretch=True, overlay=None, ell_hint=None, minlen=0.03):
-    """img: BGR(A). hero: (x0, y0, x1, y1) in px of the ORIGINAL image or None. Returns the dict of the six numbers."""
+def estimate(img, hero=None, boot=40, seed=0, stretch=True, overlay=None, ell_hint=None, minlen=0.03, masks_px=None, rows_px=None):
+    """img: BGR(A). hero: (x0, y0, x1, y1) in px of the ORIGINAL image or None. Returns the dict of the six numbers.
+    Second judge (OT2): `masks_px` = extra polygons (px of the ORIGINAL image) whose segments are not used (the other characters of the party, the blurred bands of a tilt-shift frame); `rows_px` = (y0, y1) px of the ORIGINAL image,
+    the sharp band: the search of the floor circle looks only there. Both None (the default) = the estimator of PR #192, unchanged."""
     img = img[:, :, :3]
     crop, (ox, oy) = autocrop(img)
     H, W = crop.shape[:2]
@@ -259,6 +261,7 @@ def estimate(img, hero=None, boot=40, seed=0, stretch=True, overlay=None, ell_hi
         hb = (x0, y0, x1, y1)
         pad = 0.6 * (x1 - x0)
         masks = [[(x0 - pad, y0 - pad), (x1 + pad, y0 - pad), (x1 + pad, y1 + pad), (x0 - pad, y1 + pad)]]      # the hero and a margin: its edges are not the floor's
+    for poly in (masks_px or []): masks.append([(px - ox, py - oy) for px, py in poly])
     seg = vp.get_segments(gray, masks, minlen_frac=minlen)
     n = len(seg['w'])
     fit = fit_centred(seg)
@@ -312,6 +315,7 @@ def estimate(img, hero=None, boot=40, seed=0, stretch=True, overlay=None, ell_hi
         region = None
         if ell_hint is not None:                 # the loop: search only around the ellipse of the previous evaluation (a speed-up; the numbers of the table are re-estimated with the full search)
             region = (ell_hint[0] - 0.22 * W, ell_hint[1] - 0.2 * H, ell_hint[0] + 0.22 * W, ell_hint[1] + 0.2 * H)
+        if region is None and rows_px is not None: region = (0, rows_px[0] - oy, W, rows_px[1] - oy)
         cands = rank(ellipse_candidates(gray, avoid=hb, top=8, region=region))
         ell = cands[0][3] if cands and cands[0][0] > 0 else None
         res = [cands[0][1]] if cands else [(0,)]

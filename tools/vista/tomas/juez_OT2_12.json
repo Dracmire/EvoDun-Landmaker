@@ -1,0 +1,17 @@
+{
+  "toma": "oct2_12_venetian_plaza_stairs_to_water.png (1327 x 640, Octopath Traveler 2, plaza with stairs down to the water). Third-party image: cited from docs/crystallizers/03-stage/refs/oct2/ (already in the repo, not added by this go); no pixel of it goes to a sheet inside the repo.",
+  "image": "docs/crystallizers/03-stage/refs/oct2/oct2_12_venetian_plaza_stairs_to_water.png",
+  "game": "Octopath Traveler 2 (HD-2D, tilt-shift blur above and below)",
+  "frame_px": [1327, 640],
+  "party_boxes_px": {
+    "left": [452, 250, 484, 322],
+    "centre": [649, 242, 681, 311],
+    "right": [697, 248, 725, 302]
+  },
+  "party_note": "THE ONLY MANUAL DATUM of the go (like the hero box of juez_3f_Y10.json): three boxes (x0, y0, x1, y1, px of the 1327 x 640 image), head to feet, read by eye on 6x-8x crops of the frame; the three sprites are soft (tilt-shift, 2D-HD up-scale), so each edge is good to about +-2 px, not the +-1 px the table prints as the band of a box. Left = the dark-haired walker beside the planter; centre = the white-capped character at the door; right = the child-sized one next to it.",
+  "hero": "centre",
+  "hero_rule": "the character whose box centre is nearest to the frame centre (declared: `centre`; the estimator crops the 5 px / 6 px white border, so the frame centre is x 666, y 323 of the image)",
+  "hero_box_px": [649, 242, 681, 311],
+  "sharp_band": "auto: tools/vista/juez.py `sharp_band`: rows whose fine / coarse gradient ratio (the p90 of |grad| at sigma 0.7 over the p90 at sigma 3, per 20-row band, whole width) is >= 0.75 x the median of the profile; the segments of the rest are not used (tilt-shift)",
+  "party_masked": "the three boxes (each padded by 0.6 of its width, as the hero's mask in estimar.estimate) are masked out of the line segments"
+}

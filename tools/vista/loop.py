@@ -17,6 +17,7 @@ import numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import estimar as E
+import juez as JZ
 
 NAMES = ['pitch', 'fov', 'stretch', 'hero_size', 'feet_x', 'feet_y']
 FLOOR = dict(pitch=0.15, fov=0.2, stretch=0.01, hero_size=0.0005, feet_x=0.0005, feet_y=0.0005)   # repeatability floors of the render's measurement (units of each number), NOT tolerances
@@ -65,9 +66,14 @@ def box_gap(rep):
     return max(abs(a - b) for a, b in zip(sp['box'], rep['hero']['box'])) if sp else None
 
 
+BAND = [None]   # second judge: the sharp rows of the SHOT in the coordinates of the estimator's crop (y0, y1); the render is read on the same rows (its picture has no blur: the rows are the same field, like for like)
+
+
 def read_est(png, hero, boot, hint=None, minlen=0.03):
     im = cv2.imread(png, cv2.IMREAD_UNCHANGED)
-    return E.estimate(im, hero, boot=boot, ell_hint=hint, minlen=minlen)
+    if BAND[0] is None: return E.estimate(im, hero, boot=boot, ell_hint=hint, minlen=minlen)
+    y0, y1 = BAND[0]; H, W = im.shape[:2]; m = [[(0, 0), (W, 0), (W, y0), (0, y0)], [(0, y1), (W, y1), (W, H), (0, H)]]
+    return E.estimate(im, hero, boot=boot, ell_hint=hint, minlen=minlen, masks_px=[p for p, ok in zip(m, (y0 > 0, y1 < H)) if ok], rows_px=(y0, y1))
 
 
 def main():
@@ -75,13 +81,18 @@ def main():
     ap.add_argument('--shot', required=True); ap.add_argument('--toma', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--viewport', default='1600x873'); ap.add_argument('--maxit', type=int, default=10); ap.add_argument('--boot', type=int, default=120, help='resamples of every FULL read (the shot, the initial and the final render); the loop\'s own evaluations are fast reads without bootstrap')
     ap.add_argument('--scales', default='band', choices=['band', 'sd'], help='the weights of the residuals: half of the p05-p95 band of the shot on the main branch (default) or its bootstrap sd (the first version; it depends on the number of resamples)')
+    ap.add_argument('--pitch-min', type=float, default=15.5, help='lower bound of the pitch in the search (Y10: 15.5; the viewer clamps `vista.pitch` at 15: src/ui.js vistaApply)')
     ap.add_argument('--start', default=None, help='JSON x0 of the first render (default: Cam 6 of the example as it opens)')
     ap.add_argument('--target', default=None, help='use this shot-estimate JSON instead of estimating the shot (the synthetic tests give theirs)')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     toma = json.load(open(a.toma)); hero = toma['hero_box_px']
     t0 = time.time()
+    if toma.get('party_boxes_px'):          # second judge (tilt-shift frame, a party of characters): the band of sharp rows is measured, the other characters and the blurred rows are masked (tools/vista/juez.py)
+        simg = cv2.imread(a.shot, cv2.IMREAD_UNCHANGED); band, prof = JZ.sharp_band(simg); BAND[0] = (band[0] - prof['crop_origin'][1], band[1] - prof['crop_origin'][1]); toma['_band'] = band; hero = JZ.hero_of(toma)[0]
     if a.target: shot = json.load(open(a.target))
+    elif toma.get('party_boxes_px'):
+        shot = JZ.read(simg, toma, boot=a.boot); shot['sharp_band_px'] = list(band); json.dump(shot, open(os.path.join(a.out, 'shot.json'), 'w'), indent=1)
     else:
         shot = read_est(a.shot, hero, a.boot); json.dump(shot, open(os.path.join(a.out, 'shot.json'), 'w'), indent=1)
     T = six(shot)
@@ -107,7 +118,7 @@ def main():
 
     x0 = np.array([25.0, 0.0, 0.0, 0.097, 0.5, 0.5435]) if a.start is None else np.array(json.load(open(a.start)))
     FD = np.array([1.0, 0.06, 0.06, 0.004, 0.01, 0.01])                  # the forward-difference steps of the Jacobian (the same size as the changes of the numbers they cause: 1 deg, 6 %, 6 %, 4 % of the hero, 1 % of the frame)
-    LO = np.array([15.5, -1.2, -1.2, 0.04, 0.05, 0.1]); HI = np.array([88.0, 1.2, 1.2, 0.3, 0.95, 0.95])
+    LO = np.array([a.pitch_min, -1.2, -1.2, 0.04, 0.05, 0.1]); HI = np.array([88.0, 1.2, 1.2, 0.3, 0.95, 0.95])
     # the first render (the starting point) in full: the "initial render" row of the table
     m0, est0, rep0, v0 = evaluate(x0, full=True)
     cv2.imwrite(os.path.join(a.out, 'render_initial.png'), cv2.imread(png)); json.dump(est0, open(os.path.join(a.out, 'render_initial.json'), 'w'), indent=1)

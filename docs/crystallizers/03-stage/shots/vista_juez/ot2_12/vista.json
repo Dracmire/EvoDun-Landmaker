@@ -1,0 +1,113 @@
+{
+ "about": "Camera of the Y10 greybox seen with the six numbers ESTIMATED from the second judge (Octopath Traveler 2 n\u00ba 12) by tools/vista/estimar.py via tools/vista/juez.py and applied by the closed loop tools/vista/loop.py. Derived numbers only: no third-party pixel.",
+ "shot": {
+  "id": "juez_OT2_12",
+  "frame_px": [
+   1322,
+   634
+  ],
+  "sharp_band_px": [
+   26,
+   586
+  ],
+  "hero": "centre",
+  "six": {
+   "pitch": 15.003047476488344,
+   "fov": 18.768228747748996,
+   "stretch": 1.1432237944118482,
+   "hero_size": 0.10883280757097792,
+   "feet_x": 0.49924357034795763,
+   "feet_y": 0.4810725552050473
+  },
+  "bands_p05_p95": {
+   "pitch": [
+    14.772584679870377,
+    15.204061644893372
+   ],
+   "fov": [
+    18.434471834369383,
+    19.02545333703266
+   ],
+   "stretch": [
+    1.1282977610236027,
+    1.1607021883771038
+   ],
+   "hero_size": [
+    0.1056782334384858,
+    0.11198738170347003
+   ],
+   "feet_x": [
+    0.49848714069591527,
+    0.5
+   ],
+   "feet_y": [
+    0.4794952681388013,
+    0.48264984227129337
+   ]
+  },
+  "n_boot": 120,
+  "lean_deg_at_edge_derived": 5.276645292908043
+ },
+ "vista": {
+  "pitch": 15.036381484566355,
+  "persK": 1.61529438406178,
+  "zScale": 1.1507599408929499,
+  "heroFrac": 0.116215707440664,
+  "heroScreen": [
+   0.4992008832842877,
+   0.47917292413566315
+  ],
+  "tex": {
+   "kind": "medallion",
+   "dx": 5,
+   "dy": 2.5,
+   "r": 3.2
+  }
+ },
+ "final_loop": {
+  "six": {
+   "pitch": 15.004468319324259,
+   "fov": 18.757622596353777,
+   "stretch": 1.1442461681609466,
+   "hero_size": 0.10883280757097792,
+   "feet_x": 0.49924357034795763,
+   "feet_y": 0.4810725552050473
+  },
+  "error": {
+   "pitch": 0.001420842835914371,
+   "fov": -0.010606151395219143,
+   "stretch": 0.0010223737490984153,
+   "hero_size": 0.0,
+   "feet_x": 0.0,
+   "feet_y": 0.0
+  },
+  "evals": 57,
+  "iterations": 7,
+  "seconds": 408.3506054878235,
+  "panel": {
+   "client": [
+    1322,
+    634
+   ],
+   "bitmap": [
+    1322,
+    634
+   ],
+   "shot_frame": [
+    1322,
+    634
+   ]
+  }
+ },
+ "initial": {
+  "six": {
+   "pitch": 24.83790393969067,
+   "fov": 29.720660656055447,
+   "stretch": 0.9908397448974954,
+   "hero_size": 0.09936908517350158,
+   "feet_x": 0.5,
+   "feet_y": 0.5457413249211357
+  }
+ },
+ "note": "not an example of the viewer (src/ unchanged): render_y10.js applies it to `y10_vista_remake` through the example's own `vista` field"
+}
