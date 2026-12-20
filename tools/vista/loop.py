@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""STAGE 3 · VISTA DEL JUEZ (go stage3_vista_juez, part B): the CLOSED LOOP, no hand.
+
+  1. the estimator (tools/vista/estimar.py) reads the six numbers of the SHOT (the judge's image; the only manual datum is the box of its hero, tools/vista/tomas/*.json);
+  2. a render server (tools/vista/render_y10.js: the viewer's example `y10_vista_remake`, Cam 6, T off, bend off) renders our Y10 for a vector of camera parameters
+     x = (pitch, log persK, log zScale, heroFrac, feet x, feet y) = the example's `vista` field;
+  3. THE SAME estimator reads the six numbers of the render (the hero box of the render is the one the renderer drew);
+  4. a Levenberg-Marquardt fit over x (the residuals are (render - shot) / scale for the six numbers; the Jacobian by forward differences, each column one render + one estimate; the first Nelder-Mead attempt crawled along the
+     valley of the stiff hero / feet residuals, see the README) iterates until the cost stops falling or `maxit` iterations.
+Nothing is corrected by hand. The scales are not tolerances: they only put the six numbers on one footing (the shot's bootstrap sd, never less than the repeatability floor of the render's measurement); the error of each number is
+reported as it is and the tolerance is [U]'s.
+
+  python3 tools/vista/loop.py --shot tools/ui/out/vista_juez_y10/juez/juez_3f_Y10.png --toma tools/vista/tomas/juez_3f_Y10.json --out tools/ui/out/vista_juez_y10/loop
+"""
+import argparse, json, os, subprocess, sys, time
+import numpy as np, cv2
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, HERE)
+import estimar as E
+
+NAMES = ['pitch', 'fov', 'stretch', 'hero_size', 'feet_x', 'feet_y']
+FLOOR = dict(pitch=0.15, fov=0.2, stretch=0.01, hero_size=0.0005, feet_x=0.0005, feet_y=0.0005)   # repeatability floors of the render's measurement (units of each number), NOT tolerances
+TEX = {'kind': 'medallion', 'dx': 5, 'dy': 2.5, 'r': 3.2}
+
+
+def six(r):
+    return np.array([r['pitch']['value'], r['convergence']['value'], r['stretch']['value'] if r['stretch'].get('value') is not None else np.nan,
+                     r['hero_size']['value'], r['feet']['x'], r['feet']['y']])
+
+
+def vista_of(x, tex=TEX):
+    return dict(pitch=float(x[0]), persK=float(np.exp(x[1])), zScale=float(np.exp(x[2])), heroFrac=float(x[3]), heroScreen=[float(x[4]), float(x[5])], tex=tex)
+
+
+class Server:
+    def __init__(self, viewport, node='node', mut=''):
+        env = dict(os.environ); env['NODE_PATH'] = subprocess.check_output(['npm', 'root', '-g']).decode().strip()
+        self.p = subprocess.Popen([node, os.path.join(HERE, 'render_y10.js'), '--viewport', viewport] + (['--mut', mut] if mut else []), cwd=ROOT, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+        ln = self.p.stdout.readline(); assert json.loads(ln).get('ready'), ln
+
+    def shoot(self, vista, out):
+        self.p.stdin.write(json.dumps(dict(vista=vista, out=out)) + '\n'); self.p.stdin.flush()
+        r = json.loads(self.p.stdout.readline())
+        if 'error' in r: raise RuntimeError(r['error'])
+        return r
+
+    def close(self):
+        try: self.p.stdin.close(); self.p.wait(timeout=30)
+        except Exception: self.p.kill()
+
+
+MUT = {}
+
+
+def hbox(rep):
+    """The hero box of a render: the bbox of the PIXELS of the sprite (head to feet, outline included; render_y10.js draws the hero alone and takes alpha >= 128: the contact shade at 0.35 is not the figure), the way the judge's box is drawn on the sprite.
+    The renderer's own number (`hero.box`, from the projection of the feet and the height in px) is only kept to check that both agree (<= 2 px, section 2b of the correction go)."""
+    sp = rep.get('sprite')
+    bx = sp['box'] if sp else rep['hero']['box']
+    return [bx[0] + MUT.get('box_shift', 0), bx[1], bx[2] + MUT.get('box_shift', 0), bx[3]]   # (MUT: test-only mutation, tools/vista/test_vista_corr.py)
+
+
+def box_gap(rep):
+    sp = rep.get('sprite')
+    return max(abs(a - b) for a, b in zip(sp['box'], rep['hero']['box'])) if sp else None
+
+
+def read_est(png, hero, boot, hint=None, minlen=0.03):
+    im = cv2.imread(png, cv2.IMREAD_UNCHANGED)
+    return E.estimate(im, hero, boot=boot, ell_hint=hint, minlen=minlen)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--shot', required=True); ap.add_argument('--toma', required=True); ap.add_argument('--out', required=True)
+    ap.add_argument('--viewport', default='1600x873'); ap.add_argument('--maxit', type=int, default=10); ap.add_argument('--boot', type=int, default=120, help='resamples of every FULL read (the shot, the initial and the final render); the loop\'s own evaluations are fast reads without bootstrap')
+    ap.add_argument('--scales', default='band', choices=['band', 'sd'], help='the weights of the residuals: half of the p05-p95 band of the shot on the main branch (default) or its bootstrap sd (the first version; it depends on the number of resamples)')
+    ap.add_argument('--start', default=None, help='JSON x0 of the first render (default: Cam 6 of the example as it opens)')
+    ap.add_argument('--target', default=None, help='use this shot-estimate JSON instead of estimating the shot (the synthetic tests give theirs)')
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    toma = json.load(open(a.toma)); hero = toma['hero_box_px']
+    t0 = time.time()
+    if a.target: shot = json.load(open(a.target))
+    else:
+        shot = read_est(a.shot, hero, a.boot); json.dump(shot, open(os.path.join(a.out, 'shot.json'), 'w'), indent=1)
+    T = six(shot)
+    if a.scales == 'sd': sd = np.array([shot['pitch']['sd'], shot['convergence']['sd'], (shot['stretch'].get('sd') or 0), 0, 0, 0])
+    else:
+        hw = lambda d: 0.5 * (d['p95'] - d['p05'])
+        sd = np.array([hw(shot['pitch']['main_branch']), hw(shot['convergence']['main_branch']), hw(shot['stretch']['main_branch']) if shot['stretch'].get('main_branch') else 0, 0, 0, 0])
+    SC = np.array([max(sd[i], FLOOR[n]) for i, n in enumerate(NAMES)])
+    print('shot', dict(zip(NAMES, np.round(T, 4))), 'scales', dict(zip(NAMES, np.round(SC, 4))), '%.0fs' % (time.time() - t0), flush=True)
+    srv = Server(a.viewport)
+    PANEL = (shot['frame']['w'], shot['frame']['h'])   # the render panel (canvas clientWidth x clientHeight) must be EXACTLY the frame of the shot, cropped as the estimator crops it (1320x740 for the judge's 1323x742)
+    log = []; hint = [None]; gaps = []
+    png = os.path.join(a.out, 'eval.png')
+
+    def evaluate(x, full=False):
+        v = vista_of(x); rep = srv.shoot(v, png); gaps.append(box_gap(rep))
+        if (rep['w'], rep['h']) != PANEL: raise RuntimeError('the render panel is %dx%d (clientWidth x clientHeight), the frame of the shot is %dx%d: choose the viewport so that they agree' % (rep['w'], rep['h'], PANEL[0], PANEL[1]))
+        est = read_est(png, hbox(rep), a.boot if full else 0, None if full else hint[0])
+        if est['stretch'].get('value') is None: return None, est, rep, v
+        el = est['stretch']['ellipse']; W, H = est['frame']['w'], est['frame']['h']
+        hint[0] = (el['cx'] * W, el['cy'] * H, el['a'] * H, el['b'] * H)
+        return six(est), est, rep, v
+
+    x0 = np.array([25.0, 0.0, 0.0, 0.097, 0.5, 0.5435]) if a.start is None else np.array(json.load(open(a.start)))
+    FD = np.array([1.0, 0.06, 0.06, 0.004, 0.01, 0.01])                  # the forward-difference steps of the Jacobian (the same size as the changes of the numbers they cause: 1 deg, 6 %, 6 %, 4 % of the hero, 1 % of the frame)
+    LO = np.array([15.5, -1.2, -1.2, 0.04, 0.05, 0.1]); HI = np.array([88.0, 1.2, 1.2, 0.3, 0.95, 0.95])
+    # the first render (the starting point) in full: the "initial render" row of the table
+    m0, est0, rep0, v0 = evaluate(x0, full=True)
+    cv2.imwrite(os.path.join(a.out, 'render_initial.png'), cv2.imread(png)); json.dump(est0, open(os.path.join(a.out, 'render_initial.json'), 'w'), indent=1)
+    hint[0] = None
+    def resid(x):
+        m, est, rep, v = evaluate(x)
+        r = np.full(6, 1e3) if (m is None or not np.all(np.isfinite(m))) else (m - T) / SC
+        c = float(r @ r)
+        log.append(dict(n=len(log) + 1, x=[float(q) for q in x], vista=v, six=None if m is None else [float(q) for q in m], cost=c, ms=rep['ms']))
+        print('%3d cost %10.3f  %s' % (len(log), c, '' if m is None else ' '.join('%s %.4f' % (n, q) for n, q in zip(NAMES, m))), flush=True)
+        return r
+    x = x0.copy(); r = resid(x); lam = 1e-2; nit = 0; J = None; Js = []
+    for it in range(a.maxit):
+        J = np.zeros((6, 6))
+        for k in range(6):
+            xk = x.copy(); xk[k] += FD[k]; J[:, k] = (resid(xk) - r) / FD[k]
+        Js.append(J.tolist())
+        A, g = J.T @ J, J.T @ r; improved = False
+        for _ in range(8):
+            dx = -np.linalg.solve(A + lam * np.diag(np.diag(A) + 1e-12), g)
+            xn = np.clip(x + dx, LO, HI); rn = resid(xn)
+            if rn @ rn < r @ r: improved = True; break
+            lam *= 5
+        nit = it + 1
+        if not improved: print('no step lowers the cost: stop', flush=True); break
+        drop = (r @ r - rn @ rn) / max(r @ r, 1e-12); x, r = xn, rn; lam = max(lam / 3, 1e-6)
+        print('  iteration %d: cost %.4f (drop %.1f %%)' % (nit, r @ r, 100 * drop), flush=True)
+        if drop < 1e-3 or r @ r < 1e-3: break
+    class _R: pass
+    res = _R(); res.x = x; res.nit = nit; res.success = True; res.message = 'Levenberg-Marquardt: stopped when the cost fell less than 0.1 %% in an iteration, or no step lowered it (cost %.4f)' % (r @ r)
+    xb = res.x
+    mb, estb, repb, vb = evaluate(xb, full=True)
+    cv2.imwrite(os.path.join(a.out, 'render_final.png'), cv2.imread(png)); json.dump(estb, open(os.path.join(a.out, 'render_final.json'), 'w'), indent=1)
+    srv.close()
+    out = dict(shot=shot, initial=dict(six=m0.tolist(), x=x0.tolist(), vista=v0), final=dict(six=mb.tolist(), x=xb.tolist(), vista=vb), scales=SC.tolist(), names=NAMES, evals=len(log), nit=int(res.nit), jacobians=Js, converged=bool(res.success), message=str(res.message),
+               seconds=time.time() - t0, log=log, targets=T.tolist(), scales_rule=a.scales, boot=a.boot, panel=dict(client=[repb['w'], repb['h']], bitmap=[repb['cw'], repb['ch']], shot_frame=list(PANEL)), final_hero=dict(repb['hero'], sprite=repb.get('sprite')), hero_box_gap_px=dict(max=max(g for g in gaps if g is not None), n=len(gaps), rule='max |sprite pixel box - renderer box| over every edge and every render'))
+    json.dump(out, open(os.path.join(a.out, 'loop.json'), 'w'), indent=1)
+    print('\n%-10s %10s %10s %10s %10s' % ('number', 'shot', 'initial', 'final', 'error'))
+    for i, n in enumerate(NAMES):
+        print('%-10s %10.4f %10.4f %10.4f %+10.4f' % (n, T[i], m0[i], mb[i], mb[i] - T[i]))
+    print('evals', len(log), 'nit', res.nit, res.message, '%.0fs' % (time.time() - t0))
+
+
+if __name__ == '__main__':
+    main()
