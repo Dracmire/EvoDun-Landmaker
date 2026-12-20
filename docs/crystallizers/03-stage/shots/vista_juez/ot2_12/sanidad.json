@@ -1,0 +1,59 @@
+{
+ "segments": 658,
+ "families": {
+  "lateral": 488,
+  "depth": 38,
+  "vertical": 132
+ },
+ "depth_segments": 38,
+ "depth_directions": [
+  {
+   "n": 5,
+   "angle_min": -48.50207340346471,
+   "angle_max": -43.672271011807055,
+   "angle_mean": -45.585578459246825
+  },
+  {
+   "n": 6,
+   "angle_min": -28.910056140949138,
+   "angle_max": -22.205016194997484,
+   "angle_mean": -26.384549898189803
+  },
+  {
+   "n": 15,
+   "angle_min": 21.84931495036717,
+   "angle_max": 27.762886767003206,
+   "angle_mean": 24.567165332199718
+  },
+  {
+   "n": 7,
+   "angle_min": 40.54938705152543,
+   "angle_max": 45.89507223408625,
+   "angle_mean": 42.71973377086545
+  },
+  {
+   "n": 3,
+   "angle_min": 58.80799628283637,
+   "angle_max": 61.124076478926995,
+   "angle_mean": 59.82325115918652
+  }
+ ],
+ "n_depth_directions": 5,
+ "long_vertical_edges": 35,
+ "long_vertical_y_range_px": [
+  67.4923152923584,
+  414.3458709716797
+ ],
+ "sharp_band_crop_px": [
+  20,
+  580
+ ],
+ "frame": [
+  1322,
+  634
+ ],
+ "x_range_long_vertical": [
+  16.962419986724854,
+  1317.2890014648438
+ ]
+}

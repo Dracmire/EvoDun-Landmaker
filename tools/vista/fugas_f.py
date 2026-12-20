@@ -27,12 +27,13 @@ HOOKS = {}                       # test-only mutations (tools/vista/test_fugas_f
 X863 = (863.0, 139.0)            # the render's outlier (measured against the scene geometry in the README: stepped `south` wall faces)
 
 
-def segments_of(img, hero):
-    """The segments of an image exactly as estimar.estimate takes them (autocrop, the hero and a margin masked, LSD)."""
+def segments_of(img, hero, masks_px=None):
+    """The segments of an image exactly as estimar.estimate takes them (autocrop, the hero and a margin masked, LSD). `masks_px`: the extra polygons of the second judge (px of the ORIGINAL image; None = PR #192)."""
     crop, (ox, oy) = E.autocrop(img[:, :, :3]); H, W = crop.shape[:2]
     gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
     x0, y0, x1, y1 = hero[0] - ox, hero[1] - oy, hero[2] - ox, hero[3] - oy; pad = 0.6 * (x1 - x0)
     masks = [[(x0 - pad, y0 - pad), (x1 + pad, y0 - pad), (x1 + pad, y1 + pad), (x0 - pad, y1 + pad)]]
+    for poly in (masks_px or []): masks.append([(px - ox, py - oy) for px, py in poly])
     return vp.get_segments(gray, masks, minlen_frac=0.03), W, H
 
 
@@ -93,9 +94,10 @@ def block(rows, key='pred_deg', drop=None, weighted=False):
     return out
 
 
-def analyse(name, png, box, js, W_hint=None):
-    img = cv2.imread(png, cv2.IMREAD_UNCHANGED); est = json.load(open(js)); hero = [float(v) for v in box.split(',')]
-    seg, W, H = segments_of(img, hero)
+def analyse(name, png, box, js, W_hint=None, masks_px=None, img=None, drop='auto'):
+    img = cv2.imread(png, cv2.IMREAD_UNCHANGED) if img is None else img; est = json.load(open(js)) if isinstance(js, str) else js; hero = [float(v) for v in box.split(',')] if isinstance(box, str) else list(box)
+    seg, W, H = segments_of(img, hero, masks_px)
+    drop = (X863 if name == 'render' else None) if drop == 'auto' else drop      # PR #192: only the render's x863; the second judge passes None
     fit = dict(pitch=est['pitch']['value'], fov=est['convergence']['value'])
     refit = E.fit_centred(seg)       # the same call as estimate(): the stored fit must reproduce (deterministic)
     assert abs(refit['pitch'] - fit['pitch']) < 1e-3 and abs(refit['fov'] - fit['fov']) < 1e-3, (name, refit, fit)
@@ -104,12 +106,12 @@ def analyse(name, png, box, js, W_hint=None):
     for lab, ml in (('a_long', LONG), ('b_regression', REG)):
         rows = rows_of(seg, fit, free, W, H, ml)
         o = dict(min_len=ml, rows=rows, f=block(rows), f_len_weighted=block(rows, weighted=True), f_exact_y=block(rows, 'p_exact'))
-        if name == 'render': o['f_without_x863'] = block(rows, drop=X863)
+        if drop is not None: o['f_without_x863'] = block(rows, drop=drop)
         o['ols_intercept'] = ols_intercept(rows)
         if lab == 'b_regression':   # the segments of the regression that are NOT long edges (length between 0.045 and 0.08 H): what the long edges do not contain
             short = [r for r in rows if r['len_px'] < LONG * H]; o['short_only'] = dict(f=block(short), n_inside_1deg_of_pinhole=int(sum(abs(r['res_deg']) < 1.0 for r in short)), res_rms=float(np.sqrt(np.mean([r['res_deg'] ** 2 for r in short]))), n_left=int(sum(r['x_frac'] < 0 for r in short)))
         out['edges'][lab] = o
-        out['free'][lab] = dict(f_free_fit=block(rows, 'pred_deg' if HOOKS.get('free_mixed') else 'p_free'), f_free_fit_without_x863=(block(rows, 'p_free', drop=X863) if name == 'render' else None))
+        out['free'][lab] = dict(f_free_fit=block(rows, 'pred_deg' if HOOKS.get('free_mixed') else 'p_free'), f_free_fit_without_x863=(block(rows, 'p_free', drop=drop) if drop is not None else None))
     # free fit: the lean it predicts at the frame edge (y = centre) and its centre-of-frame shift
     fr = dict(x_px=W, y_px=H / 2); out['free_fit_edge_lean'] = exact_pred(fr, free['pitch'], free['fov'], free['py'], W, H)
     return out
