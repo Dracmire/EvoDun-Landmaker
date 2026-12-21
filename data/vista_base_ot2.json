@@ -1,0 +1,67 @@
+{
+ "about": "Base camera of the game (ot2): pitch and FOV (persK) fitted by the closed loop (tools/vista/loop.py --targets pitch,fov --read lote) to the MEDIAN pitch and FOV of the narrow-band frames of lote_base.json (PR #199). Derived numbers only: no third-party pixel.",
+ "origen": {
+  "camera": "median of 7 narrow-band frames of lote_base.json (serves, not corner, pitch and FOV band widths <= 3)",
+  "pitch_fov": "fitted by the loop (free: pitch, persK)",
+  "zScale": "neutral value of the field (1), NOT fitted",
+  "heroFrac_heroScreen": "BORROWED from the nearest judge: OT2 no. 12 (vista.json of shots/vista_juez/ot2_12: heroFrac, heroScreen)",
+  "tex": "the floor medallion of the estimator, as in y10_vista_remake"
+ },
+ "target": {
+  "pitch": 15.51152890028156,
+  "fov": 21.897970766667555,
+  "frames": [
+   "oct2_12_venetian_plaza_stairs_to_water.png",
+   "oct2_v05_gallery_through_arches_balustrade_fg.png",
+   "oct2_18_dungeon_prison_cell_bars_fg_rail.png",
+   "oct2_06_shop_cutaway_entering.png",
+   "oct2_05_shop_cutaway_from_outside.png",
+   "oct2_v18_night_city_wall_gate_towers_street.png",
+   "oct2_13_night_street_axis_stairs_a.png"
+  ]
+ },
+ "final_loop": {
+  "read": "tools/vista/lote_base.py estimator: no hero, no masks, no band, stretch off, boot 120",
+  "render": {
+   "pitch": 15.510016035472136,
+   "fov": 21.90605905674274
+  },
+  "error": {
+   "pitch": -0.0015128648094240305,
+   "fov": 0.008088290075185967
+  },
+  "evals": 21,
+  "iterations": 5,
+  "seconds": 49.606874227523804,
+  "viewport": {
+   "client": [
+    1322,
+    634
+   ],
+   "bitmap": [
+    1322,
+    634
+   ],
+   "shot_frame": [
+    1322,
+    634
+   ]
+  }
+ },
+ "vista": {
+  "pitch": 15.460188475845827,
+  "persK": 1.3852949639442635,
+  "zScale": 1.0,
+  "heroFrac": 0.116215707440664,
+  "heroScreen": [
+   0.4992008832842877,
+   0.47917292413566315
+  ],
+  "tex": {
+   "kind": "medallion",
+   "dx": 5,
+   "dy": 2.5,
+   "r": 3.2
+  }
+ }
+}
