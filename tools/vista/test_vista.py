@@ -10,15 +10,16 @@ What is checked (all on OUR render with a KNOWN camera: the synthetic scene; no 
      table goes to tools/ui/out/vista_juez_y10/test/recovery.json);
   T2 the closed loop on the synthetic scene (target = the estimate of a render with a known camera) converges, and the final render is within the same tolerances of the target;
   T3 the estimated camera of the real shot, applied to the viewer, gives the shot's six numbers again (data/vista_y10_remake.json: final_loop.error within the tolerances);
-  T4 `vista` absent = today's pixels: this is the hash comparison of the gates (tools/ui/s3_hashes.js and m2_hashes.js against origin/main), not repeated here; T4 only checks that no other example of mode 3 declares `vista`.
+  T4 `vista` absent = today's pixels: this is the hash comparison of the gates (tools/ui/s3_hashes.js and m2_hashes.js against origin/main), not repeated here; T4 only checks that no example of mode 3 outside the named list (y10_vista_remake, replica_ot2_12, replica_y10) declares `vista`; `--t4` runs it and its mutation M6 alone.
 Mutations (each one must make a test fail):
   M1 estimator number with the sign flipped (pitch, lean)        -> T1 red
   M2 the loop applies the estimated camera of ANOTHER shot        -> T3 red (the camera of the synthetic shot instead of the real one)
   M3 the stretch ignored (always 1)                               -> T1 red (the case with stretch 1.3)
   M4 the hero measured against the frame width, not the height    -> T1 red
   M5 `vista` ignored in the viewer                                -> T1 red (the viewer draws the same frame for every camera)
+  M6 `vista` added to another example (maqueta_5f_lectura)        -> T4 red (it names the example outside the list)
 """
-import os, sys, json, argparse, time
+import os, sys, json, argparse, time, subprocess
 import numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..')); sys.path.insert(0, HERE)
 import estimar as E, loop as L
@@ -84,13 +85,28 @@ def report(title, fails):
     for f in fails: print('   ', f)
 
 
+VISTA_OK = ['y10_vista_remake', 'replica_ot2_12', 'replica_y10']   # the examples of mode 3 that may declare `vista` (T4)
+
+
+def t4_declared(src):
+    """ids of the examples of mode 3 whose object has the key `vista` (src/modes.js evaluated in node, no window data: the key counts even if its value is undefined)"""
+    js = "const vm=require('vm');const c={console};c.window=c;vm.createContext(c);vm.runInContext(require('fs').readFileSync(0,'utf8'),c);console.log(JSON.stringify(c.EVO.modes.byId('stage').examples.filter(e=>'vista' in e).map(e=>e.id)))"
+    r = subprocess.run(['node', '-e', js], input=src, capture_output=True, text=True, check=True); return json.loads(r.stdout)
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--mut', action='store_true'); ap.add_argument('--loop', action='store_true'); ap.add_argument('--loop-json', default=os.path.join(ROOT, 'tools/ui/out/vista_juez_y10/syn/loop2/loop.json'))
+    ap = argparse.ArgumentParser(); ap.add_argument('--mut', action='store_true'); ap.add_argument('--t4', action='store_true', help='only T4 and its mutation (no browser)'); ap.add_argument('--loop', action='store_true'); ap.add_argument('--loop-json', default=os.path.join(ROOT, 'tools/ui/out/vista_juez_y10/syn/loop2/loop.json'))
     a = ap.parse_args(); t0 = time.time(); res = {}; red = {}
-    # the other examples of mode 3 declare no `vista` (T4)
-    src = open(os.path.join(ROOT, 'src/modes.js')).read(); import re
-    n_vista = len(re.findall(r'\bvista\s*:', src)); print('T4 examples declaring vista in src/modes.js: %d (only y10_vista_remake expected: 1)' % n_vista)
-    ok4 = n_vista == 1
+    # T4: only the named examples of mode 3 may declare `vista` (expectation change announced in PR #197: it was "only y10_vista_remake", counted as one `vista:` in the text)
+    src = open(os.path.join(ROOT, 'src/modes.js')).read(); declared = t4_declared(src); extra4 = [i for i in declared if i not in VISTA_OK]; missing4 = [i for i in VISTA_OK if i not in declared]
+    print('T4 examples declaring vista in src/modes.js: %s (allowed: %s)' % (', '.join(declared) or 'none', ', '.join(VISTA_OK)))
+    ok4 = not extra4 and not missing4
+    if not ok4: print('FAIL T4 outside the list: %s; allowed but not declaring: %s' % (extra4 or 'none', missing4 or 'none'))
+    if a.t4:
+        # fast path: T4 and its named mutation only (text of src/modes.js, no browser)
+        mut = t4_declared(src.replace("id: 'maqueta_5f_lectura',", "id: 'maqueta_5f_lectura', vista: {},", 1)); red = [i for i in mut if i not in VISTA_OK]
+        print(('RED   ' if red else 'GREEN (NOT caught) ') + 'M6 `vista` added to another example (maqueta_5f_lectura)' + ('  (T4 names: %s)' % ', '.join(red) if red else ''))
+        sys.exit(0 if ok4 and red else 1)
     srv = L.Server(VIEWPORT)
     try:
         rows, f1 = t1(srv, 'ok'); res['T1'] = rows; report('T1 estimator recovers the six numbers of %d known cameras' % len(CASES), f1)
@@ -127,6 +143,8 @@ def main():
             m, err, bad = check_camera_against_shot(srv, other, d['shot']['six'])
         finally: srv.close()
         muts['M2 camera of another shot'] = bool(bad); print(('RED   ' if bad else 'GREEN (NOT caught) ') + 'M2 camera of another shot applied  (T3 fails on: %s)' % ', '.join(bad))
+        red6 = [i for i in t4_declared(src.replace("id: 'maqueta_5f_lectura',", "id: 'maqueta_5f_lectura', vista: {},", 1)) if i not in VISTA_OK]
+        muts['M6 vista added to another example'] = bool(red6); print(('RED   ' if red6 else 'GREEN (NOT caught) ') + 'M6 `vista` added to another example (maqueta_5f_lectura)' + ('  (T4 names: %s)' % ', '.join(red6) if red6 else ''))
         res['mutations'] = muts; ok = ok and all(muts.values())
     json.dump(res, open(os.path.join(OUT, 'recovery.json'), 'w'), indent=1)
     print('%s in %.0f s -> %s' % ('ALL PASSED' if ok else 'FAILURES', time.time() - t0, os.path.join(OUT, 'recovery.json')))
