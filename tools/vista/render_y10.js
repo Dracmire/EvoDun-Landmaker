@@ -18,6 +18,10 @@ const [VW, VH] = arg('viewport', '1500x900').split('x').map(Number), ROOM = arg(
   const shoot = async (req) => {
     const t0 = Date.now();
     if (req.vista) await ev((v) => { const st = window.__evo.st; st.stage.vista = v; if (v.heroFrac !== undefined) st.stage.heroFrac = v.heroFrac; if (Array.isArray(v.heroScreen)) st.stage.heroScreen = v.heroScreen.slice(0, 2); }, req.vista);
+    if (req.xf && arg('mut', '') !== 'ignore_xf') await ev((q) => { const st = window.__evo.st, id = q.roomId;   // (test-only mutation `ignore_xf`: the request is dropped)
+      if (q.off) { st.stage.xf = 'off'; st.pitchOff = q.pitch !== undefined ? q.pitch - 25 : 0; return; }   // T off (the control of the identity test), same camera pitch   // go stage3_t_jueces: the T pipeline (E.xf, the example `y10_t_remake`): the EFFECTIVE (sigma, theta), the normalizer and the camera pitch through the viewer's own state (xfByRoom[id].eff, xfBase, pitchOff)
+      st.stage.xf = 'on'; st.stage.xfManual = false; st.stage.xfByRoom = Object.assign({}, st.stage.xfByRoom); st.stage.xfByRoom[id] = { eff: { sigma: q.sigma, theta: q.theta }, origen: 'lazo' };
+      if (q.base) st.stage.xfBase = q.base; if (q.pitch !== undefined) st.pitchOff = q.pitch - 25; if (q.heroFrac !== undefined) st.stage.heroFrac = q.heroFrac; if (Array.isArray(q.heroScreen)) st.stage.heroScreen = q.heroScreen.slice(0, 2); }, Object.assign({ roomId: r.id }, req.xf));
     if (req.tex !== undefined) await ev((t) => { window.__evo.st.stage.vistaTex = t; }, req.tex);
     await ev(() => window.__evo.redraw()); await idle(); await page.mouse.move(2, 2); await idle();
     const o = await ev(() => { const e = window.__evo, cv = document.querySelector('#stage canvas'), O = e.O.hero, h = O && O.stats;
