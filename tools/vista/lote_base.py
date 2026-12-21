@@ -44,12 +44,12 @@ def depth_and_vertical(img, shot):
 
 
 def read_one(args):
-    path, game, boot = args
-    cv2.setNumThreads(1); t0 = time.time(); row = dict(file=os.path.relpath(path, ROOT) if path.startswith(ROOT) else path, game=game)
+    path, game, boot = args[:3]; seed = args[3] if len(args) > 3 else 0
+    cv2.setNumThreads(1); t0 = time.time(); row = dict(file=os.path.relpath(path, ROOT) if path.startswith(ROOT) else path, game=game, seed=seed)
     try:
         L, bad = V.read_limits(); img = cv2.imread(path, cv2.IMREAD_UNCHANGED)
         if img is None: raise RuntimeError('cannot read the image')
-        crop, (ox, oy) = E.autocrop(img[:, :, :3]); r = E.estimate(img, None, boot=boot, stretch=False)
+        crop, (ox, oy) = E.autocrop(img[:, :, :3]); r = E.estimate(img, None, boot=boot, seed=seed, stretch=False)
         p, f = r['pitch']['value'], r['convergence']['value']; pb, fb = TB.pick(r, 'pitch')[1], TB.pick(r, 'fov')[1]
         nd, nv, nseg = depth_and_vertical(img, r); den = np.sin(np.radians(p - f / 2))
         gap = min(p - L['view_lo'], L['view_hi'] - p)
@@ -66,14 +66,39 @@ def read_one(args):
 COLS = ['file', 'game', 'w', 'h', 'crop_w', 'crop_h', 'pitch', 'pitch_p05', 'pitch_p95', 'pitch_band_width', 'fov', 'fov_p05', 'fov_p95', 'fov_band_width', 'scale_ratio', 'n_boot', 'n_corner', 'segments', 'depth_directions', 'long_vertical_edges', 'serves', 'corner', 'pitch_out', 'fiable', 'seconds', 'error']
 
 
+def estabilidad(a):
+    """Stability of the narrow-band readings: the frames of lote_base.json with serves, not corner and both band widths <= 3 (the selection of the request, taken from the stored rows), read again with the same options and the seeds of --seeds at --boot.
+    Per frame: pitch and FOV of every seed, the range (max - min) between seeds, and whether the stored reading (boot 40, seed 0) falls inside that range. Numbers only."""
+    src = json.load(open(os.path.join(a.out, 'lote_base.json'))); sel = [r for r in src['rows'] if r['ok'] and r['serves'] and not r['corner'] and r['pitch_band_width'] <= 3 and r['fov_band_width'] <= 3]
+    seeds = [int(x) for x in a.seeds.split(',')]; jobs = [(os.path.join(ROOT, r['file']), r['game'], a.boot, sd) for r in sel for sd in seeds]; t0 = time.time()
+    import multiprocessing as mp
+    with mp.get_context('fork').Pool(a.jobs) as P: res = list(P.imap(read_one, jobs, chunksize=1))
+    out = []
+    for i, r in enumerate(sel):
+        rs = res[i * len(seeds):(i + 1) * len(seeds)]; d = dict(file=r['file'], game=r['game'], seeds=seeds, boot=a.boot, ok=all(x['ok'] for x in rs))
+        if d['ok']:
+            for k, bw in (('pitch', 'pitch_band_width'), ('fov', 'fov_band_width')):
+                v = [x[k] for x in rs]; lo, hi = min(v), max(v); d[k] = dict(values=v, range=hi - lo, stored_boot40=r[k], stored_inside_range=bool(lo <= r[k] <= hi), stored_minus_seed0=r[k] - v[seeds.index(0)] if 0 in seeds else None,
+                                                                        bands=[[x[k + '_p05'], x[k + '_p95']] for x in rs], band_width=[x[bw] for x in rs], stored_band_width=r[bw])
+            d['n_corner'] = [x['n_corner'] for x in rs]
+        else: d['error'] = [x.get('error') for x in rs]
+        out.append(d)
+    wall = time.time() - t0; json.dump(dict(meta=dict(boot=a.boot, seeds=seeds, jobs=a.jobs, wall_seconds=wall, n_frames=len(sel), selection='serves and not corner and pitch_band_width <= 3 and fov_band_width <= 3 in lote_base.json (boot 40, seed 0)'), rows=out), open(os.path.join(a.out, 'estabilidad.json'), 'w'), indent=1)
+    print('frames %d, reads %d, wall %.1f s' % (len(sel), len(jobs), wall))
+    for d in out: print('%-62s %s' % (os.path.basename(d['file'])[:62], ('pitch %s range %.4f stored inside %s | fov %s range %.4f stored inside %s' % (['%.3f' % v for v in d['pitch']['values']], d['pitch']['range'], d['pitch']['stored_inside_range'], ['%.3f' % v for v in d['fov']['values']], d['fov']['range'], d['fov']['stored_inside_range'])) if d['ok'] else 'ERROR'))
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--boot', type=int, default=40); ap.add_argument('--jobs', type=int, default=4); ap.add_argument('--out', default=OUT); ap.add_argument('--only', default='')
-    ap.add_argument('--games', default='oct2,dq3'); ap.add_argument('--bias', action='store_true', help='Y10 + OT2 nº 12 only, against their committed tabla.json'); ap.add_argument('--limit', type=int, default=0); ap.add_argument('--name', default='lote_base'); a = ap.parse_args()
+    ap.add_argument('--games', default='oct2,dq3'); ap.add_argument('--bias', action='store_true', help='Y10 + OT2 nº 12 only, against their committed tabla.json'); ap.add_argument('--limit', type=int, default=0); ap.add_argument('--name', default='lote_base'); ap.add_argument('--seed', type=int, default=0, help='seed of the bootstrap (estimar.estimate seed; 0 = what the batch always used)')
+    ap.add_argument('--estabilidad', action='store_true', help='re-read the narrow-band frames of lote_base.json (serves, not corner, pitch and FOV band widths <= 3) with the seeds in --seeds at --boot; writes estabilidad.json')
+    ap.add_argument('--seeds', default='0,1,2'); a = ap.parse_args()
+    if a.estabilidad: return estabilidad(a)
     if a.bias:
         jobs = [(Y10_IMG, 'dq3 (Y10)', a.boot), (os.path.join(REFS, 'oct2/oct2_12_venetian_plaza_stairs_to_water.png'), 'oct2 (nº 12)', a.boot)]
     else:
-        jobs = [(p, 'oct2', a.boot) for p in oct2_list()] if 'oct2' in a.games else []
-        jobs += [(p, 'dq3', a.boot) for p in dq3_list()] if 'dq3' in a.games else []
+        jobs = [(p, 'oct2', a.boot, a.seed) for p in oct2_list()] if 'oct2' in a.games else []
+        jobs += [(p, 'dq3', a.boot, a.seed) for p in dq3_list()] if 'dq3' in a.games else []
         jobs = [j for j in jobs if a.only in j[0]]
         if a.limit: jobs = jobs[:a.limit]
     os.makedirs(a.out, exist_ok=True); t0 = time.time()
