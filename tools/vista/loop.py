@@ -34,9 +34,9 @@ def vista_of(x, tex=TEX):
 
 
 class Server:
-    def __init__(self, viewport, node='node', mut=''):
+    def __init__(self, viewport, node='node', mut='', example='', room=''):
         env = dict(os.environ); env['NODE_PATH'] = subprocess.check_output(['npm', 'root', '-g']).decode().strip()
-        self.p = subprocess.Popen([node, os.path.join(HERE, 'render_y10.js'), '--viewport', viewport] + (['--mut', mut] if mut else []), cwd=ROOT, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+        self.p = subprocess.Popen([node, os.path.join(HERE, 'render_y10.js'), '--viewport', viewport] + (['--mut', mut] if mut else []) + (['--example', example] if example else []) + (['--room', room] if room else []), cwd=ROOT, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
         ln = self.p.stdout.readline(); assert json.loads(ln).get('ready'), ln
 
     def shoot(self, vista, out):
@@ -66,14 +66,18 @@ def box_gap(rep):
     return max(abs(a - b) for a, b in zip(sp['box'], rep['hero']['box'])) if sp else None
 
 
+CHAR_MASKS = [[]]   # replica scenes: the boxes (panel px) of the OTHER placeholder characters of the render, masked out of the render's read like the shot's party boxes (padded by 0.6 of their width)
 BAND = [None]   # second judge: the sharp rows of the SHOT in the coordinates of the estimator's crop (y0, y1); the render is read on the same rows (its picture has no blur: the rows are the same field, like for like)
 
 
 def read_est(png, hero, boot, hint=None, minlen=0.03):
     im = cv2.imread(png, cv2.IMREAD_UNCHANGED)
-    if BAND[0] is None: return E.estimate(im, hero, boot=boot, ell_hint=hint, minlen=minlen)
+    cm = []
+    for b in CHAR_MASKS[0]:
+        pw = 0.6 * (b[2] - b[0]); cm.append([(b[0] - pw, b[1] - pw), (b[2] + pw, b[1] - pw), (b[2] + pw, b[3] + pw), (b[0] - pw, b[3] + pw)])
+    if BAND[0] is None: return E.estimate(im, hero, boot=boot, ell_hint=hint, minlen=minlen, **(dict(masks_px=cm) if cm else {}))
     y0, y1 = BAND[0]; H, W = im.shape[:2]; m = [[(0, 0), (W, 0), (W, y0), (0, y0)], [(0, y1), (W, y1), (W, H), (0, H)]]
-    return E.estimate(im, hero, boot=boot, ell_hint=hint, minlen=minlen, masks_px=[p for p, ok in zip(m, (y0 > 0, y1 < H)) if ok], rows_px=(y0, y1))
+    return E.estimate(im, hero, boot=boot, ell_hint=hint, minlen=minlen, masks_px=[p for p, ok in zip(m, (y0 > 0, y1 < H)) if ok] + cm, rows_px=(y0, y1))
 
 
 def main():
@@ -82,7 +86,7 @@ def main():
     ap.add_argument('--viewport', default='1600x873'); ap.add_argument('--maxit', type=int, default=10); ap.add_argument('--boot', type=int, default=120, help='resamples of every FULL read (the shot, the initial and the final render); the loop\'s own evaluations are fast reads without bootstrap')
     ap.add_argument('--scales', default='band', choices=['band', 'sd'], help='the weights of the residuals: half of the p05-p95 band of the shot on the main branch (default) or its bootstrap sd (the first version; it depends on the number of resamples)')
     ap.add_argument('--pitch-min', type=float, default=15.5, help='lower bound of the pitch in the search (Y10: 15.5; the viewer clamps `vista.pitch` at 15: src/ui.js vistaApply)')
-    ap.add_argument('--start', default=None, help='JSON x0 of the first render (default: Cam 6 of the example as it opens)')
+    ap.add_argument('--example', default='', help='the viewer example the render server opens (default: y10_vista_remake, the neutral room)'); ap.add_argument('--room', default='', help='its room name (default Y10)'); ap.add_argument('--tex', default='medallion', choices=['medallion', 'off'], help='the floor medallion of src/s3/vista.js (the neutral room has none of its own); `off` for a replica scene, which carries its own circle'); ap.add_argument('--start', default=None, help='JSON x0 of the first render (default: Cam 6 of the example as it opens)')
     ap.add_argument('--target', default=None, help='use this shot-estimate JSON instead of estimating the shot (the synthetic tests give theirs)')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -102,13 +106,14 @@ def main():
         sd = np.array([hw(shot['pitch']['main_branch']), hw(shot['convergence']['main_branch']), hw(shot['stretch']['main_branch']) if shot['stretch'].get('main_branch') else 0, 0, 0, 0])
     SC = np.array([max(sd[i], FLOOR[n]) for i, n in enumerate(NAMES)])
     print('shot', dict(zip(NAMES, np.round(T, 4))), 'scales', dict(zip(NAMES, np.round(SC, 4))), '%.0fs' % (time.time() - t0), flush=True)
-    srv = Server(a.viewport)
+    TEXV = TEX if a.tex == 'medallion' else None
+    srv = Server(a.viewport, example=a.example, room=a.room)
     PANEL = (shot['frame']['w'], shot['frame']['h'])   # the render panel (canvas clientWidth x clientHeight) must be EXACTLY the frame of the shot, cropped as the estimator crops it (1320x740 for the judge's 1323x742)
     log = []; hint = [None]; gaps = []
     png = os.path.join(a.out, 'eval.png')
 
     def evaluate(x, full=False):
-        v = vista_of(x); rep = srv.shoot(v, png); gaps.append(box_gap(rep))
+        v = vista_of(x, TEXV); rep = srv.shoot(v, png); CHAR_MASKS[0] = [c['box'] for c in rep.get('chars', [])]; gaps.append(box_gap(rep))
         if (rep['w'], rep['h']) != PANEL: raise RuntimeError('the render panel is %dx%d (clientWidth x clientHeight), the frame of the shot is %dx%d: choose the viewport so that they agree' % (rep['w'], rep['h'], PANEL[0], PANEL[1]))
         est = read_est(png, hbox(rep), a.boot if full else 0, None if full else hint[0])
         if est['stretch'].get('value') is None: return None, est, rep, v

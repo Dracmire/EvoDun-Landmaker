@@ -833,3 +833,39 @@ OT2 nº 12: the pitch is 0.003 deg from the viewer's lower limit (15). **Round 2
 **Autotest:** both tomas reproduce their committed `tabla.json` (judge column and p05-p95 bands, difference 0). **Coherence row:** one toma per game in the batch of the two (different games), so both rows read "n/a"; the logic is tested with synthetic rows (V7), not with a real same-game pair. Tests: `test_verificar.py` V1-V8 and six named mutations (limits typed in, the band rule ignored, box check dropped, hero test dropped, tampered committed table, reproducibility step dropped), all red.
 
 **Not verified / limits.** The go file itself was not readable in the session (the Project file is not mounted): the tool was built from the summary in the request. The Y10 frame is third-party and not in the repo: its preflight and the V8 test need `tools/ui/out/vista_juez_y10/juez/juez_3f_Y10.png` (skipped, said, when absent). "Frame serves" counts (2 depth clusters, 3 long verticals) are the conditions of the choice of the frame in the OT2 go, not new tolerances.
+
+### Replica of the judges' scenes: textured greybox of OT2 no. 12 and of Y10, with the judge's own camera (go "Replica", [R] 2026-12-21; branch `stage3-vista-replica`; `src/s3/escena.js` (`E.s3.escena`), data `data/escena_ot2_12.json`, `data/escena_y10.json`, cameras `data/vista_replica_*.json`, examples `replica_ot2_12` and `replica_y10` of mode 3, tools `tools/vista/escena_cam.py`, `escena_ot2_12.py`, `escena_y10.py`, `set_vista.py`, `medir_replica.py`, `node tools/test_escena.js`; sheets only in `tools/ui/out/vista_replica_*/` (git-ignored); no third-party pixel is stored)
+
+**What it is.** Until now the OT2 render applied OT2's camera to Y10's neutral room (checkerboard floor, pillars): same camera, not the same scene. Now each judge has its own greybox scene, built as DATA of an example of its own: primitives (prism, hip roof, stairs, plane, quad, rail, wall decal polygon) with a colour and a procedural texture (cobble, brick, blocks, tiles, planks, water, grass, sand), three shading factors (top 1, front 0.86, side 0.64), and the characters as capsule placeholders. Nothing else is aesthetic: no lighting, no shadows, no post effect. The scene is rasterised with a z-buffer through the SAME camera the viewer builds (`makePersp`, `cam.unp`); heights are authored by back-projection of the judge's pixels through that camera (`escena_cam.py`: annotations in image pixels, the heights that cannot be read from the shot are marked ASSUME in the generators).
+
+**Additivity (the viewer rule).** The viewer in general is not touched: the field `escena` of an example is new, optional, and absent in every other example; `src/ui.js` takes the branch only behind it (`escKey()`), `src/modes.js` adds two examples, `tools/build.py` bakes `data/escena_*.json` into `window.EVO_ESCENAS` and one module. The frozen maqueta (`src/s3/maqueta.js` and its packs) is byte-identical to origin/main (checked by `tools/test_escena.js`). Measured against origin/main (862ed22): `tools/ui/s3_hashes.js` 26 states identical, 0 differ, +2 new (`replica_ot2_12`, `replica_y10`); the neutral `y10_vista_remake` render with its own vista is byte-identical (md5 d2290ff5...).
+
+**The camera comes from the estimator, never by hand.** `tools/vista/loop.py` (LM loop, estimator `estimar.py` reading the shot and the replica render, options `--example`, `--room`, `--tex off`, masks for the render's other characters) gave the cameras. A scene is authored through a camera and the loop moves the camera, so the two were alternated: author -> loop -> re-author with the new camera -> loop. Final state: each scene is authored through the camera in `data/vista_replica_*.json` (the loop's output), and a last read (`loop.py --maxit 0`, one evaluation) gives the six numbers below. OT2: loops of 69, 22 and 31 evaluations (558, 261, 252 s), one read of 103 s; Y10: 8, 51 evaluations (253, 506 s), one read of 214 s. The estimator's `zScale` is poorly determined in OT2: 1.104 -> 0.507 -> 0.305 over the three passes while the picture barely moved (it is the depth-stretch parameter, the stretch ellipse the estimator finds is not the same object in the shot and in the render, see below); the final value is the loop's, not chosen.
+
+**Six numbers, judge vs replica (the same estimator reads both; measured, no threshold)**
+
+| number | OT2 judge | OT2 replica | diff | Y10 judge | Y10 replica | diff |
+|---|---|---|---|---|---|---|
+| pitch (deg) | 15.0030 | 15.0537 | +0.0507 | 23.2265 | 23.1153 | -0.1112 |
+| convergence, vertical FOV (deg) | 18.7682 | 17.9049 | -0.8633 | 24.3320 | 24.1673 | -0.1647 |
+| depth stretch | 1.1432 | 1.0103 | -0.1329 | 1.1001 | 1.1097 | +0.0097 |
+| hero size (of the frame height) | 0.1088 | 0.1088 | 0.0000 | 0.1068 | 0.1068 | 0.0000 |
+| hero feet x | 0.4992 | 0.4996 | +0.0004 | 0.4841 | 0.4841 | 0.0000 |
+| hero feet y | 0.4811 | 0.4811 | 0.0000 | 0.6351 | 0.6351 | 0.0000 |
+| vertical lean at the edge (deg) | 5.211 | 5.041 | -0.170 | 0.163 | no long vertical read | n/a |
+
+The OT2 convergence is the weakest number (-0.86 deg; it was -0.22 / -0.31 / -0.84 in the three loop passes). The stretch of each side was measured on a different floor ellipse (OT2: shot (623, 282), render (613, 517); Y10: (852, 521) vs (862, 530)); they are not necessarily the same object. In Y10 the estimator reads no long vertical in the render (the tower is a faceted prism), so the lean has no replica value.
+
+**Pixels (panel coordinates of the estimator's crop; judge = manual annotation +-2 px, replica = exact from the renderer; `tools/ui/out/vista_replica_*/medidas.json`)**
+
+| | OT2 judge | OT2 replica | diff | Y10 judge | Y10 replica | diff |
+|---|---|---|---|---|---|---|
+| hero box | [644,236,676,305] | [646,236,675,305] | feet (+0.5, 0) | [622,391,656,470] | [623,391,655,470] | feet (0, 0) |
+| main door box | [598,142,673,266] | [597.3,144.6,673.1,264.0] | base centre (-0.3, -2.0) | N/A (open terrace, no door) | | |
+| ground horizon row (estimator's pitch and FOV) | -197.1 | -224.2 (true camera -226.5) | -27.1 | -366.5 | -367.7 (true -364.6) | -1.2 |
+
+The horizon lies above the frame in both shots; negative rows are printed anyway. In OT2 the 27 px difference follows from the FOV difference above.
+
+**Y10: elements of the judge's scene that the frozen neutral room did not have** (all added in `data/escena_y10.json`): grass hillside and sea beyond the left curb; stone cobble instead of the checkerboard; the round carved tower with a stepped plinth; the balustrade on the carved low wall; the tall carved right wall with its railing; the back terrace; the hexagram plate with its central disc; three more characters. Not built because they are not scene: the minimap, the watermark. The overlay of the neutral render over the judge is in `tools/ui/out/vista_replica_y10/ov_neutral.png`.
+
+**Limits.** The scenes are authored by hand from the frame (50 and 16 solids), heights marked ASSUME are guesses; the textures are procedural, not the game's. Viewer clamp: `vista.pitch >= 15` (the OT2 shot is 15.003). `juez.hero_of` of the preflight verifier still does not compare with the declared hero (reported in #196). Tests that now see the new examples and were NOT changed (expectations are the user's): `tools/test_xf.js` (l) iterates every `maqLam` example, so the two replicas join `y10_vista_remake`, which already failed on main (1 -> 3 failed); `tools/vista/test_vista.py` T4 counts `vista:` in `src/modes.js` and expects 1 (now 2).
