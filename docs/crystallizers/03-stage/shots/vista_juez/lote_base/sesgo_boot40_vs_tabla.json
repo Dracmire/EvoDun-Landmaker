@@ -1,0 +1,70 @@
+[
+ {
+  "file": "/home/user/wt-tj/tools/ui/out/t_jueces/y10/juez_3f_Y10.png",
+  "committed": "docs/crystallizers/03-stage/shots/vista_juez/y10/tabla.json",
+  "pitch": {
+   "committed": 23.226505818024425,
+   "committed_band": [
+    21.521640361510634,
+    23.848901298292454
+   ],
+   "this": 23.226505818024425,
+   "this_band": [
+    22.171810061876002,
+    23.85051715801866
+   ],
+   "diff": 0.0,
+   "band_width_committed": 2.327260936781819,
+   "band_width_this": 1.6787070961426593
+  },
+  "fov": {
+   "committed": 24.332018807365813,
+   "committed_band": [
+    22.38102417842129,
+    25.018438848440308
+   ],
+   "this": 24.332018807365813,
+   "this_band": [
+    23.128255274427044,
+    25.00991891938711
+   ],
+   "diff": 0.0,
+   "band_width_committed": 2.6374146700190195,
+   "band_width_this": 1.8816636449600672
+  }
+ },
+ {
+  "file": "docs/crystallizers/03-stage/refs/oct2/oct2_12_venetian_plaza_stairs_to_water.png",
+  "committed": "docs/crystallizers/03-stage/shots/vista_juez/ot2_12/tabla.json",
+  "pitch": {
+   "committed": 15.003047476488344,
+   "committed_band": [
+    14.772584679870377,
+    15.204061644893372
+   ],
+   "this": 14.99191048705789,
+   "this_band": [
+    14.84887420872112,
+    15.293781397062624
+   ],
+   "diff": -0.011136989430454491,
+   "band_width_committed": 0.4314769650229948,
+   "band_width_this": 0.444907188341503
+  },
+  "fov": {
+   "committed": 18.768228747748996,
+   "committed_band": [
+    18.434471834369383,
+    19.02545333703266
+   ],
+   "this": 18.7408083944243,
+   "this_band": [
+    18.526338654513864,
+    19.004370845352376
+   ],
+   "diff": -0.027420353324696833,
+   "band_width_committed": 0.5909815026632756,
+   "band_width_this": 0.4780321908385119
+  }
+ }
+]
