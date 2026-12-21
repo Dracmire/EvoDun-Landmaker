@@ -1,0 +1,11 @@
+toma                               game       manual   auto    pitch     FOV stretch   exit  reasons
+----------------------------------------------------------------------------------------------------
+juez_OT2_12.json                   Octopath T      4     12   15.003  18.768 1.143 (!) 2     pitch at the limit (clip in band); stretch: ratio at the rule bound; stretch: depends on the hero
+juez_OT2_16.json                   Octopath T      9     12   14.913  22.175 1.138 (!) 2     pitch at the limit (clip in band); stretch: depends on the hero
+juez_OT2_13.json                   Octopath T      5     12   46.096  56.784 0.655     2     frame weak
+juez_OT2_04.json                   Octopath T      1     12   14.273  27.061 2.550     2     pitch at the limit (clip in band)
+juez_OT2_10.json                   Octopath T      5     12   36.524   9.515 0.773     2     frame weak
+juez_OT2_08.json                   Octopath T      5     12   10.124  52.875 1.177     2     pitch at the limit (clip in band); frame weak
+COHERENCE  game Octopath Traveler 2 DIFFERENT 6 tomas: pitch 10.12-46.10 (spread 35.97, bands overlap), FOV 9.52-56.78 (spread 47.27, bands DO NOT overlap)
+BATCH EXIT 2
+exit 2

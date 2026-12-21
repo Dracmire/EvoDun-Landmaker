@@ -1,0 +1,47 @@
+{
+  "toma": "oct2_13_night_street_axis_stairs_a.png (1325 x 638, Octopath Traveler 2, night street, stairs on the axis). Third-party image: cited from docs/crystallizers/03-stage/refs/oct2/ (already in the repo, not added by this go); no pixel of it goes to a sheet inside the repo.",
+  "image": "docs/crystallizers/03-stage/refs/oct2/oct2_13_night_street_axis_stairs_a.png",
+  "game": "Octopath Traveler 2 (HD-2D, tilt-shift blur above and below)",
+  "frame_px": [
+    1325,
+    638
+  ],
+  "party_boxes_px": {
+    "man": [
+      592,
+      258,
+      640,
+      352
+    ],
+    "woman": [
+      680,
+      242,
+      723,
+      332
+    ],
+    "vendor_left": [
+      832,
+      310,
+      874,
+      406
+    ],
+    "vendor_right": [
+      925,
+      309,
+      973,
+      399
+    ]
+  },
+  "party_note": "THE ONLY MANUAL DATA of the go: one box per character. Hand boxes (x0, y0, x1, y1, px of the image) head to feet, read by eye on 5x-10x crops with a 10 px grid; each edge is good to about +-2 px unless noted (soft sprites, tilt-shift). man / woman = the pair at the foot of the stairs; vendor_left / vendor_right = the two at the notice board (their edges ~3 px: dark, partly blurred). NOT BOXED: four dark police figures at the lower left (x ~100-230, y ~320-400) are inside the tilt-shift blur and almost black: no edge can be read to +-2 px, so they are not annotated (and not masked). The grey triangle at the lower right is a video overlay burned into the frame (not a player bar, not a bubble); its diagonal edge is a straight line inside the frame.",
+  "hero": "woman",
+  "hero_rule": "the character whose box centre is NEAREST IN X to the frame centre (tools/vista/juez.py `hero_of`); the declaration below is that character. The estimator crops the white border, so the frame centre is not exactly W/2.",
+  "hero_box_px": [
+    680,
+    242,
+    723,
+    332
+  ],
+  "sharp_band": "auto: tools/vista/juez.py `sharp_band` (rows whose fine / coarse gradient ratio >= 0.75 x the median), as in juez_OT2_12.json",
+  "party_masked": "every boxed character (padded by 0.6 of its width, as in estimar.estimate) is masked out of the line segments",
+  "overlay_note": "grey triangle (video overlay) in the lower right corner, edge from about (1325, 230) to (920, 638); not masked by the tool"
+}

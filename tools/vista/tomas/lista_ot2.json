@@ -1,0 +1,12 @@
+{
+  "juego": "Octopath Traveler 2",
+  "nota": "The six tomas of the OT2 batch (preflight only; the render loop is not run). Run: python3 tools/vista/verificar.py --batch $(python3 -c \"import json;print(*json.load(open('tools/vista/tomas/lista_ot2.json'))['tomas'])\") --json <out>",
+  "tomas": [
+    "tools/vista/tomas/juez_OT2_12.json",
+    "tools/vista/tomas/juez_OT2_16.json",
+    "tools/vista/tomas/juez_OT2_13.json",
+    "tools/vista/tomas/juez_OT2_04.json",
+    "tools/vista/tomas/juez_OT2_10.json",
+    "tools/vista/tomas/juez_OT2_08.json"
+  ]
+}
