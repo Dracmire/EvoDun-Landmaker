@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cavalier → cartesiano → perspectiva · tres pasos y dos paneles</title>
+<meta name="claude:search" content="Mock interactivo de matemática pura: un cubo, un muro de fondo y dos pilares delante. Los datos están guardados en cavalier (cizallados). Tres pasos: normalizar (deshacer la cizalla, cavalier a cartesiano), cámara (giro y cabeceo) y perspectiva (lambda). Dos paneles con los mismos controles: A normaliza primero, B salta la normalización y muestra el mundo inclinado. Presets de 1 fuga, 2 fugas por giro, 2 fugas por cabeceo y 3 fugas, con puntos de fuga, guías, horizonte, inclinación de las verticales y posición del ojo. Texturas de tablero, sin sombreado. También: proyección oblicua a perspectiva, cizalla, homografía, pinhole.">
+<style>
+:root{--bg:#f4f3ee;--ink:#1d1d1b;--mut:#5c5b55;--line:#d4d1c6;--card:#fff;--acc:#1f5fd6;--accw:#fff;--warn:#a4381f}
+@media (prefers-color-scheme:dark){:root{--bg:#171715;--ink:#ecebe5;--mut:#a3a199;--line:#3a3935;--card:#22211f;--acc:#6aa0ff;--accw:#10151f;--warn:#ff9a7a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;font-weight:600;margin:0 0 4px}
+p{margin:0 0 12px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}
+@media (max-width:760px){.views{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+figcaption{font-size:14px;font-weight:600;margin:0 0 6px}
+figcaption small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+canvas{display:block;width:100%;height:auto;background:#f7f6f1;border:1px solid var(--line);border-radius:8px}
+.ro{margin:8px 0 0;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:13px}
+.ro dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:3px 12px}
+.ro dt{color:var(--mut)}
+.ro dd{margin:0;font-variant-numeric:tabular-nums}
+.ro .bad{color:var(--warn);font-weight:600}
+.stage{min-height:24px;margin:12px 0 0;font-size:14px;color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.panel h2{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:16px 0 6px}
+.panel h2:first-child{margin-top:0}
+.panel label{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.panel output{font-variant-numeric:tabular-nums;color:var(--mut)}
+.panel input[type=range]{width:100%;margin:6px 0 2px;accent-color:var(--acc)}
+.ends{position:relative;height:18px;font-size:12px;color:var(--mut)}
+.ends span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns button,.act{min-height:40px;padding:6px 10px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.btns button[aria-pressed=true]{background:var(--acc);color:var(--accw);border-color:var(--acc)}
+.act{width:100%;margin-top:8px}
+.act.main{background:var(--acc);color:var(--accw);border-color:var(--acc)}
+.btns button:focus-visible,.act:focus-visible,.panel input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+fieldset{border:0;padding:0;margin:0}
+.opt{display:flex;align-items:center;gap:8px;min-height:32px;font-size:14px;justify-content:flex-start!important}
+details{margin-top:14px;font-size:14px}
+summary{cursor:pointer;color:var(--mut)}
+.adv{margin-top:8px}
+.hint{font-size:12px;color:var(--mut);margin:2px 0 0}
+.math{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.math p,.math li{color:var(--ink);font-size:14px;margin:0 0 8px}
+.math ul{margin:6px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Cavalier → cartesiano → perspectiva</h1>
+<p>Los datos están guardados en cavalier: cizallados. Paso 1: normalizar, que deshace la cizalla y deja el mundo cartesiano. Paso 2: la cámara gira y cabecea. Paso 3: perspectiva (λ). El panel A hace los tres pasos en ese orden. El panel B usa los mismos controles pero salta el paso 1, y su mundo queda inclinado.</p>
+</header>
+
+<div class="views">
+<figure>
+<figcaption>A · Con normalización <small>cavalier → cartesiano → perspectiva</small></figcaption>
+<canvas id="cvA" width="600" height="450" role="img" aria-label="Panel A"></canvas>
+<div class="ro" id="roA"></div>
+</figure>
+<figure>
+<figcaption>B · Sin normalizar <small>la cámara mira directamente los datos cavalier (ν = 0 siempre)</small></figcaption>
+<canvas id="cvB" width="600" height="450" role="img" aria-label="Panel B"></canvas>
+<div class="ro" id="roB"></div>
+</figure>
+</div>
+<p class="stage" id="stage" aria-live="polite"></p>
+
+<div class="grid">
+<section class="panel" aria-label="Controles">
+<h2>Paso 1 · Normalizar</h2>
+<label for="nu">ν · deshacer la cizalla <output id="nuo">0.00</output></label>
+<input type="range" id="nu" min="0" max="1" step="0.005" value="0">
+<div class="ends"><span style="left:0;transform:none">cavalier (cizallado)</span><span style="left:auto;right:0;transform:none">cartesiano</span></div>
+
+<h2>Paso 2 · Cámara</h2>
+<label for="psi">Giro ψ <output id="psio">0°</output></label>
+<input type="range" id="psi" min="-60" max="60" step="0.1" value="0">
+<label for="th">Cabeceo θ <output id="tho">0°</output></label>
+<input type="range" id="th" min="0" max="90" step="0.1" value="0">
+<div class="btns" role="group" aria-label="Cámaras con 1, 2 y 3 fugas">
+<button type="button" data-p="cav" aria-pressed="true">Cavalier (vista base)</button>
+<button type="button" data-p="p1" aria-pressed="false">1 fuga</button>
+<button type="button" data-p="p2g" aria-pressed="false">2 fugas · giro</button>
+<button type="button" data-p="p2c" aria-pressed="false">2 fugas · cabeceo</button>
+<button type="button" data-p="p3" aria-pressed="false" style="grid-column:1 / span 2">3 fugas · giro y cabeceo</button>
+</div>
+<p class="hint">Pasar de una cámara a otra mueve solo ψ y θ. No se vuelve a cartesiano entre fugas.</p>
+
+<h2>Paso 3 · Perspectiva</h2>
+<label for="lam">λ · fuerza de la perspectiva <output id="lamo">0.00</output></label>
+<input type="range" id="lam" min="-1" max="2" step="0.005" value="0" list="lamticks">
+<datalist id="lamticks"><option value="0"></option><option value="1"></option></datalist>
+<div class="ends"><span style="left:0;transform:none">inversa</span><span style="left:33.3%">0 · sin fugas</span><span style="left:66.7%">1</span><span style="left:auto;right:0;transform:none">más fuerte</span></div>
+<label for="cv">Convergencia vertical <output id="cvo">100 %</output></label>
+<input type="range" id="cv" min="0" max="1" step="0.01" value="1">
+<div class="ends"><span style="left:0;transform:none">0 · verticales paralelas</span><span style="left:auto;right:0;transform:none">1 · cámara real</span></div>
+<p class="hint">Solo la fuga del eje Z. Por debajo de 100 % ya no es una cámara real: es una cámara con parte del shift de lente. En cabeceo solo, fugas = 1 + convergencia (la escala de <code>xf.js</code>).</p>
+
+<button type="button" class="act main" id="conv">▶ Convertir paso a paso</button>
+<button type="button" class="act" id="sweep">▶ Barrido de λ −0.6 → 1.6</button>
+
+<h2>El cavalier verdadero está en</h2>
+<fieldset>
+<legend style="position:absolute;left:-9999px">Plano verdadero del cavalier</legend>
+<label class="opt"><input type="radio" name="var" value="fondo" checked> Frente (el muro es exacto)</label>
+<label class="opt"><input type="radio" name="var" value="piso"> Piso (la planta es exacta)</label>
+</fieldset>
+
+<h2>Ver</h2>
+<label class="opt"><input type="checkbox" id="guides" checked> Fugas, guías y horizonte</label>
+
+<details>
+<summary>Avanzado: ángulo del cavalier</summary>
+<div class="adv">
+<label for="ang">Ángulo del cavalier <output id="ango">40°</output></label>
+<input type="range" id="ang" min="0" max="60" step="1" value="40">
+</div>
+</details>
+</section>
+
+<section aria-label="Lectura">
+<div class="ro" id="roC"></div>
+</section>
+</div>
+
+<details class="math">
+<summary>La matemática</summary>
+<ul>
+<li>Cada punto del mundo es X = (x, y, z), cartesiano. Los datos del juego están guardados como D = N·X, con N una cizalla 3D. En «frente», x y z se desplazan según la profundidad y; en «piso», x e y se desplazan según la altura z.</li>
+<li>El cavalier es la vista ortográfica de D desde la cámara base: en «frente» mirando a lo largo de y, en «piso» mirando hacia abajo. Por eso el cavalier parece inclinado: la inclinación es la cizalla.</li>
+<li>Paso 1, normalizar: X_ν = N^(−ν)·D. Las cizallas forman un grupo (N_a·N_b = N_(a+b)), así que ν = 1 devuelve exactamente el mundo cartesiano.</li>
+<li>Paso 2, cámara: giro ψ y cabeceo θ dan los ejes de pantalla r (derecha), u (arriba) y la dirección de mirada f.</li>
+<li>Paso 3, perspectiva: (u, v) = (r·x, u·x) / (1 + k·x), con x = X_ν − P y k = λ·f / 14. Es una cámara pinhole exacta: comparada con la fórmula estándar da una diferencia menor que 1e-13.</li>
+<li>Cada componente de k distinta de cero crea una fuga, en A·d / (k·d) para la dirección d de ese eje. Las fugas finitas son los ejes que no son paralelos al plano de imagen. Con solo giro o solo cabeceo hay 2; con los dos, 3.</li>
+<li>Convergencia vertical: escala solo la componente k_z. Con 100 % es la cámara real; con 0 % las verticales quedan paralelas (cámara inclinada con shift de lente). En cabeceo solo, fugas = 1 + convergencia, que es X.fugas = 1 + tanθ/tanφ de xf.js con tanθ = convergencia·tanφ.</li>
+<li>Entre 1, 2 y 3 fugas no hace falta volver a cartesiano: las T sucesivas se suman (T_k2 ∘ T_k1 = T_(k1+k2)) y rotar entre medias solo cambia de marco.</li>
+<li>La normalización tiene que ir antes de la perspectiva: después, con el mismo k, el resultado cambia (T_k ∘ N = N ∘ T_(Nᵀk)). Por eso B queda inclinado.</li>
+<li>λ &gt; 1 sigue siendo una cámara real, solo más cerca (λ = 1 es una escala de referencia). λ &lt; 0 invierte k: lo lejano crece y el ojo queda detrás de la escena; no es una cámara real. Si λ se acerca al plano singular 1 + k·x = 0, k se limita y se indica el λ efectivo.</li>
+</ul>
+</details>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var S=0.5,HH=1,D1=14,P0=[0,6,2.5],MIND=0.25,RAD=Math.PI/180;
+var DEF_ANG={fondo:40,piso:19};
+var BASE={fondo:{psi:0,th:0},piso:{psi:0,th:90}};
+var PR={p1:[0,0],p2g:[35,0],p2c:[0,25],p3:[35,25]};
+var st={nu:0,lam:0,cv:1,psi:0,th:0,variant:'fondo',ang:40,guides:true,tpsi:35,tth:25,clamped:false,f:1};
+var LMIN=-1,LMAX=2,SW={lo:-0.6,hi:1.6,T:10};
+var TXT_SWEEP='▶ Barrido de λ −0.6 → 1.6',TXT_CONV='▶ Convertir paso a paso';
+var AXC=['#c8374a','#1f8a56','#2a64d6'],AXN=['X','Y','Z'];
+var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+var anim=null;
+
+/* ---------- escena (tiles; x derecha, y profundidad, z arriba), coordenadas CARTESIANAS verdaderas ---------- */
+var CUBE={x0:-1.5,x1:1.5,y0:5,y1:8,z0:0,z1:3};
+var PIL=[{x0:-3.5,x1:-2.5,y0:1.5,y1:2.5,z0:0,z1:6},{x0:2.5,x1:3.5,y0:1.5,y1:2.5,z0:0,z1:6}];
+function boxFaces(b){
+  var x0=b.x0,x1=b.x1,y0=b.y0,y1=b.y1,z0=b.z0,z1=b.z1;
+  return [
+    {n:'top',v:[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]]},
+    {n:'front',v:[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]]},
+    {n:'back',v:[[x1,y1,z0],[x0,y1,z0],[x0,y1,z1],[x1,y1,z1]]},
+    {n:'left',v:[[x0,y1,z0],[x0,y0,z0],[x0,y0,z1],[x0,y1,z1]]},
+    {n:'right',v:[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]]}
+  ];
+}
+function boxObj(b,pal){
+  var c=[(b.x0+b.x1)/2,(b.y0+b.y1)/2,(b.z0+b.z1)/2];
+  return {c:c,faces:boxFaces(b).map(function(f){return {v:f.v,pal:pal[f.n]||pal.side,cull:true,outline:true};})};
+}
+var PALPIL={top:['#9ccdb0','#86bd9d'],front:['#4f9a76','#448a68'],side:['#3a7a5a','#316c4f']};
+var BASEOBJ=[
+  {c:null,faces:[{v:[[-6,0,0],[6,0,0],[6,12,0],[-6,12,0]],pal:['#e6dec4','#d6cca8'],cull:false,outline:false}]},
+  {c:null,faces:[{v:[[-6,12,0],[6,12,0],[6,12,7],[-6,12,7]],pal:['#a9bad0','#8fa5c0'],cull:false,outline:false}]}
+];
+var SOLIDS=[
+  boxObj(CUBE,{top:['#f4b273','#e8a05c'],front:['#e08440','#d2752f'],side:['#b9602b','#a95524']}),
+  boxObj(PIL[0],PALPIL),
+  boxObj(PIL[1],PALPIL)
+];
+var PTS=[];
+BASEOBJ.concat(SOLIDS).forEach(function(o){o.faces.forEach(function(f){f.v.forEach(function(v){PTS.push(v);});});});
+var EDGES=(function(){
+  var b=CUBE,e=[];
+  [b.y0,b.y1].forEach(function(y){[b.z0,b.z1].forEach(function(z){e.push([0,[b.x0,y,z],[b.x1,y,z]]);});});
+  [b.x0,b.x1].forEach(function(x){[b.z0,b.z1].forEach(function(z){e.push([1,[x,b.y0,z],[x,b.y1,z]]);});});
+  [b.x0,b.x1].forEach(function(x){[b.y0,b.y1].forEach(function(y){e.push([2,[x,y,b.z0],[x,y,b.z1]]);});});
+  return e;
+})();
+
+/* ---------- matemática ---------- */
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function sub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+/* cizalla N_s del cavalier (grupo: N_a N_b = N_(a+b)); s = 1 es el cavalier completo */
+function shear(v,s){
+  var a=st.ang*RAD;
+  if(st.variant==='fondo')return [v[0]+s*S*Math.cos(a)*v[1],v[1],v[2]+s*S*Math.sin(a)*v[1]];
+  return [v[0]+s*HH*Math.sin(a)*v[2],v[1]+s*HH*Math.cos(a)*v[2],v[2]];
+}
+function camV(){
+  var p=st.psi*RAD,t=st.th*RAD,cp=Math.cos(p),sp=Math.sin(p),ct=Math.cos(t),sn=Math.sin(t);
+  return {r:[cp,-sp,0],u:[sp*sn,cp*sn,ct],f:[sp*ct,cp*ct,-sn]};
+}
+function vpOf(A,k,d){
+  var kd=dot(k,d);
+  if(Math.abs(kd)<1e-7)return null;
+  return {u:dot(A[0],d)/kd,v:dot(A[1],d)/kd};
+}
+function dist3(p,q){return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);}
+
+/* ---------- paneles ---------- */
+function mkPanel(cvId,roId,raw){
+  var cv=$(cvId);
+  return {cv:cv,ctx:cv.getContext('2d'),ro:$(roId),raw:raw,W:600,H:450,dpr:1,info:null};
+}
+var PA=mkPanel('cvA','roA',false),PB=mkPanel('cvB','roB',true);
+var PANELS=[PA,PB];
+
+function getT(p,A,k,s){
+  var a=1e9,b=-1e9,c=1e9,d=-1e9,Pp=shear(P0,s);
+  [[0,0,0],k].forEach(function(kk){
+    PTS.forEach(function(X){
+      var x=sub(shear(X,s),Pp),D=1+dot(kk,x),u=dot(A[0],x)/D,v=dot(A[1],x)/D;
+      a=Math.min(a,u);b=Math.max(b,u);c=Math.min(c,v);d=Math.max(d,v);
+    });
+  });
+  var m=0.08,sc=Math.min(p.W*(1-2*m)/Math.max(b-a,1e-6),p.H*(1-2*m)/Math.max(d-c,1e-6));
+  return {sc:sc,ox:p.W/2-sc*(a+b)/2,oy:p.H/2+sc*(c+d)/2};
+}
+function mkProj(A,k,T,s){
+  var Pp=shear(P0,s);
+  return function(X){
+    var x=sub(shear(X,s),Pp),D=1+dot(k,x),u=dot(A[0],x)/D,v=dot(A[1],x)/D;
+    return {u:u,v:v,D:D,x:T.ox+T.sc*u,y:T.oy-T.sc*v};
+  };
+}
+function drawFace(ctx,f,proj){
+  var V=f.v,p=V.map(proj),i,j;
+  for(i=0;i<4;i++)if(p[i].D<0.05)return;
+  if(f.cull){
+    var area=0;
+    for(i=0;i<4;i++){var q=p[i],r=p[(i+1)%4];area+=q.u*r.v-r.u*q.v;}
+    if(area<=1e-9)return;
+  }
+  var nu=Math.max(1,Math.round(dist3(V[0],V[1]))),nv=Math.max(1,Math.round(dist3(V[0],V[3])));
+  var g=[];
+  for(i=0;i<=nu;i++){
+    g[i]=[];
+    for(j=0;j<=nv;j++){
+      var s=i/nu,t=j/nv;
+      g[i][j]=proj([
+        V[0][0]+s*(V[1][0]-V[0][0])+t*(V[3][0]-V[0][0]),
+        V[0][1]+s*(V[1][1]-V[0][1])+t*(V[3][1]-V[0][1]),
+        V[0][2]+s*(V[1][2]-V[0][2])+t*(V[3][2]-V[0][2])
+      ]);
+    }
+  }
+  ctx.lineWidth=0.7;ctx.strokeStyle='rgba(0,0,0,0.16)';ctx.lineJoin='round';
+  for(i=0;i<nu;i++)for(j=0;j<nv;j++){
+    ctx.beginPath();
+    ctx.moveTo(g[i][j].x,g[i][j].y);ctx.lineTo(g[i+1][j].x,g[i+1][j].y);
+    ctx.lineTo(g[i+1][j+1].x,g[i+1][j+1].y);ctx.lineTo(g[i][j+1].x,g[i][j+1].y);ctx.closePath();
+    ctx.fillStyle=((i+j)%2)?f.pal[1]:f.pal[0];
+    ctx.fill();ctx.stroke();
+  }
+  if(f.outline){
+    ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);
+    for(i=1;i<4;i++)ctx.lineTo(p[i].x,p[i].y);
+    ctx.closePath();ctx.lineWidth=1.6;ctx.strokeStyle='rgba(20,20,18,0.7)';ctx.stroke();
+  }
+}
+function longLine(ctx,p,q){
+  var dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy);
+  if(L<1e-6)return;
+  var t=6000/L;
+  ctx.beginPath();ctx.moveTo(p.x-dx*t,p.y-dy*t);ctx.lineTo(q.x+dx*t,q.y+dy*t);ctx.stroke();
+}
+function label(ctx,txt,x,y,col,align){
+  ctx.font='600 13px system-ui,sans-serif';ctx.textAlign=align||'center';ctx.textBaseline='middle';
+  ctx.lineWidth=4;ctx.strokeStyle='rgba(255,255,255,0.92)';ctx.strokeText(txt,x,y);
+  ctx.fillStyle=col;ctx.fillText(txt,x,y);
+}
+function fmtAng(a){
+  if(a===null||!isFinite(a))return '—';
+  return (Math.abs(a)<0.05?'0.0':(a>0?'+':'')+a.toFixed(1))+'°';
+}
+function drawPanel(p,c,k){
+  var ctx=p.ctx,W=p.W,H=p.H,s=p.raw?1:1-st.nu;
+  var A=[c.r,c.u],T=getT(p,A,k,s),proj=mkProj(A,k,T,s);
+  ctx.setTransform(p.dpr,0,0,p.dpr,0,0);
+  ctx.fillStyle='#f7f6f1';ctx.fillRect(0,0,W,H);
+  var Pp=shear(P0,s);
+  var solids=SOLIDS.slice().sort(function(a,b){return dot(c.f,shear(b.c,s))-dot(c.f,shear(a.c,s));});
+  BASEOBJ.concat(solids).forEach(function(o){o.faces.forEach(function(f){drawFace(ctx,f,proj);});});
+
+  /* direcciones de los ejes del cubo en el mundo de este panel (con o sin cizalla) y sus fugas */
+  var dirs=[0,1,2].map(function(i){var e=[0,0,0];e[i]=1;return shear(e,s);});
+  var vps=dirs.map(function(d){
+    var q=vpOf(A,k,d);
+    return q?{u:q.u,v:q.v,x:T.ox+T.sc*q.u,y:T.oy-T.sc*q.v}:null;
+  });
+  var nFin=vps.filter(Boolean).length;
+  /* horizonte del suelo del panel: recta por las fugas de las dos direcciones del suelo */
+  var hp=null,hq=null,hAng=null,i;
+  if(vps[0]&&vps[1]){hp=vps[0];hq=vps[1];}
+  else if(vps[1]){hp=vps[1];hq={x:hp.x+dot(A[0],dirs[0])*T.sc,y:hp.y-dot(A[1],dirs[0])*T.sc};}
+  else if(vps[0]){hp=vps[0];hq={x:hp.x+dot(A[0],dirs[1])*T.sc,y:hp.y-dot(A[1],dirs[1])*T.sc};}
+  if(hp&&Math.hypot(hq.x-hp.x,hq.y-hp.y)>1e-6){
+    hAng=-Math.atan2(hq.y-hp.y,hq.x-hp.x)/RAD;
+    if(hAng>90)hAng-=180;
+    if(hAng<=-90)hAng+=180;
+  }
+  if(st.guides){
+    ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
+    ctx.lineWidth=1;ctx.setLineDash([5,4]);
+    EDGES.forEach(function(e){
+      if(!vps[e[0]])return;
+      ctx.strokeStyle=AXC[e[0]];ctx.globalAlpha=0.7;
+      longLine(ctx,proj(e[1]),proj(e[2]));
+    });
+    ctx.globalAlpha=1;
+    if(hp&&hAng!==null){
+      ctx.strokeStyle='#6f6c60';ctx.lineWidth=1.2;ctx.setLineDash([2,5]);
+      longLine(ctx,hp,hq);
+      var dxh=hq.x-hp.x;
+      if(Math.abs(dxh)>1e-6){
+        var lx=10,al='left',ly=hp.y+(hq.y-hp.y)*(lx-hp.x)/dxh;
+        vps.forEach(function(P){if(P&&P.x<170&&Math.abs(P.y-ly)<30){lx=W-10;al='right';}});
+        if(al==='left'&&ly<40){lx=W-10;al='right';}
+        if(al==='right')ly=hp.y+(hq.y-hp.y)*(lx-hp.x)/dxh;
+        if(ly>14&&ly<H-14)label(ctx,'horizonte',lx,ly-9,'#5c5a50',al);
+      }
+    }
+    ctx.restore();
+    ctx.setLineDash([]);
+    for(i=0;i<3;i++){
+      var P=vps[i];if(!P)continue;
+      if(P.x>8&&P.x<W-8&&P.y>8&&P.y<H-8){
+        ctx.beginPath();ctx.arc(P.x,P.y,6,0,6.2832);ctx.fillStyle=AXC[i];ctx.fill();
+        ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();
+        label(ctx,'F'+AXN[i],P.x+10,P.y-12,AXC[i],'left');
+      }else{
+        var cx=W/2,cy=H/2,dx=P.x-cx,dy=P.y-cy,hx=W/2-18,hy=H/2-18;
+        var tt=Math.min(hx/Math.max(Math.abs(dx),1e-9),hy/Math.max(Math.abs(dy),1e-9));
+        var ex=cx+dx*tt,ey=cy+dy*tt,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+        ctx.beginPath();
+        ctx.moveTo(ex,ey);
+        ctx.lineTo(ex-ux*12-uy*6,ey-uy*12+ux*6);
+        ctx.lineTo(ex-ux*12+uy*6,ey-uy*12-ux*6);
+        ctx.closePath();ctx.fillStyle=AXC[i];ctx.fill();
+        label(ctx,'F'+AXN[i],ex-ux*30,ey-uy*30,AXC[i]);
+      }
+    }
+  }
+  ctx.setLineDash([]);
+  var title;
+  if(st.lam===0)title=(p.raw?'Cavalier sin normalizar':(st.nu===0?'Cavalier':(st.nu>=1?'Cartesiano':'Normalizando · ν = '+st.nu.toFixed(2))))+' · sin fugas';
+  else title=(st.lam<0?'Perspectiva inversa · ':'Perspectiva · ')+nFin+(nFin===1?' fuga':' fugas');
+  label(ctx,title,12,18,'#1d1d1b','left');
+  p.cv.setAttribute('aria-label',(p.raw?'Panel B, sin normalizar. ':'Panel A, con normalización. ')+title+', ν = '+(p.raw?'0.00':st.nu.toFixed(2))+', λ = '+st.lam.toFixed(2)+'.');
+  /* verticales del cubo: ángulo en pantalla respecto a la vertical */
+  var q0=proj([0,6.5,0]),q1=proj([0,6.5,3]),vlen=Math.hypot(q1.x-q0.x,q1.y-q0.y);
+  var vTilt=vlen<3?null:Math.atan2(q1.x-q0.x,q0.y-q1.y)/RAD;
+  /* inclinación del propio mundo de este panel: suelo (normal del plano X-Y) y verticales (eje Z) respecto del mundo cartesiano */
+  var nrm=[dirs[0][1]*dirs[1][2]-dirs[0][2]*dirs[1][1],dirs[0][2]*dirs[1][0]-dirs[0][0]*dirs[1][2],dirs[0][0]*dirs[1][1]-dirs[0][1]*dirs[1][0]];
+  var floorTilt=Math.acos(Math.max(-1,Math.min(1,nrm[2]/Math.hypot(nrm[0],nrm[1],nrm[2]))))/RAD;
+  var vertTilt=Math.acos(Math.max(-1,Math.min(1,dirs[2][2]/Math.hypot(dirs[2][0],dirs[2][1],dirs[2][2]))))/RAD;
+  p.info={hAng:hAng,vTilt:vTilt,nFin:nFin,vps:vps,A:A,T:T,floorTilt:floorTilt,vertTilt:vertTilt};
+}
+
+function frame(){
+  var c=camV(),ks=st.lam/D1,k=[ks*c.f[0],ks*c.f[1],ks*c.f[2]*st.cv],minD=1e9;
+  [1-st.nu,1].forEach(function(s){
+    var Pp=shear(P0,s);
+    PTS.forEach(function(X){minD=Math.min(minD,1+dot(k,sub(shear(X,s),Pp)));});
+  });
+  st.clamped=false;st.f=1;
+  if(minD<MIND){var f=(1-MIND)/(1-minD);k=k.map(function(v){return v*f;});st.clamped=true;st.f=f;}
+  PANELS.forEach(function(p){drawPanel(p,c,k);});
+  readout(c,k);
+}
+function panelRo(p){
+  var i=p.info,rows=[];
+  rows.push(['Horizonte',i.hAng===null?'no hay (sin fugas en el suelo)':fmtAng(i.hAng)+(Math.abs(i.hAng)<0.05?' · nivelado':' · inclinado')]);
+  rows.push(['Verticales del cubo',i.vTilt===null?'vistas de punta':fmtAng(i.vTilt)+' de la vertical']);
+  rows.push(['Fugas finitas',String(i.nFin)]);
+  rows.push(['Mundo de este panel','suelo inclinado '+i.floorTilt.toFixed(1)+'° · verticales inclinadas '+i.vertTilt.toFixed(1)+'°']);
+  var bad=[false,false,false,false];
+  if(p.raw){
+    bad[0]=st.lam!==0&&i.hAng!==null&&Math.abs(i.hAng)>=0.5;
+    bad[1]=st.lam!==0&&i.vTilt!==null&&Math.abs(i.vTilt)>=2;
+    bad[3]=i.floorTilt>=0.5||i.vertTilt>=0.5;
+  }
+  p.ro.innerHTML='<dl>'+rows.map(function(r,n){return '<dt>'+r[0]+'</dt><dd'+(bad[n]?' class="bad"':'')+'>'+r[1]+'</dd>';}).join('')+'</dl>';
+}
+function fmt0(v){return Math.abs(v-Math.round(v))<0.05?String(Math.round(v)):v.toFixed(1);}
+function readout(c,k){
+  PANELS.forEach(panelRo);
+  var rows=[],i,ia=PA.info;
+  rows.push(['ν · normalización',st.nu.toFixed(2)]);
+  rows.push(['Cámara','giro '+fmt0(st.psi)+'°, cabeceo '+fmt0(st.th)+'°'+(st.lam!==0?', a '+Math.abs(D1/(st.lam*st.f)).toFixed(1)+' tiles del centro':'')]);
+  rows.push(['λ · perspectiva',st.lam.toFixed(2)+(st.clamped?' · limitado: λ efectivo '+(st.lam*st.f).toFixed(2)+' (el plano singular está cerca)':'')]);
+  rows.push(['k',k.map(function(v){return v.toFixed(3);}).join(' , ')+'  (por tile; cada componente ≠ 0 crea una fuga)']);
+  rows.push(['Convergencia vertical',Math.round(st.cv*100)+' % de la cámara real'+(st.cv<1?' · cámara con shift de lente':'')+(Math.abs(st.psi)<0.05&&st.th>0&&st.th<90?' · fugas (escala de xf.js) = '+(1+st.cv).toFixed(2)+', θ de T = '+(Math.atan(st.cv*Math.tan(st.th*RAD))/RAD).toFixed(1)+'°':'')]);
+  for(i=0;i<3;i++){
+    var P=ia.vps[i],txt;
+    if(!P)txt='en el infinito (las paralelas siguen paralelas)';
+    else if(P.x>0&&P.x<PA.W&&P.y>0&&P.y<PA.H)txt='dentro del cuadro';
+    else txt='fuera del cuadro, a '+(Math.hypot(P.x-PA.W/2,P.y-PA.H/2)/PA.W).toFixed(1)+' anchos del centro';
+    rows.push(['Fuga '+AXN[i]+' (panel A)',txt]);
+  }
+  var kd=null,g=[-c.f[0],-c.f[1],-c.f[2]],kdv=dot(k,g);
+  var eye;
+  if(Math.abs(kdv)<1e-9)eye='en el infinito (proyección paralela)';
+  else{
+    var s=1-st.nu,Pp=shear(P0,s),C=[Pp[0]-g[0]/kdv,Pp[1]-g[1]/kdv,Pp[2]-g[2]/kdv];
+    eye='('+C.map(function(v){return v.toFixed(1);}).join(' , ')+')'+(st.lam<0?' · detrás de la escena':'');
+  }
+  rows.push(['Ojo (panel A)',eye]);
+  var lec=null;
+  if(st.lam!==0&&st.nu<1)lec='A todavía conserva parte de la cizalla (ν &lt; 1): termina el paso 1 y A y B dejan de coincidir.';
+  else if(st.lam<0)lec='perspectiva inversa: lo lejano crece. El ojo matemático queda detrás de la escena: no es una cámara real y se pinta con el orden del cavalier.';
+  else if(st.lam>1)lec='más fuerte que λ = 1 (λ = 1 es solo una escala de referencia, no una cámara concreta).';
+  else if(st.lam!==0&&st.nu>=1)lec='A es una cámara pinhole sobre el mundo cartesiano. B usa la misma cámara sobre los datos cizallados: su horizonte o sus verticales salen inclinados.';
+  if(lec)rows.push(['Lectura',lec]);
+  $('roC').innerHTML='<dl>'+rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>';}).join('')+'</dl>';
+}
+
+/* ---------- interfaz ---------- */
+var el={cv:$('cv'),cvo:$('cvo'),nu:$('nu'),nuo:$('nuo'),lam:$('lam'),lamo:$('lamo'),th:$('th'),tho:$('tho'),psi:$('psi'),psio:$('psio'),ang:$('ang'),ango:$('ango'),guides:$('guides'),sweep:$('sweep'),conv:$('conv'),stage:$('stage')};
+var presetBtns=Array.prototype.slice.call(document.querySelectorAll('[data-p]'));
+var varRadios=Array.prototype.slice.call(document.querySelectorAll('input[name=var]'));
+function snapState(){return {nu:st.nu,lam:st.lam,cv:st.cv,psi:st.psi,th:st.th,variant:st.variant,ang:st.ang,guides:st.guides,tpsi:st.tpsi,tth:st.tth};}
+function near(a,b){return Math.abs(a-b)<0.5;}
+function sync(){
+  el.nu.value=st.nu;el.nuo.textContent=st.nu.toFixed(2);
+  el.lam.value=st.lam;el.lamo.textContent=st.lam.toFixed(2);
+  el.cv.value=st.cv;el.cvo.textContent=Math.round(st.cv*100)+' %';
+  el.th.value=st.th;el.tho.textContent=fmt0(st.th)+'°';
+  el.psi.value=st.psi;el.psio.textContent=fmt0(st.psi)+'°';
+  el.ang.value=st.ang;el.ango.textContent=st.ang+'°';
+  el.guides.checked=st.guides;
+  varRadios.forEach(function(r){r.checked=(r.value===st.variant);});
+  var b=BASE[st.variant];
+  presetBtns.forEach(function(btn){
+    var n=btn.dataset.p,on;
+    if(n==='cav')on=st.nu===0&&st.lam===0&&near(st.psi,b.psi)&&near(st.th,b.th);
+    else on=st.nu>=1&&st.lam!==0&&near(st.psi,PR[n][0])&&near(st.th,PR[n][1]);
+    btn.setAttribute('aria-pressed',on?'true':'false');
+  });
+  frame();
+}
+var convTok=null;
+function stopAnim(){
+  anim=null;convTok=null;
+  el.sweep.textContent=TXT_SWEEP;el.conv.textContent=TXT_CONV;
+}
+function ease(x){x=Math.min(1,Math.max(0,x));return 0.5-0.5*Math.cos(Math.PI*x);}
+function r3(v){return Math.round(v*1000)/1000;}
+function tween(to,dur,done){
+  var my={},from={},key;
+  anim=my;
+  for(key in to)from[key]=st[key];
+  if(RM||dur<=0){for(key in to)st[key]=to[key];sync();if(anim===my)anim=null;if(done)done();return;}
+  var t0=performance.now();
+  (function step(now){
+    if(anim!==my)return;
+    var x=Math.min(1,(now-t0)/dur),e=ease(x);
+    for(key in to)st[key]=r3(from[key]+(to[key]-from[key])*e);
+    sync();
+    if(x<1)requestAnimationFrame(step);
+    else{anim=null;if(done)done();}
+  })(t0);
+}
+function goPreset(n){
+  stopAnim();el.stage.textContent='';
+  if(n==='cav'){var b=BASE[st.variant];tween({nu:0,lam:0,psi:b.psi,th:b.th},1000);return;}
+  var pr=PR[n];st.tpsi=pr[0];st.tth=pr[1];
+  var to={psi:pr[0],th:pr[1],nu:1};
+  if(Math.abs(st.lam)<0.05)to.lam=0.7;
+  tween(to,1000);
+}
+function runConv(){
+  stopAnim();
+  var b=BASE[st.variant],tp=st.tpsi,tt=st.tth,my={};
+  st.nu=0;st.lam=0;st.psi=b.psi;st.th=b.th;sync();
+  convTok=my;
+  el.conv.textContent='⏸ Detener';
+  var steps=[
+    {t:'Paso 1 de 3 · Normalizar: se deshace la cizalla del cavalier (ν 0 → 1)',to:{nu:1},d:1900},
+    {t:'Paso 2 de 3 · Cámara: gira y cabecea a '+fmt0(tp)+'° y '+fmt0(tt)+'° (aparecen las direcciones de fuga)',to:{psi:tp,th:tt},d:2100},
+    {t:'Paso 3 de 3 · Perspectiva: λ 0 → 0.8',to:{lam:0.8},d:2300}
+  ],i=0;
+  (function next(){
+    if(convTok!==my)return;
+    if(i>=steps.length){convTok=null;anim=null;el.conv.textContent=TXT_CONV;el.stage.textContent='Listo: cavalier → cartesiano → perspectiva. Compara A con B.';return;}
+    var s=steps[i++];el.stage.textContent=s.t;
+    tween(s.to,s.d,function(){setTimeout(next,350);});
+  })();
+}
+function bind(){
+  el.nu.addEventListener('input',function(){stopAnim();st.nu=+el.nu.value;sync();});
+  el.lam.addEventListener('input',function(){stopAnim();st.lam=+el.lam.value;sync();});
+  el.cv.addEventListener('input',function(){stopAnim();st.cv=+el.cv.value;sync();});
+  el.th.addEventListener('input',function(){stopAnim();st.th=+el.th.value;sync();});
+  el.psi.addEventListener('input',function(){stopAnim();st.psi=+el.psi.value;sync();});
+  el.ang.addEventListener('input',function(){stopAnim();st.ang=+el.ang.value;sync();});
+  el.guides.addEventListener('change',function(){st.guides=el.guides.checked;sync();});
+  varRadios.forEach(function(r){
+    r.addEventListener('change',function(){
+      if(!r.checked)return;
+      stopAnim();el.stage.textContent='';
+      st.variant=r.value;st.ang=DEF_ANG[r.value];
+      var b=BASE[st.variant];st.nu=0;st.lam=0;st.psi=b.psi;st.th=b.th;
+      sync();
+    });
+  });
+  presetBtns.forEach(function(b){b.addEventListener('click',function(){goPreset(b.dataset.p);});});
+  el.sweep.addEventListener('click',function(){
+    var wasSweep=el.sweep.textContent!==TXT_SWEEP;
+    stopAnim();
+    if(wasSweep)return;
+    var u0=Math.min(1,Math.max(0,(st.lam-SW.lo)/(SW.hi-SW.lo))),p0=Math.acos(1-2*u0),t0=performance.now(),my={};
+    anim=my;el.sweep.textContent='⏸ Detener';
+    (function tick(now){
+      if(anim!==my)return;
+      var t=(now-t0)/1000;
+      st.lam=r3(SW.lo+(SW.hi-SW.lo)*(0.5-0.5*Math.cos(p0+2*Math.PI*t/SW.T)));
+      sync();requestAnimationFrame(tick);
+    })(t0);
+  });
+  el.conv.addEventListener('click',function(){
+    if(convTok){stopAnim();el.stage.textContent='';return;}
+    runConv();
+  });
+}
+function resize(){
+  PANELS.forEach(function(p){
+    var r=p.cv.getBoundingClientRect();
+    p.dpr=Math.min(window.devicePixelRatio||1,2);
+    p.W=Math.max(260,Math.round(r.width));p.H=Math.round(p.W*3/4);
+    p.cv.width=Math.round(p.W*p.dpr);p.cv.height=Math.round(p.H*p.dpr);
+  });
+  frame();
+}
+function start(d){
+  if(d&&typeof d==='object'){
+    ['nu','lam','cv','psi','th','ang','tpsi','tth'].forEach(function(n){if(typeof d[n]==='number'&&isFinite(d[n]))st[n]=d[n];});
+    if(d.variant==='fondo'||d.variant==='piso')st.variant=d.variant;
+    if(typeof d.guides==='boolean')st.guides=d.guides;
+  }
+  st.lam=Math.min(LMAX,Math.max(LMIN,st.lam));
+  st.nu=Math.min(1,Math.max(0,st.nu));
+  st.cv=Math.min(1,Math.max(0,st.cv));
+  st.th=Math.min(90,Math.max(0,st.th));
+  st.psi=Math.min(60,Math.max(-60,st.psi));
+  if(!d||typeof d.psi!=='number'){st.psi=BASE[st.variant].psi;st.th=BASE[st.variant].th;}
+  bind();
+  if(typeof ResizeObserver!=='undefined')PANELS.forEach(function(p){new ResizeObserver(function(){resize();}).observe(p.cv);});
+  window.addEventListener('resize',resize);
+  resize();sync();
+}
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(snapState);
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+window.__mock={st:st,sync:sync};
+})();
+</script>
+</body>
+</html>
