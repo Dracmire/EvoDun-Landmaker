@@ -35,26 +35,96 @@ def build(vista, out):
         pts.append([u0, zs]); return pts
     def zrow(wx, wy, row, base=0.0): return A.z_of(wx, wy, base, row)
     Xmin, Xmax = 20, 380
-    # ---- the ground: cobbles on the plaza (a polygon whose right edge is the curb of the water), water everywhere under it
-    xcurb = A.X(985, 300)                                                        # the curb line: parallel to y, through the stair head
-    solids.append(dict(kind='plane', poly=[[Xmin, 20], [Xmax, 20], [Xmax, 380], [Xmin, 380]], z=-9.0, mat='water'))   # placeholder, replaced below once the stair foot is known
-    # ---- stairs down to the water (right): the head at the plaza level (row 318), the foot where its lowest tread meets the pier planks
-    xl = A.X(888, 318); xr = A.X(978, 318); ytop = A.Y(318)
-    foot = A.solve(950, 500, {'x': xl}); ybot, zbot = foot['y'], foot['z']
+    # ---- LEVELS (README "OT2 no. 12, round 2: the level sheet of the plaza"; z = 0 is the plaza floor, in cells)
+    # pit (rows 2-4 of the sheet): the rim is at the plaza level, the brick retaining wall drops to the lowest brick read
+    y_w = A.Y(440); x_a = A.X(355, 440); x_E = A.X(480, 430)                       # coping row (z = 0), its left end, the east edge (a line in depth: the same x at (432, 590))
+    z_pit = A.z_of(A.X(400, 440), y_w, 0.0, 557)                                   # lowest visible brick, read from two pixels (README row 3-4)
+    # stair (rows 8-11): the east cream coping is a line in depth; head (985, 310) at the plaza level, foot read on the same line
+    xc, yc = A.at(985, 310, 0.0); sol = A.solve(1010, 440, {'x': xc}); slope = sol['z'] / (sol['y'] - yc)       # z per cell of depth along the stair (negative: it goes down)
+    lo, hi = yc, yc + 200.0
+    for _ in range(80):                                                             # the foot: where the descending line reaches the image row 505 (last tread of the shot)
+        m = (lo + hi) / 2; row = A.project(xc, m, slope * (m - yc))[1]
+        if row < 505: lo = m
+        else: hi = m
+    yfoot = (lo + hi) / 2; zbot = slope * (yfoot - yc)
+    xl = A.X(888, 318); xr = xc; ytop = yc
+    log['levels'] = dict(plaza=0.0, pit_floor=z_pit, stair_foot=zbot, stair_head_y=ytop, stair_foot_y=yfoot, stair_slope=slope, wall_y=y_w, wall_x=[x_a, x_E])
+    water_z = zbot - 0.5                                                            # ASSUME (row 13)
+    xcurb = xr + 0.9; ybot = yfoot
+    xfen0 = A.X(822, 575); yfen0 = A.Y(575); yfen1 = A.Y(495)                       # the lattice fence at the stair foot: a diagonal on the plaza edge (row 12)
+    # roof of the building in the pit (row 7): eave below the plaza (ASSUME -5.0), ridge fitted on the two pixels but never above 0
+    ze_b = -5.0
+    xe_, yne_ = A.at(350, 407, ze_b); best = None
+    for k in range(20, 400):
+        w = k * 0.1
+        for j in range(0, 60):
+            zr = ze_b + 0.1 * (j + 1); px_, py_ = A.project(xe_ - w / 2, yne_ + w / 2, zr); e = (px_ - 175) ** 2 + (py_ - 335) ** 2
+            if zr <= -0.3 and (best is None or e < best[0]): best = (e, w, zr)
+    _, wbl, zr_b = best; rise_bl = zr_b - ze_b
+    y_N2 = yne_ - 0.5                                                              # north wall of the pit west part: just north of the roof north eave (its face shows above the roof: a measured mismatch, README)
+    log['roof'] = dict(eave=ze_b, ridge=zr_b, width=wbl, ne_corner=[xe_, yne_], fit_px_error=best[0] ** 0.5, pit_north_y=y_N2)
+    # ---- the plaza floor: cobbles at z = 0, with the pit and the stair CUT OUT (no plane covers them); the water is a plane under the pier side only
+    solids.append(dict(kind='plane', poly=[[xfen0, 20], [Xmax, 20], [Xmax, 380], [xfen0, 380]], z=water_z, mat='water'))
+    for poly in ([[Xmin, 20], [x_a, 20], [x_a, y_N2], [Xmin, y_N2]],                # north of the pit's west part
+                 [[x_a, 20], [x_E, 20], [x_E, y_w], [x_a, y_w]],                    # the notch north of the brick wall
+                 [[x_E, 20], [xfen0, 20], [xfen0, 380], [x_E, 380]],                # east of the pit, west of the fence's end
+                 [[xfen0, 20], [xl, 20], [xl, yfen1], [xfen0, yfen0]],              # the plaza north of the lattice fence
+                 [[xl, 20], [xr + 0.9, 20], [xr + 0.9, ytop], [xl, ytop]]):         # north of the stair head
+        solids.append(dict(kind='plane', poly=poly, z=0.0, mat='cobble'))
+    # the pit: floor (two rectangles: an L), brick wall facing south (+ coping), north wall of the west part, cream curb along the east edge
+    solids.append(dict(kind='plane', poly=[[Xmin, y_N2], [x_a, y_N2], [x_a, 380], [Xmin, 380]], z=z_pit, mat='dark'))
+    solids.append(dict(kind='plane', poly=[[x_a, y_w], [x_E, y_w], [x_E, 380], [x_a, 380]], z=z_pit, mat='dark'))
+    solids.append(dict(kind='prism', poly=[[x_a, y_w - 1.4], [x_E, y_w - 1.4], [x_E, y_w], [x_a, y_w]], z0=z_pit, z1=0.0, side='redbrick', top='cream'))
+    solids.append(dict(kind='prism', poly=[[Xmin, y_N2 - 3.0], [x_a, y_N2 - 3.0], [x_a, y_N2], [Xmin, y_N2]], z0=z_pit, z1=0.0, side='stone', top='cream'))
+    solids.append(dict(kind='prism', poly=[[x_E, y_w - 1.4], [x_E + 0.9, y_w - 1.4], [x_E + 0.9, 380], [x_E, 380]], z0=z_pit, z1=0.12, side='stone', top='cream'))
+    # iron fence of the rim at the plaza level (row 5): along the wall's coping and along the east edge (a line in depth)
+    solids.append(dict(kind='rail', pts=[[x_a, y_w - 1.0, 0.0], [x_E, y_w - 1.0, 0.0]], h=1.65, post=1.6, w=0.2, mat='iron'))
+    solids.append(dict(kind='rail', pts=[[x_E + 0.45, y_w - 1.0, 0.12], [x_E + 0.45, 370.0, 0.12]], h=1.65, post=12.0, w=0.2, mat='iron'))
+    # building in the pit: body from the floor to the eave, hipped roof BELOW the plaza (row 6-7)
+    solids.append(dict(kind='prism', poly=[[xe_ - wbl, y_N2 + 0.5], [xe_, y_N2 + 0.5], [xe_, 380], [xe_ - wbl, 380]], z0=z_pit, z1=ze_b, side='stonep', top='stonep', topFace=False))
+    solids.append(dict(kind='hip', rect=[xe_ - wbl, yne_, xe_, 380.0], z0=ze_b, rise=rise_bl, mat='stonep', roof='roof', eave=0.0, body=False))
+    # ---- stairs down to the water (right): head at the plaza level, the foot on the pier of planks (rows 8-11)
     log['stairs'] = dict(x=[xl, xr], y=[ytop, ybot], zdrop=zbot)
     pier = [A.at(*p, zbot) for p in [(958, 524), (1062, 524), (1135, 640), (930, 640)]]
-    water_z = zbot - 0.5
-    solids[0] = dict(kind='plane', poly=[[Xmin, 20], [Xmax, 20], [Xmax, 380], [Xmin, 380]], z=water_z, mat='water')
-    xfen0 = A.X(822, 575); yfen0 = A.Y(575); yfen1 = A.Y(495)                    # the iron fence line at the stair foot: the plaza ends there (south-east of it: the pier and the water)
-    for poly in ([[Xmin, 20], [xfen0, 20], [xfen0, 380], [Xmin, 380]], [[xfen0, 20], [xl, 20], [xl, yfen1], [xfen0, yfen0]], [[xl, 20], [xcurb, 20], [xcurb, ytop], [xl, ytop]]):
-        solids.append(dict(kind='plane', poly=poly, z=0.0, mat='cobble'))
     n_st = 10
-    solids.append(dict(kind='stairs', across=[xl, xr], start=ytop, dir='+y', len=ybot - ytop, zHigh=0.0, zLow=zbot, n=n_st, mat='stone', tread='slab', riser='stone', skirt=zbot - water_z))
+    solids.append(dict(kind='stairs', across=[xl, xr], start=ytop, dir='+y', len=ybot - ytop, zHigh=0.0, zLow=zbot, n=n_st, mat='stone', tread='slab', riser='dark', skirt=0.0))
     solids.append(dict(kind='plane', poly=[list(p) for p in pier], z=zbot + 0.02, mat='wood'))
-    # curb / parapet strip right of the stairs (cream coping) and the stone wall under it
-    solids.append(dict(kind='prism', poly=[[xr, ytop], [xr + 0.9, ytop], [xr + 0.9, ybot], [xr, ybot]], z0=zbot, z1=0.25, side='stonep', top='stonep'))
-    # balustrade along the west edge of the stairs (sloped) and the fence at the foot (the iron rail of the shot), posts every 2.4 cells
-    solids.append(dict(kind='rail', pts=[[xl, ytop, 0.0], [xl, ybot, zbot]], h=2.2, post=2.4, w=0.22, mat='iron'))
+    # the cream coping of the stair's east side: its top follows the treads (a sloped strip), plus its west face
+    solids.append(dict(kind='quad', v=[[xr, ytop, 0.25], [xr + 0.9, ytop, 0.25], [xr + 0.9, ybot, zbot + 0.25], [xr, ybot, zbot + 0.25]], out=[xr + 0.45, (ytop + ybot) / 2, zbot / 2 - 3.0], mat='stonep'))
+    solids.append(dict(kind='quad', v=[[xr, ytop, 0.25], [xr, ybot, zbot + 0.25], [xr, ybot, zbot], [xr, ytop, 0.0]], out=[xr + 5.0, (ytop + ybot) / 2, zbot / 2], mat='stonep'))
+    solids.append(dict(kind='quad', v=[[xr + 0.9, ytop, 0.25], [xr + 0.9, ybot, zbot + 0.25], [xr + 0.9, ybot, water_z], [xr + 0.9, ytop, water_z]], out=[xr - 5.0, (ytop + ybot) / 2, zbot / 2], mat='stone'))
+    # balustrade along the west edge of the stair (it follows the treads) and the lattice fence that closes its foot (a diagonal on the plaza edge)
+    # the balustrade is read on the shot as a TOP-RAIL line (889, 320) -> (958, 478): its rows give y (the row of a top does not depend on x), the columns give x; it is a straight line in plan, extended to the head and the foot of the stair
+    def rail_y(row, h=2.2):
+        lo, hi = ytop - 10.0, ybot + 40.0
+        for _ in range(80):
+            m = (lo + hi) / 2; zz = max(slope * (m - ytop), zbot - 3.0) + h
+            if A.project(xl, m, zz)[1] < row: lo = m
+            else: hi = m
+        return (lo + hi) / 2
+    yb1, yb2 = rail_y(320), rail_y(478)
+    zb1, zb2 = slope * (yb1 - ytop), slope * (yb2 - ytop)
+    xb1 = A.at(889, 320, zb1 + 2.2)[0]; xb2 = A.at(958, 478, zb2 + 2.2)[0]
+    kx = (xb2 - xb1) / (yb2 - yb1)
+    xr0 = xb1 + kx * (ytop - yb1); xr1 = xb1 + kx * (ybot - yb1)
+    log['balustrade'] = dict(y=[yb1, yb2], x=[xb1, xb2], head_x=xr0, foot_x=xr1, floor_z=[zb1, zb2])
+    solids.append(dict(kind='rail', pts=[[xr0, ytop, 0.0], [xr1, ybot, zbot]], h=2.2, post=2.4, w=0.22, mat='iron'))
+    # the 12 points of the Z-line measurement (tools/vista/medir_z.py): a point of the SCENE (world, z) paired with the pixel of the judge it was authored from; measured through the camera of the LAST loop, so the camera's move shows
+    yc2 = A.solve(1010, 440, {'x': xc})['y']
+    log['zpts'] = {
+        'pit east edge, near':   dict(w=[x_E, A.at(480, 430, 0.0)[1], 0.0], judge=[480, 430]),
+        'pit east edge, far':    dict(w=[x_E, A.at(432, 590, 0.0)[1], 0.0], judge=[432, 590]),
+        'stair coping, head':    dict(w=[xc, ytop, 0.0], judge=[985, 310]),
+        'stair coping, mid':     dict(w=[xc, yc2, slope * (yc2 - ytop)], judge=[1010, 440]),
+        'balustrade top, head':  dict(w=[xb1, yb1, zb1 + 2.2], judge=[889, 320]),
+        'balustrade top, foot':  dict(w=[xb2, yb2, zb2 + 2.2], judge=[958, 478]),
+        'lattice fence, west':   dict(w=[xfen0, yfen0, 0.0], judge=[822, 575]),
+        'lattice fence, east':   dict(w=[xl, yfen1, 0.0], judge=[958, 500]),
+        'roof ridge, north end': dict(w=[xe_ - wbl / 2, yne_ + wbl / 2, zr_b], judge=[175, 335]),
+        'roof NE eave corner':   dict(w=[xe_, yne_, ze_b], judge=[350, 407]),
+        'pier edge, back':       dict(w=[pier[0][0], pier[0][1], zbot + 0.02], judge=[958, 524]),
+        'pier edge, front':      dict(w=[pier[3][0], pier[3][1], zbot + 0.02], judge=[930, 640]),
+    }
     solids.append(dict(kind='rail', pts=[[xfen0, yfen0, 0.0], [xl, yfen1, 0.0]], h=2.4, post=2.6, w=0.24, mat='iron'))
     # the lamp pedestal block at the stair head (a stone block, x 930-985, rows 195-265)
     px0, px1 = A.X(932, 262), A.X(985, 262); py0 = A.Y(262); zp = zrow(px0, py0, 200)
@@ -114,26 +184,6 @@ def build(vista, out):
     bb0, bb1 = A.X(820, 112, zs_), A.X(985, 112, zs_)
     solids.append(dict(kind='prism', poly=[[bb0, wy - 10], [bb1, wy - 10], [bb1, wy], [bb0, wy]], z0=0.0, z1=zrow(bb0, wy, -30, zs_), side='beige', top='beige'))
     g0, g1 = A.X(880, 108, zs_), A.X(912, 108, zs_); wall(wy, g0, g1, zs_, zrow(g0, wy, 55, zs_), 'green', bias=0.006, off=0.03)
-    # ---- the low block, bottom left: a hipped tile roof (ridge along y), its brick wall and the iron fence on top
-    ze_b = 4.5                                                                   # ASSUME: eave 4.5 cells above the plaza (a low block)
-    br = A.solve(355, 432, {'z': ze_b}); fr = A.solve(250, 570, {'z': ze_b})
-    xr_, yb_, yfr_ = br['x'], br['y'], fr['y']
-    rd = A.solve(175, 335, {'x': 0.0}) if False else None
-    # ridge end (175, 335): unknown (width w, ridge height): the ridge x = xr_ - w/2, its back end y = yb_ + w/2
-    best = None
-    for w in [k * 0.5 for k in range(8, 80)]:
-        for rise in [k * 0.25 for k in range(4, 40)]:
-            px_, py_ = A.project(xr_ - w / 2, yb_ + w / 2 + 0.0, ze_b + rise)
-            e = (px_ - 175) ** 2 + (py_ - 335) ** 2
-            if best is None or e < best[0]: best = (e, w, rise)
-    _, wbl, rise_bl = best
-    solids.append(dict(kind='hip', rect=[xr_ - wbl, yb_, xr_, yfr_ + 4.0], z0=ze_b, rise=rise_bl, mat='stonep', roof='roof', eave=0.0, zb=-4.0))
-    solids.append(dict(kind='prism', poly=[[xr_ - wbl, yb_], [xr_, yb_], [xr_, yfr_ + 4.0], [xr_ - wbl, yfr_ + 4.0]], z0=-4.0, z1=ze_b, side='stonep', top='stonep', topFace=False))
-    yw = yb_ + 2.0; xw1 = A.X(445, 440, 0.0)                                      # the brick wall: its front plane just in front of the block, from the block's right side to x = row-440 px 440
-    zwt = zrow(xr_ + 1.0, yw, 440); xw1 = A.at(445, 440, zwt)[0]
-    solids.append(dict(kind='prism', poly=[[xr_, yb_ - 1.0], [xw1, yb_ - 1.0], [xw1, yw], [xr_, yw]], z0=-4.0, z1=zwt, side='redbrick', top='cream'))
-    solids.append(dict(kind='rail', pts=[[xr_ + 1.0, yb_ - 0.9, zwt], [xw1 - 0.2, yb_ - 0.9, zwt], [xw1 - 0.2, yw - 0.2, zwt]], h=2.2, post=2.4, w=0.22, mat='iron'))
-    log['low_block'] = dict(corner_back_right=[xr_, yb_], corner_front_right_y=yfr_, width=wbl, rise=rise_bl, eave=ze_b, brick_top=zwt)
     # ---- the three characters at the feet of the party boxes
     chars = []
     for k, col in (('left', '#8fd0ff'), ('right', '#ffd27f')):
