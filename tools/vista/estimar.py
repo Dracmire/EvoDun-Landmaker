@@ -246,10 +246,12 @@ def stretch_of(pitch, fov, ell, W, H):
 
 
 # ---------------------------------------------------------------- the estimator
-def estimate(img, hero=None, boot=40, seed=0, stretch=True, overlay=None, ell_hint=None, minlen=0.03, masks_px=None, rows_px=None):
+def estimate(img, hero=None, boot=40, seed=0, stretch=True, overlay=None, ell_hint=None, minlen=0.03, masks_px=None, rows_px=None, ell_pin=None):
     """img: BGR(A). hero: (x0, y0, x1, y1) in px of the ORIGINAL image or None. Returns the dict of the six numbers.
     Second judge (OT2): `masks_px` = extra polygons (px of the ORIGINAL image) whose segments are not used (the other characters of the party, the blurred bands of a tilt-shift frame); `rows_px` = (y0, y1) px of the ORIGINAL image,
-    the sharp band: the search of the floor circle looks only there. Both None (the default) = the estimator of PR #192, unchanged."""
+    the sharp band: the search of the floor circle looks only there. Both None (the default) = the estimator of PR #192, unchanged.
+    Replica round 3: `ell_pin` = (cx, cy, tol) px of the crop: the floor circle is NOT chosen by rank but is the best-scoring candidate whose centre lies within `tol` px of (cx, cy) (the SAME object in the shot and in a render: the half disc of the yellow house's threshold);
+    the plausibility prior is not applied to it; the rules of a floor decal (safe zone, ratio range) still are; none within `tol` = stretch None (`why`), the pin is never replaced by another object. None (the default) = unchanged."""
     img = img[:, :, :3]
     crop, (ox, oy) = autocrop(img)
     H, W = crop.shape[:2]
@@ -316,7 +318,22 @@ def estimate(img, hero=None, boot=40, seed=0, stretch=True, overlay=None, ell_hi
         if ell_hint is not None:                 # the loop: search only around the ellipse of the previous evaluation (a speed-up; the numbers of the table are re-estimated with the full search)
             region = (ell_hint[0] - 0.22 * W, ell_hint[1] - 0.2 * H, ell_hint[0] + 0.22 * W, ell_hint[1] + 0.2 * H)
         if region is None and rows_px is not None: region = (0, rows_px[0] - oy, W, rows_px[1] - oy)
-        cands = rank(ellipse_candidates(gray, avoid=hb, top=8, region=region))
+        if ell_pin is not None:                  # the pinned object: the refined candidate nearest to the pin (no prior on the stretch), within tol
+            pcx, pcy, ptol = ell_pin[:3]; pa = ell_pin[3] if len(ell_pin) > 3 else None      # pa = the expected semi-axis a (px): the object, not any ring near it (0.6 - 1.6 x)
+            region = (pcx - 1.6 * ptol, pcy - 1.2 * ptol, pcx + 1.6 * ptol, pcy + 1.2 * ptol)
+            cands = []
+            for q in ellipse_candidates(gray, avoid=hb, top=16, region=region):
+                el = refine_ellipse(gray, q, avoid=hb)
+                if el is None: continue
+                d = float(np.hypot(el['cx'] - pcx, el['cy'] - pcy))
+                P = np.array(el['pts']); ev = float(magm[np.clip(P[:, 1].astype(int), 0, H - 1), np.clip(P[:, 0].astype(int), 0, W - 1)].mean() / p99)
+                sq, _ = stretch_of(fit['pitch'], fit['fov'], el, W, H)
+                safe = SAFE[0] * W <= el['cx'] <= SAFE[1] * W and SAFE[0] * H <= el['cy'] <= SAFE[1] * H; inside = RATIO[0] < el['b'] / el['a'] < RATIO[1]
+                ok = d <= ptol and safe and inside and (pa is None or 0.6 * pa <= el['a'] <= 1.6 * pa) and np.isfinite(sq) and sq > 0
+                cands.append((q[0] * np.sqrt(min(ev, 1.0)) * (1.0 if ok else 0.0), q, sq, el, dict(evidence=ev, safe=bool(safe), inside=bool(inside), dist_to_pin=d)))
+            cands.sort(key=lambda t: -t[0])
+        else:
+            cands = rank(ellipse_candidates(gray, avoid=hb, top=8, region=region))
         ell = cands[0][3] if cands and cands[0][0] > 0 else None
         res = [cands[0][1]] if cands else [(0,)]
         out['stretch_candidates'] = [dict(rank_score=float(c[0]), score=float(c[1][0]), cx=c[1][1], cy=c[1][2], a=c[1][3], b=c[1][4], implied_s=float(c[2]), **c[4]) for c in cands[:6]]
@@ -330,7 +347,7 @@ def estimate(img, hero=None, boot=40, seed=0, stretch=True, overlay=None, ell_hi
                                   ellipse=dict(cx=ell['cx'] / W, cy=ell['cy'] / H, a=ell['a'] / H, b=ell['b'] / H, angle=ell['angle'], n=ell['n'], score=res[0][0], cx_px=ell['cx'], cy_px=ell['cy'], a_px=ell['a'], b_px=ell['b']),
                                   unit='x (1 = the camera alone explains the foreshortening of the floor circle)')
         else:
-            out['stretch'] = dict(value=None, why='no ellipse found')
+            out['stretch'] = dict(value=None, why='no ellipse found' if ell_pin is None else 'no ellipse within %.0f px of the pin (%.1f, %.1f)' % (ell_pin[2], ell_pin[0], ell_pin[1]))
     if overlay:
         ov = crop.copy()
         for s_ in seg['px']:

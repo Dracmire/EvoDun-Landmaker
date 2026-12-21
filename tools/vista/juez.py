@@ -71,14 +71,14 @@ def hero_of(toma):
     return pb[names[0]], names[0]
 
 
-def read(img, toma, boot=40, hero=None, with_band=True, overlay=None, seed=0, stretch=True, ell_hint=None):
+def read(img, toma, boot=40, hero=None, with_band=True, overlay=None, seed=0, stretch=True, ell_hint=None, ell_pin=None):
     """The estimator on a frame of this judge. `hero` overrides the box (the table of the three characters)."""
     hb = list(hero if hero is not None else hero_of(toma)[0])
-    if toma.get('party_boxes_px') is None: return E.estimate(img, hb, boot=boot, overlay=overlay, seed=seed, stretch=stretch, ell_hint=ell_hint)
+    if toma.get('party_boxes_px') is None: return E.estimate(img, hb, boot=boot, overlay=overlay, seed=seed, stretch=stretch, ell_hint=ell_hint, ell_pin=ell_pin)
     band = None
     if with_band and not HOOKS.get('no_band'): band = toma.get('_band') or sharp_band(img)[0]
     pb = dict(toma); pb['hero_box_px'] = hb
-    return E.estimate(img, hb, boot=boot, overlay=overlay, seed=seed, stretch=stretch, ell_hint=ell_hint, masks_px=masks(pb, img, band), rows_px=band)
+    return E.estimate(img, hb, boot=boot, overlay=overlay, seed=seed, stretch=stretch, ell_hint=ell_hint, masks_px=masks(pb, img, band), rows_px=band, ell_pin=ell_pin)
 
 
 def main():

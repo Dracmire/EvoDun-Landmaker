@@ -125,6 +125,13 @@ def build(vista, out):
         'pier edge, back':       dict(w=[pier[0][0], pier[0][1], zbot + 0.02], judge=[958, 524]),
         'pier edge, front':      dict(w=[pier[3][0], pier[3][1], zbot + 0.02], judge=[930, 640]),
     }
+    # the lines in depth of the plaza (world polylines) for the OUT-OF-SAMPLE check (tools/vista/medir_fuera.py): the distance of a judge pixel read afterwards to the replica's line
+    log['zlines'] = {
+        'stair coping inner edge': [[xc, ytop, 0.25], [xc, ybot, zbot + 0.25]],
+        'balustrade top':          [[xr0, ytop, 2.2], [xr1, ybot, zbot + 2.2]],
+        'pit curb outer edge':     [[x_E + 0.9, y_w - 1.4, 0.12], [x_E + 0.9, 380.0, 0.12]],
+        'roof east eave':          [[xe_, yne_, ze_b], [xe_, 380.0, ze_b]],
+    }
     solids.append(dict(kind='rail', pts=[[xfen0, yfen0, 0.0], [xl, yfen1, 0.0]], h=2.4, post=2.6, w=0.24, mat='iron'))
     # the lamp pedestal block at the stair head (a stone block, x 930-985, rows 195-265)
     px0, px1 = A.X(932, 262), A.X(985, 262); py0 = A.Y(262); zp = zrow(px0, py0, 200)
@@ -175,7 +182,8 @@ def build(vista, out):
     w0, w1 = A.X(737, 270), A.X(790, 270); rect(Yy, w0, w1, zrow(w0, Yy, 232), zrow(w0, Yy, 180), 'dark')
     rect(Yy, xy0, xy1, 0.0, zrow(xy0, Yy, 232), 'ybrick', bias=0.002, off=0.015)
     sc_x = (A.X(598, 288) + A.X(655, 288)) / 2; sr = (A.X(655, 288) - A.X(598, 288)) / 2
-    solids.append(dict(kind='prism', poly=[[sc_x + sr * math.cos(t), Yy + 0.1 + sr * 0.9 * math.sin(t)] for t in [math.pi * k / 14 for k in range(15)]], z0=0.0, z1=0.5, side='stonep', top='stonep'))
+    log['pin'] = dict(w=[sc_x, Yy + 0.1, 0.0], r=sr, note='centre of the half-round stoop of the yellow house: the floor circle both the shot and the render are read on (loop.py --pin-scene)')
+    solids.append(dict(kind='prism', poly=[[sc_x + sr * math.cos(t), Yy + 0.1 + sr * 0.9 * math.sin(t)] for t in [math.pi * k / 14 for k in range(15)]], z0=0.0, z1=0.08, side='cream', top='cream'))   # round 3b: flat (0.08 cell, ASSUME: the shot's half disc shows no side face; 3a had 0.5, whose side face dominated the floor ellipse the estimator reads); round 3: the stoop is the cream stone of the copings (a material), it was 'stonep' (a stone that is almost the colour of the cobbles)
     solids.append(dict(kind='prism', poly=[[xf1, Yy - dep], [xy0, Yy - dep], [xy0, Yy - dep + 6.0], [xf1, Yy - dep + 6.0]], z0=0.0, z1=ztop, side='dark', top='dark'))
     # ---- the small stair and the back building at the top right of the yellow house (rows 105-170, x 855-940; the door at x 880-910)
     sx0, sx1 = A.X(855, 168), A.X(940, 168); sfoot = A.Y(168); zs_ = 2.0 # ASSUME: 2 cells up

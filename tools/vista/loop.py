@@ -67,6 +67,7 @@ def box_gap(rep):
 
 
 CHAR_MASKS = [[]]   # replica scenes: the boxes (panel px) of the OTHER placeholder characters of the render, masked out of the render's read like the shot's party boxes (padded by 0.6 of their width)
+PIN = [None]   # replica round 3: (cx, cy, tol) px of the crop, the floor circle the read must use (estimar.estimate ell_pin); None = the estimator's own choice
 BAND = [None]   # second judge: the sharp rows of the SHOT in the coordinates of the estimator's crop (y0, y1); the render is read on the same rows (its picture has no blur: the rows are the same field, like for like)
 
 
@@ -75,9 +76,9 @@ def read_est(png, hero, boot, hint=None, minlen=0.03):
     cm = []
     for b in CHAR_MASKS[0]:
         pw = 0.6 * (b[2] - b[0]); cm.append([(b[0] - pw, b[1] - pw), (b[2] + pw, b[1] - pw), (b[2] + pw, b[3] + pw), (b[0] - pw, b[3] + pw)])
-    if BAND[0] is None: return E.estimate(im, hero, boot=boot, ell_hint=hint, minlen=minlen, **(dict(masks_px=cm) if cm else {}))
+    if BAND[0] is None: return E.estimate(im, hero, boot=boot, ell_hint=hint, minlen=minlen, ell_pin=PIN[0], **(dict(masks_px=cm) if cm else {}))
     y0, y1 = BAND[0]; H, W = im.shape[:2]; m = [[(0, 0), (W, 0), (W, y0), (0, y0)], [(0, y1), (W, y1), (W, H), (0, H)]]
-    return E.estimate(im, hero, boot=boot, ell_hint=hint, minlen=minlen, masks_px=[p for p, ok in zip(m, (y0 > 0, y1 < H)) if ok] + cm, rows_px=(y0, y1))
+    return E.estimate(im, hero, boot=boot, ell_hint=hint, minlen=minlen, masks_px=[p for p, ok in zip(m, (y0 > 0, y1 < H)) if ok] + cm, rows_px=(y0, y1), ell_pin=PIN[0])
 
 
 def main():
@@ -87,6 +88,7 @@ def main():
     ap.add_argument('--scales', default='band', choices=['band', 'sd'], help='the weights of the residuals: half of the p05-p95 band of the shot on the main branch (default) or its bootstrap sd (the first version; it depends on the number of resamples)')
     ap.add_argument('--pitch-min', type=float, default=15.5, help='lower bound of the pitch in the search (Y10: 15.5; the viewer clamps `vista.pitch` at 15: src/ui.js vistaApply)')
     ap.add_argument('--example', default='', help='the viewer example the render server opens (default: y10_vista_remake, the neutral room)'); ap.add_argument('--room', default='', help='its room name (default Y10)'); ap.add_argument('--tex', default='medallion', choices=['medallion', 'off'], help='the floor medallion of src/s3/vista.js (the neutral room has none of its own); `off` for a replica scene, which carries its own circle'); ap.add_argument('--start', default=None, help='JSON x0 of the first render (default: Cam 6 of the example as it opens)')
+    ap.add_argument('--pin-judge', default=None, help='cx,cy,tol (px of the crop): the floor circle of the SHOT is the one near this centre; the render is read at the projection of the scene\'s `notes.pin` (--pin-scene) with the same tol'); ap.add_argument('--pin-scene', default=None)
     ap.add_argument('--target', default=None, help='use this shot-estimate JSON instead of estimating the shot (the synthetic tests give theirs)')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -96,7 +98,8 @@ def main():
         simg = cv2.imread(a.shot, cv2.IMREAD_UNCHANGED); band, prof = JZ.sharp_band(simg); BAND[0] = (band[0] - prof['crop_origin'][1], band[1] - prof['crop_origin'][1]); toma['_band'] = band; hero = JZ.hero_of(toma)[0]
     if a.target: shot = json.load(open(a.target))
     elif toma.get('party_boxes_px'):
-        shot = JZ.read(simg, toma, boot=a.boot); shot['sharp_band_px'] = list(band); json.dump(shot, open(os.path.join(a.out, 'shot.json'), 'w'), indent=1)
+        jp = tuple(float(v) for v in a.pin_judge.split(',')) if a.pin_judge else None   # cx, cy, tol[, a]
+        shot = JZ.read(simg, toma, boot=a.boot, ell_pin=jp); shot['sharp_band_px'] = list(band); json.dump(shot, open(os.path.join(a.out, 'shot.json'), 'w'), indent=1)
     else:
         shot = read_est(a.shot, hero, a.boot); json.dump(shot, open(os.path.join(a.out, 'shot.json'), 'w'), indent=1)
     T = six(shot)
@@ -112,8 +115,16 @@ def main():
     log = []; hint = [None]; gaps = []
     png = os.path.join(a.out, 'eval.png')
 
+    PS = json.load(open(a.pin_scene))['notes']['pin'] if a.pin_scene else None; PS_hero = json.load(open(a.pin_scene))['hero'] if a.pin_scene else None
+    PTOL = float(a.pin_judge.split(',')[2]) if a.pin_judge else None
+
+    def pin_of(rep):   # the scene's pinned floor object projected through THIS render's camera (the viewer's own numbers, tools/vista/escena_cam.py): where the same object is in the render
+        import escena_cam as C
+        cam = C.Cam(rep['cam']); ux, uy = cam.unp(rep['hero']['feet'][0], rep['hero']['feet'][1], 0)
+        px, py = cam.proj(PS['w'][0] - (PS_hero['x'] - ux), PS['w'][1] - (PS_hero['y'] - uy), PS['w'][2]); qx, _ = cam.proj(PS['w'][0] + PS['r'] - (PS_hero['x'] - ux), PS['w'][1] - (PS_hero['y'] - uy), PS['w'][2]); return (px, py, PTOL, abs(qx - px))
+
     def evaluate(x, full=False):
-        v = vista_of(x, TEXV); rep = srv.shoot(v, png); CHAR_MASKS[0] = [c['box'] for c in rep.get('chars', [])]; gaps.append(box_gap(rep))
+        v = vista_of(x, TEXV); rep = srv.shoot(v, png); PIN[0] = pin_of(rep) if PS else None; CHAR_MASKS[0] = [c['box'] for c in rep.get('chars', [])]; gaps.append(box_gap(rep))
         if (rep['w'], rep['h']) != PANEL: raise RuntimeError('the render panel is %dx%d (clientWidth x clientHeight), the frame of the shot is %dx%d: choose the viewport so that they agree' % (rep['w'], rep['h'], PANEL[0], PANEL[1]))
         est = read_est(png, hbox(rep), a.boot if full else 0, None if full else hint[0])
         if est['stretch'].get('value') is None: return None, est, rep, v
