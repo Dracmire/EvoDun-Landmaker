@@ -1,0 +1,390 @@
+{
+ "toma": "tools/vista/tomas/juez_3f_Y10.json",
+ "game": "juez_3f_Y10",
+ "steps": [
+  {
+   "n": 1,
+   "kind": "manual",
+   "id": "box",
+   "text": "hand box of hero (x0,y0,x1,y1 px) [625, 393, 659, 472], good to ~2 px",
+   "status": "ok",
+   "value": [
+    625,
+    393,
+    659,
+    472
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "auto",
+   "id": "image",
+   "text": "load the frame tools/ui/out/vista_juez_y10/juez/juez_3f_Y10.png: 1323 x 742",
+   "status": "ok",
+   "value": [
+    1323,
+    742
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "auto",
+   "id": "crop",
+   "text": "cut the uniform border: frame read 1320 x 740 (origin 3, 2)",
+   "status": "ok",
+   "value": [
+    1320,
+    740,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 4,
+   "kind": "auto",
+   "id": "band",
+   "text": "measure the sharp rows: 242-742 of 742 (applied (--apply-band, a measurement: the rows outside the band are masked as in OT2))",
+   "status": "ok",
+   "value": [
+    242,
+    742
+   ]
+  },
+  {
+   "n": 5,
+   "kind": "auto",
+   "id": "segments",
+   "text": "line segments (LSD) on the frame inside the band: 211",
+   "status": "ok",
+   "value": 211
+  },
+  {
+   "n": 6,
+   "kind": "auto",
+   "id": "fit",
+   "text": "centred pinhole fit: pitch 23.788 deg, FOV 24.914 deg (120 bootstrap resamples; bands p05-p95 pitch 17.17-24.87, FOV 17.54-26.03)",
+   "status": "ok",
+   "value": [
+    23.788081461071233,
+    24.913853978786992
+   ]
+  },
+  {
+   "n": 7,
+   "kind": "auto",
+   "id": "viewer",
+   "text": "pitch against the viewer clamp [15, 89] (src/ui.js): 23.788 deg, 8.788 deg from the lower limit; closure tolerance 0.5 deg (tolerancia.json)",
+   "status": "ok",
+   "value": 8.788081461071233
+  },
+  {
+   "n": 8,
+   "kind": "auto",
+   "id": "loop_cmd",
+   "text": "command for the closed loop: python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_3f_Y10.json --out <dir>",
+   "status": "ok",
+   "value": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_3f_Y10.json --out <dir>"
+  },
+  {
+   "n": 9,
+   "kind": "auto",
+   "id": "serves",
+   "text": "the frame serves: 3 depth direction clusters (>= 2 wanted), 2 long vertical edges (>= 3 wanted) at x 1100-1105",
+   "status": "warn",
+   "value": [
+    3,
+    2
+   ]
+  },
+  {
+   "n": 10,
+   "kind": "auto",
+   "id": "lean",
+   "text": "lean of the verticals derived from the fit: 9.85 deg at the frame edge",
+   "status": "ok",
+   "value": 9.853862264258739
+  },
+  {
+   "n": 11,
+   "kind": "auto",
+   "id": "stretch",
+   "text": "depth stretch 1.076",
+   "status": "ok",
+   "value": 1.0759736646245512
+  },
+  {
+   "n": 12,
+   "kind": "auto",
+   "id": "hero",
+   "text": "hero numbers from the box hero: size 0.1068 of the frame height, feet (0.4841, 0.6351) - an input datum, not a measurement of the frame",
+   "status": "ok",
+   "value": [
+    0.10675675675675676,
+    0.48409090909090907,
+    0.6351351351351351
+   ]
+  },
+  {
+   "n": 13,
+   "kind": "auto",
+   "id": "repro",
+   "text": "reproducible: a second read gives the same numbers",
+   "status": "ok",
+   "value": true
+  }
+ ],
+ "blocks": [],
+ "warnings": [
+  "the frame has 3 depth direction clusters and 2 long vertical edges (the choice of the frame asked for >= 2 and >= 3): the pitch / FOV fit is weakly constrained"
+ ],
+ "notes": [
+  "5 of 120 bootstrap resamples sit on that degenerate branch (the table uses the main branch for its bands)",
+  "floor-circle candidates the estimator ranked (implied stretch, rank): 1.076 (0.71), 1.038 (0.48), 0.789 (0.45), 0.661 (0.37); the chosen one is the first",
+  "the stretch cannot be tested against the hero mask: the other characters are not annotated in this toma"
+ ],
+ "numbers": {
+  "pitch": 23.788081461071233,
+  "fov": 24.913853978786992,
+  "stretch": 1.0759736646245512,
+  "hero_size": 0.10675675675675676,
+  "feet_x": 0.48409090909090907,
+  "feet_y": 0.6351351351351351,
+  "bands": {
+   "pitch": [
+    17.16615204420371,
+    24.86558785899816
+   ],
+   "fov": [
+    17.539808317992044,
+    26.03300701471619
+   ],
+   "stretch": [
+    1.0366094394864553,
+    1.5760526524814145
+   ],
+   "hero_size": [
+    0.10405405405405406,
+    0.10945945945945947
+   ],
+   "feet_x": [
+    0.48333333333333334,
+    0.48484848484848486
+   ],
+   "feet_y": [
+    0.6337837837837837,
+    0.6364864864864865
+   ]
+  },
+  "bands_main_branch": {
+   "pitch": [
+    20.540403194444394,
+    26.785329612510594
+   ],
+   "fov": [
+    21.258949710955186,
+    28.337759518943493
+   ],
+   "stretch": [
+    0.9785781007582406,
+    1.2372428644422537
+   ]
+  },
+  "n_boot": 120,
+  "n_corner": 5
+ },
+ "limits": {
+  "view_lo": 15.0,
+  "view_hi": 89.0,
+  "loop_lo_default": 15.5,
+  "loop_hi": 88.0,
+  "corner": 5.5,
+  "ratio_lo": 0.27,
+  "ratio_hi": 0.88,
+  "margin": 0.5
+ },
+ "boxes": {
+  "hero": [
+   625,
+   393,
+   659,
+   472
+  ]
+ },
+ "derived_lean_edge_deg": 9.853862264258739,
+ "loop_command": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_3f_Y10.json --out <dir>",
+ "frame_check": {
+  "segments": 211,
+  "families": {
+   "lateral": 148,
+   "depth": 53,
+   "vertical": 10
+  },
+  "depth_segments": 53,
+  "depth_directions": [
+   {
+    "n": 11,
+    "angle_min": -15.74542352837825,
+    "angle_max": -7.805668085820672,
+    "angle_mean": -12.471884940749389
+   },
+   {
+    "n": 7,
+    "angle_min": 16.721789508003567,
+    "angle_max": 19.964335282973167,
+    "angle_mean": 18.581941925451936
+   },
+   {
+    "n": 35,
+    "angle_min": 28.069126040292243,
+    "angle_max": 43.14200925875943,
+    "angle_mean": 35.32399548700448
+   }
+  ],
+  "n_depth_directions": 3,
+  "long_vertical_edges": 2,
+  "long_vertical_y_range_px": [
+   275.5037307739258,
+   298.16680908203125
+  ],
+  "sharp_band_crop_px": [
+   240,
+   740
+  ],
+  "frame": [
+   1320,
+   740
+  ],
+  "x_range_long_vertical": [
+   1100.0942993164062,
+   1104.7347412109375
+  ]
+ },
+ "stretch": {
+  "value": 1.0759736646245512,
+  "candidates": [
+   {
+    "cx": 855.4,
+    "cy": 519.7,
+    "implied_s": 1.0759736646245512,
+    "rank": 0.7074895919907511
+   },
+   {
+    "cx": 678.28,
+    "cy": 415.57,
+    "implied_s": 1.0376264228248915,
+    "rank": 0.4780895179016928
+   },
+   {
+    "cx": 1015.0,
+    "cy": 475.89999999999986,
+    "implied_s": 0.7894183361689411,
+    "rank": 0.44652089921667915
+   },
+   {
+    "cx": 751.0,
+    "cy": 522.25,
+    "implied_s": 0.6609987343905497,
+    "rank": 0.36979106876330603
+   }
+  ],
+  "ellipse_px": [
+   851.768310546875,
+   520.5881958007812,
+   61.63486862182617,
+   32.02410125732422
+  ],
+  "axis_ratio": 0.5195776672100154,
+  "rule": [
+   0.27,
+   0.88
+  ],
+  "margin_to_rule": 0.2495776672100154,
+  "reliable": true
+ },
+ "apply_band": true,
+ "n_manual": 1,
+ "n_auto": 12,
+ "exit": 2,
+ "seconds": 77.02489137649536,
+ "boot": 120,
+ "vs_committed": {
+  "pitch": {
+   "committed": 23.226505818024425,
+   "now": 23.788081461071233,
+   "diff": 0.5615756430468082,
+   "committed_band": [
+    21.521640361510634,
+    23.848901298292454
+   ],
+   "band": [
+    17.16615204420371,
+    24.86558785899816
+   ]
+  },
+  "fov": {
+   "committed": 24.332018807365813,
+   "now": 24.913853978786992,
+   "diff": 0.5818351714211794,
+   "committed_band": [
+    22.38102417842129,
+    25.018438848440308
+   ],
+   "band": [
+    17.539808317992044,
+    26.03300701471619
+   ]
+  },
+  "stretch": {
+   "committed": 1.1000669162871768,
+   "now": 1.0759736646245512,
+   "diff": -0.024093251662625548,
+   "committed_band": [
+    1.0732446201382952,
+    1.1828389275299136
+   ],
+   "band": [
+    1.0366094394864553,
+    1.5760526524814145
+   ]
+  },
+  "hero_size": {
+   "committed": 0.10675675675675676,
+   "now": 0.10675675675675676,
+   "diff": 0.0,
+   "committed_band": [
+    0.10405405405405406,
+    0.10945945945945947
+   ],
+   "band": [
+    0.10405405405405406,
+    0.10945945945945947
+   ]
+  },
+  "feet_x": {
+   "committed": 0.48409090909090907,
+   "now": 0.48409090909090907,
+   "diff": 0.0,
+   "committed_band": [
+    0.48333333333333334,
+    0.48484848484848486
+   ],
+   "band": [
+    0.48333333333333334,
+    0.48484848484848486
+   ]
+  },
+  "feet_y": {
+   "committed": 0.6351351351351351,
+   "now": 0.6351351351351351,
+   "diff": 0.0,
+   "committed_band": [
+    0.6337837837837837,
+    0.6364864864864865
+   ],
+   "band": [
+    0.6337837837837837,
+    0.6364864864864865
+   ]
+  }
+ }
+}

@@ -1,0 +1,368 @@
+{
+ "toma": "tools/vista/tomas/juez_OT2_12.json",
+ "game": "Octopath Traveler 2",
+ "steps": [
+  {
+   "n": 1,
+   "kind": "manual",
+   "id": "box",
+   "text": "hand box of left (x0,y0,x1,y1 px) [452, 250, 484, 322], good to ~2 px",
+   "status": "ok",
+   "value": [
+    452,
+    250,
+    484,
+    322
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "manual",
+   "id": "box",
+   "text": "hand box of centre (x0,y0,x1,y1 px) [649, 242, 681, 311], good to ~2 px",
+   "status": "ok",
+   "value": [
+    649,
+    242,
+    681,
+    311
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "manual",
+   "id": "box",
+   "text": "hand box of right (x0,y0,x1,y1 px) [697, 248, 725, 302], good to ~2 px",
+   "status": "ok",
+   "value": [
+    697,
+    248,
+    725,
+    302
+   ]
+  },
+  {
+   "n": 4,
+   "kind": "manual",
+   "id": "hero",
+   "text": "declaration of the hero: centre",
+   "status": "ok",
+   "value": "centre"
+  },
+  {
+   "n": 5,
+   "kind": "auto",
+   "id": "image",
+   "text": "load the frame docs/crystallizers/03-stage/refs/oct2/oct2_12_venetian_plaza_stairs_to_water.png: 1327 x 640",
+   "status": "ok",
+   "value": [
+    1327,
+    640
+   ]
+  },
+  {
+   "n": 6,
+   "kind": "auto",
+   "id": "crop",
+   "text": "cut the uniform border: frame read 1322 x 634 (origin 5, 6)",
+   "status": "ok",
+   "value": [
+    1322,
+    634,
+    5,
+    6
+   ]
+  },
+  {
+   "n": 7,
+   "kind": "auto",
+   "id": "band",
+   "text": "measure the sharp rows: 26-586 of 640 (applied: the rows outside and the non-hero characters are masked)",
+   "status": "ok",
+   "value": [
+    26,
+    586
+   ]
+  },
+  {
+   "n": 8,
+   "kind": "auto",
+   "id": "segments",
+   "text": "line segments (LSD) on the frame inside the band, party masked: 658",
+   "status": "ok",
+   "value": 658
+  },
+  {
+   "n": 9,
+   "kind": "auto",
+   "id": "fit",
+   "text": "centred pinhole fit: pitch 15.003 deg, FOV 18.768 deg (40 bootstrap resamples; bands p05-p95 pitch 14.78-15.27, FOV 18.48-19.05)",
+   "status": "ok",
+   "value": [
+    15.003047476488344,
+    18.768228747748996
+   ]
+  },
+  {
+   "n": 10,
+   "kind": "auto",
+   "id": "viewer",
+   "text": "pitch against the viewer clamp [15, 89] (src/ui.js): 15.003 deg, 0.003 deg from the lower limit; closure tolerance 0.5 deg (tolerancia.json)",
+   "status": "warn",
+   "value": 0.0030474764883443584
+  },
+  {
+   "n": 11,
+   "kind": "auto",
+   "id": "loop_cmd",
+   "text": "command for the closed loop: python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_12.json --out <dir> --pitch-min 15 (the default search box starts at 15.5 deg, above this pitch: --pitch-min is added, from the viewer clamp)",
+   "status": "ok",
+   "value": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_12.json --out <dir> --pitch-min 15"
+  },
+  {
+   "n": 12,
+   "kind": "auto",
+   "id": "serves",
+   "text": "the frame serves: 5 depth direction clusters (>= 2 wanted), 35 long vertical edges (>= 3 wanted) at x 17-1317",
+   "status": "ok",
+   "value": [
+    5,
+    35
+   ]
+  },
+  {
+   "n": 13,
+   "kind": "auto",
+   "id": "lean",
+   "text": "lean of the verticals derived from the fit: 5.28 deg at the frame edge",
+   "status": "ok",
+   "value": 5.276645292908043
+  },
+  {
+   "n": 14,
+   "kind": "auto",
+   "id": "stretch",
+   "text": "depth stretch 1.143 - NOT RELIABLE: the measured axis ratio 0.276 is 0.006 from the bound of the estimator's rule (0.27-0.88), less than one pixel of the ellipse (0.032): the candidate could as well have been rejected (a half-round stoop, not a full floor circle, is the usual case); the stretch depends on which character is the hero: centre 1.143, left 1.000, right 1.000 (the padded mask of a non-hero character covers the candidate circle)",
+   "status": "warn",
+   "value": 1.1432237944118482
+  },
+  {
+   "n": 15,
+   "kind": "auto",
+   "id": "hero",
+   "text": "hero numbers from the box centre: size 0.1088 of the frame height, feet (0.4992, 0.4811) - an input datum, not a measurement of the frame",
+   "status": "ok",
+   "value": [
+    0.10883280757097792,
+    0.49924357034795763,
+    0.4810725552050473
+   ]
+  },
+  {
+   "n": 16,
+   "kind": "auto",
+   "id": "repro",
+   "text": "reproducible: a second read gives the same numbers",
+   "status": "ok",
+   "value": true
+  }
+ ],
+ "blocks": [],
+ "warnings": [
+  "en el borde: el visor recorta a 15.003, dentro de la banda del juez (fit 15.003, 0.003 deg from the lower limit (15); banda p05-p95 14.78-15.27)",
+  "stretch: the measured axis ratio 0.276 is 0.006 from the bound of the estimator's rule (0.27-0.88), less than one pixel of the ellipse (0.032): the candidate could as well have been rejected (a half-round stoop, not a full floor circle, is the usual case)",
+  "stretch: the stretch depends on which character is the hero: centre 1.143, left 1.000, right 1.000 (the padded mask of a non-hero character covers the candidate circle)"
+ ],
+ "notes": [
+  "the free 3-DOF fit is degenerate on this frame (pitch 2.57, FOV 85.42, py -0.79 H, E 0.656): the data do not identify FOV and the principal point apart; the table keeps the centred fit",
+  "floor-circle candidates the estimator ranked (implied stretch, rank): 1.143 (0.70), 1.000 (0.57), 1.235 (0.46); the chosen one is the first"
+ ],
+ "numbers": {
+  "pitch": 15.003047476488344,
+  "fov": 18.768228747748996,
+  "stretch": 1.1432237944118482,
+  "hero_size": 0.10883280757097792,
+  "feet_x": 0.49924357034795763,
+  "feet_y": 0.4810725552050473,
+  "bands": {
+   "pitch": [
+    14.784268893035819,
+    15.265463106962644
+   ],
+   "fov": [
+    18.475417003737846,
+    19.04978748716386
+   ],
+   "stretch": [
+    1.123940325689681,
+    1.1594406036112304
+   ],
+   "hero_size": [
+    0.1056782334384858,
+    0.11198738170347003
+   ],
+   "feet_x": [
+    0.49848714069591527,
+    0.5
+   ],
+   "feet_y": [
+    0.4794952681388013,
+    0.48264984227129337
+   ]
+  },
+  "bands_main_branch": {
+   "pitch": [
+    14.784268893035819,
+    15.265463106962644
+   ],
+   "fov": [
+    18.475417003737846,
+    19.04978748716386
+   ],
+   "stretch": [
+    1.123940325689681,
+    1.1594406036112304
+   ]
+  },
+  "n_boot": 40,
+  "n_corner": 0
+ },
+ "limits": {
+  "view_lo": 15.0,
+  "view_hi": 89.0,
+  "loop_lo_default": 15.5,
+  "loop_hi": 88.0,
+  "corner": 5.5,
+  "ratio_lo": 0.27,
+  "ratio_hi": 0.88,
+  "margin": 0.5
+ },
+ "boxes": {
+  "left": [
+   452,
+   250,
+   484,
+   322
+  ],
+  "centre": [
+   649,
+   242,
+   681,
+   311
+  ],
+  "right": [
+   697,
+   248,
+   725,
+   302
+  ]
+ },
+ "derived_lean_edge_deg": 5.276645292908043,
+ "loop_command": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_12.json --out <dir> --pitch-min 15",
+ "frame_check": {
+  "segments": 658,
+  "families": {
+   "lateral": 488,
+   "depth": 38,
+   "vertical": 132
+  },
+  "depth_segments": 38,
+  "depth_directions": [
+   {
+    "n": 5,
+    "angle_min": -48.50207340346471,
+    "angle_max": -43.672271011807055,
+    "angle_mean": -45.585578459246825
+   },
+   {
+    "n": 6,
+    "angle_min": -28.910056140949138,
+    "angle_max": -22.205016194997484,
+    "angle_mean": -26.384549898189803
+   },
+   {
+    "n": 15,
+    "angle_min": 21.84931495036717,
+    "angle_max": 27.762886767003206,
+    "angle_mean": 24.567165332199718
+   },
+   {
+    "n": 7,
+    "angle_min": 40.54938705152543,
+    "angle_max": 45.89507223408625,
+    "angle_mean": 42.71973377086545
+   },
+   {
+    "n": 3,
+    "angle_min": 58.80799628283637,
+    "angle_max": 61.124076478926995,
+    "angle_mean": 59.82325115918652
+   }
+  ],
+  "n_depth_directions": 5,
+  "long_vertical_edges": 35,
+  "long_vertical_y_range_px": [
+   67.4923152923584,
+   414.3458709716797
+  ],
+  "sharp_band_crop_px": [
+   20,
+   580
+  ],
+  "frame": [
+   1322,
+   634
+  ],
+  "x_range_long_vertical": [
+   16.962419986724854,
+   1317.2890014648438
+  ]
+ },
+ "stretch": {
+  "value": 1.1432237944118482,
+  "candidates": [
+   {
+    "cx": 625.05,
+    "cy": 282.26250000000005,
+    "implied_s": 1.1432237944118482,
+    "rank": 0.6974216490531818
+   },
+   {
+    "cx": 877.05,
+    "cy": 525.5675000000002,
+    "implied_s": 0.9998506908321209,
+    "rank": 0.5731012559844418
+   },
+   {
+    "cx": 406.2020000000004,
+    "cy": 395.5505,
+    "implied_s": 1.2353412676773303,
+    "rank": 0.45721940899178304
+   }
+  ],
+  "ellipse_px": [
+   622.6734619140625,
+   282.3984680175781,
+   30.863492965698242,
+   8.518521308898926
+  ],
+  "axis_ratio": 0.27600639105775976,
+  "rule": [
+   0.27,
+   0.88
+  ],
+  "margin_to_rule": 0.006006391057759741,
+  "by_hero": {
+   "centre": 1.1432237944118482,
+   "left": 0.9998506908321209,
+   "right": 0.9998506908321209
+  },
+  "reliable": false
+ },
+ "apply_band": false,
+ "n_manual": 4,
+ "n_auto": 12,
+ "exit": 2,
+ "seconds": 86.9643919467926,
+ "boot": 40
+}
