@@ -1,0 +1,46 @@
+{
+  "toma": "oct2_08_forest_road_terraces_same_place_as_02.png (1331 x 753, Octopath Traveler 2, forest road with stone terraces, same place as 02). Third-party image: cited from docs/crystallizers/03-stage/refs/oct2/ (already in the repo, not added by this go); no pixel of it goes to a sheet inside the repo.",
+  "image": "docs/crystallizers/03-stage/refs/oct2/oct2_08_forest_road_terraces_same_place_as_02.png",
+  "game": "Octopath Traveler 2 (HD-2D, tilt-shift blur above and below)",
+  "frame_px": [
+    1331,
+    753
+  ],
+  "party_boxes_px": {
+    "left_behind_cauldron": [
+      640,
+      382,
+      674,
+      458
+    ],
+    "chef": [
+      724,
+      371,
+      764,
+      459
+    ],
+    "white_hair": [
+      807,
+      382,
+      847,
+      459
+    ],
+    "right": [
+      976,
+      379,
+      1019,
+      455
+    ]
+  },
+  "party_note": "THE ONLY MANUAL DATA of the go: one box per character. Hand boxes (x0, y0, x1, y1, px of the image) head to feet, read by eye on 5x-10x crops with a 10 px grid; each edge is good to about +-2 px unless noted (soft sprites, tilt-shift). THE HERO NUMBERS OF THIS TOMA ARE SOFT: the character nearest the frame centre (declared hero by the rule) is half hidden behind a cauldron: head and shoulders are readable (top y 382), the FEET ARE NOT, so its bottom edge (y 458) is an estimate from the height of its neighbours (+-8 px) and the hero size and feet y come from that estimate. The fully visible alternative is `chef` (declaring it would not change what the tool uses: the hero is chosen by the rule). NOT BOXED: a fox at x ~862-950 (animal).",
+  "hero": "left_behind_cauldron",
+  "hero_rule": "the character whose box centre is NEAREST IN X to the frame centre (tools/vista/juez.py `hero_of`); the declaration below is that character. The estimator crops the white border, so the frame centre is not exactly W/2.",
+  "hero_box_px": [
+    640,
+    382,
+    674,
+    458
+  ],
+  "sharp_band": "auto: tools/vista/juez.py `sharp_band` (rows whose fine / coarse gradient ratio >= 0.75 x the median), as in juez_OT2_12.json",
+  "party_masked": "every boxed character (padded by 0.6 of its width, as in estimar.estimate) is masked out of the line segments"
+}

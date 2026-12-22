@@ -1,0 +1,22 @@
+PITCH of each toma (rows) against the p05-p95 band of each toma (columns): in = inside, below / above = outside (distance in deg)
+                band OT2_12     band OT2_16     band OT2_13     band OT2_04     band OT2_10     band OT2_08     
+OT2_12   15.003 self            in              in              in              in              in              
+OT2_16   14.913 in              self            in              in              in              in              
+OT2_13   46.096 above 30.8      above 30.8      self            above 25.7      above 6.2       in              
+OT2_04   14.273 below 0.5       in              in              self            in              in              
+OT2_10   36.524 above 21.3      above 21.2      in              above 16.1      self            in              
+OT2_08   10.124 below 4.7       below 3.0       in              below 3.7       in              self            
+19 of 30 (toma, other band) pairs fall inside
+
+FOV of each toma (rows) against the p05-p95 band of each toma (columns): in = inside, below / above = outside (distance in deg)
+                band OT2_12     band OT2_16     band OT2_13     band OT2_04     band OT2_10     band OT2_08     
+OT2_12   18.768 self            below 2.4       below 30.7      below 4.1       in              below 29.7      
+OT2_16   22.175 above 3.1       self            below 27.3      below 0.7       in              below 26.3      
+OT2_13   56.784 above 37.7      above 30.0      self            above 22.9      above 0.1       in              
+OT2_04   27.061 above 8.0       above 0.2       below 22.4      self            in              below 21.4      
+OT2_10    9.515 below 9.0       below 11.6      below 39.9      below 13.4      self            below 39.0      
+OT2_08   52.875 above 33.8      above 26.1      in              above 18.9      in              self            
+6 of 30 (toma, other band) pairs fall inside
+
+pitch band widths: OT2_12 0.48, OT2_16 2.16, OT2_13 42.90, OT2_04 6.57, OT2_10 33.39, OT2_08 64.87
+fov   band widths: OT2_12 0.57, OT2_16 5.69, OT2_13 21.44, OT2_04 11.05, OT2_10 48.30, OT2_08 53.47

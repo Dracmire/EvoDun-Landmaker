@@ -1,0 +1,46 @@
+{
+  "toma": "oct2_10_canyon_town_fences_bridge_fg.png (1330 x 752, Octopath Traveler 2, canyon town with fences and a bridge in the foreground). Third-party image: cited from docs/crystallizers/03-stage/refs/oct2/ (already in the repo, not added by this go); no pixel of it goes to a sheet inside the repo.",
+  "image": "docs/crystallizers/03-stage/refs/oct2/oct2_10_canyon_town_fences_bridge_fg.png",
+  "game": "Octopath Traveler 2 (HD-2D, tilt-shift blur above and below)",
+  "frame_px": [
+    1330,
+    752
+  ],
+  "party_boxes_px": {
+    "girl_white_hair": [
+      719,
+      373,
+      758,
+      453
+    ],
+    "woman_red": [
+      771,
+      352,
+      802,
+      426
+    ],
+    "man_right": [
+      866,
+      371,
+      905,
+      446
+    ],
+    "man_left_dark": [
+      333,
+      364,
+      374,
+      437
+    ]
+  },
+  "party_note": "THE ONLY MANUAL DATA of the go: one box per character. Hand boxes (x0, y0, x1, y1, px of the image) head to feet, read by eye on 5x-10x crops with a 10 px grid; each edge is good to about +-2 px unless noted (soft sprites, tilt-shift). girl_white_hair = the white-haired character with the pink skirt, the one nearest the frame centre (declared hero). NOT BOXED: an owl and a spider-like creature at x ~640-710 (animals), and a tiny blurred figure at x ~1095-1105, y ~370-410 (no edge readable).",
+  "hero": "girl_white_hair",
+  "hero_rule": "the character whose box centre is NEAREST IN X to the frame centre (tools/vista/juez.py `hero_of`); the declaration below is that character. The estimator crops the white border, so the frame centre is not exactly W/2.",
+  "hero_box_px": [
+    719,
+    373,
+    758,
+    453
+  ],
+  "sharp_band": "auto: tools/vista/juez.py `sharp_band` (rows whose fine / coarse gradient ratio >= 0.75 x the median), as in juez_OT2_12.json",
+  "party_masked": "every boxed character (padded by 0.6 of its width, as in estimar.estimate) is masked out of the line segments"
+}

@@ -1,0 +1,70 @@
+{
+  "toma": "oct2_16_plaza_fountain_twin_stairs_floor_decal_lions.png (1327 x 752, Octopath Traveler 2, plaza with a fountain, twin stairs and a floor decal under the hero). Third-party image: cited from docs/crystallizers/03-stage/refs/oct2/ (already in the repo, not added by this go); no pixel of it goes to a sheet inside the repo.",
+  "image": "docs/crystallizers/03-stage/refs/oct2/oct2_16_plaza_fountain_twin_stairs_floor_decal_lions.png",
+  "game": "Octopath Traveler 2 (HD-2D, tilt-shift blur above and below)",
+  "frame_px": [
+    1327,
+    752
+  ],
+  "party_boxes_px": {
+    "hero": [
+      640,
+      382,
+      692,
+      472
+    ],
+    "girl_orange": [
+      715,
+      337,
+      749,
+      403
+    ],
+    "girl_blonde": [
+      764,
+      344,
+      810,
+      410
+    ],
+    "front_left_a": [
+      396,
+      541,
+      452,
+      660
+    ],
+    "front_left_b": [
+      478,
+      544,
+      536,
+      658
+    ],
+    "terrace_a": [
+      563,
+      122,
+      590,
+      188
+    ],
+    "terrace_b": [
+      624,
+      123,
+      654,
+      188
+    ],
+    "top_left": [
+      374,
+      79,
+      398,
+      129
+    ]
+  },
+  "party_note": "THE ONLY MANUAL DATA of the go: one box per character. Hand boxes (x0, y0, x1, y1, px of the image) head to feet, read by eye on 5x-10x crops with a 10 px grid; each edge is good to about +-2 px unless noted (soft sprites, tilt-shift). hero = the white-hatted character standing on the floor decal (the circle under the hero asked for in the go). front_left_a / b are in the blurred foreground band (edges good to ~4 px); top_left is a blurred figure at the top (~4 px). No animal or small distant figure is boxed. A grey corner logo (bottom right) is a video watermark, not a player bar.",
+  "hero": "hero",
+  "hero_rule": "the character whose box centre is NEAREST IN X to the frame centre (tools/vista/juez.py `hero_of`); the declaration below is that character. The estimator crops the white border, so the frame centre is not exactly W/2.",
+  "hero_box_px": [
+    640,
+    382,
+    692,
+    472
+  ],
+  "sharp_band": "auto: tools/vista/juez.py `sharp_band` (rows whose fine / coarse gradient ratio >= 0.75 x the median), as in juez_OT2_12.json",
+  "party_masked": "every boxed character (padded by 0.6 of its width, as in estimar.estimate) is masked out of the line segments"
+}
