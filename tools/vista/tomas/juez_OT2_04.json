@@ -1,0 +1,28 @@
+{
+  "toma": "oct2_04_night_stilt_house_axis_stairs_lanterns.png (1333 x 757, Octopath Traveler 2, night, stilt house on the axis with lanterns). Third-party image: cited from docs/crystallizers/03-stage/refs/oct2/ (already in the repo, not added by this go); no pixel of it goes to a sheet inside the repo.",
+  "image": "docs/crystallizers/03-stage/refs/oct2/oct2_04_night_stilt_house_axis_stairs_lanterns.png",
+  "game": "Octopath Traveler 2 (HD-2D, tilt-shift blur above and below)",
+  "frame_px": [
+    1333,
+    757
+  ],
+  "party_boxes_px": {
+    "hero": [
+      655,
+      401,
+      686,
+      444
+    ]
+  },
+  "party_note": "THE ONLY MANUAL DATA of the go: one box per character. Hand boxes (x0, y0, x1, y1, px of the image) head to feet, read by eye on 5x-10x crops with a 10 px grid; each edge is good to about +-2 px unless noted (soft sprites, tilt-shift). single character: the hero on the steps of the house (small and soft: edges ~3 px).",
+  "hero": "hero",
+  "hero_rule": "the character whose box centre is NEAREST IN X to the frame centre (tools/vista/juez.py `hero_of`); the declaration below is that character. The estimator crops the white border, so the frame centre is not exactly W/2.",
+  "hero_box_px": [
+    655,
+    401,
+    686,
+    444
+  ],
+  "sharp_band": "auto: tools/vista/juez.py `sharp_band` (rows whose fine / coarse gradient ratio >= 0.75 x the median), as in juez_OT2_12.json",
+  "party_masked": "every boxed character (padded by 0.6 of its width, as in estimar.estimate) is masked out of the line segments"
+}
