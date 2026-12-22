@@ -1,0 +1,64 @@
+{
+ "about": "Base camera of the game (dq3): pitch and FOV (persK) fitted by the closed loop (tools/vista/loop.py --targets pitch,fov --read lote) to the MEDIAN pitch and FOV of the narrow-band frames of lote_base.json (PR #199). Derived numbers only: no third-party pixel.",
+ "origen": {
+  "camera": "median of 4 narrow-band frames of lote_base.json (serves, not corner, pitch and FOV band widths <= 3)",
+  "pitch_fov": "fitted by the loop (free: pitch, persK)",
+  "zScale": "neutral value of the field (1), NOT fitted",
+  "heroFrac_heroScreen": "BORROWED from the nearest judge: Y10 (data/vista_y10_remake.json: heroFrac, heroScreen)",
+  "tex": "the floor medallion of the estimator, as in y10_vista_remake"
+ },
+ "target": {
+  "pitch": 21.7711518512642,
+  "fov": 22.91937431693586,
+  "frames": [
+   "r_20261029_054537_throne_room_orange.png",
+   "rv_f2_0156_corridor_carved_pillar_pairs.png",
+   "r_20261029_054600_hall_torch_rows.png",
+   "rv_f2_0202_two_huge_pillars_hexagram_stairs.png"
+  ]
+ },
+ "final_loop": {
+  "read": "tools/vista/lote_base.py estimator: no hero, no masks, no band, stretch off, boot 120",
+  "render": {
+   "pitch": 21.780303598602153,
+   "fov": 22.919184546251437
+  },
+  "error": {
+   "pitch": 0.009151747337952543,
+   "fov": -0.00018977068442183054
+  },
+  "evals": 10,
+  "iterations": 3,
+  "seconds": 30.10237407684326,
+  "viewport": {
+   "client": [
+    1320,
+    740
+   ],
+   "bitmap": [
+    1320,
+    740
+   ],
+   "shot_frame": [
+    1320,
+    740
+   ]
+  }
+ },
+ "vista": {
+  "pitch": 22.239196961043422,
+  "persK": 1.290779713052193,
+  "zScale": 1.0,
+  "heroFrac": 0.09667279,
+  "heroScreen": [
+   0.48407968,
+   0.63345152
+  ],
+  "tex": {
+   "kind": "medallion",
+   "dx": 5,
+   "dy": 2.5,
+   "r": 3.2
+  }
+ }
+}

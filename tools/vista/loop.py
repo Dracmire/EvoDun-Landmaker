@@ -34,9 +34,9 @@ def vista_of(x, tex=TEX):
 
 
 class Server:
-    def __init__(self, viewport, node='node', mut=''):
+    def __init__(self, viewport, node='node', mut='', example=None):
         env = dict(os.environ); env['NODE_PATH'] = subprocess.check_output(['npm', 'root', '-g']).decode().strip()
-        self.p = subprocess.Popen([node, os.path.join(HERE, 'render_y10.js'), '--viewport', viewport] + (['--mut', mut] if mut else []), cwd=ROOT, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+        self.p = subprocess.Popen([node, os.path.join(HERE, 'render_y10.js'), '--viewport', viewport] + (['--mut', mut] if mut else []) + (['--example', example] if example else []), cwd=ROOT, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
         ln = self.p.stdout.readline(); assert json.loads(ln).get('ready'), ln
 
     def shoot(self, vista, out):
@@ -84,14 +84,19 @@ def main():
     ap.add_argument('--pitch-min', type=float, default=15.5, help='lower bound of the pitch in the search (Y10: 15.5; the viewer clamps `vista.pitch` at 15: src/ui.js vistaApply)')
     ap.add_argument('--start', default=None, help='JSON x0 of the first render (default: Cam 6 of the example as it opens)')
     ap.add_argument('--target', default=None, help='use this shot-estimate JSON instead of estimating the shot (the synthetic tests give theirs)')
+    ap.add_argument('--example', default=None, help='the example of mode 3 the render server opens (default: y10_vista_remake, as before)')
+    ap.add_argument('--targets', default=None, help='comma list of the numbers the loop fits (default: all six, as before). `pitch,fov` = only pitch and persK are free and only those two residuals count; zScale, heroFrac and the feet stay at --start')
+    ap.add_argument('--read', default='hero', choices=['hero', 'lote'], help='how the render is read: `hero` = the hero box masked and the band rows, as before (default); `lote` = tools/vista/lote_base.py: no hero, no masks, no band, stretch off')
     a = ap.parse_args()
+    ACT = np.array([n in (a.targets.split(',') if a.targets else NAMES) for n in NAMES]); assert ACT.any()
+    FREE = [0, 1] if a.targets and set(a.targets.split(',')) <= {'pitch', 'fov'} else list(range(6))
     os.makedirs(a.out, exist_ok=True)
     toma = json.load(open(a.toma)); hero = toma['hero_box_px']
     t0 = time.time()
-    if toma.get('party_boxes_px'):          # second judge (tilt-shift frame, a party of characters): the band of sharp rows is measured, the other characters and the blurred rows are masked (tools/vista/juez.py)
+    if toma.get('party_boxes_px') and a.read == 'hero':          # second judge (tilt-shift frame, a party of characters): the band of sharp rows is measured, the other characters and the blurred rows are masked (tools/vista/juez.py)
         simg = cv2.imread(a.shot, cv2.IMREAD_UNCHANGED); band, prof = JZ.sharp_band(simg); BAND[0] = (band[0] - prof['crop_origin'][1], band[1] - prof['crop_origin'][1]); toma['_band'] = band; hero = JZ.hero_of(toma)[0]
     if a.target: shot = json.load(open(a.target))
-    elif toma.get('party_boxes_px'):
+    elif toma.get('party_boxes_px') and a.read == 'hero':
         shot = JZ.read(simg, toma, boot=a.boot); shot['sharp_band_px'] = list(band); json.dump(shot, open(os.path.join(a.out, 'shot.json'), 'w'), indent=1)
     else:
         shot = read_est(a.shot, hero, a.boot); json.dump(shot, open(os.path.join(a.out, 'shot.json'), 'w'), indent=1)
@@ -102,7 +107,7 @@ def main():
         sd = np.array([hw(shot['pitch']['main_branch']), hw(shot['convergence']['main_branch']), hw(shot['stretch']['main_branch']) if shot['stretch'].get('main_branch') else 0, 0, 0, 0])
     SC = np.array([max(sd[i], FLOOR[n]) for i, n in enumerate(NAMES)])
     print('shot', dict(zip(NAMES, np.round(T, 4))), 'scales', dict(zip(NAMES, np.round(SC, 4))), '%.0fs' % (time.time() - t0), flush=True)
-    srv = Server(a.viewport)
+    srv = Server(a.viewport, example=a.example)
     PANEL = (shot['frame']['w'], shot['frame']['h'])   # the render panel (canvas clientWidth x clientHeight) must be EXACTLY the frame of the shot, cropped as the estimator crops it (1320x740 for the judge's 1323x742)
     log = []; hint = [None]; gaps = []
     png = os.path.join(a.out, 'eval.png')
@@ -110,6 +115,9 @@ def main():
     def evaluate(x, full=False):
         v = vista_of(x); rep = srv.shoot(v, png); gaps.append(box_gap(rep))
         if (rep['w'], rep['h']) != PANEL: raise RuntimeError('the render panel is %dx%d (clientWidth x clientHeight), the frame of the shot is %dx%d: choose the viewport so that they agree' % (rep['w'], rep['h'], PANEL[0], PANEL[1]))
+        if a.read == 'lote':
+            est = E.estimate(cv2.imread(png, cv2.IMREAD_UNCHANGED), None, boot=a.boot if full else 0, stretch=False)
+            return np.array([est['pitch']['value'], est['convergence']['value'], np.nan, np.nan, np.nan, np.nan]), est, rep, v
         est = read_est(png, hbox(rep), a.boot if full else 0, None if full else hint[0])
         if est['stretch'].get('value') is None: return None, est, rep, v
         el = est['stretch']['ellipse']; W, H = est['frame']['w'], est['frame']['h']
@@ -125,7 +133,7 @@ def main():
     hint[0] = None
     def resid(x):
         m, est, rep, v = evaluate(x)
-        r = np.full(6, 1e3) if (m is None or not np.all(np.isfinite(m))) else (m - T) / SC
+        r = np.full(6, 1e3) if (m is None or not np.all(np.isfinite(m[ACT]))) else np.where(ACT, (m - T) / SC, 0.0)
         c = float(r @ r)
         log.append(dict(n=len(log) + 1, x=[float(q) for q in x], vista=v, six=None if m is None else [float(q) for q in m], cost=c, ms=rep['ms']))
         print('%3d cost %10.3f  %s' % (len(log), c, '' if m is None else ' '.join('%s %.4f' % (n, q) for n, q in zip(NAMES, m))), flush=True)
@@ -133,10 +141,10 @@ def main():
     x = x0.copy(); r = resid(x); lam = 1e-2; nit = 0; J = None; Js = []
     for it in range(a.maxit):
         J = np.zeros((6, 6))
-        for k in range(6):
+        for k in FREE:
             xk = x.copy(); xk[k] += FD[k]; J[:, k] = (resid(xk) - r) / FD[k]
         Js.append(J.tolist())
-        A, g = J.T @ J, J.T @ r; improved = False
+        A, g = J.T @ J + np.diag([0.0 if k in FREE else 1.0 for k in range(6)]), J.T @ r; improved = False
         for _ in range(8):
             dx = -np.linalg.solve(A + lam * np.diag(np.diag(A) + 1e-12), g)
             xn = np.clip(x + dx, LO, HI); rn = resid(xn)
