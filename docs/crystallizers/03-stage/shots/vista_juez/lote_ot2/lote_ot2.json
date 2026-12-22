@@ -1,0 +1,2254 @@
+{
+ "rows": [
+  {
+   "toma": "tools/vista/tomas/juez_OT2_12.json",
+   "game": "Octopath Traveler 2",
+   "steps": [
+    {
+     "n": 1,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of left (x0,y0,x1,y1 px) [452, 250, 484, 322], good to ~2 px",
+     "status": "ok",
+     "value": [
+      452,
+      250,
+      484,
+      322
+     ]
+    },
+    {
+     "n": 2,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of centre (x0,y0,x1,y1 px) [649, 242, 681, 311], good to ~2 px",
+     "status": "ok",
+     "value": [
+      649,
+      242,
+      681,
+      311
+     ]
+    },
+    {
+     "n": 3,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of right (x0,y0,x1,y1 px) [697, 248, 725, 302], good to ~2 px",
+     "status": "ok",
+     "value": [
+      697,
+      248,
+      725,
+      302
+     ]
+    },
+    {
+     "n": 4,
+     "kind": "manual",
+     "id": "hero",
+     "text": "declaration of the hero: centre",
+     "status": "ok",
+     "value": "centre"
+    },
+    {
+     "n": 5,
+     "kind": "auto",
+     "id": "image",
+     "text": "load the frame docs/crystallizers/03-stage/refs/oct2/oct2_12_venetian_plaza_stairs_to_water.png: 1327 x 640",
+     "status": "ok",
+     "value": [
+      1327,
+      640
+     ]
+    },
+    {
+     "n": 6,
+     "kind": "auto",
+     "id": "crop",
+     "text": "cut the uniform border: frame read 1322 x 634 (origin 5, 6)",
+     "status": "ok",
+     "value": [
+      1322,
+      634,
+      5,
+      6
+     ]
+    },
+    {
+     "n": 7,
+     "kind": "auto",
+     "id": "band",
+     "text": "measure the sharp rows: 26-586 of 640 (applied: the rows outside and the non-hero characters are masked)",
+     "status": "ok",
+     "value": [
+      26,
+      586
+     ]
+    },
+    {
+     "n": 8,
+     "kind": "auto",
+     "id": "segments",
+     "text": "line segments (LSD) on the frame inside the band, party masked: 658",
+     "status": "ok",
+     "value": 658
+    },
+    {
+     "n": 9,
+     "kind": "auto",
+     "id": "fit",
+     "text": "centred pinhole fit: pitch 15.003 deg, FOV 18.768 deg (40 bootstrap resamples; bands p05-p95 pitch 14.78-15.27, FOV 18.48-19.05)",
+     "status": "ok",
+     "value": [
+      15.003047476488344,
+      18.768228747748996
+     ]
+    },
+    {
+     "n": 10,
+     "kind": "auto",
+     "id": "viewer",
+     "text": "pitch against the viewer clamp [15, 89] (src/ui.js): 15.003 deg, 0.003 deg from the lower limit; closure tolerance 0.5 deg (tolerancia.json)",
+     "status": "warn",
+     "value": 0.0030474764883443584
+    },
+    {
+     "n": 11,
+     "kind": "auto",
+     "id": "loop_cmd",
+     "text": "command for the closed loop: python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_12.json --out <dir> --pitch-min 15 (the default search box starts at 15.5 deg, above this pitch: --pitch-min is added, from the viewer clamp)",
+     "status": "ok",
+     "value": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_12.json --out <dir> --pitch-min 15"
+    },
+    {
+     "n": 12,
+     "kind": "auto",
+     "id": "serves",
+     "text": "the frame serves: 5 depth direction clusters (>= 2 wanted), 35 long vertical edges (>= 3 wanted) at x 17-1317",
+     "status": "ok",
+     "value": [
+      5,
+      35
+     ]
+    },
+    {
+     "n": 13,
+     "kind": "auto",
+     "id": "lean",
+     "text": "lean of the verticals derived from the fit: 5.28 deg at the frame edge",
+     "status": "ok",
+     "value": 5.276645292908043
+    },
+    {
+     "n": 14,
+     "kind": "auto",
+     "id": "stretch",
+     "text": "depth stretch 1.143 - NOT RELIABLE: the measured axis ratio 0.276 is 0.006 from the bound of the estimator's rule (0.27-0.88), less than one pixel of the ellipse (0.032): the candidate could as well have been rejected (a half-round stoop, not a full floor circle, is the usual case); the stretch depends on which character is the hero: centre 1.143, left 1.000, right 1.000 (the padded mask of a non-hero character covers the candidate circle)",
+     "status": "warn",
+     "value": 1.1432237944118482
+    },
+    {
+     "n": 15,
+     "kind": "auto",
+     "id": "hero",
+     "text": "hero numbers from the box centre: size 0.1088 of the frame height, feet (0.4992, 0.4811) - an input datum, not a measurement of the frame",
+     "status": "ok",
+     "value": [
+      0.10883280757097792,
+      0.49924357034795763,
+      0.4810725552050473
+     ]
+    },
+    {
+     "n": 16,
+     "kind": "auto",
+     "id": "repro",
+     "text": "reproducible: a second read gives the same numbers",
+     "status": "ok",
+     "value": true
+    }
+   ],
+   "blocks": [],
+   "warnings": [
+    "en el borde: el visor recorta a 15.003, dentro de la banda del juez (fit 15.003, 0.003 deg from the lower limit (15); banda p05-p95 14.78-15.27)",
+    "stretch: the measured axis ratio 0.276 is 0.006 from the bound of the estimator's rule (0.27-0.88), less than one pixel of the ellipse (0.032): the candidate could as well have been rejected (a half-round stoop, not a full floor circle, is the usual case)",
+    "stretch: the stretch depends on which character is the hero: centre 1.143, left 1.000, right 1.000 (the padded mask of a non-hero character covers the candidate circle)"
+   ],
+   "notes": [
+    "the free 3-DOF fit is degenerate on this frame (pitch 2.57, FOV 85.42, py -0.79 H, E 0.656): the data do not identify FOV and the principal point apart; the table keeps the centred fit",
+    "floor-circle candidates the estimator ranked (implied stretch, rank): 1.143 (0.70), 1.000 (0.57), 1.235 (0.46); the chosen one is the first"
+   ],
+   "numbers": {
+    "pitch": 15.003047476488344,
+    "fov": 18.768228747748996,
+    "stretch": 1.1432237944118482,
+    "hero_size": 0.10883280757097792,
+    "feet_x": 0.49924357034795763,
+    "feet_y": 0.4810725552050473,
+    "bands": {
+     "pitch": [
+      14.784268893035819,
+      15.265463106962644
+     ],
+     "fov": [
+      18.475417003737846,
+      19.04978748716386
+     ],
+     "stretch": [
+      1.123940325689681,
+      1.1594406036112304
+     ],
+     "hero_size": [
+      0.1056782334384858,
+      0.11198738170347003
+     ],
+     "feet_x": [
+      0.49848714069591527,
+      0.5
+     ],
+     "feet_y": [
+      0.4794952681388013,
+      0.48264984227129337
+     ]
+    },
+    "bands_main_branch": {
+     "pitch": [
+      14.784268893035819,
+      15.265463106962644
+     ],
+     "fov": [
+      18.475417003737846,
+      19.04978748716386
+     ],
+     "stretch": [
+      1.123940325689681,
+      1.1594406036112304
+     ]
+    },
+    "n_boot": 40,
+    "n_corner": 0
+   },
+   "limits": {
+    "view_lo": 15.0,
+    "view_hi": 89.0,
+    "loop_lo_default": 15.5,
+    "loop_hi": 88.0,
+    "corner": 5.5,
+    "ratio_lo": 0.27,
+    "ratio_hi": 0.88,
+    "margin": 0.5
+   },
+   "boxes": {
+    "left": [
+     452,
+     250,
+     484,
+     322
+    ],
+    "centre": [
+     649,
+     242,
+     681,
+     311
+    ],
+    "right": [
+     697,
+     248,
+     725,
+     302
+    ]
+   },
+   "derived_lean_edge_deg": 5.276645292908043,
+   "loop_command": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_12.json --out <dir> --pitch-min 15",
+   "frame_check": {
+    "segments": 658,
+    "families": {
+     "lateral": 488,
+     "depth": 38,
+     "vertical": 132
+    },
+    "depth_segments": 38,
+    "depth_directions": [
+     {
+      "n": 5,
+      "angle_min": -48.50207340346471,
+      "angle_max": -43.672271011807055,
+      "angle_mean": -45.585578459246825
+     },
+     {
+      "n": 6,
+      "angle_min": -28.910056140949138,
+      "angle_max": -22.205016194997484,
+      "angle_mean": -26.384549898189803
+     },
+     {
+      "n": 15,
+      "angle_min": 21.84931495036717,
+      "angle_max": 27.762886767003206,
+      "angle_mean": 24.567165332199718
+     },
+     {
+      "n": 7,
+      "angle_min": 40.54938705152543,
+      "angle_max": 45.89507223408625,
+      "angle_mean": 42.71973377086545
+     },
+     {
+      "n": 3,
+      "angle_min": 58.80799628283637,
+      "angle_max": 61.124076478926995,
+      "angle_mean": 59.82325115918652
+     }
+    ],
+    "n_depth_directions": 5,
+    "long_vertical_edges": 35,
+    "long_vertical_y_range_px": [
+     67.4923152923584,
+     414.3458709716797
+    ],
+    "sharp_band_crop_px": [
+     20,
+     580
+    ],
+    "frame": [
+     1322,
+     634
+    ],
+    "x_range_long_vertical": [
+     16.962419986724854,
+     1317.2890014648438
+    ]
+   },
+   "stretch": {
+    "value": 1.1432237944118482,
+    "candidates": [
+     {
+      "cx": 625.05,
+      "cy": 282.26250000000005,
+      "implied_s": 1.1432237944118482,
+      "rank": 0.6974216490531818
+     },
+     {
+      "cx": 877.05,
+      "cy": 525.5675000000002,
+      "implied_s": 0.9998506908321209,
+      "rank": 0.5731012559844418
+     },
+     {
+      "cx": 406.2020000000004,
+      "cy": 395.5505,
+      "implied_s": 1.2353412676773303,
+      "rank": 0.45721940899178304
+     }
+    ],
+    "ellipse_px": [
+     622.6734619140625,
+     282.3984680175781,
+     30.863492965698242,
+     8.518521308898926
+    ],
+    "axis_ratio": 0.27600639105775976,
+    "rule": [
+     0.27,
+     0.88
+    ],
+    "margin_to_rule": 0.006006391057759741,
+    "by_hero": {
+     "centre": 1.1432237944118482,
+     "left": 0.9998506908321209,
+     "right": 0.9998506908321209
+    },
+    "reliable": false
+   },
+   "apply_band": false,
+   "n_manual": 4,
+   "n_auto": 12,
+   "exit": 2,
+   "seconds": 73.84724640846252,
+   "boot": 40
+  },
+  {
+   "toma": "tools/vista/tomas/juez_OT2_16.json",
+   "game": "Octopath Traveler 2",
+   "steps": [
+    {
+     "n": 1,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of hero (x0,y0,x1,y1 px) [640, 382, 692, 472], good to ~2 px",
+     "status": "ok",
+     "value": [
+      640,
+      382,
+      692,
+      472
+     ]
+    },
+    {
+     "n": 2,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of girl_orange (x0,y0,x1,y1 px) [715, 337, 749, 403], good to ~2 px",
+     "status": "ok",
+     "value": [
+      715,
+      337,
+      749,
+      403
+     ]
+    },
+    {
+     "n": 3,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of girl_blonde (x0,y0,x1,y1 px) [764, 344, 810, 410], good to ~2 px",
+     "status": "ok",
+     "value": [
+      764,
+      344,
+      810,
+      410
+     ]
+    },
+    {
+     "n": 4,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of front_left_a (x0,y0,x1,y1 px) [396, 541, 452, 660], good to ~2 px",
+     "status": "ok",
+     "value": [
+      396,
+      541,
+      452,
+      660
+     ]
+    },
+    {
+     "n": 5,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of front_left_b (x0,y0,x1,y1 px) [478, 544, 536, 658], good to ~2 px",
+     "status": "ok",
+     "value": [
+      478,
+      544,
+      536,
+      658
+     ]
+    },
+    {
+     "n": 6,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of terrace_a (x0,y0,x1,y1 px) [563, 122, 590, 188], good to ~2 px",
+     "status": "ok",
+     "value": [
+      563,
+      122,
+      590,
+      188
+     ]
+    },
+    {
+     "n": 7,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of terrace_b (x0,y0,x1,y1 px) [624, 123, 654, 188], good to ~2 px",
+     "status": "ok",
+     "value": [
+      624,
+      123,
+      654,
+      188
+     ]
+    },
+    {
+     "n": 8,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of top_left (x0,y0,x1,y1 px) [374, 79, 398, 129], good to ~2 px",
+     "status": "ok",
+     "value": [
+      374,
+      79,
+      398,
+      129
+     ]
+    },
+    {
+     "n": 9,
+     "kind": "manual",
+     "id": "hero",
+     "text": "declaration of the hero: hero",
+     "status": "ok",
+     "value": "hero"
+    },
+    {
+     "n": 10,
+     "kind": "auto",
+     "id": "image",
+     "text": "load the frame docs/crystallizers/03-stage/refs/oct2/oct2_16_plaza_fountain_twin_stairs_floor_decal_lions.png: 1327 x 752",
+     "status": "ok",
+     "value": [
+      1327,
+      752
+     ]
+    },
+    {
+     "n": 11,
+     "kind": "auto",
+     "id": "crop",
+     "text": "cut the uniform border: frame read 1321 x 744 (origin 5, 7)",
+     "status": "ok",
+     "value": [
+      1321,
+      744,
+      5,
+      7
+     ]
+    },
+    {
+     "n": 12,
+     "kind": "auto",
+     "id": "band",
+     "text": "measure the sharp rows: 7-751 of 752 (applied: the rows outside and the non-hero characters are masked)",
+     "status": "ok",
+     "value": [
+      7,
+      751
+     ]
+    },
+    {
+     "n": 13,
+     "kind": "auto",
+     "id": "segments",
+     "text": "line segments (LSD) on the frame inside the band, party masked: 560",
+     "status": "ok",
+     "value": 560
+    },
+    {
+     "n": 14,
+     "kind": "auto",
+     "id": "fit",
+     "text": "centred pinhole fit: pitch 14.913 deg, FOV 22.175 deg (40 bootstrap resamples; bands p05-p95 pitch 13.16-15.32, FOV 21.13-26.82)",
+     "status": "ok",
+     "value": [
+      14.913299483915415,
+      22.17509865179356
+     ]
+    },
+    {
+     "n": 15,
+     "kind": "auto",
+     "id": "viewer",
+     "text": "pitch against the viewer clamp [15, 89] (src/ui.js): 14.913 deg, -0.087 deg from the lower limit; closure tolerance 0.5 deg (tolerancia.json)",
+     "status": "warn",
+     "value": -0.08670051608458529
+    },
+    {
+     "n": 16,
+     "kind": "auto",
+     "id": "loop_cmd",
+     "text": "command for the closed loop: python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_16.json --out <dir> --pitch-min 15 (the default search box starts at 15.5 deg, above this pitch: --pitch-min is added, from the viewer clamp)",
+     "status": "ok",
+     "value": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_16.json --out <dir> --pitch-min 15"
+    },
+    {
+     "n": 17,
+     "kind": "auto",
+     "id": "serves",
+     "text": "the frame serves: 5 depth direction clusters (>= 2 wanted), 4 long vertical edges (>= 3 wanted) at x 39-891",
+     "status": "ok",
+     "value": [
+      5,
+      4
+     ]
+    },
+    {
+     "n": 18,
+     "kind": "auto",
+     "id": "lean",
+     "text": "lean of the verticals derived from the fit: 5.29 deg at the frame edge",
+     "status": "ok",
+     "value": 5.2943508787078395
+    },
+    {
+     "n": 19,
+     "kind": "auto",
+     "id": "stretch",
+     "text": "depth stretch 1.138 - NOT RELIABLE: the stretch depends on which character is the hero: hero 1.138, girl_orange 1.347, girl_blonde 1.347, front_left_a 1.064, front_left_b 1.218, terrace_a 1.106, terrace_b 1.347, top_left 1.106 (the padded mask of a non-hero character covers the candidate circle)",
+     "status": "warn",
+     "value": 1.1379853223884546
+    },
+    {
+     "n": 20,
+     "kind": "auto",
+     "id": "hero",
+     "text": "hero numbers from the box hero: size 0.1210 of the frame height, feet (0.5004, 0.6250) - an input datum, not a measurement of the frame",
+     "status": "ok",
+     "value": [
+      0.12096774193548387,
+      0.5003785011355034,
+      0.625
+     ]
+    },
+    {
+     "n": 21,
+     "kind": "auto",
+     "id": "repro",
+     "text": "reproducible: a second read gives the same numbers",
+     "status": "ok",
+     "value": true
+    }
+   ],
+   "blocks": [],
+   "warnings": [
+    "en el borde: el visor recorta a 15.000, dentro de la banda del juez (fit 14.913 outside [15, 89]; banda p05-p95 13.16-15.32)",
+    "stretch: the stretch depends on which character is the hero: hero 1.138, girl_orange 1.347, girl_blonde 1.347, front_left_a 1.064, front_left_b 1.218, terrace_a 1.106, terrace_b 1.347, top_left 1.106 (the padded mask of a non-hero character covers the candidate circle)"
+   ],
+   "notes": [
+    "the free 3-DOF fit is degenerate on this frame (pitch 5.42, FOV 54.75, py -0.59 H, E 0.466): the data do not identify FOV and the principal point apart; the table keeps the centred fit",
+    "floor-circle candidates the estimator ranked (implied stretch, rank): 1.138 (0.56), 1.315 (0.50), 1.347 (0.46), 1.410 (0.40); the chosen one is the first"
+   ],
+   "numbers": {
+    "pitch": 14.913299483915415,
+    "fov": 22.17509865179356,
+    "stretch": 1.1379853223884546,
+    "hero_size": 0.12096774193548387,
+    "feet_x": 0.5003785011355034,
+    "feet_y": 0.625,
+    "bands": {
+     "pitch": [
+      13.156054713795216,
+      15.320093782504793
+     ],
+     "fov": [
+      21.133882308293774,
+      26.821789945863816
+     ],
+     "stretch": [
+      1.107706641034531,
+      1.2827145266534004
+     ],
+     "hero_size": [
+      0.11827956989247312,
+      0.12365591397849462
+     ],
+     "feet_x": [
+      0.4996214988644966,
+      0.5011355034065103
+     ],
+     "feet_y": [
+      0.6236559139784946,
+      0.6263440860215054
+     ]
+    },
+    "bands_main_branch": {
+     "pitch": [
+      13.156054713795216,
+      15.320093782504793
+     ],
+     "fov": [
+      21.133882308293774,
+      26.821789945863816
+     ],
+     "stretch": [
+      1.107706641034531,
+      1.2827145266534004
+     ]
+    },
+    "n_boot": 40,
+    "n_corner": 0
+   },
+   "limits": {
+    "view_lo": 15.0,
+    "view_hi": 89.0,
+    "loop_lo_default": 15.5,
+    "loop_hi": 88.0,
+    "corner": 5.5,
+    "ratio_lo": 0.27,
+    "ratio_hi": 0.88,
+    "margin": 0.5
+   },
+   "boxes": {
+    "hero": [
+     640,
+     382,
+     692,
+     472
+    ],
+    "girl_orange": [
+     715,
+     337,
+     749,
+     403
+    ],
+    "girl_blonde": [
+     764,
+     344,
+     810,
+     410
+    ],
+    "front_left_a": [
+     396,
+     541,
+     452,
+     660
+    ],
+    "front_left_b": [
+     478,
+     544,
+     536,
+     658
+    ],
+    "terrace_a": [
+     563,
+     122,
+     590,
+     188
+    ],
+    "terrace_b": [
+     624,
+     123,
+     654,
+     188
+    ],
+    "top_left": [
+     374,
+     79,
+     398,
+     129
+    ]
+   },
+   "derived_lean_edge_deg": 5.2943508787078395,
+   "loop_command": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_16.json --out <dir> --pitch-min 15",
+   "frame_check": {
+    "segments": 560,
+    "families": {
+     "lateral": 464,
+     "depth": 31,
+     "vertical": 65
+    },
+    "depth_segments": 31,
+    "depth_directions": [
+     {
+      "n": 4,
+      "angle_min": -37.474152531559376,
+      "angle_max": -35.16224516878055,
+      "angle_mean": -36.28778570891143
+     },
+     {
+      "n": 5,
+      "angle_min": -2.8107226412749573,
+      "angle_max": 2.2261861961657012,
+      "angle_mean": 0.0257240990993421
+     },
+     {
+      "n": 9,
+      "angle_min": 11.88908793702658,
+      "angle_max": 19.613135567544482,
+      "angle_mean": 15.675231140384787
+     },
+     {
+      "n": 3,
+      "angle_min": 23.960834458267886,
+      "angle_max": 25.130727463775713,
+      "angle_mean": 24.5394527788564
+     },
+     {
+      "n": 3,
+      "angle_min": 39.96725048710889,
+      "angle_max": 41.59884143170192,
+      "angle_mean": 40.83716196689482
+     }
+    ],
+    "n_depth_directions": 5,
+    "long_vertical_edges": 4,
+    "long_vertical_y_range_px": [
+     53.09527197480202,
+     192.0050048828125
+    ],
+    "sharp_band_crop_px": [
+     0,
+     744
+    ],
+    "frame": [
+     1321,
+     744
+    ],
+    "x_range_long_vertical": [
+     39.172203063964844,
+     890.9503479003906
+    ]
+   },
+   "stretch": {
+    "value": 1.1379853223884546,
+    "candidates": [
+     {
+      "cx": 622.877,
+      "cy": 430.21925,
+      "implied_s": 1.1379853223884546,
+      "rank": 0.5601546963101007
+     },
+     {
+      "cx": 679.025,
+      "cy": 450.86125,
+      "implied_s": 1.315481457553874,
+      "rank": 0.49871415487344994
+     },
+     {
+      "cx": 916.161000000001,
+      "cy": 434.2483,
+      "implied_s": 1.3465666053190306,
+      "rank": 0.455161915666407
+     },
+     {
+      "cx": 486.30899999999997,
+      "cy": 445.3236,
+      "implied_s": 1.4103755876929212,
+      "rank": 0.39653369099576663
+     }
+    ],
+    "ellipse_px": [
+     630.8480834960938,
+     427.9579772949219,
+     58.519287109375,
+     19.046106338500977
+    ],
+    "axis_ratio": 0.3254671626963433,
+    "rule": [
+     0.27,
+     0.88
+    ],
+    "margin_to_rule": 0.055467162696343275,
+    "by_hero": {
+     "hero": 1.1379853223884546,
+     "girl_orange": 1.3465666053190306,
+     "girl_blonde": 1.3465666053190306,
+     "front_left_a": 1.0636288713032371,
+     "front_left_b": 1.2182625243990233,
+     "terrace_a": 1.1062633382500706,
+     "terrace_b": 1.3465666053190306,
+     "top_left": 1.1062633382500706
+    },
+    "reliable": false
+   },
+   "apply_band": false,
+   "n_manual": 9,
+   "n_auto": 12,
+   "exit": 2,
+   "seconds": 152.83159685134888,
+   "boot": 40
+  },
+  {
+   "toma": "tools/vista/tomas/juez_OT2_13.json",
+   "game": "Octopath Traveler 2",
+   "steps": [
+    {
+     "n": 1,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of man (x0,y0,x1,y1 px) [592, 258, 640, 352], good to ~2 px",
+     "status": "ok",
+     "value": [
+      592,
+      258,
+      640,
+      352
+     ]
+    },
+    {
+     "n": 2,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of woman (x0,y0,x1,y1 px) [680, 242, 723, 332], good to ~2 px",
+     "status": "ok",
+     "value": [
+      680,
+      242,
+      723,
+      332
+     ]
+    },
+    {
+     "n": 3,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of vendor_left (x0,y0,x1,y1 px) [832, 310, 874, 406], good to ~2 px",
+     "status": "ok",
+     "value": [
+      832,
+      310,
+      874,
+      406
+     ]
+    },
+    {
+     "n": 4,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of vendor_right (x0,y0,x1,y1 px) [925, 309, 973, 399], good to ~2 px",
+     "status": "ok",
+     "value": [
+      925,
+      309,
+      973,
+      399
+     ]
+    },
+    {
+     "n": 5,
+     "kind": "manual",
+     "id": "hero",
+     "text": "declaration of the hero: woman",
+     "status": "ok",
+     "value": "woman"
+    },
+    {
+     "n": 6,
+     "kind": "auto",
+     "id": "image",
+     "text": "load the frame docs/crystallizers/03-stage/refs/oct2/oct2_13_night_street_axis_stairs_a.png: 1325 x 638",
+     "status": "ok",
+     "value": [
+      1325,
+      638
+     ]
+    },
+    {
+     "n": 7,
+     "kind": "auto",
+     "id": "crop",
+     "text": "cut the uniform border: frame read 1321 x 634 (origin 4, 4)",
+     "status": "ok",
+     "value": [
+      1321,
+      634,
+      4,
+      4
+     ]
+    },
+    {
+     "n": 8,
+     "kind": "auto",
+     "id": "band",
+     "text": "measure the sharp rows: 244-638 of 638 (applied: the rows outside and the non-hero characters are masked)",
+     "status": "ok",
+     "value": [
+      244,
+      638
+     ]
+    },
+    {
+     "n": 9,
+     "kind": "auto",
+     "id": "segments",
+     "text": "line segments (LSD) on the frame inside the band, party masked: 56",
+     "status": "ok",
+     "value": 56
+    },
+    {
+     "n": 10,
+     "kind": "auto",
+     "id": "fit",
+     "text": "centred pinhole fit: pitch 46.096 deg, FOV 56.784 deg (40 bootstrap resamples; bands p05-p95 pitch 5.33-48.22, FOV 49.46-70.89)",
+     "status": "ok",
+     "value": [
+      46.09625783439865,
+      56.784427251613344
+     ]
+    },
+    {
+     "n": 11,
+     "kind": "auto",
+     "id": "viewer",
+     "text": "pitch against the viewer clamp [15, 89] (src/ui.js): 46.096 deg, 31.096 deg from the lower limit; closure tolerance 0.5 deg (tolerancia.json)",
+     "status": "ok",
+     "value": 31.09625783439865
+    },
+    {
+     "n": 12,
+     "kind": "auto",
+     "id": "loop_cmd",
+     "text": "command for the closed loop: python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_13.json --out <dir>",
+     "status": "ok",
+     "value": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_13.json --out <dir>"
+    },
+    {
+     "n": 13,
+     "kind": "auto",
+     "id": "serves",
+     "text": "the frame serves: 0 depth direction clusters (>= 2 wanted), 0 long vertical edges (>= 3 wanted) at x -",
+     "status": "warn",
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "n": 14,
+     "kind": "auto",
+     "id": "lean",
+     "text": "lean of the verticals derived from the fit: 49.48 deg at the frame edge",
+     "status": "ok",
+     "value": 49.48365710507906
+    },
+    {
+     "n": 15,
+     "kind": "auto",
+     "id": "stretch",
+     "text": "depth stretch 0.655",
+     "status": "ok",
+     "value": 0.655147439298652
+    },
+    {
+     "n": 16,
+     "kind": "auto",
+     "id": "hero",
+     "text": "hero numbers from the box woman: size 0.1420 of the frame height, feet (0.5280, 0.5174) - an input datum, not a measurement of the frame",
+     "status": "ok",
+     "value": [
+      0.14195583596214512,
+      0.5280090840272521,
+      0.5173501577287066
+     ]
+    },
+    {
+     "n": 17,
+     "kind": "auto",
+     "id": "repro",
+     "text": "reproducible: a second read gives the same numbers",
+     "status": "ok",
+     "value": true
+    }
+   ],
+   "blocks": [],
+   "warnings": [
+    "the frame has 0 depth direction clusters and 0 long vertical edges (the choice of the frame asked for >= 2 and >= 3): the pitch / FOV fit is weakly constrained"
+   ],
+   "notes": [
+    "3 of 40 bootstrap resamples sit on that degenerate branch (the table uses the main branch for its bands)",
+    "the p05-p95 band of the pitch reaches past the viewer limit",
+    "floor-circle candidates the estimator ranked (implied stretch, rank): 0.655 (0.37), 0.583 (0.30), 0.582 (0.20), 0.492 (0.14); the chosen one is the first"
+   ],
+   "numbers": {
+    "pitch": 46.09625783439865,
+    "fov": 56.784427251613344,
+    "stretch": 0.655147439298652,
+    "hero_size": 0.14195583596214512,
+    "feet_x": 0.5280090840272521,
+    "feet_y": 0.5173501577287066,
+    "bands": {
+     "pitch": [
+      5.325148256888106,
+      48.22412451211687
+     ],
+     "fov": [
+      49.45677637476382,
+      70.89261923293576
+     ],
+     "stretch": [
+      0.6177069920496372,
+      1.0321609937374487
+     ],
+     "hero_size": [
+      0.138801261829653,
+      0.14511041009463724
+     ],
+     "feet_x": [
+      0.5272520817562453,
+      0.5287660862982589
+     ],
+     "feet_y": [
+      0.5157728706624606,
+      0.5189274447949527
+     ]
+    },
+    "bands_main_branch": {
+     "pitch": [
+      5.691504199520105,
+      48.535074806961696
+     ],
+     "fov": [
+      49.28612655330968,
+      74.69227312774238
+     ],
+     "stretch": [
+      0.6177069920496372,
+      1.0321609937374487
+     ]
+    },
+    "n_boot": 40,
+    "n_corner": 3
+   },
+   "limits": {
+    "view_lo": 15.0,
+    "view_hi": 89.0,
+    "loop_lo_default": 15.5,
+    "loop_hi": 88.0,
+    "corner": 5.5,
+    "ratio_lo": 0.27,
+    "ratio_hi": 0.88,
+    "margin": 0.5
+   },
+   "boxes": {
+    "man": [
+     592,
+     258,
+     640,
+     352
+    ],
+    "woman": [
+     680,
+     242,
+     723,
+     332
+    ],
+    "vendor_left": [
+     832,
+     310,
+     874,
+     406
+    ],
+    "vendor_right": [
+     925,
+     309,
+     973,
+     399
+    ]
+   },
+   "derived_lean_edge_deg": 49.48365710507906,
+   "loop_command": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_13.json --out <dir>",
+   "frame_check": {
+    "segments": 56,
+    "families": {
+     "lateral": 52,
+     "depth": 1,
+     "vertical": 3
+    },
+    "depth_segments": 1,
+    "depth_directions": [],
+    "n_depth_directions": 0,
+    "long_vertical_edges": 0,
+    "long_vertical_y_range_px": null,
+    "sharp_band_crop_px": [
+     240,
+     634
+    ],
+    "frame": [
+     1321,
+     634
+    ],
+    "x_range_long_vertical": null
+   },
+   "stretch": {
+    "value": 0.655147439298652,
+    "candidates": [
+     {
+      "cx": 744.309,
+      "cy": 289.57725,
+      "implied_s": 0.655147439298652,
+      "rank": 0.3670039401698111
+     },
+     {
+      "cx": 671.593,
+      "cy": 311.0779,
+      "implied_s": 0.5829341298764774,
+      "rank": 0.29622217318395966
+     },
+     {
+      "cx": 714.309,
+      "cy": 345.4927,
+      "implied_s": 0.581509299166115,
+      "rank": 0.20466963150269848
+     },
+     {
+      "cx": 913.025,
+      "cy": 355.9075,
+      "implied_s": 0.49248898014651366,
+      "rank": 0.144706701492743
+     }
+    ],
+    "ellipse_px": [
+     749.9927978515625,
+     292.4120178222656,
+     32.85114288330078,
+     14.851065635681152
+    ],
+    "axis_ratio": 0.45207150595757184,
+    "rule": [
+     0.27,
+     0.88
+    ],
+    "margin_to_rule": 0.18207150595757182,
+    "by_hero": {
+     "woman": 0.655147439298652,
+     "man": 0.7772874007567547,
+     "vendor_left": 0.6192357345898521,
+     "vendor_right": 0.8593469928142983
+    },
+    "reliable": true
+   },
+   "apply_band": false,
+   "n_manual": 5,
+   "n_auto": 12,
+   "exit": 2,
+   "seconds": 45.85783123970032,
+   "boot": 40
+  },
+  {
+   "toma": "tools/vista/tomas/juez_OT2_04.json",
+   "game": "Octopath Traveler 2",
+   "steps": [
+    {
+     "n": 1,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of hero (x0,y0,x1,y1 px) [655, 401, 686, 444], good to ~2 px",
+     "status": "ok",
+     "value": [
+      655,
+      401,
+      686,
+      444
+     ]
+    },
+    {
+     "n": 2,
+     "kind": "auto",
+     "id": "image",
+     "text": "load the frame docs/crystallizers/03-stage/refs/oct2/oct2_04_night_stilt_house_axis_stairs_lanterns.png: 1333 x 757",
+     "status": "ok",
+     "value": [
+      1333,
+      757
+     ]
+    },
+    {
+     "n": 3,
+     "kind": "auto",
+     "id": "crop",
+     "text": "cut the uniform border: frame read 1322 x 744 (origin 9, 8)",
+     "status": "ok",
+     "value": [
+      1322,
+      744,
+      9,
+      8
+     ]
+    },
+    {
+     "n": 4,
+     "kind": "auto",
+     "id": "band",
+     "text": "measure the sharp rows: 28-308 of 757 (applied: the rows outside and the non-hero characters are masked)",
+     "status": "ok",
+     "value": [
+      28,
+      308
+     ]
+    },
+    {
+     "n": 5,
+     "kind": "auto",
+     "id": "segments",
+     "text": "line segments (LSD) on the frame inside the band, party masked: 161",
+     "status": "ok",
+     "value": 161
+    },
+    {
+     "n": 6,
+     "kind": "auto",
+     "id": "fit",
+     "text": "centred pinhole fit: pitch 14.273 deg, FOV 27.061 deg (40 bootstrap resamples; bands p05-p95 pitch 13.85-20.42, FOV 22.87-33.93)",
+     "status": "ok",
+     "value": [
+      14.272686978667979,
+      27.061298349820504
+     ]
+    },
+    {
+     "n": 7,
+     "kind": "auto",
+     "id": "viewer",
+     "text": "pitch against the viewer clamp [15, 89] (src/ui.js): 14.273 deg, -0.727 deg from the lower limit; closure tolerance 0.5 deg (tolerancia.json)",
+     "status": "warn",
+     "value": -0.7273130213320211
+    },
+    {
+     "n": 8,
+     "kind": "auto",
+     "id": "loop_cmd",
+     "text": "command for the closed loop: python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_04.json --out <dir> --pitch-min 15 (the default search box starts at 15.5 deg, above this pitch: --pitch-min is added, from the viewer clamp)",
+     "status": "ok",
+     "value": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_04.json --out <dir> --pitch-min 15"
+    },
+    {
+     "n": 9,
+     "kind": "auto",
+     "id": "serves",
+     "text": "the frame serves: 2 depth direction clusters (>= 2 wanted), 3 long vertical edges (>= 3 wanted) at x 771-1054",
+     "status": "ok",
+     "value": [
+      2,
+      3
+     ]
+    },
+    {
+     "n": 10,
+     "kind": "auto",
+     "id": "lean",
+     "text": "lean of the verticals derived from the fit: 6.21 deg at the frame edge",
+     "status": "ok",
+     "value": 6.20800049000674
+    },
+    {
+     "n": 11,
+     "kind": "auto",
+     "id": "stretch",
+     "text": "depth stretch 2.550",
+     "status": "ok",
+     "value": 2.5497732832138253
+    },
+    {
+     "n": 12,
+     "kind": "auto",
+     "id": "hero",
+     "text": "hero numbers from the box hero: size 0.0578 of the frame height, feet (0.5004, 0.5860) - an input datum, not a measurement of the frame",
+     "status": "ok",
+     "value": [
+      0.05779569892473118,
+      0.5003782148260212,
+      0.5860215053763441
+     ]
+    },
+    {
+     "n": 13,
+     "kind": "auto",
+     "id": "repro",
+     "text": "reproducible: a second read gives the same numbers",
+     "status": "ok",
+     "value": true
+    }
+   ],
+   "blocks": [],
+   "warnings": [
+    "en el borde: el visor recorta a 15.000, dentro de la banda del juez (fit 14.273 outside [15, 89]; banda p05-p95 13.85-20.42)"
+   ],
+   "notes": [
+    "floor-circle candidates the estimator ranked (implied stretch, rank): 2.550 (0.05), 2.681 (0.04), 2.768 (0.02); the chosen one is the first"
+   ],
+   "numbers": {
+    "pitch": 14.272686978667979,
+    "fov": 27.061298349820504,
+    "stretch": 2.5497732832138253,
+    "hero_size": 0.05779569892473118,
+    "feet_x": 0.5003782148260212,
+    "feet_y": 0.5860215053763441,
+    "bands": {
+     "pitch": [
+      13.846619667337412,
+      20.41544211504121
+     ],
+     "fov": [
+      22.8742281760851,
+      33.92546230680621
+     ],
+     "stretch": [
+      1.596151616232439,
+      2.645426311186751
+     ],
+     "hero_size": [
+      0.05510752688172043,
+      0.06048387096774194
+     ],
+     "feet_x": [
+      0.4996217851739788,
+      0.5011346444780636
+     ],
+     "feet_y": [
+      0.5846774193548387,
+      0.5873655913978495
+     ]
+    },
+    "bands_main_branch": {
+     "pitch": [
+      13.846619667337412,
+      20.41544211504121
+     ],
+     "fov": [
+      22.8742281760851,
+      33.92546230680621
+     ],
+     "stretch": [
+      1.596151616232439,
+      2.645426311186751
+     ]
+    },
+    "n_boot": 40,
+    "n_corner": 0
+   },
+   "limits": {
+    "view_lo": 15.0,
+    "view_hi": 89.0,
+    "loop_lo_default": 15.5,
+    "loop_hi": 88.0,
+    "corner": 5.5,
+    "ratio_lo": 0.27,
+    "ratio_hi": 0.88,
+    "margin": 0.5
+   },
+   "boxes": {
+    "hero": [
+     655,
+     401,
+     686,
+     444
+    ]
+   },
+   "derived_lean_edge_deg": 6.20800049000674,
+   "loop_command": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_04.json --out <dir> --pitch-min 15",
+   "frame_check": {
+    "segments": 161,
+    "families": {
+     "lateral": 139,
+     "depth": 12,
+     "vertical": 10
+    },
+    "depth_segments": 12,
+    "depth_directions": [
+     {
+      "n": 4,
+      "angle_min": -46.97559024845723,
+      "angle_max": -43.93495592268661,
+      "angle_mean": -44.86908862559475
+     },
+     {
+      "n": 8,
+      "angle_min": 39.37427341968791,
+      "angle_max": 45.80141896009756,
+      "angle_mean": 42.70800551468425
+     }
+    ],
+    "n_depth_directions": 2,
+    "long_vertical_edges": 3,
+    "long_vertical_y_range_px": [
+     267.55184173583984,
+     276.25684356689453
+    ],
+    "sharp_band_crop_px": [
+     20,
+     300
+    ],
+    "frame": [
+     1322,
+     744
+    ],
+    "x_range_long_vertical": [
+     771.1310119628906,
+     1053.8822021484375
+    ]
+   },
+   "stretch": {
+    "value": 2.5497732832138253,
+    "candidates": [
+     {
+      "cx": 438.338,
+      "cy": 207.50140000000005,
+      "implied_s": 2.5497732832138253,
+      "rank": 0.04913233077443371
+     },
+     {
+      "cx": 525.49,
+      "cy": 204.8725,
+      "implied_s": 2.6813827719743757,
+      "rank": 0.036667451801089906
+     },
+     {
+      "cx": 400.914,
+      "cy": 280.2285,
+      "implied_s": 2.768482063759857,
+      "rank": 0.02182295667416675
+     }
+    ],
+    "ellipse_px": [
+     434.3755187988281,
+     207.3017578125,
+     38.07485580444336,
+     13.099135398864746
+    ],
+    "axis_ratio": 0.34403637576839013,
+    "rule": [
+     0.27,
+     0.88
+    ],
+    "margin_to_rule": 0.07403637576839012,
+    "by_hero": {
+     "hero": 2.5497732832138253
+    },
+    "reliable": true
+   },
+   "apply_band": false,
+   "n_manual": 1,
+   "n_auto": 12,
+   "exit": 2,
+   "seconds": 22.43519139289856,
+   "boot": 40
+  },
+  {
+   "toma": "tools/vista/tomas/juez_OT2_10.json",
+   "game": "Octopath Traveler 2",
+   "steps": [
+    {
+     "n": 1,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of girl_white_hair (x0,y0,x1,y1 px) [719, 373, 758, 453], good to ~2 px",
+     "status": "ok",
+     "value": [
+      719,
+      373,
+      758,
+      453
+     ]
+    },
+    {
+     "n": 2,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of woman_red (x0,y0,x1,y1 px) [771, 352, 802, 426], good to ~2 px",
+     "status": "ok",
+     "value": [
+      771,
+      352,
+      802,
+      426
+     ]
+    },
+    {
+     "n": 3,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of man_right (x0,y0,x1,y1 px) [866, 371, 905, 446], good to ~2 px",
+     "status": "ok",
+     "value": [
+      866,
+      371,
+      905,
+      446
+     ]
+    },
+    {
+     "n": 4,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of man_left_dark (x0,y0,x1,y1 px) [333, 364, 374, 437], good to ~2 px",
+     "status": "ok",
+     "value": [
+      333,
+      364,
+      374,
+      437
+     ]
+    },
+    {
+     "n": 5,
+     "kind": "manual",
+     "id": "hero",
+     "text": "declaration of the hero: girl_white_hair",
+     "status": "ok",
+     "value": "girl_white_hair"
+    },
+    {
+     "n": 6,
+     "kind": "auto",
+     "id": "image",
+     "text": "load the frame docs/crystallizers/03-stage/refs/oct2/oct2_10_canyon_town_fences_bridge_fg.png: 1330 x 752",
+     "status": "ok",
+     "value": [
+      1330,
+      752
+     ]
+    },
+    {
+     "n": 7,
+     "kind": "auto",
+     "id": "crop",
+     "text": "cut the uniform border: frame read 1322 x 743 (origin 5, 7)",
+     "status": "ok",
+     "value": [
+      1322,
+      743,
+      5,
+      7
+     ]
+    },
+    {
+     "n": 8,
+     "kind": "auto",
+     "id": "band",
+     "text": "measure the sharp rows: 7-467 of 752 (applied: the rows outside and the non-hero characters are masked)",
+     "status": "ok",
+     "value": [
+      7,
+      467
+     ]
+    },
+    {
+     "n": 9,
+     "kind": "auto",
+     "id": "segments",
+     "text": "line segments (LSD) on the frame inside the band, party masked: 330",
+     "status": "ok",
+     "value": 330
+    },
+    {
+     "n": 10,
+     "kind": "auto",
+     "id": "fit",
+     "text": "centred pinhole fit: pitch 36.524 deg, FOV 9.515 deg (40 bootstrap resamples; bands p05-p95 pitch 6.49-39.87, FOV 8.33-56.64)",
+     "status": "ok",
+     "value": [
+      36.52376516090617,
+      9.515341056618295
+     ]
+    },
+    {
+     "n": 11,
+     "kind": "auto",
+     "id": "viewer",
+     "text": "pitch against the viewer clamp [15, 89] (src/ui.js): 36.524 deg, 21.524 deg from the lower limit; closure tolerance 0.5 deg (tolerancia.json)",
+     "status": "ok",
+     "value": 21.523765160906173
+    },
+    {
+     "n": 12,
+     "kind": "auto",
+     "id": "loop_cmd",
+     "text": "command for the closed loop: python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_10.json --out <dir>",
+     "status": "ok",
+     "value": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_10.json --out <dir>"
+    },
+    {
+     "n": 13,
+     "kind": "auto",
+     "id": "serves",
+     "text": "the frame serves: 1 depth direction clusters (>= 2 wanted), 8 long vertical edges (>= 3 wanted) at x 152-1089",
+     "status": "warn",
+     "value": [
+      1,
+      8
+     ]
+    },
+    {
+     "n": 14,
+     "kind": "auto",
+     "id": "lean",
+     "text": "lean of the verticals derived from the fit: 6.26 deg at the frame edge",
+     "status": "ok",
+     "value": 6.258786032116965
+    },
+    {
+     "n": 15,
+     "kind": "auto",
+     "id": "stretch",
+     "text": "depth stretch 0.773",
+     "status": "ok",
+     "value": 0.7734984751141434
+    },
+    {
+     "n": 16,
+     "kind": "auto",
+     "id": "hero",
+     "text": "hero numbers from the box girl_white_hair: size 0.1077 of the frame height, feet (0.5548, 0.6003) - an input datum, not a measurement of the frame",
+     "status": "ok",
+     "value": [
+      0.10767160161507403,
+      0.5548411497730711,
+      0.6002691790040376
+     ]
+    },
+    {
+     "n": 17,
+     "kind": "auto",
+     "id": "repro",
+     "text": "reproducible: a second read gives the same numbers",
+     "status": "ok",
+     "value": true
+    }
+   ],
+   "blocks": [],
+   "warnings": [
+    "the frame has 1 depth direction clusters and 8 long vertical edges (the choice of the frame asked for >= 2 and >= 3): the pitch / FOV fit is weakly constrained"
+   ],
+   "notes": [
+    "the free 3-DOF fit is degenerate on this frame (pitch 38.98, FOV 9.31, py +0.52 H, E 0.712): the data do not identify FOV and the principal point apart; the table keeps the centred fit",
+    "the p05-p95 band of the pitch reaches past the viewer limit",
+    "floor-circle candidates the estimator ranked (implied stretch, rank): 0.773 (0.55), 0.847 (0.53), 1.324 (0.48), 0.953 (0.41); the chosen one is the first"
+   ],
+   "numbers": {
+    "pitch": 36.52376516090617,
+    "fov": 9.515341056618295,
+    "stretch": 0.7734984751141434,
+    "hero_size": 0.10767160161507403,
+    "feet_x": 0.5548411497730711,
+    "feet_y": 0.6002691790040376,
+    "bands": {
+     "pitch": [
+      6.485699026771068,
+      39.873185263027516
+     ],
+     "fov": [
+      8.333398555334275,
+      56.636100661680445
+     ],
+     "stretch": [
+      0.7117450625715532,
+      4.677554646442796
+     ],
+     "hero_size": [
+      0.10497981157469717,
+      0.11036339165545088
+     ],
+     "feet_x": [
+      0.5540847201210287,
+      0.5555975794251135
+     ],
+     "feet_y": [
+      0.5989232839838493,
+      0.6016150740242261
+     ]
+    },
+    "bands_main_branch": {
+     "pitch": [
+      6.485699026771068,
+      39.873185263027516
+     ],
+     "fov": [
+      8.333398555334275,
+      56.636100661680445
+     ],
+     "stretch": [
+      0.7117450625715532,
+      4.677554646442796
+     ]
+    },
+    "n_boot": 40,
+    "n_corner": 0
+   },
+   "limits": {
+    "view_lo": 15.0,
+    "view_hi": 89.0,
+    "loop_lo_default": 15.5,
+    "loop_hi": 88.0,
+    "corner": 5.5,
+    "ratio_lo": 0.27,
+    "ratio_hi": 0.88,
+    "margin": 0.5
+   },
+   "boxes": {
+    "girl_white_hair": [
+     719,
+     373,
+     758,
+     453
+    ],
+    "woman_red": [
+     771,
+     352,
+     802,
+     426
+    ],
+    "man_right": [
+     866,
+     371,
+     905,
+     446
+    ],
+    "man_left_dark": [
+     333,
+     364,
+     374,
+     437
+    ]
+   },
+   "derived_lean_edge_deg": 6.258786032116965,
+   "loop_command": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_10.json --out <dir>",
+   "frame_check": {
+    "segments": 330,
+    "families": {
+     "lateral": 234,
+     "depth": 11,
+     "vertical": 85
+    },
+    "depth_segments": 11,
+    "depth_directions": [
+     {
+      "n": 10,
+      "angle_min": -4.140015666403123,
+      "angle_max": 3.616405765156507,
+      "angle_mean": 0.12956430597658017
+     }
+    ],
+    "n_depth_directions": 1,
+    "long_vertical_edges": 8,
+    "long_vertical_y_range_px": [
+     99.97570037841797,
+     322.5340118408203
+    ],
+    "sharp_band_crop_px": [
+     0,
+     460
+    ],
+    "frame": [
+     1322,
+     743
+    ],
+    "x_range_long_vertical": [
+     152.29403686523438,
+     1088.8692626953125
+    ]
+   },
+   "stretch": {
+    "value": 0.7734984751141434,
+    "candidates": [
+     {
+      "cx": 797.9300000000001,
+      "cy": 379.4825,
+      "implied_s": 0.7734984751141434,
+      "rank": 0.5534598953013653
+     },
+     {
+      "cx": 693.49,
+      "cy": 408.8725,
+      "implied_s": 0.8474748155126092,
+      "rank": 0.5294440185800233
+     },
+     {
+      "cx": 762.338,
+      "cy": 415.0859,
+      "implied_s": 1.3240155426271094,
+      "rank": 0.4840569550695724
+     },
+     {
+      "cx": 760.914,
+      "cy": 442.2285,
+      "implied_s": 0.9526311927361606,
+      "rank": 0.40919310512694
+     }
+    ],
+    "ellipse_px": [
+     815.5702514648438,
+     386.9726257324219,
+     64.19825744628906,
+     29.68777847290039
+    ],
+    "axis_ratio": 0.46243900775248337,
+    "rule": [
+     0.27,
+     0.88
+    ],
+    "margin_to_rule": 0.19243900775248335,
+    "by_hero": {
+     "girl_white_hair": 0.7734984751141434,
+     "woman_red": 0.8784798879155231,
+     "man_right": 0.9654307226181532,
+     "man_left_dark": 0.9654307226181532
+    },
+    "reliable": true
+   },
+   "apply_band": false,
+   "n_manual": 5,
+   "n_auto": 12,
+   "exit": 2,
+   "seconds": 62.73550486564636,
+   "boot": 40
+  },
+  {
+   "toma": "tools/vista/tomas/juez_OT2_08.json",
+   "game": "Octopath Traveler 2",
+   "steps": [
+    {
+     "n": 1,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of left_behind_cauldron (x0,y0,x1,y1 px) [640, 382, 674, 458], good to ~2 px",
+     "status": "ok",
+     "value": [
+      640,
+      382,
+      674,
+      458
+     ]
+    },
+    {
+     "n": 2,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of chef (x0,y0,x1,y1 px) [724, 371, 764, 459], good to ~2 px",
+     "status": "ok",
+     "value": [
+      724,
+      371,
+      764,
+      459
+     ]
+    },
+    {
+     "n": 3,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of white_hair (x0,y0,x1,y1 px) [807, 382, 847, 459], good to ~2 px",
+     "status": "ok",
+     "value": [
+      807,
+      382,
+      847,
+      459
+     ]
+    },
+    {
+     "n": 4,
+     "kind": "manual",
+     "id": "box",
+     "text": "hand box of right (x0,y0,x1,y1 px) [976, 379, 1019, 455], good to ~2 px",
+     "status": "ok",
+     "value": [
+      976,
+      379,
+      1019,
+      455
+     ]
+    },
+    {
+     "n": 5,
+     "kind": "manual",
+     "id": "hero",
+     "text": "declaration of the hero: left_behind_cauldron",
+     "status": "ok",
+     "value": "left_behind_cauldron"
+    },
+    {
+     "n": 6,
+     "kind": "auto",
+     "id": "image",
+     "text": "load the frame docs/crystallizers/03-stage/refs/oct2/oct2_08_forest_road_terraces_same_place_as_02.png: 1331 x 753",
+     "status": "ok",
+     "value": [
+      1331,
+      753
+     ]
+    },
+    {
+     "n": 7,
+     "kind": "auto",
+     "id": "crop",
+     "text": "cut the uniform border: frame read 1322 x 744 (origin 8, 8)",
+     "status": "ok",
+     "value": [
+      1322,
+      744,
+      8,
+      8
+     ]
+    },
+    {
+     "n": 8,
+     "kind": "auto",
+     "id": "band",
+     "text": "measure the sharp rows: 68-648 of 753 (applied: the rows outside and the non-hero characters are masked)",
+     "status": "ok",
+     "value": [
+      68,
+      648
+     ]
+    },
+    {
+     "n": 9,
+     "kind": "auto",
+     "id": "segments",
+     "text": "line segments (LSD) on the frame inside the band, party masked: 98",
+     "status": "ok",
+     "value": 98
+    },
+    {
+     "n": 10,
+     "kind": "auto",
+     "id": "fit",
+     "text": "centred pinhole fit: pitch 10.124 deg, FOV 52.875 deg (40 bootstrap resamples; bands p05-p95 pitch 9.25-74.12, FOV 48.47-101.94)",
+     "status": "ok",
+     "value": [
+      10.124497226893414,
+      52.8746472872439
+     ]
+    },
+    {
+     "n": 11,
+     "kind": "auto",
+     "id": "viewer",
+     "text": "pitch against the viewer clamp [15, 89] (src/ui.js): 10.124 deg, -4.876 deg from the lower limit; closure tolerance 0.5 deg (tolerancia.json)",
+     "status": "warn",
+     "value": -4.875502773106586
+    },
+    {
+     "n": 12,
+     "kind": "auto",
+     "id": "loop_cmd",
+     "text": "command for the closed loop: python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_08.json --out <dir> --pitch-min 15 (the default search box starts at 15.5 deg, above this pitch: --pitch-min is added, from the viewer clamp)",
+     "status": "ok",
+     "value": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_08.json --out <dir> --pitch-min 15"
+    },
+    {
+     "n": 13,
+     "kind": "auto",
+     "id": "serves",
+     "text": "the frame serves: 0 depth direction clusters (>= 2 wanted), 0 long vertical edges (>= 3 wanted) at x -",
+     "status": "warn",
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "n": 14,
+     "kind": "auto",
+     "id": "lean",
+     "text": "lean of the verticals derived from the fit: 8.97 deg at the frame edge",
+     "status": "ok",
+     "value": 8.965327936498324
+    },
+    {
+     "n": 15,
+     "kind": "auto",
+     "id": "stretch",
+     "text": "depth stretch 1.177",
+     "status": "ok",
+     "value": 1.1774090411274682
+    },
+    {
+     "n": 16,
+     "kind": "auto",
+     "id": "hero",
+     "text": "hero numbers from the box left_behind_cauldron: size 0.1022 of the frame height, feet (0.4909, 0.6048) - an input datum, not a measurement of the frame",
+     "status": "ok",
+     "value": [
+      0.10215053763440861,
+      0.4909228441754917,
+      0.6048387096774194
+     ]
+    },
+    {
+     "n": 17,
+     "kind": "auto",
+     "id": "repro",
+     "text": "reproducible: a second read gives the same numbers",
+     "status": "ok",
+     "value": true
+    }
+   ],
+   "blocks": [],
+   "warnings": [
+    "en el borde: el visor recorta a 15.000, dentro de la banda del juez (fit 10.124 outside [15, 89]; banda p05-p95 9.25-74.12)",
+    "the frame has 0 depth direction clusters and 0 long vertical edges (the choice of the frame asked for >= 2 and >= 3): the pitch / FOV fit is weakly constrained"
+   ],
+   "notes": [
+    "floor-circle candidates the estimator ranked (implied stretch, rank): 1.177 (0.60), 1.245 (0.55), 1.468 (0.44), 1.906 (0.23); the chosen one is the first"
+   ],
+   "numbers": {
+    "pitch": 10.124497226893414,
+    "fov": 52.8746472872439,
+    "stretch": 1.1774090411274682,
+    "hero_size": 0.10215053763440861,
+    "feet_x": 0.4909228441754917,
+    "feet_y": 0.6048387096774194,
+    "bands": {
+     "pitch": [
+      9.246487075706057,
+      74.11511090225473
+     ],
+     "fov": [
+      48.465431270549324,
+      101.93652512339109
+     ],
+     "stretch": [
+      0.327372409819298,
+      1.2356304422791757
+     ],
+     "hero_size": [
+      0.09946236559139784,
+      0.10483870967741936
+     ],
+     "feet_x": [
+      0.49016641452344933,
+      0.491679273827534
+     ],
+     "feet_y": [
+      0.603494623655914,
+      0.6061827956989247
+     ]
+    },
+    "bands_main_branch": {
+     "pitch": [
+      9.246487075706057,
+      74.11511090225473
+     ],
+     "fov": [
+      48.465431270549324,
+      101.93652512339109
+     ],
+     "stretch": [
+      0.327372409819298,
+      1.2356304422791757
+     ]
+    },
+    "n_boot": 40,
+    "n_corner": 0
+   },
+   "limits": {
+    "view_lo": 15.0,
+    "view_hi": 89.0,
+    "loop_lo_default": 15.5,
+    "loop_hi": 88.0,
+    "corner": 5.5,
+    "ratio_lo": 0.27,
+    "ratio_hi": 0.88,
+    "margin": 0.5
+   },
+   "boxes": {
+    "left_behind_cauldron": [
+     640,
+     382,
+     674,
+     458
+    ],
+    "chef": [
+     724,
+     371,
+     764,
+     459
+    ],
+    "white_hair": [
+     807,
+     382,
+     847,
+     459
+    ],
+    "right": [
+     976,
+     379,
+     1019,
+     455
+    ]
+   },
+   "derived_lean_edge_deg": 8.965327936498324,
+   "loop_command": "python3 tools/vista/loop.py --shot <frame> --toma tools/vista/tomas/juez_OT2_08.json --out <dir> --pitch-min 15",
+   "frame_check": {
+    "segments": 98,
+    "families": {
+     "lateral": 89,
+     "depth": 7,
+     "vertical": 2
+    },
+    "depth_segments": 7,
+    "depth_directions": [],
+    "n_depth_directions": 0,
+    "long_vertical_edges": 0,
+    "long_vertical_y_range_px": null,
+    "sharp_band_crop_px": [
+     60,
+     640
+    ],
+    "frame": [
+     1322,
+     744
+    ],
+    "x_range_long_vertical": null
+   },
+   "stretch": {
+    "value": 1.1774090411274682,
+    "candidates": [
+     {
+      "cx": 945.49,
+      "cy": 468.8725,
+      "implied_s": 1.1774090411274682,
+      "rank": 0.6003616621778133
+     },
+     {
+      "cx": 820.914,
+      "cy": 468.6742,
+      "implied_s": 1.2454887483609514,
+      "rank": 0.5473130278435517
+     },
+     {
+      "cx": 625.05,
+      "cy": 444.2625000000001,
+      "implied_s": 1.4682981601198193,
+      "rank": 0.43865741221593807
+     },
+     {
+      "cx": 688.2020000000008,
+      "cy": 431.5505,
+      "implied_s": 1.9055993334991974,
+      "rank": 0.22639007227654048
+     }
+    ],
+    "ellipse_px": [
+     942.946044921875,
+     469.3546142578125,
+     58.1016845703125,
+     19.105562210083008
+    ],
+    "axis_ratio": 0.32882974652761,
+    "rule": [
+     0.27,
+     0.88
+    ],
+    "margin_to_rule": 0.05882974652760997,
+    "by_hero": {
+     "left_behind_cauldron": 1.1774090411274682,
+     "chef": 1.1774090411274682,
+     "white_hair": 0.9717889197153206,
+     "right": 1.1774090411274682
+    },
+    "reliable": true
+   },
+   "apply_band": false,
+   "n_manual": 5,
+   "n_auto": 12,
+   "exit": 2,
+   "seconds": 84.3637547492981,
+   "boot": 40
+  }
+ ],
+ "coherence": [
+  {
+   "game": "Octopath Traveler 2",
+   "n": 6,
+   "status": "DIFFERENT",
+   "detail": {
+    "pitch": {
+     "min": 10.124497226893414,
+     "max": 46.09625783439865,
+     "spread": 35.97176060750523,
+     "bands_overlap": true
+    },
+    "fov": {
+     "min": 9.515341056618295,
+     "max": 56.784427251613344,
+     "spread": 47.26908619499505,
+     "bands_overlap": false
+    }
+   },
+   "tomas": [
+    "tools/vista/tomas/juez_OT2_12.json",
+    "tools/vista/tomas/juez_OT2_16.json",
+    "tools/vista/tomas/juez_OT2_13.json",
+    "tools/vista/tomas/juez_OT2_04.json",
+    "tools/vista/tomas/juez_OT2_10.json",
+    "tools/vista/tomas/juez_OT2_08.json"
+   ],
+   "text": "6 tomas: pitch 10.12-46.10 (spread 35.97, bands overlap), FOV 9.52-56.78 (spread 47.27, bands DO NOT overlap)"
+  }
+ ]
+}
