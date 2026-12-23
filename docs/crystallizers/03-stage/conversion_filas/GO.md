@@ -34,7 +34,7 @@ Lee: este archivo; `CLAUDE.md` (reglas del modo 3 y del viewer); `src/s3/maqueta
 
 ## 1 · Qué se gana
 
-Ver el vessel (maqueta 5F) pasar de su base a 1 o 2 fugas con sliders, sin cámara y sin T. Con eso
+Ver el vessel (maqueta 5F) pasar de su base a 1 o 2 fugas con sliders y sin cámara (la T va dentro, ver §2). Con eso
 [U] decide si la cadena vessel → cambio de coordenadas → capas y muros → profundidad → HD-2D parte
 desde aquí.
 
