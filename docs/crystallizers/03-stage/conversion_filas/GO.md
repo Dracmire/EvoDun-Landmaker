@@ -3,6 +3,9 @@
 [R] 2026-12-23. Rama `stage3-conversion-filas` (PR #202), base `main` 630bf54. Solo [U] mergea.
 Sin firmas de Claude en commits ni en el PR. Tope: 45 min.
 
+> **EN ESPERA. NO EJECUTAR.** [R] revisó este encargo y la conversión **es T** aplicada sobre los ejes
+> con otra separación (§2). Falta que [U] decida si eso es aceptable.
+
 ## Palabras de [U] (literales, 2026-12-23)
 
 > ok, digamos que tu teoria es suficientemente buena para que la autorize. sin embargo, solo la
@@ -83,12 +86,18 @@ a = ln(1 − c1·g1) / ln(1 − c1)     («misma forma», c1 > 0; si no, a = g1)
 z = ln(1 − c2·g2) / ln(1 − c2)     (igual para z)
 ```
 
-**¿Es T o una cámara?** No. Con una fuga la ida no divide. Con dos divide por `1 − p·q`, un producto y
-no una suma, y las diagonales se curvan. En la vuelta cada coordenada se divide por **su propio**
-factor (`1 − c2·x2` una, `1 − c1·x1` la otra): dos divisores distintos, no uno para todo.
+**¿Es T?** **Sí.** Con `u = p/(1 − p)` y `v = q/(1 − q)` las fórmulas de arriba son exactamente
 
-**Prohibido:** poner las marcas con la ley de la perspectiva (`p = c·a / (1 + c·a)`, o lo mismo en
-`q`). Con esas marcas este mismo dibujo **es T**.
+```
+(x1·c1, x2·c2, h·s) = (u, v, h) / (1 + u + v)
+```
+
+es decir `X / (1 − k·X)` con `k = (−1, −1, 0)`, sobre los ejes vueltos a separar. Con una fuga (filas)
+pasa lo mismo: `(a·s, g, h·s) = (a, v, h) / (1 + c·v)` con `v = g/s`. El `1 − p·q` es el mismo divisor
+escrito de otra manera, y las diagonales se curvan por la separación, no porque falte T. Comprobado con
+aritmética exacta en 2000 puntos: ninguna diferencia.
+
+Lo que decía antes este apartado («no es T») era falso.
 
 **Comprobado por [R] con números** (tres bases, dos tipos de marcas, `c` de 0 a 0,02):
 - las líneas de la grilla (`a` o `z` fijo, a cualquier `h`) son rectas y llegan a su punto de fuga;
