@@ -1,18 +1,23 @@
-# GO · Stage 3: conversión por filas (una fuga, sin dividir en la ida)
+# GO · Stage 3: conversión por rectas a las fugas (0, 1 y 2 fugas)
 
-[R] 2026-12-23. Rama `stage3-conversion-filas`, base `main` 630bf54. Solo [U] mergea.
+[R] 2026-12-23. Rama `stage3-conversion-filas` (PR #202), base `main` 630bf54. Solo [U] mergea.
 Sin firmas de Claude en commits ni en el PR. Tope: 45 min.
 
-## Autorización de [U] (literal, 2026-12-23)
+## Palabras de [U] (literales, 2026-12-23)
 
 > ok, digamos que tu teoria es suficientemente buena para que la autorize. sin embargo, solo la
 > autorizo como parte de tu conversion, usarla sola no esta permitido, o usarla fuera de tu
 > conversion. procede, buen trabajo
 
-Cómo la aplica [R], y debe aplicarla CC: la división existe **solo dentro de esta conversión**, en la
-vuelta (pantalla → plano). Ni esa división ni T se usan sueltas ni en otra parte: no se toca ni se
-reutiliza la matemática de `src/xf.js`, `src/s3/lamcam.js` o `src/s3/vista.js`. El encargo
-`ot2_pares` (PR #201) queda **anulado**: no lo ejecutes.
+> no, yo no tengo prohibido dividir, yo tengo prohibido la transformacion de T, que tiene un modus
+> operandi muy bien definido y que tu sabes identificar
+
+Después aprobó («ok») sumar aquí las dos fugas.
+
+**Lo prohibido es T, no dividir.** [R] identifica T así: de las coordenadas de cada punto saca un solo
+número `1 − k·X` (una suma) y divide por él todas las coordenadas; todas las rectas siguen rectas,
+también las diagonales. No uses ni adaptes `src/xf.js`, `src/s3/lamcam.js` ni `src/s3/vista.js`.
+El encargo `ot2_pares` no es parte de este: no lo ejecutes aquí.
 
 ## 0 · Punto de partida
 
@@ -26,95 +31,124 @@ Lee: este archivo; `CLAUDE.md` (reglas del modo 3 y del viewer); `src/s3/maqueta
 
 ## 1 · Qué se gana
 
-Ver el vessel (maqueta 5F) con las líneas de fondo juntándose en un punto, con un slider, sin cámara
-y sin T. Con eso [U] decide si la cadena vessel → cambio de coordenadas → capas y muros →
-profundidad → HD-2D parte desde aquí.
+Ver el vessel (maqueta 5F) pasar de su base a 1 o 2 fugas con sliders, sin cámara y sin T. Con eso
+[U] decide si la cadena vessel → cambio de coordenadas → capas y muros → profundidad → HD-2D parte
+desde aquí.
 
 ## 2 · La conversión
 
-Por punto, en celdas de la maqueta y respecto del héroe: `a` lateral, `z` filas hacia el fondo,
-`h` altura. `c` = convergencia (0 = sin fuga). `kx`, `ky` = la base oblicua (cuánto se ladea y cuánto
-sube en pantalla una celda de fondo). `sc` = px por celda en la fila del héroe y `(ox, oy)` = su punto
-en pantalla: los del encuadre actual del ejemplo.
+**El dibujo:** se ponen marcas en los dos bordes delanteros del suelo; desde cada marca sale una recta
+al punto de fuga del otro eje; cada punto es el cruce de dos rectas. Los muros siguen verticales.
+
+Por punto, respecto del héroe, en celdas: `a` eje ancho, `z` eje fondo, `h` altura. La base son dos
+vectores de pantalla por celda, `e1` (ancho) y `e2` (fondo), con U a la derecha y V hacia arriba:
+
+| Base | `e1` | `e2` |
+|---|---|---|
+| de frente | (1, 0) | (0, 0,707) |
+| cavalier 45 | (1, 0) | (0,707, 0,707) |
+| isométrica | (0,866, 0,5) | (−0,866, 0,5) |
+
+`c1`, `c2` = convergencia del eje ancho y del eje fondo (0 = ese eje no tiene fuga).
 
 ```
-g = g(z)                 dos opciones (selector «Fondo»):
-                           «misma forma»  g = (1 − (1 − c)^z) / c     (cada fila = la anterior × (1 − c))
-                           «filas iguales» g = z
-                           con c = 0 las dos son g = z
-s = 1 − c·g              factor de la fila
-X = ox + sc·(a·s + kx·g)
-Y = oy − sc·(ky·g + h·s)
+g(n, c)  =  (1 − (1 − c)^n) / c      «misma forma»   (c = 0: n)
+         =  n                        «filas iguales»
+g1 = g(a, c1)        g2 = g(z, c2)
+p  = c1·g1           q  = c2·g2       (fracción del camino a cada punto de fuga)
+
+m  = 1 − p·q
+x1 = g1·(1 − q) / m
+x2 = g2·(1 − p) / m
+s  = (1 − p)·(1 − q) / m              escala de alturas y sprites
+
+(U, V) = x1·e1 + x2·e2 + (0, h·s)
+X = ox + sc·U        Y = oy − sc·V
 ```
 
-Vuelta, sobre un plano de altura `h` conocida, con `u = (oy − Y)/sc` y `v = (X − ox)/sc`:
+`sc` = px por celda junto al héroe y `(ox, oy)` = su punto en pantalla: los del encuadre actual.
+Los puntos de fuga caen en `(U, V) = e1/c1` y `e2/c2`; el horizonte es la recta que los une.
+Dibuja solo donde `p < 1`, `q < 1` y `m > 0,05`; fuera de ahí el cruce se va al infinito. Si eso
+recorta algo visible, dilo.
+
+**Con una fuga** (`c1 = 0`): `p = 0`, `m = 1`, así que no se divide; `x1 = a·s`, `x2 = g2`.
+
+**Vuelta**, sobre un plano de altura `h` conocida:
 
 ```
-g = (u − h) / (ky − c·h)
-s = 1 − c·g
-a = (v − kx·g) / s        <- la división que [U] autorizó solo aquí
-z = g                     («filas iguales»)
-z = ln(s) / ln(1 − c)     («misma forma», c > 0)
+resolver x1, x2 (2×2 lineal):
+  (U, V − h) = x1·(e1 − (0, h·c1)) + x2·(e2 − (0, h·c2))
+g1 = x1 / (1 − c2·x2)        g2 = x2 / (1 − c1·x1)
+a = ln(1 − c1·g1) / ln(1 − c1)     («misma forma», c1 > 0; si no, a = g1)
+z = ln(1 − c2·g2) / ln(1 − c2)     (igual para z)
 ```
 
-**¿Es T o una cámara?** En la ida no divide por la posición, así que no. Dicho franco: el ancho se
-comporta igual que en una perspectiva; el fondo no se acorta igual. Si alguien cambia `g` por
-`z / (1 + c·z)` o `s` por `1 / (1 + c·z)`, eso **es T** y está prohibido.
+**¿Es T o una cámara?** No. Con una fuga la ida no divide. Con dos divide por `1 − p·q`, un producto y
+no una suma, y las diagonales se curvan. En la vuelta cada coordenada se divide por **su propio**
+factor (`1 − c2·x2` una, `1 − c1·x1` la otra): dos divisores distintos, no uno para todo.
 
-**Comprobado por [R] con números** (c = 0, 0,01, 0,02; las dos opciones de fondo):
-- las líneas de fondo (`a` y `h` fijas) son rectas y todas llegan a
-  `X = ox + sc·kx/c`, `Y = oy − sc·ky/c`;
-- las filas quedan horizontales y las verticales derechas;
+**Prohibido:** poner las marcas con la ley de la perspectiva (`p = c·a / (1 + c·a)`, o lo mismo en
+`q`). Con esas marcas este mismo dibujo **es T**.
+
+**Comprobado por [R] con números** (tres bases, dos tipos de marcas, `c` de 0 a 0,02):
+- las líneas de la grilla (`a` o `z` fijo, a cualquier `h`) son rectas y llegan a su punto de fuga;
 - ida y vuelta con error menor que 1e-13 celdas;
-- las diagonales **se curvan**: con c = 0,01, una línea a 45° de 30 celdas se separa de la recta
-  6 px en «misma forma» y 16 px en «filas iguales» (sc = 16).
+- con `c1 = c2 = 0` es la base sin cambios;
+- con `c1 = 0` es exactamente la conversión por filas;
+- las diagonales se curvan entre 0,3 y 1,7 celdas en 20 celdas con `c = 0,01`.
+
+**Límites:** no hay tercera fuga (las verticales no convergen). Con `c1 ≠ c2`, o `c1 > 0` en base de
+frente o cavalier, el horizonte queda inclinado. Al moverte las cosas crecen al acercarse, pero no en
+la proporción de una cámara.
 
 ## 3 · Controles
 
-Interruptor «Conversión por filas», modo 3, solo en `maqueta_5f_lectura`. Apagado = píxeles idénticos.
+Interruptor «Conversión por rectas», modo 3, solo en `maqueta_5f_lectura`. Apagado = píxeles
+idénticos.
 
 | Control | Rango | Por defecto |
 |---|---|---|
-| Convergencia `c` (por celda) | 0 a 0,030, paso 0,001 | 0 |
-| Fondo | misma forma / filas iguales | misma forma |
-| `kx` | 0 a 1 | 0 (de frente) |
-| `ky` | 0,3 a 1 | 0,707 |
-| Botón «cavalier 45» | `kx = ky = 0,707` | |
-| Factor por capa: suelo, muros, pilares, barandas (multiplica `c`) | 0 a 2 | 1 |
+| Base | de frente / cavalier 45 / isométrica / otra | de frente |
+| «otra»: ángulo de `e1`, ángulo de `e2`, largo de `e2` | | los de frente |
+| Fuga fondo `c2` (por celda) | 0 a 0,030, paso 0,001 | 0 |
+| Fuga ancho `c1` (por celda) | 0 a 0,030, paso 0,001 | 0 |
+| Marcas | misma forma / filas iguales | misma forma |
+| Factor por capa: suelo, muros, pilares, barandas (multiplica `c1` y `c2`) | 0 a 2 | 1 |
 
 - Con un factor distinto de 1 esa capa se separa del suelo lejos del héroe. Es lo esperado.
-- Héroe y sprites: ancho y alto por la `s` de su fila.
-- En el manifiesto, `viewer.stage.filas`, solo lo que no esté por defecto (eso es lo exportable).
-- **No** agregues base isométrica, ni 2 o 3 fugas: piden dividir en la ida y no está autorizado.
+- Héroe y sprites: ancho y alto por la `s` de su punto.
+- En el manifiesto, `viewer.stage.rectas`, solo lo que no esté por defecto (eso es lo exportable).
 
 ## 4 · Cómo se construye
 
-- Módulo nuevo `src/s3/filas.js` (`E.s3.filas`): una proyección enchufada con `view.proj`
+- Módulo nuevo `src/s3/rectas.js` (`E.s3.rectas`): una proyección enchufada con `view.proj`
   (`src/render.js` ya la acepta), con la interfaz que use `src/s3/maqueta.js` (`p`, `unp`, `depth`,
   `nrm`, `sc`, `pivot`, etc.). `render.js` no se toca.
 - Encendido, **reemplaza** la proyección de Cam 6: no queda ninguna cámara encima. T, T_lambda y
   vista quedan deshabilitados mientras esté encendido.
-- Qué caras se ven y en qué orden se pintan sale de la geometría ya convertida: no hay cámara a la
-  cual preguntarle.
+- Qué caras se ven y en qué orden se pintan sale de la geometría ya convertida y de la base elegida.
 - Mover al héroe recalcula la geometría. No se deforma ninguna imagen ya pintada.
 - La maqueta (`data/`) no se cambia.
 
-Qué se busca en la toma: juntas del suelo que suben hacia un punto, filas más chicas hacia el fondo,
-los bordes altos de los muros yendo al mismo punto que el suelo, y las caras internas de los muros
-apareciendo al subir `c`. Si algo de eso no sale, dilo; no lo compenses con otra proyección.
+Qué se busca en la toma: las juntas del suelo y los bordes altos de los muros yendo al mismo punto,
+baldosas más chicas hacia el fondo y caras internas de muros apareciendo al subir `c`. Si algo de eso
+no sale, dilo; no lo compenses con otra proyección.
+
+Primero una fuga y después dos. Si se acaba el tiempo, corta ahí y dilo.
 
 ## 5 · Pruebas (del código; ninguna juzga cómo se ve)
 
 1. Apagado: hashes del canvas iguales a `main`.
-2. `c = 0`: posiciones = base oblicua.
-3. Test de node: rectas, punto común e ida y vuelta, `c` en {0; 0,01; 0,02}, las dos opciones de fondo.
-4. La ida (`p`) no tiene ninguna división que dependa de la posición.
+2. `c1 = c2 = 0`: posiciones = base.
+3. Test de node: rectas, puntos de fuga, ida y vuelta, y `c1 = 0` igual a las filas, en las tres
+   bases y los dos tipos de marcas.
 
 Carril de verificación rápido de `CLAUDE.md`.
 
 ## 6 · Entrega
 
-- Tomas de la maqueta con nuestro render: `c` = 0, 0,01 y 0,02, y una con «cavalier 45», en
-  `docs/crystallizers/03-stage/shots/conversion_filas/`.
+- Tomas de la maqueta con nuestro render, en `docs/crystallizers/03-stage/shots/conversion_filas/`:
+  base de frente con `c2` = 0 y 0,01; isométrica con `c1 = c2` = 0 y 0,01; y la de 0,01 con el héroe
+  unas celdas más adelante, para ver el movimiento.
 - Commit y push a la misma rama.
 - Primero muestra las tomas; después el informe, separando VERIFICADO y NO VERIFICADO.
