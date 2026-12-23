@@ -1,0 +1,61 @@
+{
+ "Y10_cam6_reference": {
+  "cap": "",
+  "st": {
+   "cells": 13274,
+   "pillars": 44,
+   "polys": 19673,
+   "ms": 75.29999999998836
+  }
+ },
+ "Y10_polar_f2_05_points": {
+  "cap": "",
+  "st": {
+   "cells": 12860,
+   "pillars": 44,
+   "polys": 19399,
+   "ms": 63
+  }
+ },
+ "Y10_polar_f1_points": {
+  "cap": "",
+  "st": {
+   "cells": 16040,
+   "pillars": 44,
+   "polys": 23625,
+   "ms": 62.20000000001164
+  }
+ },
+ "Y10_polar_f6_points": {
+  "cap": "",
+  "st": {
+   "cells": 11325,
+   "pillars": 44,
+   "polys": 17083,
+   "ms": 51.90000000002328
+  }
+ },
+ "Y10_polar_f2_05_pieces": {
+  "cap": "",
+  "st": {
+   "cells": 12860,
+   "pillars": 44,
+   "polys": 19399,
+   "ms": 68.10000000003492
+  }
+ },
+ "Y10_hero": {
+  "x": 18.5,
+  "y": 155.5
+ },
+ "Y10_polar_f2_05_points_hero_ahead6": {
+  "cap": "",
+  "st": {
+   "cells": 12222,
+   "pillars": 44,
+   "polys": 18583,
+   "ms": 61.90000000002328
+  }
+ },
+ "errors": []
+}
