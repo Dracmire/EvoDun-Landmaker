@@ -59,10 +59,27 @@ function suite(edit) {
   let dd = 0; for (let k = 0; k < 4; k++) dd = Math.max(dd, Math.hypot(pf[k][0] - pt[k][0], pf[k][1] - pt[k][1]));
   chk('(e) pieces vs points on a floor cell (1 cell) differ by < 0.5 px at the hero (first order: a cell away from its anchor)', dd < 0.5, `${dd}`);
   chk('(e) the anchor of a piece is where the points mode puts it', Math.abs(an.X - cq.p(100.5, 200.5, 5)[0]) < 1e-9 && Math.abs(an.Y - cq.p(100.5, 200.5, 5)[1]) < 1e-9, '');
-  const sw = [[100, 200, 5], [101, 200, 5], [101, 200, 8], [100, 200, 8]], tagW = { k: 'south', i: 200 * 300 + 100 }, cd = E.makeCam(S, P, Object.assign(viewOf({ fW: 2.05, tau: 10, psi: 0, mode: 'points' }), { proj: E.s3.polar }), PW, PH);
+  const sw = [[100, 160, 5], [101, 160, 5], [101, 160, 8], [100, 160, 8]], tagW = { k: 'south', i: 200 * 300 + 100 }, cd = E.makeCam(S, P, Object.assign(viewOf({ fW: 2.05, tau: 10, psi: 0, mode: 'points' }), { proj: E.s3.polar }), PW, PH);
   const wk = cq.poly(sw, tagW, model), wd = cd.poly(sw, tagW, model), fk = cq.poly(sq, tagF, model), fd = cd.poly(sq, tagF, model);
   let mw = 0, mf = 0; for (let k = 0; k < 4; k++) { mw = Math.max(mw, Math.hypot(wk[k][0] - wd[k][0], wk[k][1] - wd[k][1])); mf = Math.max(mf, Math.hypot(fk[k][0] - fd[k][0], fk[k][1] - fd[k][1])); }
-  chk('(e) the layer factor of the walls (1.5) moves a wall polygon (> 1 px) and does not move a floor polygon (0)', mw > 1 && mf < 1e-9, `walls ${mw} floor ${mf}`);
+  chk('(e) the layer factor of the walls (1.5) moves a wall polygon 40 cells from the hero (> 1 px) and does not move a floor polygon (0)', mw > 1 && mf < 1e-9, `walls ${mw} floor ${mf}`);
+  // (g) the layer factor: f AND r scale together, so every layer meets at the hero (brief section 8, item 2)
+  { const q3 = PL.params({ fW: 2.05, tau: 25, psi: 20 }, PW, SC, PW / 2, PH / 2); let wh = 0;
+    for (const g of [0.5, 1, 1.5, 2]) { const v = PL.forward(q3, 0, 0, 0, g); wh = Math.max(wh, Math.hypot(v[0] - PW / 2, v[1] - PH / 2)); }
+    chk('(g) the hero lands on (ox, oy) for every layer factor 0.5 / 1 / 1.5 / 2 (<= 1e-9 px)', wh < 1e-9, `worst ${wh}`);
+    let ws = 0; for (const g of [0.5, 1, 1.5, 2]) { const v = PL.forward(q3, 0, 0, 0, g), u = PL.forward(q3, 1, 0, 0, g), up = PL.forward(q3, 0, 0, 1, g); ws = Math.max(ws, Math.abs(u[0] - v[0] - SC), Math.abs(v[1] - up[1] - SC * Math.cos(25 * Math.PI / 180))); }
+    chk('(g) sc px per cell at the hero for every layer factor (r scales with f, so the layers have the same size at the hero; first order: the second-order term is about sc / r, < 1 px)', ws < 1, `worst ${ws}`);
+    const c3 = (k) => E.makeCam(S, P, Object.assign(viewOf({ fW: 2.05, tau: 25, psi: 0, mode: 'points', k }), { proj: E.s3.polar }), PW, PH); const cA = c3({ floor: 1, walls: 1.5, pillars: 0.7, rails: 2 });
+    const mdl = { W: 300, CL: new Uint8Array(300 * 300).fill(1), HT: new Float32Array(300 * 300).fill(5), pillars: [] }; mdl.CL[200 * 300 + 100] = 3; mdl.CL[200 * 300 + 101] = 1;
+    const quad = (x, y) => [[x, y, 5], [x + 0.0001, y, 5], [x + 0.0001, y + 0.0001, 5], [x, y + 0.0001, 5]], hf = cA.poly(quad(100, 200), { k: 'top', i: 200 * 300 + 101 }, mdl), hw = cA.poly(quad(100, 200), { k: 'top', i: 200 * 300 + 100 }, mdl), hr = cA.poly(quad(100, 200), { k: 'rail-top', i: 0 }, mdl);
+    chk('(g) the pivot cell drawn as floor, wall and rail lands at the same screen point', hf && hw && hr && Math.hypot(hf[0][0] - hw[0][0], hf[0][1] - hw[0][1]) < 1e-6 && Math.hypot(hf[0][0] - hr[0][0], hf[0][1] - hr[0][1]) < 1e-6, hf && hw ? `${hf[0]} ${hw[0]}` : 'culled'); }
+  // (h) the near / behind cull (brief section 8, item 3): a polygon with a vertex at zc < 0.05 r is not drawn
+  { const cc = E.makeCam(S, P, Object.assign(viewOf({ fW: 0.8, tau: 25, psi: 0 }), { proj: E.s3.polar }), PW, PH), q4 = cc.polar, mdl = { W: 300, CL: new Uint8Array(300 * 300).fill(1), HT: new Float32Array(300 * 300).fill(5), pillars: [] };
+    const nearX = cc.eyeX, nearY = cc.eyeY, farX = PIV[0], farY = PIV[1] - 3, mk = (x, y, hh) => [[x, y, hh], [x + 1, y, hh], [x + 1, y + 1, hh], [x, y + 1, hh]];
+    chk('(h) the eye is inside the map at f/W 0.8 (the case of the brief)', nearX > 0 && nearX < 300 && nearY > 0 && nearY < 300, `eye ${nearX},${nearY}`);
+    chk('(h) a polygon around the eye is culled (null)', cc.poly(mk(nearX - 0.5, nearY - 0.5, q4.r * q4.st), { k: 'top', i: 0 }, mdl) === null, '');
+    chk('(h) a polygon behind the eye is culled (null)', cc.poly(mk(nearX - 0.5, nearY + 20, 5), { k: 'top', i: 0 }, mdl) === null, '');
+    chk('(h) a polygon in front of the hero is drawn', cc.poly(mk(farX, farY, 5), { k: 'top', i: 0 }, mdl) !== null, ''); }
   // (f) layers
   chk('(f) layerOf: top of a floor cell, a wall cell, a pillar, a rail, a strip', PL.layerOf({ k: 'top', i: 0 }, model) === 'floor' && PL.layerOf({ k: 'south', i: 200 * 300 + 100 }, model) === 'walls' && PL.layerOf({ k: 'cap', i: 7 }, model) === 'pillars' && PL.layerOf({ k: 'rail-top', i: 0 }, model) === 'rails' && PL.layerOf({ k: 'strip-top', i: 200 * 300 + 100 }, model) === 'floor', '');
   return out;
@@ -73,7 +90,9 @@ const MUT = [['the turn psi ignored', (s) => s.replace('const a = a0 * q.cp - z0
   ['r = f instead of f / sc', (s) => s.replace('r: f / sc,', 'r: f,')],
   ['the sign of the tilt flipped in the inverse', (s) => s.replace('ahead = -y * q.st + ww * q.ct, t = ', 'ahead = y * q.st + ww * q.ct, t = ')],
   ['the forward divides by depth (x / z)', (s) => s.replace('const th = Math.atan2(a, Math.max(zc, 1e-6))', 'const th = a / Math.max(zc, 1e-6)')],
-  ['the layer factor ignored', (s) => s.replace("const factor = (layer) => (layer ? K[layer] : 1);", "const factor = () => 1;")]];
+  ['the layer factor ignored', (s) => s.replace("const factor = (layer) => (layer ? K[layer] : 1);", "const factor = () => 1;")],
+  ['the layer factor scales f but not r (the error of the first brief)', (s) => s.replace('const rg = q.r * g, a = a0 * q.cp - z0 * q.sp, z = a0 * q.sp + z0 * q.cp, up = h - rg', 'const rg = q.r, a = a0 * q.cp - z0 * q.sp, z = a0 * q.sp + z0 * q.cp, up = h - rg')],
+  ['no near cull', (s) => s.replace('< lim) return null;', '< -1e9) return null;')]];
 for (const [name, ed] of MUT) { let r; try { r = suite(ed); } catch (e) { r = [{ ok: false }]; } const red = r.filter((c) => !c.ok).length; console.log((red ? 'RED   ' : 'NOT RED ') + 'mutation: ' + name + ' (' + red + ' checks fail)'); if (!red) mfail++; }
 console.log(`${base.length - bad.length} passed, ${bad.length} failed; mutations: ${MUT.length - mfail} of ${MUT.length} caught`);
 process.exit(bad.length || mfail ? 1 : 0);

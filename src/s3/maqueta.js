@@ -200,7 +200,7 @@
     const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const bg = ctx.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#2a2540'); bg.addColorStop(1, '#171424'); ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
     const cam = E0.makeCam(S, P, view, w, h); ctx.lineJoin = 'round'; ctx.lineWidth = 0.6;
-    const st = M.paint(model, cam, { w, h, tint: !!(X && X.tint), rails: !!(X && X.rails), low: X && X.low ? X.low : null }, (pts, rgb, tag) => { const c = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; ctx.fillStyle = ctx.strokeStyle = c; ctx.beginPath(); const sp = cam.poly ? cam.poly(pts, tag, model) : null; /* the polar camera projects the four points together (its pieces mode needs the anchor of the tag) */ for (let k = 0; k < 4; k++) { const s = sp ? sp[k] : cam.p(pts[k][0], pts[k][1], pts[k][2]); if (k) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); } ctx.closePath(); ctx.fill(); ctx.stroke(); });
+    const st = M.paint(model, cam, { w, h, tint: !!(X && X.tint), rails: !!(X && X.rails), low: X && X.low ? X.low : null }, (pts, rgb, tag) => { const c = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; ctx.fillStyle = ctx.strokeStyle = c; const sp = cam.poly ? cam.poly(pts, tag, model) : null; if (cam.poly && !sp) return; ctx.beginPath(); /* the polar camera projects the four points together (its pieces mode needs the anchor of the tag) */ for (let k = 0; k < 4; k++) { const s = sp ? sp[k] : cam.p(pts[k][0], pts[k][1], pts[k][2]); if (k) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); } ctx.closePath(); ctx.fill(); ctx.stroke(); });
     if (O && O.hero && E0.stage) E0.stage.drawHero(ctx, cam, O.hero);
     return Object.assign(st, { w, h, ms: performance.now() - t0, cam });
   };

@@ -1,0 +1,39 @@
+{
+ "Y10_cam6_reference": {
+  "cap": "",
+  "st": {
+   "cells": 13274,
+   "pillars": 44,
+   "polys": 19673,
+   "ms": 54.89999999999418
+  }
+ },
+ "Y10_polar_tau25_f2_05": {
+  "cap": "",
+  "st": {
+   "cells": 11531,
+   "pillars": 44,
+   "polys": 17362,
+   "ms": 46.19999999999709
+  }
+ },
+ "Y10_polar_tau35_f2_05": {
+  "cap": "",
+  "st": {
+   "cells": 7545,
+   "pillars": 44,
+   "polys": 11714,
+   "ms": 32.30000000000291
+  }
+ },
+ "Y10_polar_tau25_f0_8": {
+  "cap": "",
+  "st": {
+   "cells": 17742,
+   "pillars": 41,
+   "polys": 25552,
+   "ms": 105
+  }
+ },
+ "errors": []
+}
