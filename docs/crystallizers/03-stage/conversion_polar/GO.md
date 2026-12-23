@@ -70,9 +70,10 @@ al volver).
 - ida y vuelta con error menor que 1e-12 celdas;
 - una fila de 60 celdas se curva 6 px con `f` = 600 px, 1,7 px con 1600 y 0,2 px con 6000.
 
-**El ajuste que ya se sabe** (tomas 0052 → 0069 de OT2, de 779 px de ancho): la polar calza igual que
-el comprobador (r 0,80 y 0,71; estatua 1,6 px) con `f` = 1600 px, o sea **`f/W` = 2,05** (`W` = ancho
-del cuadro), y `τ` ≈ 10°. Con `f/W` menor que 1,2 el segundo medallón no calza.
+**Corregido por [R]: no hay un ajuste para nuestra maqueta.** La polar calza 0052 → 0069 de OT2 con
+`f/W` = 2,05, pero solo suponiendo un suelo estirado cerca de 3 veces en fondo. Con nuestras celdas
+cuadradas, `τ` = 10° deja el ojo bajo y los muros de delante tapan el suelo. `f/W` = 2,05 es solo un
+valor de partida; `τ` pasa a 25° (el de Cam 6). [U] juzga.
 
 ## 3 · Dos maneras de aplicarlo (selector «Cómo se aplica»)
 
@@ -88,7 +89,7 @@ Interruptor «Cambio polar», modo 3, solo en `maqueta_5f_lectura`. Apagado = p�
 | Control | Rango | Por defecto |
 |---|---|---|
 | `f/W` (`f = valor · ancho del panel`) | 0,8 a 8, paso 0,05 | 2,05 |
-| Inclinación `τ` | 0 a 60° | 10° |
+| Inclinación `τ` | 0 a 60° | 25° (§8) |
 | Giro `ψ` | −45 a 45° | 0° |
 | Cómo se aplica | por puntos / por piezas | por puntos |
 | Factor por capa: suelo, muros, pilares, barandas (multiplica `f`) | 0,5 a 2 | 1 |
@@ -125,3 +126,16 @@ Carril de verificación rápido de `CLAUDE.md`.
   con los parámetros usados. [R] los recalcula aparte.
 - Commit y push a la misma rama.
 - Primero muestra las tomas; después el informe, separando VERIFICADO y NO VERIFICADO.
+
+## 8 · Correcciones tras la revisión de [R] (commit 8b73ce0). Tope: 30 min
+
+El control cruzado cuadra: [R] recalculó los 40 puntos por su cuenta (diferencia 1e-13 px).
+
+1. **`τ` por defecto: 25°.**
+2. **Factor por capa:** error del encargo. La `f` de la capa debe recalcular también `r = f/sc`, para
+   que todas las capas coincidan en el héroe.
+3. **Detrás o muy cerca del ojo:** no dibujes los polígonos con `zc` menor que `0,05·r`. Hoy se aprieta
+   `zc` a 1e-6, y con `f/W` chico el ojo queda dentro del mapa.
+4. **Corre `tools/verify.sh regress --sample 1/4`**: el diff toca código compartido.
+
+Tomas nuevas de Y10: `τ` = 25° y 35° con `f/W` = 2,05, y `τ` = 25° con `f/W` = 0,8.
