@@ -1,0 +1,16 @@
+{
+  "formato": "evodun-camara-v2/0.1",
+  "nota": "Camera v2 (a perspective camera that only translates with the player), values measured on OT2 in a 779 x 438 px frame (go stage3_camara_v2, [R] 2026-12-27). Lengths in tiles; the viewer multiplies them by k (cells per tile). The key dq3 will come later.",
+  "ot2": {
+    "frame": [779, 438],
+    "CX": 389.5,
+    "CY": 219,
+    "f": 774.4,
+    "P": 40.0,
+    "betaDeg": 9.6,
+    "H": 11.7,
+    "D": 24.8,
+    "Hfijo": 13.0,
+    "k": 2.35
+  }
+}
