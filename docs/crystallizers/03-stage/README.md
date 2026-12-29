@@ -1,4 +1,4 @@
-Ver también: [`MVP.md`](MVP.md) (plan del MVP), [`BRUJULA.md`](BRUJULA.md) (brújula del modo 3) y [`refs/`](refs/) (material de referencia DQ3).
+Ver también: [`MVP.md`](MVP.md) (plan del MVP), [`BRUJULA.md`](BRUJULA.md) (brújula del modo 3) y [`refs/`](refs/) (material de referencia DQ3). Mocks de cámara y sus notas: [`mocks/`](mocks/).
 
 # Crystallizer 3 - Stage (framing and dressing)
 
