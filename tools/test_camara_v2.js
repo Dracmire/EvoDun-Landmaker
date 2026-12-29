@@ -4,7 +4,7 @@
    (c) the vanishing lines: parallel ground lines (along y) meet at row -91.0 +- 0.5 and the verticals at row 4618.5 +- 5 (rows of the frame);
    (d) the size follows f / w: the pixels of one cell at the player (sc) and at twice the depth (half), depth = D - w, D = w of the feet; the cull of a polygon at w < 0.05 D;
    (e) the data file data/camara_v2.json has the table of the go for `ot2` UNCHANGED and (go stage3_camara_dq3; ANNOUNCED: this check used to say that the key dq3 is absent) the key `dq3`, marked provisional, with s = 48, v0 = 270, k = 4 and H, D from the formula of the go;
-   (g) DQ3: the feet land on row v0 = 270 at any floor height, the vanishing rows are -181 +- 0.5 and 2665 +- 5, round trip <= 1e-9 cells; (h) the local reference placement (555 px = crop of the 694 x 391 frame, other widths scaled by 779 / width, aligned at the bottom) and the 1 H grid (its points are on lines x = 4 i / y = 4 j at the floor height of the player, cut at w < 0.05 D);
+   (g) DQ3: the feet land on row v0 = 270 at any floor height, the vanishing rows are -181 +- 0.5 and 2665 +- 5, round trip <= 1e-9 cells; (h) the local reference placement (only 555 px is a crop of the 694 x 391 frame; every other width, 640 included, is scaled by 779 / width, aligned at the bottom) and the 1 H grid (its points are on lines x = 4 i / y = 4 j at the floor height of the player, cut at w < 0.05 D);
    (f) the source uses no E.xf, lamCam, vista, makePersp nor 1 - k X.
    MUTATIONS (a-d turn red): the tilt sign flipped, no division by w, D not multiplied by k, the camera height without H, the zoom ignored in the inverse.
      node tools/test_camara_v2.js */
@@ -55,10 +55,11 @@ function suite(edit) {
     let rt = 0; for (const [zoom, panX, panY, W, Hh] of [[1, 0, 0, 779, 438], [1.7, 31, -22, 1220, 767]]) { const cc = mk(E, { cfg: Q, hp: 5, zoom, panX, panY, w: W, h: Hh }); for (const hh of [-2, 0, 5, 7.7]) for (const [x, y] of [[100.5, 200.5], [90, 195], [120, 170], [60, 190]]) { const p = cc.p(x, y, hh), u = cc.unp(p[0], p[1], hh); rt = Math.max(rt, Math.hypot(u[0] - x, u[1] - y)); } }
     chk('(g) DQ3: round trip p -> unp <= 1e-9 cells', rt < 1e-9, `worst ${rt}`); }
   // (h) reference + grid
-  { const CR = E.s3.camaraV2, r = 779 / 694, a = CR.refPlace(555, 312), b = CR.refPlace(694, 391), c2 = CR.refPlace(800, 450);
+  { const CR = E.s3.camaraV2, r = 779 / 694, a = CR.refPlace(555, 312), b = CR.refPlace(694, 391), c2 = CR.refPlace(800, 450), c3 = CR.refPlace(640, 360), c4 = CR.refPlace(554, 312), c5 = CR.refPlace(556, 312);
     chk('(h) 555 x 312: top 15 rows removed, pasted top-left on the black 694 x 391 canvas, scaled by 779 / 694, aligned at the bottom', a.crop.y === 15 && a.crop.h === 297 && a.pad && Math.abs(a.pad.h - 391 * r) < 1e-9 && Math.abs(a.pad.y + a.pad.h - 438) < 1e-9 && a.dest.x === 0 && Math.abs(a.dest.y - a.pad.y) < 1e-9 && Math.abs(a.dest.w - 555 * r) < 1e-9 && Math.abs(a.dest.h - 297 * r) < 1e-9, JSON.stringify(a));
     chk('(h) 694 x 391: no crop, scaled by 779 / 694, aligned at the bottom', !b.pad && b.crop.y === 0 && b.crop.h === 391 && Math.abs(b.dest.w - 779) < 1e-9 && Math.abs(b.dest.y + b.dest.h - 438) < 1e-9, JSON.stringify(b));
     chk('(h) another width (800 x 450): scaled by 779 / width, aligned at the bottom, no crop', !c2.pad && Math.abs(c2.dest.h - 450 * 779 / 800) < 1e-9 && Math.abs(c2.dest.y + c2.dest.h - 438) < 1e-9, JSON.stringify(c2));
+    chk('(h) 640 x 360 (and 554 / 556 wide): NOT cropped, scaled by 779 / width, aligned at the bottom', [[c3, 640, 360], [c4, 554, 312], [c5, 556, 312]].every(([q, w, h]) => !q.pad && q.crop.y === 0 && q.crop.h === h && Math.abs(q.dest.w - 779) < 1e-9 && Math.abs(q.dest.h - h * 779 / w) < 1e-9 && Math.abs(q.dest.y + q.dest.h - 438) < 1e-9), JSON.stringify(c3));
     const gc = mk(E, { cfg: Q, hp: 5, w: 1220, h: 767, zoom: 1.3, panX: 20, panY: -10 }), segs = CR.gridSegments(gc); let off = 0, bad = 0;
     for (const sg of segs) for (const q of sg) { const u = gc.unp(q[0], q[1], 5), dx = Math.abs(u[0] / 4 - Math.round(u[0] / 4)), dy = Math.abs(u[1] / 4 - Math.round(u[1] / 4)); off = Math.max(off, Math.min(dx, dy) * 4); if (!isFinite(q[0]) || !isFinite(q[1])) bad++; }
     chk('(h) grid: ' + segs.length + ' segments, every end point lies on a line x = 4 i or y = 4 j at the floor height of the player (<= 1e-6 cells)', segs.length > 10 && off < 1e-6 && !bad, `off ${off}`);
@@ -75,6 +76,7 @@ const MUT = [['the tilt sign flipped', (s) => s.replace('const beta = g.betaDeg 
   ['the camera height without H', (s) => s.replace('{ xp, yp, hp, eyeH } = v2', '{ xp, yp, hp } = v2, eyeH = hp')],
   ['the zoom ignored in the inverse', (s) => s.replace('(X - ox) / (zoom * s)', '(X - ox) / s')],
   ['the reference is not cropped (15 rows kept)', (s) => s.replace('C.REF_CROP_ROWS = 15', 'C.REF_CROP_ROWS = 0')],
+  ['every width under 694 is cropped (the reviewed fault)', (s) => s.replace('if (w0 === C.REF_CROP_W) {', 'if (w0 < C.REF_FULL[0]) {')],
   ['the reference aligned at the top', (s) => s.replace('const r = FW / w0; return { crop: { x: 0, y: 0, w: w0, h: h0 }, pad: null, dest: { x: 0, y: FH - h0 * r,', 'const r = FW / w0; return { crop: { x: 0, y: 0, w: w0, h: h0 }, pad: null, dest: { x: 0, y: 0,')],
   ['the grid is not cut at w < 0.05 D', (s) => s.replace('const lim = C.NEAR * cam.D', 'const lim = -1e9')]];
 let mfail = 0; for (const [name, ed] of MUT) { let r; try { r = suite(ed); } catch (e) { r = [{ ok: false }]; } const red = r.filter((c) => !c.ok).length; console.log((red ? 'RED   ' : 'NOT RED ') + 'mutation: ' + name + ' (' + red + ' checks fail)'); if (!red) mfail++; }

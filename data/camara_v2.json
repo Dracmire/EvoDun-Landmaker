@@ -18,7 +18,7 @@
   },
   "dq3": {
     "provisional": true,
-    "nota": "PROVISIONAL, NOT MEASURED: s = 48 px (hero sprite height in the 779 x 438 frame) and v0 = 270 (row of its feet) are values GIVEN by [U] (2026-12-29); H and D come from them with the formula of the go (w0 = 4 f / s, a = (v0 - 219) w0 / f, Hc = a cos(beta) + w0 sin(beta), Dc = -a sin(beta) + w0 cos(beta), H = Hc / 4, D = Dc / 4, Hfijo = H). The reading of s from the 4F frames is a separate task (the first reader did not isolate the hero). f, P and beta are from the 4F tower of the remake. Lengths in H (1 H = 4 cells), k = 4 fixed.",
+    "nota": "PROVISIONAL, NOT MEASURED: s = 48 px (hero sprite height in the 779 x 438 frame) and v0 = 270 (row of its feet) are a PLACEHOLDER chosen by [R] and accepted by [U] (2026-12-29), not values of [U] and not measured; H and D come from them with the formula of the go (w0 = 4 f / s, a = (v0 - 219) w0 / f, Hc = a cos(beta) + w0 sin(beta), Dc = -a sin(beta) + w0 cos(beta), H = Hc / 4, D = Dc / 4, Hfijo = H). The reading of s from the 4F frames is a separate task (the first reader did not isolate the hero). f, P and beta are from the 4F tower of the remake. Lengths in H (1 H = 4 cells), k = 4 fixed.",
     "frame": [
       779,
       438

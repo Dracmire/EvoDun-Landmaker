@@ -34,11 +34,11 @@
     return cam;
   };
   /* THE LOCAL REFERENCE (go stage3_camara_dq3): where an image from the disk goes in the 779 x 438 frame. The 555 px shots are a crop of the 694 x 391 frame: take off the 15 top rows, paste the rest at the top left of a black 694 x 391 canvas, then scale that canvas to 779 aligned at the bottom.
-     Any other width (694 included) is scaled by 779 / width, aligned at the bottom, with no crop. Returns { crop: source rect, pad: the black canvas in frame px (null if none), dest: where the cropped image goes, in frame px }. */
-  C.REF_CROP_ROWS = 15; C.REF_FULL = [694, 391];
+     ONLY the width 555 is cropped; any other width (694 and 640 included) is scaled by 779 / width, aligned at the bottom, with no crop. Returns { crop: source rect, pad: the black canvas in frame px (null if none), dest: where the cropped image goes, in frame px }. */
+  C.REF_CROP_ROWS = 15; C.REF_CROP_W = 555; C.REF_FULL = [694, 391];
   C.refPlace = (w0, h0, frame) => {
     frame = frame || [779, 438]; const FW = frame[0], FH = frame[1];
-    if (w0 < C.REF_FULL[0]) { const r = FW / C.REF_FULL[0], cy = C.REF_CROP_ROWS, ph = C.REF_FULL[1] * r, y0 = FH - ph; return { crop: { x: 0, y: cy, w: w0, h: h0 - cy }, pad: { x: 0, y: y0, w: C.REF_FULL[0] * r, h: ph }, dest: { x: 0, y: y0, w: w0 * r, h: (h0 - cy) * r } }; }
+    if (w0 === C.REF_CROP_W) { const r = FW / C.REF_FULL[0], cy = C.REF_CROP_ROWS, ph = C.REF_FULL[1] * r, y0 = FH - ph; return { crop: { x: 0, y: cy, w: w0, h: h0 - cy }, pad: { x: 0, y: y0, w: C.REF_FULL[0] * r, h: ph }, dest: { x: 0, y: y0, w: w0 * r, h: (h0 - cy) * r } }; }
     const r = FW / w0; return { crop: { x: 0, y: 0, w: w0, h: h0 }, pad: null, dest: { x: 0, y: FH - h0 * r, w: FW, h: h0 * r } };
   };
   /* THE 1 H GRID: floor lines every 4 cells on the cell borders (x = 4 i, y = 4 j), at the height of the floor under the player, projected with the SAME camera (a straight line stays straight); the part of a line with w < 0.05 D is cut off. Returns segments [[X, Y], [X, Y]] in panel px. */
