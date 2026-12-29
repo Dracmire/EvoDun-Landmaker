@@ -2,7 +2,10 @@
   "formato": "evodun-camara-v2/0.1",
   "nota": "Camera v2 (a perspective camera that only translates with the player), values measured on OT2 in a 779 x 438 px frame (go stage3_camara_v2, [R] 2026-12-27). Lengths in tiles; the viewer multiplies them by k (cells per tile). The key dq3 will come later.",
   "ot2": {
-    "frame": [779, 438],
+    "frame": [
+      779,
+      438
+    ],
     "CX": 389.5,
     "CY": 219,
     "f": 774.4,
@@ -12,5 +15,24 @@
     "D": 24.8,
     "Hfijo": 13.0,
     "k": 2.35
+  },
+  "dq3": {
+    "provisional": true,
+    "nota": "PROVISIONAL, NOT MEASURED: s = 48 px (hero sprite height in the 779 x 438 frame) and v0 = 270 (row of its feet) are values GIVEN by [U] (2026-12-29); H and D come from them with the formula of the go (w0 = 4 f / s, a = (v0 - 219) w0 / f, Hc = a cos(beta) + w0 sin(beta), Dc = -a sin(beta) + w0 cos(beta), H = Hc / 4, D = Dc / 4, Hfijo = H). The reading of s from the 4F frames is a separate task (the first reader did not isolate the hero). f, P and beta are from the 4F tower of the remake. Lengths in H (1 H = 4 cells), k = 4 fixed.",
+    "frame": [
+      779,
+      438
+    ],
+    "CX": 389.5,
+    "CY": 219,
+    "f": 989.1,
+    "P": 219,
+    "betaDeg": 22.02,
+    "s": 48,
+    "v0": 270,
+    "H": 8.711,
+    "D": 18.705,
+    "Hfijo": 8.711,
+    "k": 4
   }
 }
