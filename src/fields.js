@@ -287,6 +287,7 @@
         if (g.lam !== undefined && typeof g.lam !== 'boolean') bad('lam (true or false)');
         if (g.lamOffset !== undefined && !(typeof g.lamOffset === 'number' && Number.isFinite(g.lamOffset) && g.lamOffset >= -1 && g.lamOffset <= 1)) bad('lamOffset (a number from -1 to 1)');
         if (g.maqClamp !== undefined && typeof g.maqClamp !== 'boolean') bad('maqClamp (true or false)');
+        if (g.v2 !== undefined) { const q = g.v2; if (!q || typeof q !== 'object' || Array.isArray(q)) bad('v2 (an object)'); else { if (q.on !== undefined && typeof q.on !== 'boolean') bad('v2.on (true or false)'); if (q.rise !== undefined && typeof q.rise !== 'boolean') bad('v2.rise (true or false)'); if (q.k !== undefined && !(typeof q.k === 'number' && Number.isFinite(q.k) && q.k >= 1 && q.k <= 4)) bad('v2.k (a number from 1 to 4, the cells per tile)'); if (q.game !== undefined && q.game !== 'ot2' && q.game !== 'dq3') bad('v2.game (ot2 or dq3)'); } }
         if (g.maqTypeTint !== undefined && typeof g.maqTypeTint !== 'boolean') bad('maqTypeTint (true or false)');
         if (g.maqRails !== undefined && typeof g.maqRails !== 'boolean') bad('maqRails (true or false)');
         if (g.maqLowWalls !== undefined && typeof g.maqLowWalls !== 'boolean') bad('maqLowWalls (true or false)');

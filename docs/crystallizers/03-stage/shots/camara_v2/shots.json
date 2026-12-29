@@ -1,0 +1,117 @@
+{
+ "y10_centre": {
+  "x": 18.5,
+  "y": 155.5
+ },
+ "Y10_cam6_off": {
+  "hero": [
+   18.5,
+   155.5
+  ],
+  "feet": 0,
+  "info": "Maqueta 5F (reading) · the frozen data of data/proto_maqueta_5f.json (182 x 247 cells, 44 pillars, 20 rooms) drawn through the camera of the Stage, nothing added · room Y10 (2330 walkable cells, floor 0), the hero stands at its centre (18.5, 155.5); λ 0.76 by the initial “Y” · projection: Cam 6 · pi",
+  "stats": {
+   "polys": 19673,
+   "ms": 40
+  }
+ },
+ "Y10_v2_pos1": {
+  "hero": [
+   18.5,
+   155.5
+  ],
+  "feet": 0,
+  "info": "Maqueta 5F (reading) · the frozen data of data/proto_maqueta_5f.json (182 x 247 cells, 44 pillars, 20 rooms) drawn through the camera of the Stage, nothing added · room Y10 (2330 walkable cells, floor 0), the hero stands at its centre (18.5, 155.5); λ 0.76 by the initial “Y” · projection: camera v2 ",
+  "stats": {
+   "polys": 20425,
+   "ms": 48
+  }
+ },
+ "Y10_v2_pos2": {
+  "hero": [
+   19.5,
+   151.5
+  ],
+  "feet": 0,
+  "info": "Maqueta 5F (reading) · the frozen data of data/proto_maqueta_5f.json (182 x 247 cells, 44 pillars, 20 rooms) drawn through the camera of the Stage, nothing added · projection: camera v2 (follows the player, rises with it, k 2.35) · pillars: ■ 26 simple / ■ 12 medio / ■ 6 doble · low interior walls: ",
+  "stats": {
+   "polys": 19790,
+   "ms": 65
+  }
+ },
+ "Y10_v2_pos3": {
+  "hero": [
+   20.5,
+   159.5
+  ],
+  "feet": 0,
+  "info": "Maqueta 5F (reading) · the frozen data of data/proto_maqueta_5f.json (182 x 247 cells, 44 pillars, 20 rooms) drawn through the camera of the Stage, nothing added · projection: camera v2 (follows the player, rises with it, k 2.35) · pillars: ■ 26 simple / ■ 12 medio / ■ 6 doble · low interior walls: ",
+  "stats": {
+   "polys": 21643,
+   "ms": 42
+  }
+ },
+ "stair": {
+  "lo": [
+   23.5,
+   111.5
+  ],
+  "hi": [
+   24.5,
+   111.5
+  ],
+  "dh": 1,
+  "room": "Y10",
+  "loH": 0,
+  "hiH": 1
+ },
+ "stair_low_rise_on": {
+  "hero": [
+   23.5,
+   111.5
+  ],
+  "feet": 0,
+  "info": "Maqueta 5F (reading) · the frozen data of data/proto_maqueta_5f.json (182 x 247 cells, 44 pillars, 20 rooms) drawn through the camera of the Stage, nothing added · projection: camera v2 (follows the player, rises with it, k 2.35) · pillars: ■ 26 simple / ■ 12 medio / ■ 6 doble · low interior walls: ",
+  "stats": {
+   "polys": 13940,
+   "ms": 35
+  }
+ },
+ "stair_high_rise_on": {
+  "hero": [
+   24.5,
+   111.5
+  ],
+  "feet": 1,
+  "info": "Maqueta 5F (reading) · the frozen data of data/proto_maqueta_5f.json (182 x 247 cells, 44 pillars, 20 rooms) drawn through the camera of the Stage, nothing added · projection: camera v2 (follows the player, rises with it, k 2.35) · pillars: ■ 26 simple / ■ 12 medio / ■ 6 doble · low interior walls: ",
+  "stats": {
+   "polys": 14079,
+   "ms": 36
+  }
+ },
+ "stair_low_rise_off": {
+  "hero": [
+   23.5,
+   111.5
+  ],
+  "feet": 0,
+  "info": "Maqueta 5F (reading) · the frozen data of data/proto_maqueta_5f.json (182 x 247 cells, 44 pillars, 20 rooms) drawn through the camera of the Stage, nothing added · projection: camera v2 (follows the player, fixed height, k 2.35) · pillars: ■ 26 simple / ■ 12 medio / ■ 6 doble · low interior walls: 6",
+  "stats": {
+   "polys": 13853,
+   "ms": 53
+  }
+ },
+ "stair_high_rise_off": {
+  "hero": [
+   24.5,
+   111.5
+  ],
+  "feet": 1,
+  "info": "Maqueta 5F (reading) · the frozen data of data/proto_maqueta_5f.json (182 x 247 cells, 44 pillars, 20 rooms) drawn through the camera of the Stage, nothing added · projection: camera v2 (follows the player, fixed height, k 2.35) · pillars: ■ 26 simple / ■ 12 medio / ■ 6 doble · low interior walls: 6",
+  "stats": {
+   "polys": 14019,
+   "ms": 36
+  }
+ },
+ "errors": []
+}
