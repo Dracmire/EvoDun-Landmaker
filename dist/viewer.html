@@ -6162,6 +6162,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
   /* the RAIL: a strip of RAIL_T cells inside the cell, flush with the edge `lado` (PROV: 0.25 cell = 2 px of the 8 px cell, the bar and post width of the maqueta's own layered painter, E.s5.maqueta.pintura MAT.RAIL; the DAC3 stair rails of E.s5.scene are 3 px of a 16 px tile = 0.1875) */
   M.RAIL_T = 0.25;
   M.LADO = ['N', 'S', 'E', 'W'];
+  const T_SPR_REACH = 2;   // cells either side of the sprite's x in which a pillar of the same row can hide it
   const r3 = (v) => Math.round(v * 1000) / 1000;
   const shade = (c, k) => [Math.max(0, Math.min(255, Math.trunc(c[0] * k))), Math.max(0, Math.min(255, Math.trunc(c[1] * k))), Math.max(0, Math.min(255, Math.trunc(c[2] * k)))];
 
@@ -6245,16 +6246,17 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     const { W, H, CL, HT, BASE, ter, pillars } = model, PNT = E0.s5.paint, PAL = PNT.PAL, TERR = PNT.RELIEF.TERR, LAT = PNT.TALUD.LATERAL, HYP = E0.s5.scene.HYP, FL = E0.s5.scene.TALUD.PILLAR_FLARE;
     const xc = cam.pivot[0], D = cam.D, w = o.w, h = o.h, zOf = (x, y, hh) => D - cam.depth(x, y, hh), P = cam.p, lateral = !M.hooks.noLateral;
     const edge = (i, hh, c, nb) => (Number.isNaN(nb) ? (c === 4 ? BASE[i] : hh - 2.0) : nb);
+    const TXO = (v) => (o.tex ? { tx: v } : null), CHK = (x, y) => (o.tex ? 1 : CHECK[0] + CHECK[1] * ((x + y) & 1));   // HD-2D texture (src/s3/maqueta_tex.js): the tags carry the face type `tx` and the checker is off (the texture replaces it); absent = the painter of before
     const LW = o.low ? M.lowGeom(model, o.low) : null, LE = 1e-9;   // LOW INTERIOR WALLS (optional pass 3): null = the pass is off = the painter of before
     const nbT = (j, side) => { if (!LW) return HT[j]; const r = LW.rec.get(j); if (!r) return HT[j]; let m = Infinity; for (const q of r.subs) if (side === 'N' ? q.y0 <= r.y + LE : side === 'E' ? q.x1 >= r.x + 1 - LE : q.x0 <= r.x + LE) m = Math.min(m, q.top); return m; };   // the height a neighbouring cell's face drops to: of a thinned wall, the lowest top along the shared edge
     const topAt = (r, px, py) => { for (const q of r.subs) if (px >= q.x0 - LE && px <= q.x1 + LE && py >= q.y0 - LE && py <= q.y1 + LE) return q.top; return r.base; };
     const spans = (a0, a1, j, bps, probe) => { if (j < 0) return [{ a: a0, b: a1, nb: NaN }]; const r = LW.rec.get(j); if (!r) return [{ a: a0, b: a1, nb: HT[j] }];
       const cut = [a0, ...bps.filter((v) => v > a0 + LE && v < a1 - LE), a1], out = []; for (let k = 0; k + 1 < cut.length; k++) out.push({ a: cut[k], b: cut[k + 1], nb: probe(r, (cut[k] + cut[k + 1]) / 2) }); return out; };
-    const paintLow = (r) => { const i = r.i, x = r.x, y = r.y, chk = CHECK[0] + CHECK[1] * ((x + y) & 1), fc = PAL[4][1], ter0 = r.base < -0.75 ? 1 : r.base < 3 ? 2 : 3;
+    const paintLow = (r) => { const i = r.i, x = r.x, y = r.y, chk = CHK(x, y), fc = PAL[4][1], ter0 = r.base < -0.75 ? 1 : r.base < 3 ? 2 : 3;
       const subs = r.subs.slice().sort((p1, q1) => (p1.y0 - q1.y0) || (Math.abs((q1.x0 + q1.x1) / 2 - xc) - Math.abs((p1.x0 + p1.x1) / 2 - xc)) || (p1.top - q1.top));
       for (const q of subs) { const wall = q.wall, top = q.top, mx = (q.x0 + q.x1) / 2, my = (q.y0 + q.y1) / 2, pre = wall ? '' : 'strip-', col = wall ? PAL[4][0].slice() : shade(PAL[2][0], (1 + TERR * (ter0 - 2)) * chk);
-        E_([[q.x0, q.y0, top], [q.x1, q.y0, top], [q.x1, q.y1, top], [q.x0, q.y1, top]], col, { k: pre + 'top', i, lw: LW.full ? undefined : 1 }); cnt.low[wall ? 'walls' : 'strips']++;
-        const bandL = (face, hi, lo, toneK, k) => { const m = Math.max(1, Math.ceil((hi - lo) / SLICE)); for (let j = 0; j < m; j++) { const h1 = hi - (hi - lo) * j / m, h2 = hi - (hi - lo) * (j + 1) / m, t = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * t) * toneK), { k, i, lw: LW.full ? undefined : 1 }); } };
+        E_([[q.x0, q.y0, top], [q.x1, q.y0, top], [q.x1, q.y1, top], [q.x0, q.y1, top]], col, { k: pre + 'top', i, lw: LW.full ? undefined : 1, ...TXO(wall ? 'wallTop' : 'floor') }); cnt.low[wall ? 'walls' : 'strips']++;
+        const bandL = (face, hi, lo, toneK, k) => { const m = Math.max(1, Math.ceil((hi - lo) / SLICE)); for (let j = 0; j < m; j++) { const h1 = hi - (hi - lo) * j / m, h2 = hi - (hi - lo) * (j + 1) / m, t = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * t) * toneK), { k, i, lw: LW.full ? undefined : 1, ...TXO('wallFace') }); } };
         { const py = q.y1 + 1e-4, nx = Math.floor(mx), ny = Math.floor(py), j = ny < H && nx >= 0 && nx < W ? ny * W + nx : -1, rr = j >= 0 ? LW.rec.get(j) : null;   // the SOUTH face, down to what lies south of the plane
           for (const sp of spans(q.x0, q.x1, j, rr ? rr.xs : [], (rc, m) => topAt(rc, m, py))) { const lo = Number.isNaN(sp.nb) ? (wall ? r.base : top - 2.0) : sp.nb; if (lo < top - 1e-6) bandL((z, e) => [sp.a + (sp.b - sp.a) * e, q.y1, z], top, lo, 1.0, pre + 'south'); } }
         { const west = mx >= xc, px = west ? q.x0 : q.x1, qx = west ? px - 1e-4 : px + 1e-4, nx = Math.floor(qx), ny = Math.floor(my), j = nx >= 0 && nx < W ? ny * W + nx : -1, rr = j >= 0 ? LW.rec.get(j) : null;   // the LATERAL face on the side of the camera column
@@ -6271,6 +6273,10 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     const wantRails = o.rails === true && !M.hooks.railNone, railsOf = [];   // RAILS (optional pass 2): kind 2 = a rail of the data, keyed right after its own cell; a rail of a culled cell is not listed
     if (wantRails) { const live = new Set(); for (let n = 0; n < kind.length; n++) if (kind[n] === 0) live.add(ref[n]);
       for (const r of model.rails) { if (!live.has(r.i)) continue; const row = Math.floor(r.i / W), x = r.i % W; keys.push(row * 1024 - (lateral ? Math.abs(x + 0.5 - xc) : 0) + 5e-4); kind.push(2); ref.push(railsOf.length); railsOf.push(r); } }
+    let sprite = null;   // THE SPRITE (optional pass 4, with the texture): kind 3, keyed by the row of its feet (after the floor of its row, before whatever stands in front of it)
+    if (o.sprite && E0.s3.maquetaTex) { const sp = o.sprite, row = Math.floor(sp.y), key = row * 1024 - (lateral ? Math.abs(Math.floor(sp.x) + 0.5 - xc) : 0) + 6e-4;   // right after the cell under the feet (and its rails)
+      if (!M.hooks.spriteRowOnly) for (let n = 0; n < kind.length; n++) if (kind[n] === 1) { const q = pillars[ref[n]], fy = q.cy + q.hw; if (Math.ceil(fy - 1e-9) - 1 === row && fy > sp.y && Math.abs(q.cx - sp.x) < q.hw + T_SPR_REACH) keys[n] = Math.max(keys[n], key + 1e-4); }   // a pillar of the same row whose front edge is nearer than the feet is painted after the sprite, so it covers it
+      sprite = { x: sp.x, y: sp.y, h: sp.h, up: E0.s3.maquetaTex.upOf(cam) }; keys.push(key); kind.push(3); ref.push(0); }
     const ord = Array.from(keys.keys()).sort((a, b) => keys[a] - keys[b]);   // stable: equal keys keep the list order (cells row by row, then the pillars)
     const cnt = { cells: 0, pillars: 0, polys: 0, culled, listed: ord.length };
     if (wantRails) cnt.rails = 0;
@@ -6279,12 +6285,12 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     const E_ = (pts, rgb, tag) => { emit(pts, rgb, tag); cnt.polys++; };
     for (const n of ord) {
       if (kind[n] === 0) {
-        const i = ref[n], x = i % W, y = (i - x) / W, hh = HT[i], c = CL[i], chk = CHECK[0] + CHECK[1] * ((x + y) & 1);
+        const i = ref[n], x = i % W, y = (i - x) / W, hh = HT[i], c = CL[i], chk = CHK(x, y);
         if (LW && LW.rec.has(i)) { paintLow(LW.rec.get(i)); cnt.low.cells++; cnt.cells++; continue; }   // a low interior wall: its own boxes (top, south, lateral) and the freed strips
         let col; if (c === 1 || c === 2) col = shade(PAL[2][0], (1 + TERR * (ter[i] - 2)) * chk); else if (c === 3) col = shade(PAL[3][0], chk); else col = PAL[4][0].slice();
-        E_([[x, y, hh], [x + 1, y, hh], [x + 1, y + 1, hh], [x, y + 1, hh]], col, { k: 'top', i });
+        E_([[x, y, hh], [x + 1, y, hh], [x + 1, y + 1, hh], [x, y + 1, hh]], col, { k: 'top', i, ...TXO(c === 4 ? 'wallTop' : 'floor') });
         const hs = edge(i, hh, c, y + 1 < H ? nbT(i + W, 'N') : NaN), west = x + 0.5 >= xc, he = edge(i, hh, c, west ? (x > 0 ? nbT(i - 1, 'E') : NaN) : (x + 1 < W ? nbT(i + 1, 'W') : NaN)), fc = PAL[c in PAL ? c : 1][1];
-        const band = (face, hi, lo, toneK, k) => { const m = Math.max(1, Math.ceil((hi - lo) / SLICE)); for (let j = 0; j < m; j++) { const h1 = hi - (hi - lo) * j / m, h2 = hi - (hi - lo) * (j + 1) / m, t = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * t) * toneK), { k, i }); } };
+        const band = (face, hi, lo, toneK, k) => { const m = Math.max(1, Math.ceil((hi - lo) / SLICE)); for (let j = 0; j < m; j++) { const h1 = hi - (hi - lo) * j / m, h2 = hi - (hi - lo) * (j + 1) / m, t = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * t) * toneK), { k, i, ...TXO('wallFace') }); } };
         if (hs < hh - 1e-6) band((z, e) => [x + e, y + 1, z], hh, hs, 1.0, 'south');
         if (he < hh - 1e-6) { const xe = west ? x : x + 1; band((z, e) => [xe, y + e, z], hh, he, LAT, 'lateral'); }
         cnt.cells++;
@@ -6294,17 +6300,20 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
         const wat = (z) => (M.hooks.noFlare ? hw * pb : hw * (pb + (1 - pb) * Math.max(0, 1 - ((top - z) / HYP.PILLAR_H) / FL) ** 2));
         const m = Math.max(2, Math.ceil((top - zb) / PIL_SLICE));
         for (let j = 0; j < m; j++) { const zt = top - (top - zb) * j / m, zl = top - (top - zb) * (j + 1) / m, wt = wat(zt), wl = wat(zl), k = FRONT_TOP - FRONT_FOOT * ((j + 0.5) / m);
-          E_([[cx - wt, cy + wt, zt], [cx + wt, cy + wt, zt], [cx + wl, cy + wl, zl], [cx - wl, cy + wl, zl]], shade(PA[1], k), { k: 'shaft-s', i: p.id });
-          E_([[cx + sg * wt, cy - wt, zt], [cx + sg * wt, cy + wt, zt], [cx + sg * wl, cy + wl, zl], [cx + sg * wl, cy - wl, zl]], shade(PA[1], k * LAT), { k: 'shaft-l', i: p.id }); }
-        E_([[cx - hw, cy - hw, top], [cx + hw, cy - hw, top], [cx + hw, cy + hw, top], [cx - hw, cy + hw, top]], PA[0].slice(), { k: 'cap', i: p.id });
+          E_([[cx - wt, cy + wt, zt], [cx + wt, cy + wt, zt], [cx + wl, cy + wl, zl], [cx - wl, cy + wl, zl]], shade(PA[1], k), { k: 'shaft-s', i: p.id, ...TXO('shaft') });
+          E_([[cx + sg * wt, cy - wt, zt], [cx + sg * wt, cy + wt, zt], [cx + sg * wl, cy + wl, zl], [cx + sg * wl, cy - wl, zl]], shade(PA[1], k * LAT), { k: 'shaft-l', i: p.id, ...TXO('shaft') }); }
+        E_([[cx - hw, cy - hw, top], [cx + hw, cy - hw, top], [cx + hw, cy + hw, top], [cx - hw, cy + hw, top]], PA[0].slice(), { k: 'cap', i: p.id, ...TXO('cap') });
         cnt.pillars++;
+      } else if (kind[n] === 3) {
+        for (const q of E0.s3.maquetaTex.spriteQuads(sprite, sprite.up)) E_(q.pts, q.rgb, { k: 'sprite', ch: q.ch });
+        cnt.sprite = 1;
       } else {
         /* a RAIL: a strip of RAIL_T cells inside its cell, flush with the edge `lado`, from the cell's height up by `baranda_alto` (a wall: the same face rules and colours as the cells above) */
         const r = railsOf[ref[n]], i = r.i, x = i % W, y = (i - x) / W, z0 = HT[i], z1 = z0 + (M.hooks.railWallH ? model.d.muro_alto : model.railH), t = M.RAIL_T, lado = M.hooks.railMirror ? [1, 0, 3, 2][r.lado] : r.lado;
         const bx0 = lado === 2 ? x + 1 - t : x, bx1 = lado === 3 ? x + t : x + 1, by0 = lado === 1 ? y + 1 - t : y, by1 = lado === 0 ? y + t : y + 1, fc = PAL[4][1];
-        E_([[bx0, by0, z1], [bx1, by0, z1], [bx1, by1, z1], [bx0, by1, z1]], PAL[4][0].slice(), { k: 'rail-top', i, side: r.lado });
+        E_([[bx0, by0, z1], [bx1, by0, z1], [bx1, by1, z1], [bx0, by1, z1]], PAL[4][0].slice(), { k: 'rail-top', i, side: r.lado, ...TXO('wallTop') });
         const m = Math.max(1, Math.ceil((z1 - z0) / SLICE));
-        const band = (face, toneK, k) => { for (let j = 0; j < m; j++) { const h1 = z1 - (z1 - z0) * j / m, h2 = z1 - (z1 - z0) * (j + 1) / m, tj = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * tj) * toneK), { k, i, side: r.lado }); } };
+        const band = (face, toneK, k) => { for (let j = 0; j < m; j++) { const h1 = z1 - (z1 - z0) * j / m, h2 = z1 - (z1 - z0) * (j + 1) / m, tj = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * tj) * toneK), { k, i, side: r.lado, ...TXO('wallFace') }); } };
         band((z, e) => [bx0 + (bx1 - bx0) * e, by1, z], 1.0, 'rail-south');
         { const xe = (bx0 + bx1) / 2 >= xc ? bx0 : bx1; band((z, e) => [xe, by0 + (by1 - by0) * e, z], LAT, 'rail-lateral'); }
         cnt.rails++;
@@ -6327,10 +6336,123 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const bg = ctx.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#2a2540'); bg.addColorStop(1, '#171424'); ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
     const cam = E0.makeCam(S, P, view, w, h); ctx.lineJoin = 'round'; ctx.lineWidth = 0.6;
-    const st = M.paint(model, cam, { w, h, tint: !!(X && X.tint), rails: !!(X && X.rails), low: X && X.low ? X.low : null }, (pts, rgb) => { if (cam.cull && cam.cull(pts)) return; /* the camera v2 does not draw a polygon behind or too close to its eye */ const c = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; ctx.fillStyle = ctx.strokeStyle = c; ctx.beginPath(); for (let k = 0; k < 4; k++) { const s = cam.p(pts[k][0], pts[k][1], pts[k][2]); if (k) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); } ctx.closePath(); ctx.fill(); ctx.stroke(); });
-    if (O && O.hero && E0.stage) E0.stage.drawHero(ctx, cam, O.hero);
-    return Object.assign(st, { w, h, ms: performance.now() - t0, cam });
+    const TX = X && X.tex && E0.s3.maquetaTex ? X.tex : null, sprite = TX && O && O.hero ? { x: O.hero.x, y: O.hero.y, h: O.hero.feet } : null;   // HD-2D texture: X.tex = E.s3.maquetaTex.set(P, custom); the sprite replaces the hero placeholder
+    let texels = 0;
+    const st = M.paint(model, cam, { w, h, tint: !!(X && X.tint), rails: !!(X && X.rails), low: X && X.low ? X.low : null, tex: !!TX, sprite }, (pts, rgb, tag) => { if (cam.cull && cam.cull(pts)) return; /* the camera v2 does not draw a polygon behind or too close to its eye */ const c = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; ctx.fillStyle = ctx.strokeStyle = c; ctx.beginPath(); for (let k = 0; k < 4; k++) { const s = cam.p(pts[k][0], pts[k][1], pts[k][2]); if (k) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); } ctx.closePath(); ctx.fill(); ctx.stroke();
+      if (TX && tag && tag.tx) texels += E0.s3.maquetaTex.drawFace(ctx, cam, pts, rgb, tag, TX); });
+    if (O && O.hero && E0.stage && !sprite) E0.stage.drawHero(ctx, cam, O.hero);
+    return Object.assign(st, { w, h, ms: performance.now() - t0, cam, texels });
   };
+})(window.EVO = window.EVO || {});
+
+/* STAGE 3 · MAQUETA 5F · HD-2D TEXTURE AND SPRITE (go "Y10 en HD-2D sin efectos", step 2, [R] 2026-12-30, approved by [U]): the texture of every face of the maqueta painter (src/s3/maqueta.js) and a 16 x 16 sprite for the hero, drawn
+   on the plain canvas 2D with the SAME camera as the flat polygons: no WebGL, no library, no stretched image. Each texel is a SQUARE of the face in the world (a tile = 4 cells = 1 H, P texels per tile side, P = 8 or 16), projected by `cam.p`.
+   The picture of the flat painter is the base: the polygon is filled as today (its colour without the checker) and the texels are laid over it, clipped to the polygon, so a textured face covers the same polygon as before.
+   One gray image per face type multiplies the colour of today (class, terrace tone, vertical shade): floor (floor tops, stairs), wallFace (south / lateral faces of cells, rails and low walls), wallTop (wall tops, rail tops, low wall tops), shaft (pillar shafts), cap (pillar caps).
+   The images are made by code (`T.make`); a user image replaces one of them (`T.fromGray`: it is read as gray, resampled to P x P and divided by its mean, so the tone of the face does not change).
+   Texture coordinates are WORLD coordinates (floor: x, y; south face: x, h; lateral face: y, h), so the texture goes on from one cell to the next without a cut.
+   EVERY NUMBER HERE IS PROVISIONAL ([U] chooses by looking). Visual only: nothing of the data, the camera values or the walking changes. Uses no xf / lamCam / vista (T stays blocked). */
+(function (E) {
+  const T = (E.s3 = E.s3 || {}).maquetaTex = {};
+  T.FACES = ['floor', 'wallFace', 'wallTop', 'shaft', 'cap'];
+  T.TILE_CELLS = 4;          // a tile = 4 cells = 1 H, with any camera
+  T.GRAIN = 0.09;            // the grain: +- 9 % of the colour
+  T.JOINT = 0.8;             // a joint is 20 % darker
+  T.LIGHT = 1.2;             // a lit edge is 20 % lighter
+  T.COURSE_CELLS = 2;        // the courses of a wall face are 2 cells high; the vertical joints are one per tile, alternated between courses
+  T.SHAFT_JOINT_CELLS = 2;   // a horizontal joint every 2 cells on a pillar shaft
+  const hash = (a, b, c) => { let h = Math.imul(a + 1, 374761393) ^ Math.imul(b + 7, 668265263) ^ Math.imul(c + 13, 2147483647); h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+  /* the generated image of a face type for P texels per tile side: Float32Array(P * P) of multipliers, row 0 = the top of the tile in h (south / lateral faces) or the north edge (floor) */
+  T.make = function (face, P) {
+    const m = new Float32Array(P * P), fi = T.FACES.indexOf(face), half = P >> 1;
+    for (let r = 0; r < P; r++) for (let c = 0; c < P; c++) {
+      let v = 1 + T.GRAIN * (2 * hash(fi, r * P + c, P) - 1);
+      if (face === 'floor') { if (r === 0 || c === 0) v *= T.JOINT; }                                   // a 1 texel joint on every tile edge
+      else if (face === 'wallFace') { const course = r < half ? 0 : 1; if (c === (course ? half : 0)) v *= T.JOINT; if (r % half === 0) v *= T.LIGHT; }   // courses of 2 cells, vertical joints alternated, the top texel row of every course lit
+      else if (face === 'shaft') { if (r % half === half - 1) v *= T.JOINT; }                           // a horizontal joint at the foot of every 2-cell stretch
+      m[r * P + c] = v;
+    }
+    return m;
+  };
+  /* a user image -> a face image: gray = (r + g + b) / 3 of the RGBA data (w x h), resampled (nearest) to P x P and divided by its mean (the tone of the face stays) */
+  T.fromGray = function (rgba, w, h, P) {
+    const m = new Float32Array(P * P); let sum = 0;
+    for (let r = 0; r < P; r++) for (let c = 0; c < P; c++) { const sx = Math.min(w - 1, Math.floor((c + 0.5) * w / P)), sy = Math.min(h - 1, Math.floor((r + 0.5) * h / P)), o = (sy * w + sx) * 4, g = (rgba[o] + rgba[o + 1] + rgba[o + 2]) / 3; m[r * P + c] = g; sum += g; }
+    const mean = sum / (P * P) || 1; for (let i = 0; i < m.length; i++) m[i] /= mean;
+    return m;
+  };
+  /* the set of images for P: the generated ones, replaced by `custom[face]` = { rgba, w, h } where given */
+  T.set = function (P, custom) { const o = { P }; for (const f of T.FACES) o[f] = custom && custom[f] ? T.fromGray(custom[f].rgba, custom[f].w, custom[f].h, P) : T.make(f, P); return o; };
+
+  /* which orientation a face tag has: 'F' = horizontal (a = x, b = y), 'S' = south (a = x, b = h), 'L' = lateral (a = y, b = h) */
+  const orient = (k) => (/south|shaft-s/.test(k) ? 'S' : /lateral|shaft-l/.test(k) ? 'L' : 'F');
+  T.orientOf = orient;
+  const colCache = new Map(), css = (r, g, b) => { const key = (r << 16) | (g << 8) | b; let s = colCache.get(key); if (!s) { s = `rgb(${r},${g},${b})`; if (colCache.size > 60000) colCache.clear(); colCache.set(key, s); } return s; };
+  const cl = (v) => (v < 0 ? 0 : v > 255 ? 255 : Math.round(v));
+  const EPS = 1e-6;
+
+  /* draws the texels of one polygon (world quad `pts`, base colour `rgb`) over its flat fill; `tag` = { k, tx } as the painter emits; tex = T.set(...). Returns the number of texels drawn. */
+  T.drawFace = function (ctx, cam, pts, rgb, tag, tex) {
+    const P = tex.P, s = T.TILE_CELLS / P, img = tex[tag.tx], o = orient(tag.k), isCap = tag.tx === 'cap';
+    const A = (q) => (o === 'L' ? q[1] : q[0]), B = (q) => (o === 'F' ? q[1] : q[2]);
+    let amin = Infinity, amax = -Infinity, bmin = Infinity, bmax = -Infinity;
+    for (const q of pts) { const a = A(q), b = B(q); if (a < amin) amin = a; if (a > amax) amax = a; if (b < bmin) bmin = b; if (b > bmax) bmax = b; }
+    const rect = o === 'F' ? true : Math.abs(A(pts[0]) - A(pts[3])) < EPS && Math.abs(A(pts[1]) - A(pts[2])) < EPS;
+    const al = (v) => Math.abs(v / s - Math.round(v / s)) < EPS, aligned = rect && al(amin) && al(amax) && al(bmin) && al(bmax);
+    const ia0 = Math.floor(amin / s + EPS), ia1 = Math.ceil(amax / s - EPS), ib0 = Math.floor(bmin / s + EPS), ib1 = Math.ceil(bmax / s - EPS), na = ia1 - ia0, nb = ib1 - ib0;
+    if (na <= 0 || nb <= 0) return 0;
+    const zTop = pts[0][2], zBot = pts[3][2], hz = pts[0][2];
+    // the world point of a lattice vertex (a, b): horizontal face at its height; vertical faces: the position along the face's own axis (a) and the other horizontal coordinate interpolated along the h edge (a tapered pillar leans)
+    const w3 = (a, b) => {
+      if (o === 'F') return [a, b, hz];
+      const t = zTop === zBot ? 0 : (b - zTop) / (zBot - zTop);
+      return o === 'S' ? [a, pts[0][1] + (pts[3][1] - pts[0][1]) * t, b] : [pts[0][0] + (pts[3][0] - pts[0][0]) * t, a, b];
+    };
+    const vx = new Float64Array((na + 1) * (nb + 1) * 2);
+    for (let j = 0; j <= nb; j++) for (let i = 0; i <= na; i++) { const q = w3((ia0 + i) * s, (ib0 + j) * s), p = cam.p(q[0], q[1], q[2]), n = (j * (na + 1) + i) * 2; vx[n] = p[0]; vx[n + 1] = p[1]; }
+    if (!aligned) { ctx.save(); ctx.beginPath(); for (let k = 0; k < 4; k++) { const p = cam.p(pts[k][0], pts[k][1], pts[k][2]); if (k) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); } ctx.closePath(); ctx.clip(); }
+    let n = 0;
+    for (let j = 0; j < nb; j++) for (let i = 0; i < na; i++) {
+      const ia = ia0 + i, ib = ib0 + j, c = ((ia % P) + P) % P, mb = ((ib % P) + P) % P, r = o === 'F' ? mb : P - 1 - mb;
+      let m = img[r * P + c];
+      if (isCap) { const ca = (ia + 0.5) * s, cb = (ib + 0.5) * s; if (ca < amin + s || ca > amax - s || cb < bmin + s || cb > bmax - s) m *= T.LIGHT; }
+      ctx.fillStyle = css(cl(rgb[0] * m), cl(rgb[1] * m), cl(rgb[2] * m));
+      const n0 = (j * (na + 1) + i) * 2, n1 = n0 + 2, n2 = ((j + 1) * (na + 1) + i + 1) * 2, n3 = n2 - 2;
+      ctx.beginPath(); ctx.moveTo(vx[n0], vx[n0 + 1]); ctx.lineTo(vx[n1], vx[n1 + 1]); ctx.lineTo(vx[n2], vx[n2 + 1]); ctx.lineTo(vx[n3], vx[n3 + 1]); ctx.closePath(); ctx.fill(); n++;
+    }
+    if (!aligned) ctx.restore();
+    return n;
+  };
+
+  /* THE SPRITE: an original 16 x 16 figure (no third-party material), 1 tile (4 cells = 1 H) high, feet on the bottom row, facing the camera, still. '.' = nothing. */
+  T.SPRITE_ROWS = [
+    '......oooo......',
+    '.....ohhhho.....',
+    '....ohhhhhho....',
+    '....ohssssho....',
+    '....osesseso....',
+    '....osssssso....',
+    '.....ooccoo.....',
+    '....occCCcco....',
+    '...occcCCccco...',
+    '...obbbbbbbbo...',
+    '...occcccccco...',
+    '...occcccccco...',
+    '...occcccccco...',
+    '....ollo..ollo..',
+    '....ollo..ollo..',
+    '...ooooo..ooooo.'];
+  T.SPRITE_PAL = { o: [30, 24, 40], h: [96, 56, 44], s: [240, 200, 160], e: [40, 30, 50], c: [60, 90, 170], C: [96, 138, 214], b: [214, 178, 64], l: [78, 56, 44] };
+  T.SPRITE_PX = 16; T.SPRITE_CELLS = 4;   // 16 x 16 texels over 4 x 4 cells: 0.25 cell per texel
+  /* the texel squares of the sprite as world quads [[x, y, h] x 4] + colour, for a camera whose screen-up in the world is `up` ([ux, uy, uz], unit) and whose right is +x; the feet (bottom centre) are at (x, y, h) */
+  T.spriteQuads = function (pos, up) {
+    const out = [], t = T.SPRITE_CELLS / T.SPRITE_PX, R = T.SPRITE_ROWS;
+    const at = (cx, v) => [pos.x + cx, pos.y + up[1] * v, pos.h + up[2] * v];   // cx = offset along +x, v = height along `up`
+    for (let j = 0; j < R.length; j++) for (let i = 0; i < R[j].length; i++) { const ch = R[j][i]; if (ch === '.') continue; const x0 = -T.SPRITE_CELLS / 2 + i * t, v1 = T.SPRITE_CELLS - j * t, v0 = v1 - t; out.push({ pts: [at(x0, v1), at(x0 + t, v1), at(x0 + t, v0), at(x0, v0)], rgb: T.SPRITE_PAL[ch].slice(), ch }); }
+    return out;
+  };
+  /* the screen-up vector in the world for a camera: the camera v2 tilts by cfg.betaDeg about x, so up = (0, -sin b, cos b); any other camera: vertical */
+  T.upOf = (cam) => { if (cam && cam.cfg && typeof cam.cfg.betaDeg === 'number') { const b = cam.cfg.betaDeg * Math.PI / 180; return [0, -Math.sin(b), Math.cos(b)]; } return [0, 0, 1]; };
 })(window.EVO = window.EVO || {});
 
 /* STAGE 3 · VISTA DEL JUEZ (go stage3_vista_juez, part C): the ONLY texture of the greybox, a floor MEDALLION: two rings on the flat floor around a centre, so that the estimator of tools/vista/estimar.py has a floor CIRCLE to measure the depth
@@ -10110,6 +10232,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     lamOn: { ok: (c) => c.lamOn, text: 'turn on HD-2D projection' },
     v2Ex: { ok: (c) => c.v2Ex, text: 'choose the example Maqueta 5F (lectura) of mode 3' },
     v2OnReq: { ok: (c) => c.v2On, text: 'turn on Camera v2 (follows the player)' },
+    maqTexOnReq: { ok: (c) => c.maqTexOn, text: 'turn on HD-2D texture (and sprite)' },
     v2Ot2: { ok: (c) => !c.v2Dq3, text: 'choose the OT2 camera values (with DQ3 and DQ3 5F k is fixed at 4: 4 cells = 1 H)' },
     v2Off: { ok: (c) => !c.v2On, text: 'turn off Camera v2 (it replaces the Cam 6 projection, the camera limit and the follow zoom)' },
     lamOff: { ok: (c) => c.lamOff, text: 'turn off HD-2D projection (T-lambda and the coordinate transform T exclude each other)' },
@@ -10294,6 +10417,11 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     e('maqLowWalls', '#t-maqLowWalls', '3 Stage', ALL, ['maqLam'], 'Maqueta 5F (reading): the walls BETWEEN ROOMS (a wall cell whose run of wall / cara cells is at most 2 cells thick with walkable cells on both ends: 478 cells of the data) and the north wall of H25 (the second floor, 174 cells, declared) drawn LOW and THIN: the foot stays, the top is the foot + the height of the slider (0.75 H by default = baranda_alto, under the hero), the thickness is the factor of the width slider (0.5) around the same centre and over the same length. The floor does not change (no datum, no walkable cell, no stair, no pillar, no rail): the strip each side of a thinned wall is filled in the floor tone at the height of the wall foot (a plinth where the two floors differ). ON by default; OFF = the pixels of before.'),
     e('maqLowWallH', '#maqLowWallH', '3 Stage', ALL, ['maqLam', 'maqLowOn'], 'Maqueta 5F (reading): height of the low interior walls, in H (the hero is 1 H): 0.25 to 1.45 (1.45 = the full wall of the data). The default is READ from the data (baranda_alto / unidad_H_celdas = 0.75 H).'),
     e('maqLowWallW', '#maqLowWallW', '3 Stage', ALL, ['maqLam', 'maqLowOn'], 'Maqueta 5F (reading): width of the low interior walls as a factor of the width of today, around the same centre (1 cell -> 0.5, 2 cells -> 1 at the default 0.5); 1 = the same width. With the height at 1.45 and the width at 1 the picture is that of the switch OFF.'),
+    e('maqTex', '#t-maqTex', '3 Stage', ALL, ['maqLam'], 'Maqueta 5F (reading), HD-2D texture (src/s3/maqueta_tex.js): every face gets a gray image that multiplies its colour (floor with joints on the tile edge, wall faces with courses and joints, wall tops, pillar shafts with joints, pillar caps with a lit edge) and the hero placeholder is replaced by a 16 x 16 sprite that takes its place in the painter order. Each texel is a square of the face in the world, projected with the same camera on the plain canvas; a tile is 4 cells (1 H). The checker is off while it is on. Off by default = the picture of before. All values are provisional.'),
+    e('maqTexP', '#maqTexP', '3 Stage', ALL, ['maqLam', 'maqTexOnReq'], 'HD-2D texture: texels per tile side, 16 (default, about 0.6 s per image on Y10 without a GPU) or 8 (about a quarter of the squares).'),
+    e('maqTexFace', '#maqTexFace', '3 Stage', ALL, ['maqLam', 'maqTexOnReq'], 'HD-2D texture: the face type that the own image below replaces (floor, wallFace, wallTop, shaft, cap).'),
+    e('maqTexFile', '#maqTexFile', '3 Stage', ALL, ['maqLam', 'maqTexOnReq'], 'HD-2D texture: an image from your disk for the chosen face type. It is read as gray, resampled to the texels of a tile, repeated every tile and divided by its mean (the tone of the face stays). Session only: never saved.'),
+    e('maqTexReset', '#maqTexReset', '3 Stage', ALL, ['maqLam', 'maqTexOnReq'], 'HD-2D texture: go back to the images made by code for every face type.'),
     e('maqRails', '#t-maqRails', '3 Stage', ALL, ['maqLam'], 'Maqueta 5F (reading): the 373 rails of the data (the `rails` matrix, [row, col, lado]) as a short wall of `baranda_alto` (3 cells = 0.75 H) on the edge of its cell, with the faces and colours of the walls. ON by default; OFF = they are not painted (the frozen maqueta has them in the data but the painter of before did not draw them).'),
     e('maqLamRoom', '#maqLamRoom', '3 Stage', ALL, ['maqLam'], 'Maqueta 5F (reading): the room of the maqueta the hero stands in (the 20 labelled rooms; Previous / Next room walk the same list). The camera follows the hero, the lambda of the checkbox is the one of the room\'s initial.'),
     e('stagePrev', '#stagePrev', '3 Stage', ALL, ['stageWin'], 'Move the hero to the centre of the previous room of the window.'),
@@ -10486,7 +10614,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
         { id: 'diorama31_stage', label: 'Diorama 31 · Stage (legacy contract)', src: 'real_map', rooms: true, preset: 'balanced', room: 31, stage: true, tech: 'B', terraces: 3, contract: true }
       ],
       camera: 'stage', cameras: CAMS, tech: 'box', techs: ['box', 'B'], compare: false, compareDefault: false,
-      main: ['stageTerraces', 'contract', 'tilesPerH', 'heroFrac', 'vScale', 'exag', 'stageUnits', 'stageBorder', 'stageObjects', 'stageVolumes', 'stageOrient', 'stagePlanes', 'stageProps', 'stageFrame', 'stageCamSpace', 'stageCamProfile', 'stageVert', 'stageCam7Depth', 'stageOnlyFront', 'stagePlatDebug', 'stageDolly', 'stageDollyGain', 'stageLam', 'stageLamOffset', 'stageXf', 'stageXfP', 'stageXfTiltAuto', 'stageXfTilt', 'stageBend', 'stageBendC', 'stageBendD0', 'maqV2', 'maqV2Rise', 'maqV2K', 'maqV2Game', 'maqV2Grid', 'maqV2Ref', 'maqV2RefOp', 'maqLamRoom', 'maqLamClamp', 'maqTypeTint', 'maqRails', 'maqLowWalls', 'maqLowWallH', 'maqLowWallW', 'stageFrameNb', 'stageHeight', 'stageCakeLego', 'stageEdge', 'stageReset', 'stageFollow', 'stageWindow', 'stagePrev', 'stageNext'], advanced: [], slice: [], fixed: [], terrain: 'folded',
+      main: ['stageTerraces', 'contract', 'tilesPerH', 'heroFrac', 'vScale', 'exag', 'stageUnits', 'stageBorder', 'stageObjects', 'stageVolumes', 'stageOrient', 'stagePlanes', 'stageProps', 'stageFrame', 'stageCamSpace', 'stageCamProfile', 'stageVert', 'stageCam7Depth', 'stageOnlyFront', 'stagePlatDebug', 'stageDolly', 'stageDollyGain', 'stageLam', 'stageLamOffset', 'stageXf', 'stageXfP', 'stageXfTiltAuto', 'stageXfTilt', 'stageBend', 'stageBendC', 'stageBendD0', 'maqTex', 'maqTexP', 'maqTexFace', 'maqTexFile', 'maqTexReset', 'maqV2', 'maqV2Rise', 'maqV2K', 'maqV2Game', 'maqV2Grid', 'maqV2Ref', 'maqV2RefOp', 'maqLamRoom', 'maqLamClamp', 'maqTypeTint', 'maqRails', 'maqLowWalls', 'maqLowWallH', 'maqLowWallW', 'stageFrameNb', 'stageHeight', 'stageCakeLego', 'stageEdge', 'stageReset', 'stageFollow', 'stageWindow', 'stagePrev', 'stageNext'], advanced: [], slice: [], fixed: [], terrain: 'folded',
       common: { shared: SHARED, overlays: true, incursion: true, diagnostics: true }
     },
     {
@@ -10573,7 +10701,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     if (mode.examples.some((e) => e.images) && ctx.exampleId === 'images') for (const id of COMMON.images) s[id] = 'show';
     for (const id of mode.drop || []) delete s[id]; // PR 1b: a control of the shared blocks (terrain fold, overlays...) that the mode does not offer
     const ex1 = mode.examples.find((e) => e.id === ctx.exampleId); if (ex1 && ex1.only) for (const id of Object.keys(s)) if (!ex1.only.includes(id)) delete s[id]; // an example with `only` (the Proto maqueta 5F) offers just those controls
-    for (const id of ['maqV2', 'maqV2Rise', 'maqV2K', 'maqV2Game', 'maqV2Grid', 'maqV2Ref', 'maqV2RefOp', 'maqLamRoom', 'maqLamClamp', 'maqTypeTint', 'maqRails', 'maqLowWalls', 'maqLowWallH', 'maqLowWallW']) if (s[id] && !(ex1 && ex1.only && ex1.only.includes(id))) delete s[id]; // the room picker of the Maqueta 5F (lectura) belongs to that example alone: hidden (not greyed) in every other example
+    for (const id of ['maqTex', 'maqTexP', 'maqTexFace', 'maqTexFile', 'maqTexReset', 'maqV2', 'maqV2Rise', 'maqV2K', 'maqV2Game', 'maqV2Grid', 'maqV2Ref', 'maqV2RefOp', 'maqLamRoom', 'maqLamClamp', 'maqTypeTint', 'maqRails', 'maqLowWalls', 'maqLowWallH', 'maqLowWallW']) if (s[id] && !(ex1 && ex1.only && ex1.only.includes(id))) delete s[id]; // the room picker of the Maqueta 5F (lectura) belongs to that example alone: hidden (not greyed) in every other example
     return s;
   }
 
@@ -10793,7 +10921,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
       stg.examples.push({ id: 'base_ot2', label: 'Base \u00b7 camara OT2', origen: 'camera = median of the 7 narrow-band OT2 frames of lote_base.json; zScale neutral; heroFrac / heroScreen BORROWED from OT2 no. 12 (data/vista_base_ot2.json)', src: 'shrine_pier', maqLam: true, only: ['maqLamRoom', 'maqLamClamp', 'maqTypeTint', 'maqRails', 'maqLowWalls', 'maqLowWallH', 'maqLowWallW'], cam: 'stage', tech: 'box', roomSet: [10], tilesPerH: 4, heroFrac: 0.097, vista: (typeof window !== 'undefined' && window.EVO_VISTAS && window.EVO_VISTAS.base_ot2) || undefined, stake: null, objectives: [] });
       stg.examples.push({ id: 'base_dq3', label: 'Base \u00b7 camara DQ3', origen: 'camera = median of the 4 narrow-band DQ3 frames of lote_base.json; zScale neutral; heroFrac / heroScreen BORROWED from Y10 (data/vista_base_dq3.json)', src: 'shrine_pier', maqLam: true, only: ['maqLamRoom', 'maqLamClamp', 'maqTypeTint', 'maqRails', 'maqLowWalls', 'maqLowWallH', 'maqLowWallW'], cam: 'stage', tech: 'box', roomSet: [10], tilesPerH: 4, heroFrac: 0.097, vista: (typeof window !== 'undefined' && window.EVO_VISTAS && window.EVO_VISTAS.base_dq3) || undefined, stake: null, objectives: [] });
       stg.examples.push({ id: 'y10_vista_remake', label: 'Y10 \u00b7 vista del remake', src: 'shrine_pier', maqLam: true, only: ['maqLamRoom', 'maqLamClamp', 'maqTypeTint', 'maqRails', 'maqLowWalls', 'maqLowWallH', 'maqLowWallW'], cam: 'stage', tech: 'box', roomSet: [10], tilesPerH: 4, heroFrac: 0.097, vista: (typeof window !== 'undefined' && window.EVO_VISTAS && window.EVO_VISTAS.y10_remake) || undefined, stake: null, objectives: [] });
-      stg.examples.push({ id: 'maqueta_5f_lectura', label: 'Maqueta 5F (lectura)', src: 'shrine_pier', maqLam: true, only: ['maqV2', 'maqV2Rise', 'maqV2K', 'maqV2Game', 'maqV2Grid', 'maqV2Ref', 'maqV2RefOp', 'stageLam', 'stageLamOffset', 'stageXf', 'stageXfP', 'stageXfTiltAuto', 'stageXfTilt', 'stageBend', 'stageBendC', 'stageBendD0', 'maqLamRoom', 'maqLamClamp', 'maqTypeTint', 'maqRails', 'maqLowWalls', 'maqLowWallH', 'maqLowWallW', 'stagePrev', 'stageNext'], cam: 'stage', tech: 'box', roomSet: X.concat(Y, Hh), tilesPerH: 4, heroFrac: 0.097, lambdaByRoom: lam, xfByRoom: EFF_5F, xfBase: 'cavalier', stake: null, objectives: [] });
+      stg.examples.push({ id: 'maqueta_5f_lectura', label: 'Maqueta 5F (lectura)', src: 'shrine_pier', maqLam: true, only: ['maqTex', 'maqTexP', 'maqTexFace', 'maqTexFile', 'maqTexReset', 'maqV2', 'maqV2Rise', 'maqV2K', 'maqV2Game', 'maqV2Grid', 'maqV2Ref', 'maqV2RefOp', 'stageLam', 'stageLamOffset', 'stageXf', 'stageXfP', 'stageXfTiltAuto', 'stageXfTilt', 'stageBend', 'stageBendC', 'stageBendD0', 'maqLamRoom', 'maqLamClamp', 'maqTypeTint', 'maqRails', 'maqLowWalls', 'maqLowWallH', 'maqLowWallW', 'stagePrev', 'stageNext'], cam: 'stage', tech: 'box', roomSet: X.concat(Y, Hh), tilesPerH: 4, heroFrac: 0.097, lambdaByRoom: lam, xfByRoom: EFF_5F, xfBase: 'cavalier', stake: null, objectives: [] });
       /* NIVEL 5F · ALTURAS POR PIEZA (go stage3_nivel_alturas, [R] 2026-12-14, [U] 14:24): the SAME example (same fields, same view) reading a DERIVED copy of the maqueta, data/stage3_nivel_5f_alturas.json (tools/derive_stage3_nivel_alturas.py: one common delta added to `alto` of the 44 pillars, nothing else changes).
          `maqPack` = the NAME of the window global that holds the pack (optional on any maqueta example; absent = EVO_MAQUETA_5F, the frozen maqueta); the labels file is the same (`own` is identical). */
       stg.examples.push({ id: 'nivel_5f_alturas', label: 'Nivel 5F \u00b7 alturas por pieza', src: 'shrine_pier', maqLam: true, maqPack: 'EVO_MAQUETA_NIVEL_ALTURAS', only: ['stageLam', 'stageLamOffset', 'stageXf', 'stageXfP', 'stageXfTiltAuto', 'stageXfTilt', 'stageBend', 'stageBendC', 'stageBendD0', 'maqLamRoom', 'maqLamClamp', 'maqTypeTint', 'maqRails', 'maqLowWalls', 'maqLowWallH', 'maqLowWallW', 'stagePrev', 'stageNext'], cam: 'stage', tech: 'box', roomSet: X.concat(Y, Hh), tilesPerH: 4, heroFrac: 0.097, lambdaByRoom: lam, xfByRoom: EFF_5F, xfBase: 'cavalier', stake: null, objectives: [] }); }
@@ -13998,6 +14126,10 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
   const V2D = { k: 2.35 };
   /* camera DQ3 (go stage3_camara_dq3): the selector `v2Game` (ot2 default / dq3: its values come from data/camara_v2.json key dq3, PROVISIONAL, k fixed at 4), the grid of 1 H (`v2Grid`) and the LOCAL REFERENCE (`v2Ref`, an image chosen from the disk: session state only, never in the manifest, in `dist` or in the repo; `v2RefOp` = its opacity) */
   let v2Ref = null;
+  /* HD-2D TEXTURE (src/s3/maqueta_tex.js; state `st.stage.maqTex` 'on' / absent = off, `st.stage.maqTexP` 8 / 16, session only, no manifest key): the images made by code, or a user gray image per face type (`maqTexCustom[face] = { rgba, w, h }`, never saved) */
+  const maqTexCustom = {}; let maqTexCache = null;
+  const maqTexOn = () => st.stage.maqTex === 'on' && !!E.s3.maquetaTex, maqTexP = () => (st.stage.maqTexP === 8 ? 8 : 16);
+  const maqTexSet = () => { const P = maqTexP(), key = P + ':' + Object.keys(maqTexCustom).sort().map((f) => f + maqTexCustom[f].n).join(); if (!maqTexCache || maqTexCache.key !== key) maqTexCache = { key, set: E.s3.maquetaTex.set(P, maqTexCustom) }; return maqTexCache.set; };
   const v2Ex = () => !NO_MODES && st.modeId === 'stage' && !!(curEx() && curEx().id === 'maqueta_5f_lectura') && !!E.s3 && !!E.s3.camaraV2 && !!window.EVO_CAMARA_V2;
   const v2On = () => v2Ex() && st.stage.v2 === 'on' && st.preset === 'stage' && !st.stage.heroScreen;
   function v2Reset() { Object.assign(st.stage, { v2: 'off', v2Rise: 'on', v2K: V2D.k, v2Base: null, v2Game: 'ot2', v2Grid: 'off', v2RefOp: 0.5 }); v2Ref = null; v2Sync(); }
@@ -14322,10 +14454,10 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
     const sel = $('#maqLamRoom'); if (sel && sel.dataset.key !== String(m.model.rooms.length)) { sel.dataset.key = String(m.model.rooms.length); sel.innerHTML = m.model.rooms.map((r) => `<option value="${r.id}">${r.name}</option>`).join(''); }
     st.persH = f.clientHeight; st.fitSc = E.fitScale(S, P, view(), f.clientWidth, f.clientHeight);
     stageBeforeDraw(); // the hero (the centre of the first room of the window), the tracking zoom, O.hero
-    const v = view(), mx = { tint: st.stage.maqTypeTint !== 'off', rails: st.stage.maqRails !== 'off', low: maqLowOpt() }, tx = vistaOn() && st.stage.vista.tex && O.hero && E.s3.vista ? { cx: O.hero.x + st.stage.vista.tex.dx, cy: O.hero.y + st.stage.vista.tex.dy, r: st.stage.vista.tex.r } : null /* VISTA: the floor medallion (src/s3/vista.js), only when the example's vista carries `tex` */, r = tx ? E.s3.vista.render(cv, m.model, S, P, v, O, mx, tx) : E.s3.maqueta.render(cv, m.model, S, P, v, O, mx), rr = maqLamRoom(); if (sel && rr) sel.value = String(rr.id);
+    const v = view(), mx = { tint: st.stage.maqTypeTint !== 'off', rails: st.stage.maqRails !== 'off', low: maqLowOpt(), tex: maqTexOn() && !vistaOn() ? maqTexSet() : null }, tx = vistaOn() && st.stage.vista.tex && O.hero && E.s3.vista ? { cx: O.hero.x + st.stage.vista.tex.dx, cy: O.hero.y + st.stage.vista.tex.dy, r: st.stage.vista.tex.r } : null /* VISTA: the floor medallion (src/s3/vista.js), only when the example's vista carries `tex` */, r = tx ? E.s3.vista.render(cv, m.model, S, P, v, O, mx, tx) : E.s3.maqueta.render(cv, m.model, S, P, v, O, mx), rr = maqLamRoom(); if (sel && rr) sel.value = String(rr.id);
     if (v2On() && (st.stage.v2Grid === 'on' || v2Ref)) { const w2 = cv.clientWidth, h2 = cv.clientHeight, dpr2 = window.devicePixelRatio || 1, cx = cv.getContext('2d'); cx.setTransform(dpr2, 0, 0, dpr2, 0, 0); E.s3.camaraV2.drawOverlay(cx, E.makeCam(S, P, v, w2, h2), { ref: v2Ref ? { img: v2Ref.img, w: v2Ref.w, h: v2Ref.h, opacity: st.stage.v2RefOp } : null, grid: st.stage.v2Grid === 'on' }); }   // the local reference and the 1 H grid (camera v2 only), over the scene with the same camera
     st.maqLMStats = r; st.timing = { cold: !!st.cold, first: r.ms, all: r.ms, techs: ['box'] };
-    cap.innerHTML = `<b>Maqueta 5F (reading) · ${v2On() ? 'Camera v2' : lamOn() ? 'HD-2D projection' : 'Cam 6'}</b><span>${r.cells} cells · ${r.pillars} pillars · ${r.polys} polygons · ${r.ms.toFixed(0)} ms</span>`;
+    cap.innerHTML = `<b>Maqueta 5F (reading) · ${v2On() ? 'Camera v2' : lamOn() ? 'HD-2D projection' : 'Cam 6'}</b><span>${r.cells} cells · ${r.pillars} pillars · ${r.polys} polygons${r.texels ? ' · ' + r.texels + ' texels' : ''} · ${r.ms.toFixed(0)} ms</span>`;
     info(); $('#busy').hidden = true;
   }
   const capasScene = (d, et) => { if (!st.maqCS) { const K = E.s5.maqueta.capas, S5 = K.split(d, et), C = K.convert(S5, 'fondo'); const scU = K.paint(C), F = K.fill(C, scU, { after: false }); st.maqCS = { sc: F.scene, C, scU, F, n: { fill: F.filled.length, pit: F.pit.length, voidPx: F.voided.length, piso: C.piso.length, etiquetas: C.etiquetas.length, muros: C.muros.length, rails: C.rails.length, escaleras: C.escaleras.length, pilares: C.pilares.length } }; } return st.maqCS; };
@@ -14432,6 +14564,12 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
       i2.addEventListener('change', () => { st.stage.v2Rise = i2.checked ? 'on' : 'off'; invalidate(false); }); sl.appendChild(l2);
       const l3 = document.createElement('label'); l3.className = 'sl'; l3.innerHTML = '<span>Camera v2: cells per tile (k)</span><output id="o-maqV2K"></output><input type="range" id="maqV2K" min="1" max="4" step="0.05">'; if (NO_MODES) l3.hidden = true; sl.appendChild(l3); const i3 = l3.querySelector('input'), o3 = l3.querySelector('output'); i3.value = String(st.stage.v2K); o3.textContent = String(st.stage.v2K);
       i3.addEventListener('input', () => { o3.textContent = i3.value; }); i3.addEventListener('change', () => { st.stage.v2K = Math.round(+i3.value * 100) / 100; o3.textContent = String(st.stage.v2K); invalidate(false); });
+      { const lt = document.createElement('label'); lt.className = 'tg'; lt.innerHTML = '<input type="checkbox" id="t-maqTex"><span>HD-2D texture (and sprite)</span>'; if (NO_MODES) lt.hidden = true; sl.appendChild(lt); const ti = lt.querySelector('input'); ti.checked = st.stage.maqTex === 'on'; ti.addEventListener('change', () => { st.stage.maqTex = ti.checked ? 'on' : 'off'; invalidate(false); });
+        const lp = document.createElement('label'); lp.className = 'sl'; lp.innerHTML = '<span>HD-2D texture: pixels per tile</span><select id="maqTexP"><option value="16">16</option><option value="8">8</option></select>'; if (NO_MODES) lp.hidden = true; sl.appendChild(lp); const pi = lp.querySelector('select'); pi.value = String(maqTexP()); pi.addEventListener('change', () => { st.stage.maqTexP = +pi.value; invalidate(false); });
+        const lf = document.createElement('label'); lf.className = 'sl'; lf.innerHTML = '<span>HD-2D texture: face to replace</span><select id="maqTexFace">' + E.s3.maquetaTex.FACES.map((f) => `<option value="${f}">${f}</option>`).join('') + '</select>'; if (NO_MODES) lf.hidden = true; sl.appendChild(lf);
+        const lg = document.createElement('label'); lg.className = 'sl'; lg.innerHTML = '<span>HD-2D texture: own image (gray, repeated every tile; not saved)</span><input type="file" id="maqTexFile" accept="image/*">'; if (NO_MODES) lg.hidden = true; sl.appendChild(lg); const fi = lg.querySelector('input');
+        fi.addEventListener('change', () => { const f0 = fi.files && fi.files[0], face = $('#maqTexFace').value; if (!f0) { delete maqTexCustom[face]; invalidate(false); return; } const url = URL.createObjectURL(f0), im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const cx = c.getContext('2d'); cx.drawImage(im, 0, 0); maqTexCustom[face] = { rgba: cx.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height, n: (maqTexCustom[face] ? maqTexCustom[face].n : 0) + 1 }; URL.revokeObjectURL(url); invalidate(false); }; im.src = url; });
+        const lb = document.createElement('label'); lb.className = 'sl'; lb.innerHTML = '<span>HD-2D texture: own images</span><button type="button" id="maqTexReset">Remove own images</button>'; if (NO_MODES) lb.hidden = true; sl.appendChild(lb); lb.querySelector('button').addEventListener('click', () => { for (const f of Object.keys(maqTexCustom)) delete maqTexCustom[f]; fi.value = ''; invalidate(false); }); }
       { const lg = document.createElement('label'); lg.className = 'sl'; lg.innerHTML = '<span>Camera v2: camera values</span><select id="maqV2Game"><option value="ot2">OT2</option><option value="dq3">DQ3 (provisional values)</option><option value="dq3_5f">DQ3 5F (provisional values)</option></select>'; if (NO_MODES) lg.hidden = true; sl.appendChild(lg); const gi = lg.querySelector('select'); gi.value = st.stage.v2Game; gi.addEventListener('change', () => { st.stage.v2Game = gi.value; invalidate(false); }); }
       { const lg = document.createElement('label'); lg.className = 'tg'; lg.innerHTML = '<input type="checkbox" id="t-maqV2Grid"><span>Camera v2: grid of 1 H (floor lines every 4 cells)</span>'; if (NO_MODES) lg.hidden = true; sl.appendChild(lg); const gi = lg.querySelector('input'); gi.checked = st.stage.v2Grid === 'on'; gi.addEventListener('change', () => { st.stage.v2Grid = gi.checked ? 'on' : 'off'; invalidate(false); }); }
       { const lr = document.createElement('label'); lr.className = 'sl'; lr.innerHTML = '<span>Camera v2: local reference (an image from your disk; not saved)</span><input type="file" id="maqV2Ref" accept="image/*">'; if (NO_MODES) lr.hidden = true; sl.appendChild(lr); const fi = lr.querySelector('input');
@@ -14803,7 +14941,7 @@ window.EVO_THRONE_PNG={height:"iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAAd
   /* the live state the control requirements are evaluated from (src/controls.js): after every recompute / redraw */
   function controlsCtx() {
     const raw = packs[st.pack] && packs[st.pack].pack, T = S && S.types ? S.types.counts : null, F = (S && S.fields) || {}, any = (a) => !!(a && a.some((v) => v));
-    return { stageWin: stageOn(), lamOk: stageOn() && st.preset === 'stage' && !st.stage.heroScreen, lamOn: lamOn(), v2Ex: v2Ex(), v2On: v2On(), v2Dq3: st.stage.v2Game === 'dq3' || st.stage.v2Game === 'dq3_5f', v2Ref: !!v2Ref, xfOn: xfOn(), xfFree: stageOn() && st.stage.xf === 'on', xfTiltFree: stageOn() && st.stage.xf === 'on' && st.stage.xfTiltAuto !== 'on', lamOff: st.stage.lam !== 'on', maqLam: maqLamOn(), maqLowOn: maqLamOn() && st.stage.maqLowWalls !== 'off', bendOn: xfOn() && st.stage.bend === 'on', s5Cam9: s5ViewOn(), stageUnitsOn: s5ViewOn() && !!st.stageUnits, s5DirectOn: s5ViewOn() && !!st.s5dh.on, s5ConvC: s5ViewOn() && st.s5x.conv === 'c', s5DepthOn: s5ViewOn() && !!st.s5d.on, s5MaqCapas: maqOn() && capasEx(), s5MaqPintura: maqOn() && pinEx(), s5StillOn: s5ViewOn() && !!st.s5d.on && !!st.s5d.still, s5TaludOn: s5ViewOn() && !!st.s5t.on, s5ReliefOn: s5ViewOn() && !!st.s5r.on, s5TreadsOn: s5ViewOn() && !!st.s5r.on && !!st.s5r.treads, s5PillarOn: s5ViewOn() && !!st.s5p.on, s5PlatesOn: s5ViewOn() && !!st.s5pl.on, s5RoomTintOn: s5ViewOn() && !!st.s5c.on, s5RailsOn: s5ViewOn() && !!st.s5r.on && !!st.s5r.rails, s5TaludSubOn: s5ViewOn() && !!st.s5t.on && !!st.s5t.sub, rooms: !!P.rooms, roomsFound: !!(S && S.rooms && !S.roomsNone), cakeRooms: T ? T.cake : 0, ascRooms: T ? T.ascension : 0, dioRooms: T ? T.diorama : 0, cake: !!P.cake, ascWalls: !!P.ascWalls, pocket: !!P.pocket, dacAuto: dacOn(), dacWhole: dacOn() && !sliceSel.rooms.size, dacView: st.dacView, chainOn: !!(S && S.chain), chainView: dacChainOn(), anchors: !!P.anchors,
+    return { stageWin: stageOn(), lamOk: stageOn() && st.preset === 'stage' && !st.stage.heroScreen, lamOn: lamOn(), v2Ex: v2Ex(), v2On: v2On(), maqTexOn: maqLamOn() && maqTexOn(), v2Dq3: st.stage.v2Game === 'dq3' || st.stage.v2Game === 'dq3_5f', v2Ref: !!v2Ref, xfOn: xfOn(), xfFree: stageOn() && st.stage.xf === 'on', xfTiltFree: stageOn() && st.stage.xf === 'on' && st.stage.xfTiltAuto !== 'on', lamOff: st.stage.lam !== 'on', maqLam: maqLamOn(), maqLowOn: maqLamOn() && st.stage.maqLowWalls !== 'off', bendOn: xfOn() && st.stage.bend === 'on', s5Cam9: s5ViewOn(), stageUnitsOn: s5ViewOn() && !!st.stageUnits, s5DirectOn: s5ViewOn() && !!st.s5dh.on, s5ConvC: s5ViewOn() && st.s5x.conv === 'c', s5DepthOn: s5ViewOn() && !!st.s5d.on, s5MaqCapas: maqOn() && capasEx(), s5MaqPintura: maqOn() && pinEx(), s5StillOn: s5ViewOn() && !!st.s5d.on && !!st.s5d.still, s5TaludOn: s5ViewOn() && !!st.s5t.on, s5ReliefOn: s5ViewOn() && !!st.s5r.on, s5TreadsOn: s5ViewOn() && !!st.s5r.on && !!st.s5r.treads, s5PillarOn: s5ViewOn() && !!st.s5p.on, s5PlatesOn: s5ViewOn() && !!st.s5pl.on, s5RoomTintOn: s5ViewOn() && !!st.s5c.on, s5RailsOn: s5ViewOn() && !!st.s5r.on && !!st.s5r.rails, s5TaludSubOn: s5ViewOn() && !!st.s5t.on && !!st.s5t.sub, rooms: !!P.rooms, roomsFound: !!(S && S.rooms && !S.roomsNone), cakeRooms: T ? T.cake : 0, ascRooms: T ? T.ascension : 0, dioRooms: T ? T.diorama : 0, cake: !!P.cake, ascWalls: !!P.ascWalls, pocket: !!P.pocket, dacAuto: dacOn(), dacWhole: dacOn() && !sliceSel.rooms.size, dacView: st.dacView, chainOn: !!(S && S.chain), chainView: dacChainOn(), anchors: !!P.anchors,
       techs: st.mode === 'compare' ? ALL_TECH : [st.tech], wallPass: P.wallPass, stairW: P.stairW, stairStyle: P.stairStyle, subs: P.subs, climb: P.climb, terraces: P.terraces, slice: !!(S && S.slice), passes: S && S.passes ? S.passes.length : 0,
       packMasks: !!S && (any(S.water) || any(S.waterfall) || any(S.cave)), markers: !!S && ((S.markers && S.markers.length > 0) || !!S.landmarks), zoneRole: !!F.zone, edgeRole: !!F.edge, maskRole: !!(F.path || F.vegetation || F.poi), images: imgs.length > 0,
       floors: E.hasFloors(raw), backdrop: !!P.backdrop, floorsView: st.floors, camKind: view().kind, preset: st.preset, macro: !!(E.volume && E.volume.has(raw)), macroView: st.macro, volOn: volActive() };

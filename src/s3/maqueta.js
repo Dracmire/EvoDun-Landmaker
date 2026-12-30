@@ -35,6 +35,7 @@
   /* the RAIL: a strip of RAIL_T cells inside the cell, flush with the edge `lado` (PROV: 0.25 cell = 2 px of the 8 px cell, the bar and post width of the maqueta's own layered painter, E.s5.maqueta.pintura MAT.RAIL; the DAC3 stair rails of E.s5.scene are 3 px of a 16 px tile = 0.1875) */
   M.RAIL_T = 0.25;
   M.LADO = ['N', 'S', 'E', 'W'];
+  const T_SPR_REACH = 2;   // cells either side of the sprite's x in which a pillar of the same row can hide it
   const r3 = (v) => Math.round(v * 1000) / 1000;
   const shade = (c, k) => [Math.max(0, Math.min(255, Math.trunc(c[0] * k))), Math.max(0, Math.min(255, Math.trunc(c[1] * k))), Math.max(0, Math.min(255, Math.trunc(c[2] * k)))];
 
@@ -118,16 +119,17 @@
     const { W, H, CL, HT, BASE, ter, pillars } = model, PNT = E0.s5.paint, PAL = PNT.PAL, TERR = PNT.RELIEF.TERR, LAT = PNT.TALUD.LATERAL, HYP = E0.s5.scene.HYP, FL = E0.s5.scene.TALUD.PILLAR_FLARE;
     const xc = cam.pivot[0], D = cam.D, w = o.w, h = o.h, zOf = (x, y, hh) => D - cam.depth(x, y, hh), P = cam.p, lateral = !M.hooks.noLateral;
     const edge = (i, hh, c, nb) => (Number.isNaN(nb) ? (c === 4 ? BASE[i] : hh - 2.0) : nb);
+    const TXO = (v) => (o.tex ? { tx: v } : null), CHK = (x, y) => (o.tex ? 1 : CHECK[0] + CHECK[1] * ((x + y) & 1));   // HD-2D texture (src/s3/maqueta_tex.js): the tags carry the face type `tx` and the checker is off (the texture replaces it); absent = the painter of before
     const LW = o.low ? M.lowGeom(model, o.low) : null, LE = 1e-9;   // LOW INTERIOR WALLS (optional pass 3): null = the pass is off = the painter of before
     const nbT = (j, side) => { if (!LW) return HT[j]; const r = LW.rec.get(j); if (!r) return HT[j]; let m = Infinity; for (const q of r.subs) if (side === 'N' ? q.y0 <= r.y + LE : side === 'E' ? q.x1 >= r.x + 1 - LE : q.x0 <= r.x + LE) m = Math.min(m, q.top); return m; };   // the height a neighbouring cell's face drops to: of a thinned wall, the lowest top along the shared edge
     const topAt = (r, px, py) => { for (const q of r.subs) if (px >= q.x0 - LE && px <= q.x1 + LE && py >= q.y0 - LE && py <= q.y1 + LE) return q.top; return r.base; };
     const spans = (a0, a1, j, bps, probe) => { if (j < 0) return [{ a: a0, b: a1, nb: NaN }]; const r = LW.rec.get(j); if (!r) return [{ a: a0, b: a1, nb: HT[j] }];
       const cut = [a0, ...bps.filter((v) => v > a0 + LE && v < a1 - LE), a1], out = []; for (let k = 0; k + 1 < cut.length; k++) out.push({ a: cut[k], b: cut[k + 1], nb: probe(r, (cut[k] + cut[k + 1]) / 2) }); return out; };
-    const paintLow = (r) => { const i = r.i, x = r.x, y = r.y, chk = CHECK[0] + CHECK[1] * ((x + y) & 1), fc = PAL[4][1], ter0 = r.base < -0.75 ? 1 : r.base < 3 ? 2 : 3;
+    const paintLow = (r) => { const i = r.i, x = r.x, y = r.y, chk = CHK(x, y), fc = PAL[4][1], ter0 = r.base < -0.75 ? 1 : r.base < 3 ? 2 : 3;
       const subs = r.subs.slice().sort((p1, q1) => (p1.y0 - q1.y0) || (Math.abs((q1.x0 + q1.x1) / 2 - xc) - Math.abs((p1.x0 + p1.x1) / 2 - xc)) || (p1.top - q1.top));
       for (const q of subs) { const wall = q.wall, top = q.top, mx = (q.x0 + q.x1) / 2, my = (q.y0 + q.y1) / 2, pre = wall ? '' : 'strip-', col = wall ? PAL[4][0].slice() : shade(PAL[2][0], (1 + TERR * (ter0 - 2)) * chk);
-        E_([[q.x0, q.y0, top], [q.x1, q.y0, top], [q.x1, q.y1, top], [q.x0, q.y1, top]], col, { k: pre + 'top', i, lw: LW.full ? undefined : 1 }); cnt.low[wall ? 'walls' : 'strips']++;
-        const bandL = (face, hi, lo, toneK, k) => { const m = Math.max(1, Math.ceil((hi - lo) / SLICE)); for (let j = 0; j < m; j++) { const h1 = hi - (hi - lo) * j / m, h2 = hi - (hi - lo) * (j + 1) / m, t = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * t) * toneK), { k, i, lw: LW.full ? undefined : 1 }); } };
+        E_([[q.x0, q.y0, top], [q.x1, q.y0, top], [q.x1, q.y1, top], [q.x0, q.y1, top]], col, { k: pre + 'top', i, lw: LW.full ? undefined : 1, ...TXO(wall ? 'wallTop' : 'floor') }); cnt.low[wall ? 'walls' : 'strips']++;
+        const bandL = (face, hi, lo, toneK, k) => { const m = Math.max(1, Math.ceil((hi - lo) / SLICE)); for (let j = 0; j < m; j++) { const h1 = hi - (hi - lo) * j / m, h2 = hi - (hi - lo) * (j + 1) / m, t = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * t) * toneK), { k, i, lw: LW.full ? undefined : 1, ...TXO('wallFace') }); } };
         { const py = q.y1 + 1e-4, nx = Math.floor(mx), ny = Math.floor(py), j = ny < H && nx >= 0 && nx < W ? ny * W + nx : -1, rr = j >= 0 ? LW.rec.get(j) : null;   // the SOUTH face, down to what lies south of the plane
           for (const sp of spans(q.x0, q.x1, j, rr ? rr.xs : [], (rc, m) => topAt(rc, m, py))) { const lo = Number.isNaN(sp.nb) ? (wall ? r.base : top - 2.0) : sp.nb; if (lo < top - 1e-6) bandL((z, e) => [sp.a + (sp.b - sp.a) * e, q.y1, z], top, lo, 1.0, pre + 'south'); } }
         { const west = mx >= xc, px = west ? q.x0 : q.x1, qx = west ? px - 1e-4 : px + 1e-4, nx = Math.floor(qx), ny = Math.floor(my), j = nx >= 0 && nx < W ? ny * W + nx : -1, rr = j >= 0 ? LW.rec.get(j) : null;   // the LATERAL face on the side of the camera column
@@ -144,6 +146,10 @@
     const wantRails = o.rails === true && !M.hooks.railNone, railsOf = [];   // RAILS (optional pass 2): kind 2 = a rail of the data, keyed right after its own cell; a rail of a culled cell is not listed
     if (wantRails) { const live = new Set(); for (let n = 0; n < kind.length; n++) if (kind[n] === 0) live.add(ref[n]);
       for (const r of model.rails) { if (!live.has(r.i)) continue; const row = Math.floor(r.i / W), x = r.i % W; keys.push(row * 1024 - (lateral ? Math.abs(x + 0.5 - xc) : 0) + 5e-4); kind.push(2); ref.push(railsOf.length); railsOf.push(r); } }
+    let sprite = null;   // THE SPRITE (optional pass 4, with the texture): kind 3, keyed by the row of its feet (after the floor of its row, before whatever stands in front of it)
+    if (o.sprite && E0.s3.maquetaTex) { const sp = o.sprite, row = Math.floor(sp.y), key = row * 1024 - (lateral ? Math.abs(Math.floor(sp.x) + 0.5 - xc) : 0) + 6e-4;   // right after the cell under the feet (and its rails)
+      if (!M.hooks.spriteRowOnly) for (let n = 0; n < kind.length; n++) if (kind[n] === 1) { const q = pillars[ref[n]], fy = q.cy + q.hw; if (Math.ceil(fy - 1e-9) - 1 === row && fy > sp.y && Math.abs(q.cx - sp.x) < q.hw + T_SPR_REACH) keys[n] = Math.max(keys[n], key + 1e-4); }   // a pillar of the same row whose front edge is nearer than the feet is painted after the sprite, so it covers it
+      sprite = { x: sp.x, y: sp.y, h: sp.h, up: E0.s3.maquetaTex.upOf(cam) }; keys.push(key); kind.push(3); ref.push(0); }
     const ord = Array.from(keys.keys()).sort((a, b) => keys[a] - keys[b]);   // stable: equal keys keep the list order (cells row by row, then the pillars)
     const cnt = { cells: 0, pillars: 0, polys: 0, culled, listed: ord.length };
     if (wantRails) cnt.rails = 0;
@@ -152,12 +158,12 @@
     const E_ = (pts, rgb, tag) => { emit(pts, rgb, tag); cnt.polys++; };
     for (const n of ord) {
       if (kind[n] === 0) {
-        const i = ref[n], x = i % W, y = (i - x) / W, hh = HT[i], c = CL[i], chk = CHECK[0] + CHECK[1] * ((x + y) & 1);
+        const i = ref[n], x = i % W, y = (i - x) / W, hh = HT[i], c = CL[i], chk = CHK(x, y);
         if (LW && LW.rec.has(i)) { paintLow(LW.rec.get(i)); cnt.low.cells++; cnt.cells++; continue; }   // a low interior wall: its own boxes (top, south, lateral) and the freed strips
         let col; if (c === 1 || c === 2) col = shade(PAL[2][0], (1 + TERR * (ter[i] - 2)) * chk); else if (c === 3) col = shade(PAL[3][0], chk); else col = PAL[4][0].slice();
-        E_([[x, y, hh], [x + 1, y, hh], [x + 1, y + 1, hh], [x, y + 1, hh]], col, { k: 'top', i });
+        E_([[x, y, hh], [x + 1, y, hh], [x + 1, y + 1, hh], [x, y + 1, hh]], col, { k: 'top', i, ...TXO(c === 4 ? 'wallTop' : 'floor') });
         const hs = edge(i, hh, c, y + 1 < H ? nbT(i + W, 'N') : NaN), west = x + 0.5 >= xc, he = edge(i, hh, c, west ? (x > 0 ? nbT(i - 1, 'E') : NaN) : (x + 1 < W ? nbT(i + 1, 'W') : NaN)), fc = PAL[c in PAL ? c : 1][1];
-        const band = (face, hi, lo, toneK, k) => { const m = Math.max(1, Math.ceil((hi - lo) / SLICE)); for (let j = 0; j < m; j++) { const h1 = hi - (hi - lo) * j / m, h2 = hi - (hi - lo) * (j + 1) / m, t = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * t) * toneK), { k, i }); } };
+        const band = (face, hi, lo, toneK, k) => { const m = Math.max(1, Math.ceil((hi - lo) / SLICE)); for (let j = 0; j < m; j++) { const h1 = hi - (hi - lo) * j / m, h2 = hi - (hi - lo) * (j + 1) / m, t = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * t) * toneK), { k, i, ...TXO('wallFace') }); } };
         if (hs < hh - 1e-6) band((z, e) => [x + e, y + 1, z], hh, hs, 1.0, 'south');
         if (he < hh - 1e-6) { const xe = west ? x : x + 1; band((z, e) => [xe, y + e, z], hh, he, LAT, 'lateral'); }
         cnt.cells++;
@@ -167,17 +173,20 @@
         const wat = (z) => (M.hooks.noFlare ? hw * pb : hw * (pb + (1 - pb) * Math.max(0, 1 - ((top - z) / HYP.PILLAR_H) / FL) ** 2));
         const m = Math.max(2, Math.ceil((top - zb) / PIL_SLICE));
         for (let j = 0; j < m; j++) { const zt = top - (top - zb) * j / m, zl = top - (top - zb) * (j + 1) / m, wt = wat(zt), wl = wat(zl), k = FRONT_TOP - FRONT_FOOT * ((j + 0.5) / m);
-          E_([[cx - wt, cy + wt, zt], [cx + wt, cy + wt, zt], [cx + wl, cy + wl, zl], [cx - wl, cy + wl, zl]], shade(PA[1], k), { k: 'shaft-s', i: p.id });
-          E_([[cx + sg * wt, cy - wt, zt], [cx + sg * wt, cy + wt, zt], [cx + sg * wl, cy + wl, zl], [cx + sg * wl, cy - wl, zl]], shade(PA[1], k * LAT), { k: 'shaft-l', i: p.id }); }
-        E_([[cx - hw, cy - hw, top], [cx + hw, cy - hw, top], [cx + hw, cy + hw, top], [cx - hw, cy + hw, top]], PA[0].slice(), { k: 'cap', i: p.id });
+          E_([[cx - wt, cy + wt, zt], [cx + wt, cy + wt, zt], [cx + wl, cy + wl, zl], [cx - wl, cy + wl, zl]], shade(PA[1], k), { k: 'shaft-s', i: p.id, ...TXO('shaft') });
+          E_([[cx + sg * wt, cy - wt, zt], [cx + sg * wt, cy + wt, zt], [cx + sg * wl, cy + wl, zl], [cx + sg * wl, cy - wl, zl]], shade(PA[1], k * LAT), { k: 'shaft-l', i: p.id, ...TXO('shaft') }); }
+        E_([[cx - hw, cy - hw, top], [cx + hw, cy - hw, top], [cx + hw, cy + hw, top], [cx - hw, cy + hw, top]], PA[0].slice(), { k: 'cap', i: p.id, ...TXO('cap') });
         cnt.pillars++;
+      } else if (kind[n] === 3) {
+        for (const q of E0.s3.maquetaTex.spriteQuads(sprite, sprite.up)) E_(q.pts, q.rgb, { k: 'sprite', ch: q.ch });
+        cnt.sprite = 1;
       } else {
         /* a RAIL: a strip of RAIL_T cells inside its cell, flush with the edge `lado`, from the cell's height up by `baranda_alto` (a wall: the same face rules and colours as the cells above) */
         const r = railsOf[ref[n]], i = r.i, x = i % W, y = (i - x) / W, z0 = HT[i], z1 = z0 + (M.hooks.railWallH ? model.d.muro_alto : model.railH), t = M.RAIL_T, lado = M.hooks.railMirror ? [1, 0, 3, 2][r.lado] : r.lado;
         const bx0 = lado === 2 ? x + 1 - t : x, bx1 = lado === 3 ? x + t : x + 1, by0 = lado === 1 ? y + 1 - t : y, by1 = lado === 0 ? y + t : y + 1, fc = PAL[4][1];
-        E_([[bx0, by0, z1], [bx1, by0, z1], [bx1, by1, z1], [bx0, by1, z1]], PAL[4][0].slice(), { k: 'rail-top', i, side: r.lado });
+        E_([[bx0, by0, z1], [bx1, by0, z1], [bx1, by1, z1], [bx0, by1, z1]], PAL[4][0].slice(), { k: 'rail-top', i, side: r.lado, ...TXO('wallTop') });
         const m = Math.max(1, Math.ceil((z1 - z0) / SLICE));
-        const band = (face, toneK, k) => { for (let j = 0; j < m; j++) { const h1 = z1 - (z1 - z0) * j / m, h2 = z1 - (z1 - z0) * (j + 1) / m, tj = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * tj) * toneK), { k, i, side: r.lado }); } };
+        const band = (face, toneK, k) => { for (let j = 0; j < m; j++) { const h1 = z1 - (z1 - z0) * j / m, h2 = z1 - (z1 - z0) * (j + 1) / m, tj = (j + 0.5) / m; E_([face(h1, 0), face(h1, 1), face(h2, 1), face(h2, 0)], shade(fc, (FRONT_TOP - FRONT_FOOT * tj) * toneK), { k, i, side: r.lado, ...TXO('wallFace') }); } };
         band((z, e) => [bx0 + (bx1 - bx0) * e, by1, z], 1.0, 'rail-south');
         { const xe = (bx0 + bx1) / 2 >= xc ? bx0 : bx1; band((z, e) => [xe, by0 + (by1 - by0) * e, z], LAT, 'rail-lateral'); }
         cnt.rails++;
@@ -200,8 +209,11 @@
     const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const bg = ctx.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#2a2540'); bg.addColorStop(1, '#171424'); ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
     const cam = E0.makeCam(S, P, view, w, h); ctx.lineJoin = 'round'; ctx.lineWidth = 0.6;
-    const st = M.paint(model, cam, { w, h, tint: !!(X && X.tint), rails: !!(X && X.rails), low: X && X.low ? X.low : null }, (pts, rgb) => { if (cam.cull && cam.cull(pts)) return; /* the camera v2 does not draw a polygon behind or too close to its eye */ const c = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; ctx.fillStyle = ctx.strokeStyle = c; ctx.beginPath(); for (let k = 0; k < 4; k++) { const s = cam.p(pts[k][0], pts[k][1], pts[k][2]); if (k) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); } ctx.closePath(); ctx.fill(); ctx.stroke(); });
-    if (O && O.hero && E0.stage) E0.stage.drawHero(ctx, cam, O.hero);
-    return Object.assign(st, { w, h, ms: performance.now() - t0, cam });
+    const TX = X && X.tex && E0.s3.maquetaTex ? X.tex : null, sprite = TX && O && O.hero ? { x: O.hero.x, y: O.hero.y, h: O.hero.feet } : null;   // HD-2D texture: X.tex = E.s3.maquetaTex.set(P, custom); the sprite replaces the hero placeholder
+    let texels = 0;
+    const st = M.paint(model, cam, { w, h, tint: !!(X && X.tint), rails: !!(X && X.rails), low: X && X.low ? X.low : null, tex: !!TX, sprite }, (pts, rgb, tag) => { if (cam.cull && cam.cull(pts)) return; /* the camera v2 does not draw a polygon behind or too close to its eye */ const c = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; ctx.fillStyle = ctx.strokeStyle = c; ctx.beginPath(); for (let k = 0; k < 4; k++) { const s = cam.p(pts[k][0], pts[k][1], pts[k][2]); if (k) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); } ctx.closePath(); ctx.fill(); ctx.stroke();
+      if (TX && tag && tag.tx) texels += E0.s3.maquetaTex.drawFace(ctx, cam, pts, rgb, tag, TX); });
+    if (O && O.hero && E0.stage && !sprite) E0.stage.drawHero(ctx, cam, O.hero);
+    return Object.assign(st, { w, h, ms: performance.now() - t0, cam, texels });
   };
 })(window.EVO = window.EVO || {});
