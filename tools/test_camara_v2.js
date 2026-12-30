@@ -4,6 +4,7 @@
    (c) the vanishing lines: parallel ground lines (along y) meet at row -91.0 +- 0.5 and the verticals at row 4618.5 +- 5 (rows of the frame);
    (d) the size follows f / w: the pixels of one cell at the player (sc) and at twice the depth (half), depth = D - w, D = w of the feet; the cull of a polygon at w < 0.05 D;
    (e) the data file data/camara_v2.json has the table of the go for `ot2` UNCHANGED and (go stage3_camara_dq3; ANNOUNCED: this check used to say that the key dq3 is absent) the key `dq3`, marked provisional, with s = 48, v0 = 270, k = 4 and H, D from the formula of the go;
+   (g5) DQ3 5F (go stage3_camara_dq3_5f): the new key `dq3_5f` (f 970.7, tilt 23.99, H 9.193, D 18.044; ANNOUNCED: check (e) now also asserts it): horizon row -213, vertical vanishing row 2400, feet at row v0, round trip, and the five control points of [R] (hero at 0, 0, 0, within 0.01 px);
    (g) DQ3: the feet land on row v0 = 270 at any floor height, the vanishing rows are -181 +- 0.5 and 2665 +- 5, round trip <= 1e-9 cells; (h) the local reference placement (only 555 px is a crop of the 694 x 391 frame; every other width, 640 included, is scaled by 779 / width, aligned at the bottom) and the 1 H grid (its points are on lines x = 4 i / y = 4 j at the floor height of the player, cut at w < 0.05 D);
    (f) the source uses no E.xf, lamCam, vista, makePersp nor 1 - k X.
    MUTATIONS (a-d turn red): the tilt sign flipped, no division by w, D not multiplied by k, the camera height without H, the zoom ignored in the inverse.
@@ -18,7 +19,7 @@ function load(edit) {
   let src = fs.readFileSync(path.join(ROOT, 'src/s3/camara_v2.js'), 'utf8'); if (edit) { const o = edit(src); if (o === src) throw new Error('mutation did not change the source'); src = o; }
   vm.runInContext(src, ctx, { filename: 'src/s3/camara_v2.js' }); return { E: ctx.EVO, src };
 }
-const S = { W: 300, H: 300, baseH: -2, levelH: [-2, 0, 5], maxFine: 2, fitH: [-2, 8] }, P = { terH: 1 }, G = DATA.ot2, G0 = G, Q = DATA.dq3;
+const S = { W: 300, H: 300, baseH: -2, levelH: [-2, 0, 5], maxFine: 2, fitH: [-2, 8] }, P = { terH: 1 }, G = DATA.ot2, G0 = G, Q = DATA.dq3, Q5 = DATA.dq3_5f;
 const mk = (E, o) => { const G = o.cfg || G0, k = o.k === undefined ? (o.cfg ? o.cfg.k : 2.35) : o.k, xp = o.xp === undefined ? 100.5 : o.xp, yp = o.yp === undefined ? 200.5 : o.yp, hp = o.hp === undefined ? 5 : o.hp, eyeH = o.eyeH === undefined ? hp + G.H * k : o.eyeH;
   return E.makeCam(S, P, { kind: 'persp', yaw: 0, pitch: 25, zoom: o.zoom || 1, panX: o.panX || 0, panY: o.panY || 0, fitSc: 1, persH: o.h || 438, proj: E.s3.camaraV2, v2: { cfg: G, k, xp, yp, hp, eyeH } }, o.w || 779, o.h || 438); };
 function suite(edit) {
@@ -47,6 +48,9 @@ function suite(edit) {
     const b = Q.betaDeg * Math.PI / 180, w0 = 4 * Q.f / 48, a = (270 - 219) * w0 / Q.f, Hc = a * Math.cos(b) + w0 * Math.sin(b), Dc = -a * Math.sin(b) + w0 * Math.cos(b);
     chk('(e) key dq3: f 989.1, P 219, beta 22.02, CX 389.5, CY 219, k 4, s 48, v0 270, provisional', Q && Q.f === 989.1 && Q.P === 219 && Q.betaDeg === 22.02 && Q.CX === 389.5 && Q.CY === 219 && Q.k === 4 && Q.s === 48 && Q.v0 === 270 && Q.provisional === true && /PROVISIONAL, NOT MEASURED/.test(Q.nota), '');
     chk('(e) dq3 H and D come from s = 48, v0 = 270 with the formula of the go (<= 0.001), Hfijo = H', Math.abs(Q.H - Hc / 4) < 0.001 && Math.abs(Q.D - Dc / 4) < 0.001 && Q.Hfijo === Q.H, `${Q.H} ${Hc / 4} ${Q.D} ${Dc / 4}`); }
+    { const b5 = Q5.betaDeg * Math.PI / 180, w05 = 4 * Q5.f / 48, a5 = (270 - 219) * w05 / Q5.f, Hc5 = a5 * Math.cos(b5) + w05 * Math.sin(b5), Dc5 = -a5 * Math.sin(b5) + w05 * Math.cos(b5);
+      chk('(e) key dq3_5f (go stage3_camara_dq3_5f, ANNOUNCED: new key): f 970.7, P 219, beta 23.99, CX 389.5, CY 219, k 4, s 48, v0 270, H 9.193, D 18.044, provisional, the note says placeholder; ot2 and dq3 untouched', Q5 && Q5.f === 970.7 && Q5.P === 219 && Q5.betaDeg === 23.99 && Q5.CX === 389.5 && Q5.CY === 219 && Q5.k === 4 && Q5.s === 48 && Q5.v0 === 270 && Q5.H === 9.193 && Q5.D === 18.044 && Q5.Hfijo === 9.193 && Q5.provisional === true && /PLACEHOLDER/.test(Q5.nota) && Q.f === 989.1 && Q.betaDeg === 22.02 && Q.H === 8.711 && Q.D === 18.705 && DATA.ot2.f === 774.4, '');
+      chk('(e) dq3_5f H and D come from s = 48, v0 = 270 with the formula of the go (<= 0.001), Hfijo = H', Math.abs(Q5.H - Hc5 / 4) < 0.001 && Math.abs(Q5.D - Dc5 / 4) < 0.001, `${Q5.H} ${Hc5 / 4} ${Q5.D} ${Dc5 / 4}`); }
   // (g) DQ3
   { let wr = 0; for (const hp of [-6, 0, 5, 11.81]) { const c = mk(E, { cfg: Q, hp }), q = c.frame(100.5, 200.5, hp); wr = Math.max(wr, Math.abs(q[1] - Q.v0), Math.abs(q[0] - Q.CX)); }
     chk('(g) DQ3: the feet land on (389.5, v0 = 270) at any floor height (<= 0.01 px: H and D are stored rounded to 3 decimals)', wr < 0.01, `worst ${wr}`);
@@ -54,6 +58,16 @@ function suite(edit) {
     chk('(g) DQ3: ground lines meet at row -181 +- 0.5', Math.abs(far + 181) < 0.5, `row ${far}`); chk('(g) DQ3: the verticals meet at row 2665 +- 5', Math.abs(up - 2665) < 5, `row ${up}`);
     let rt = 0; for (const [zoom, panX, panY, W, Hh] of [[1, 0, 0, 779, 438], [1.7, 31, -22, 1220, 767]]) { const cc = mk(E, { cfg: Q, hp: 5, zoom, panX, panY, w: W, h: Hh }); for (const hh of [-2, 0, 5, 7.7]) for (const [x, y] of [[100.5, 200.5], [90, 195], [120, 170], [60, 190]]) { const p = cc.p(x, y, hh), u = cc.unp(p[0], p[1], hh); rt = Math.max(rt, Math.hypot(u[0] - x, u[1] - y)); } }
     chk('(g) DQ3: round trip p -> unp <= 1e-9 cells', rt < 1e-9, `worst ${rt}`); }
+  // (g5) DQ3 5F
+  { let wr = 0; for (const hp of [-6, 0, 5, 11.81]) { const c = mk(E, { cfg: Q5, hp }), q = c.frame(100.5, 200.5, hp); wr = Math.max(wr, Math.abs(q[1] - Q5.v0), Math.abs(q[0] - Q5.CX)); }
+    chk('(g5) DQ3 5F: the feet land on (389.5, v0 = 270) at any floor height (<= 0.01 px: H and D stored with 3 decimals)', wr < 0.01, `worst ${wr}`);
+    const c = mk(E, { cfg: Q5, hp: 5 }), far = c.frame(100.5, 200.5 - 1e9, 3)[1], up = c.frame(100.5, 200.5, 5 - 1e9)[1];
+    chk('(g5) DQ3 5F: ground lines meet at row -213 +- 0.5', Math.abs(far + 213) < 0.5, `row ${far}`); chk('(g5) DQ3 5F: the verticals meet at row 2400 +- 5', Math.abs(up - 2400) < 5, `row ${up}`);
+    let rt = 0; for (const [zoom, panX, panY, W, Hh] of [[1, 0, 0, 779, 438], [1.7, 31, -22, 1220, 767]]) { const cc = mk(E, { cfg: Q5, hp: 5, zoom, panX, panY, w: W, h: Hh }); for (const hh of [-2, 0, 5, 7.7]) for (const [x, y] of [[100.5, 200.5], [90, 195], [120, 170], [60, 190]]) { const p = cc.p(x, y, hh), u = cc.unp(p[0], p[1], hh); rt = Math.max(rt, Math.hypot(u[0] - x, u[1] - y)); } }
+    chk('(g5) DQ3 5F: round trip p -> unp <= 1e-9 cells', rt < 1e-9, `worst ${rt}`);
+    // the five control points of [R], hero at (0, 0, 0), tolerance 0.01 px
+    const cp = mk(E, { cfg: Q5, xp: 0, yp: 0, hp: 0 }); let worst = 0, txt = ''; for (const [x, y, h, px, py] of [[0, 0, 0, 389.5, 270.005], [8, 0, 0, 485.5, 270.005], [0, -40, 0, 389.5, 119.706], [0, 0, 12, 389.5, 133.274], [-12, 8, 0, 231.197, 317.979]]) { const q = cp.frame(x, y, h); worst = Math.max(worst, Math.abs(q[0] - px), Math.abs(q[1] - py)); txt += ` (${q[0].toFixed(3)}, ${q[1].toFixed(3)})`; }
+    chk('(g5) DQ3 5F: the five control points of [R] (hero at 0, 0, 0) within 0.01 px', worst <= 0.01, `worst ${worst}:${txt}`); }
   // (h) reference + grid
   { const CR = E.s3.camaraV2, r = 779 / 694, a = CR.refPlace(555, 312), b = CR.refPlace(694, 391), c2 = CR.refPlace(800, 450), c3 = CR.refPlace(640, 360), c4 = CR.refPlace(554, 312), c5 = CR.refPlace(556, 312);
     chk('(h) 555 x 312: top 15 rows removed, pasted top-left on the black 694 x 391 canvas, scaled by 779 / 694, aligned at the bottom', a.crop.y === 15 && a.crop.h === 297 && a.pad && Math.abs(a.pad.h - 391 * r) < 1e-9 && Math.abs(a.pad.y + a.pad.h - 438) < 1e-9 && a.dest.x === 0 && Math.abs(a.dest.y - a.pad.y) < 1e-9 && Math.abs(a.dest.w - 555 * r) < 1e-9 && Math.abs(a.dest.h - 297 * r) < 1e-9, JSON.stringify(a));

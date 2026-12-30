@@ -34,5 +34,24 @@
     "D": 18.705,
     "Hfijo": 8.711,
     "k": 4
+  },
+  "dq3_5f": {
+    "provisional": true,
+    "nota": "PROVISIONAL: f 970.7 and betaDeg 23.99 were read on 8 shots of the 5F rooms of [U] (not Y11, not X5); the horizon is at row -213 and the vertical vanishing row at 2400. s = 48 px and v0 = 270 are the SAME PLACEHOLDER as in `dq3` (chosen by [R], accepted by [U], NOT MEASURED): they decide the size and the position, not the tilts. H and D come from them with the formula of the go (w0 = 4 f / s, a = (v0 - 219) w0 / f, Hc = a cos(beta) + w0 sin(beta), Dc = -a sin(beta) + w0 cos(beta), H = Hc / 4, D = Dc / 4, Hfijo = H). The values are not touched to make the maqueta fit. Lengths in H (1 H = 4 cells), k = 4 fixed. Pinhole camera that only translates, fixed tilt: NOT T.",
+    "frame": [
+      779,
+      438
+    ],
+    "CX": 389.5,
+    "CY": 219,
+    "f": 970.7,
+    "P": 219,
+    "betaDeg": 23.99,
+    "s": 48,
+    "v0": 270,
+    "H": 9.193,
+    "D": 18.044,
+    "Hfijo": 9.193,
+    "k": 4
   }
 }
