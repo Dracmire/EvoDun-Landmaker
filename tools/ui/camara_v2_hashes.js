@@ -11,11 +11,13 @@ const sha = (b) => crypto.createHash('sha1').update(b).digest('hex').slice(0, 12
   const click = async (id) => { await ev((id) => document.querySelector(id).click(), id); await idle(); };
   const setv = async (id, v) => { await ev(([id, v]) => { const e = document.querySelector(id); e.value = String(v); e.dispatchEvent(new Event('change', { bubbles: true })); }, [id, v]); await idle(); };
   for (const room of ['Y10', 'X3']) {
+    await shot(`${room} v2 off`);
     const id = await ev((n) => window.__evo.st.maqLM.model.rooms.find((q) => q.name === n).id, room); await page.selectOption('#maqLamRoom', String(id)); await idle();
     await click('#t-maqV2'); await shot(`${room} v2 on`);
     for (const k of ['ArrowUp', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'ArrowDown']) { await page.keyboard.press(k); await idle(); await shot(`${room} v2 on after ${k} ${Object.keys(T).length}`); }
     await click('#t-maqV2Rise'); await shot(`${room} v2 rise off`); await click('#t-maqV2Rise');
     await setv('#maqV2K', 3); await shot(`${room} v2 k3`); await setv('#maqV2K', 2.35);
+    await setv('#maqV2Game', 'dq3'); await shot(`${room} DQ3`); await page.keyboard.press('ArrowUp'); await idle(); await shot(`${room} DQ3 after ArrowUp`); await setv('#maqV2Game', 'ot2');
     await click('#t-maqV2');
   }
   T.errors = a.errs.length; fs.writeFileSync(process.argv[2], JSON.stringify(T, null, 1)); console.log(Object.keys(T).length, 'states; page errors', a.errs.length); await a.browser.close();

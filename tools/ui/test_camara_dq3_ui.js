@@ -27,6 +27,14 @@ const REF = process.env.DQ3_REFS || '/tmp/dq3/refs';
   const applyOt2 = async () => { await ev(() => window.__evo.applyViewerBlock({ mode: 'stage', camera: 'stage', stage: { v2: { on: true } } })); await idle(); };
   await applyOt2(); const hA = await url(); await setv('#maqV2Game', 'dq3'); const hB = await url(); await applyOt2();   // (an applied block also resets other viewer state, so the OT2 canvas is compared with itself, after a block without `game`)
   chk('(b) a block without game = OT2: the selector says ot2 and the canvas is the one of the first such block (not the DQ3 one)', (await ev(() => document.querySelector('#maqV2Game').value)) === 'ot2' && (await url()) === hA && hA !== hB, '');
+  // (b5) DQ3 5F (go stage3_camara_dq3_5f)
+  await setv('#maqV2Game', 'dq3'); const hD4 = await url(); await setv('#maqV2Game', 'dq3_5f'); const hD5 = await url();
+  chk('(b5) DQ3 5F is a third option: it changes the canvas against DQ3 and OT2 and keeps k disabled', hD5 !== hD4 && hD5 !== hOt2 && (await dis('#maqV2K')) && (await ev(() => [...document.querySelectorAll('#maqV2Game option')].map((o) => o.value).join())) === 'ot2,dq3,dq3_5f', `${hOt2} ${hD4} ${hD5}`);
+  chk('(b5) the manifest says game dq3_5f', (await ev(() => JSON.stringify(window.__evo.viewerBlock().stage.v2))) === '{"on":true,"game":"dq3_5f"}', await ev(() => JSON.stringify(window.__evo.viewerBlock().stage.v2)));
+  await ev(() => window.__evo.applyViewerBlock({ mode: 'stage', camera: 'stage', stage: { v2: { on: true, game: 'dq3' } } })); await idle(); await ev(() => window.__evo.applyViewerBlock({ mode: 'stage', camera: 'stage', stage: { v2: { on: true, game: 'dq3_5f' } } })); await idle();
+  chk('(b5) it loads back (selector = dq3_5f, canvas = the one before saving)', (await ev(() => document.querySelector('#maqV2Game').value)) === 'dq3_5f' && (await url()) === hD5, '');
+  await ev(() => window.__evo.applyViewerBlock({ mode: 'stage', camera: 'stage', stage: { v2: { on: true, game: 'nope' } } })); await idle();
+  chk('(b5) an unknown game name in a block falls back to ot2', (await ev(() => document.querySelector('#maqV2Game').value)) === 'ot2', '');
   await setv('#maqV2Game', 'dq3'); const base = await url();
   await click('#t-maqV2Grid'); const hGrid = await url(); chk('(c) the grid changes the canvas', hGrid !== base, '');
   chk('(c) the grid is not in the manifest', (await ev(() => JSON.stringify(window.__evo.viewerBlock().stage.v2))) === '{"on":true,"game":"dq3"}', '');
