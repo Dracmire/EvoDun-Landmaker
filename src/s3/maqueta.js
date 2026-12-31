@@ -49,6 +49,7 @@
     for (const r of rooms) { if (!r.n) continue; r.cx /= r.n; r.cy /= r.n; let best = 0, bk = 0; for (const [k, c] of cnt.get(r.id)) if (c > best || (c === best && k < bk)) { best = c; bk = k; } r.z = bk;   // the modal floor height
       let bd = Infinity; for (let i = 0; i < N; i++) if (lab[i] === r.id && walk[i] > 0 && r3(d.a.altura[i]) === r.z) { const dd = (i % W + 0.5 - r.cx) ** 2 + (Math.floor(i / W) + 0.5 - r.cy) ** 2; if (dd < bd) { bd = dd; r.cell = i; } }   // the walkable cell of the modal height nearest to the centroid: where the hero stands
       r.hero = { x: r.cell % W + 0.5, y: Math.floor(r.cell / W) + 0.5, feet: cl.HT[r.cell] }; }
+    if (d.pack && d.pack.hero && rooms.length === 1) { const r = rooms.find((q) => q.n > 0), hx = d.pack.hero[0], hy = d.pack.hero[1], c = Math.floor(hy) * W + Math.floor(hx); if (r) { r.cell = c; r.hero = { x: hx, y: hy, feet: cl.HT[c] }; } }   // a pack that declares where the player starts (the DAC3 rooms of the throne: the door); the maqueta 5F has no `hero` key
     const rails = [], rr = d.a.rails; for (let k = 0; k + 2 < rr.length; k += 3) rails.push({ f: rr[k], c: rr[k + 1], lado: rr[k + 2], i: rr[k] * W + rr[k + 1] });   // the data's rails [row, col, lado] (373), in file order
     return { d, W, H, N, CL: cl.CL, HT: cl.HT, BASE: cl.BASE, ter: cl.ter, pillars: MQ.pillars(d), rails, railH: d.baranda_alto, rooms: rooms.filter((r) => r.n > 0), byId, lab };
   };
