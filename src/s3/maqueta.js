@@ -26,7 +26,7 @@
   M.LAMBDA_DEFAULT = 0.75;
   M.initialOf = (name) => (name ? String(name)[0] : '');
   M.lambdaOfName = (name) => { if (M.hooks.lamOne) return 1; const v = M.LAMBDA_BY_INITIAL[M.initialOf(name)]; return v === undefined ? M.LAMBDA_DEFAULT : v; };
-  M.ROOM_NAME = /^[XYh]\d+$/;   // the 20 labelled rooms (the connector groups of the label file, "X0-h17"... , are not rooms)
+  M.ROOM_NAME = /^[XYhD]\d+$/;   // the 20 labelled rooms (the connector groups of the label file, "X0-h17"... , are not rooms)
   const FRONT_TOP = 0.92, FRONT_FOOT = 0.30, CHECK = [0.94, 0.06], CULL_Z = 0.12, CULL_PX = 80, SLICE = 1.0, PIL_SLICE = 0.5;   // paint.js / the Python reference (FRONT_TOP, FRONT_FOOT: not exported by paint.js, repeated)
   /* PILLAR TYPES (PROV, [U] chooses by looking): the colours of the cap and of the shaft per `tipo`; `simple` is null = the palette of today (E.s5.paint.PAL[5]). medio = green (the v4.3 image of [U]), doble = saturated violet: the cap of the palette is already a grey violet, so the doble is the
      brighter, more saturated one; the cap stays darker than its shaft as in the palette (luma 87 / 143). */
