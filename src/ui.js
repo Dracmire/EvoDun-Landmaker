@@ -790,6 +790,7 @@
     if (on) Object.assign(st.stage, { v2: 'on', v2Game: 'dq3', v2Base: null, maqTex: 'on', maqTexP: 16, maqTypeTint: 'off', maqRails: 'off', maqLowWalls: 'off' }); else Object.assign(st.stage, { v2: 'off', maqTex: 'off' });
     st.hero = on || !ex || !ex.heroAt ? null : { x: ex.heroAt.x, y: ex.heroAt.y }; st.focus = null; st.zoom = 1; st.panX = st.panY = 0; st.yawOff = st.pitchOff = 0; st.follow = true; S = null;   // the zoom of one drawing is not the other's
     { const h = $('#t-hd2dTrono'), a = $('#t-maqTex'), b = $('#maqTexP'); if (h) h.checked = on; if (a) a.checked = on; if (b) b.value = '16'; } syncStageUI();
+    if (on && st.preset !== 'stage') { st.preset = 'stage'; st.s5v = null; syncStageUI(); }   // the maqueta painter needs Cam 6 (the only camera offered while ON): a camera chosen with the checkbox OFF does not carry over
   }
   const salaOn = () => { const c = curEx(); return !!c && (!!c.salaDac || tronoOn()); };
   const v2Ex = () => !NO_MODES && st.modeId === 'stage' && !!(curEx() && (curEx().id === 'maqueta_5f_lectura' || salaOn())) && !!E.s3 && !!E.s3.camaraV2 && !!window.EVO_CAMARA_V2;
@@ -1683,7 +1684,7 @@
   }
   function modeRefresh() {
     const m = curMode(); if (!m) return;
-    E.modes.refresh(document, { modeId: m.id, exampleId: st.exampleId, floorsView: st.floors, stageWin: stageOn(), stageUnits: st.stageUnits }, modeRefresh);
+    E.modes.refresh(document, { modeId: m.id, exampleId: st.exampleId, floorsView: st.floors, stageWin: stageOn(), stageUnits: st.stageUnits, tronoOn: tronoOn() }, modeRefresh);
     document.querySelectorAll('#examples button').forEach((b) => b.classList.toggle('on', b.dataset.id === st.exampleId));
     const off = $('#macroView option[value="off"]'); if (off) off.textContent = m.id === 'macroform' ? 'Heightmap (for comparison)' : $('#macroView').dataset.offLabel;
     const raw = packs[st.pack] && packs[st.pack].pack, bb = $('#bakedBox'), pr = raw && raw.macro && raw.macro.params;
