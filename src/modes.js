@@ -182,7 +182,8 @@
     for (const en of C.TABLE) {
       const els = [...root.querySelectorAll(en.dom)], state = vis[en.id] || 'hide';
       const exe = mode.examples.find((e) => e.id === ctx.exampleId) || {}, exo = exe.only;   // an example with `only` (the Proto maqueta 5F): Cam 9 alone, no technique, no Compare; `only` + `cam` offers that one camera (the Stage maqueta: Cam 6)
-      if (en.id === 'cams') { els.forEach((b) => hide(b, !mode.cameras.includes(b.dataset.id) || (!!exo && b.dataset.id !== (exe.cam || 's5')))); continue; }
+      const camOnly = exo ? (exe.cam || 's5') : (exe.tronoHd2d && ctx.tronoOn ? 'stage' : null);   // `only` + `cam` offers that one camera; the HD-2D copy of the throne offers Cam 6 alone while its checkbox is ON (the maqueta painter needs the camera v2 / Cam 6 `pivot`)
+      if (en.id === 'cams') { els.forEach((b) => hide(b, !mode.cameras.includes(b.dataset.id) || (!!camOnly && b.dataset.id !== camOnly))); continue; }
       if (en.id === 'tech') { els.forEach((b) => hide(b, !mode.techs.includes(b.dataset.id) || !!exo)); continue; }
       if (en.id === 'mode') { els.forEach((b) => hide(b, !mode.compare || !!exo)); continue; }
       if (en.id === 'reset') continue;
