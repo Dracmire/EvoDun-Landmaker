@@ -35,7 +35,7 @@ exports.open = async (opts = {}) => {
   if (!opts.roomTint) await page.addInitScript(() => { window.EVO_NO_ROOMTINT = true; });
   /* EVO_INFO_H (px): force the height rule of #info that the viewer now has natively (src/app.html: box-sizing border-box, height, overflow-y auto), so an OLDER tree (EVO_ROOT) can be compared pixel for pixel with this one: tools/verify.sh regress sets it for both runs. Appended to <html> before any page script (when the <html> element appears), so the page's own CSS (which does not set these properties in an older tree) cascades after it. */
   if (process.env.EVO_INFO_H) await page.addInitScript((h) => { const add = () => { const st = document.createElement('style'); st.textContent = `#info{box-sizing:border-box;height:${h}px;overflow-y:auto}`; document.documentElement.appendChild(st); }; if (document.documentElement) add(); else new MutationObserver((m, o) => { if (document.documentElement) { o.disconnect(); add(); } }).observe(document, { childList: true }); }, process.env.EVO_INFO_H); // at init time the <html> element may not exist yet: wait for it (a null documentElement made the first version throw and inject nothing)
-  await page.goto('file://' + path.join(ROOT, 'index.html'));
+  await page.goto('file://' + path.join(ROOT, opts.page || 'index.html')); // opts.page: another built page of the tree (dist/viewer.html); absent = index.html
   await page.waitForFunction(() => window.__evo);
   /* the pick render of a click is sliced when the option is on (the default since PR G): the real mouse click returns before the mark is placed, so a test that reads the state right after it waits for the pick (older trees have no slStats().pick: nothing to wait for) */
   const click0 = page.mouse.click.bind(page.mouse);
