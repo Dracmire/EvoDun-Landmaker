@@ -49,6 +49,7 @@
     for (const r of rooms) { if (!r.n) continue; r.cx /= r.n; r.cy /= r.n; let best = 0, bk = 0; for (const [k, c] of cnt.get(r.id)) if (c > best || (c === best && k < bk)) { best = c; bk = k; } r.z = bk;   // the modal floor height
       let bd = Infinity; for (let i = 0; i < N; i++) if (lab[i] === r.id && walk[i] > 0 && r3(d.a.altura[i]) === r.z) { const dd = (i % W + 0.5 - r.cx) ** 2 + (Math.floor(i / W) + 0.5 - r.cy) ** 2; if (dd < bd) { bd = dd; r.cell = i; } }   // the walkable cell of the modal height nearest to the centroid: where the hero stands
       r.hero = { x: r.cell % W + 0.5, y: Math.floor(r.cell / W) + 0.5, feet: cl.HT[r.cell] }; }
+    if (d.pack && d.pack.hero && rooms.length === 1) { const r = rooms.find((q) => q.n > 0), hx = d.pack.hero[0], hy = d.pack.hero[1], c = Math.floor(hy) * W + Math.floor(hx); if (r) { r.cell = c; r.hero = { x: hx, y: hy, feet: cl.HT[c] }; } }   // a pack that declares where the player starts (the DAC3 rooms of the throne: the door); the maqueta 5F has no `hero` key
     const rails = [], rr = d.a.rails; for (let k = 0; k + 2 < rr.length; k += 3) rails.push({ f: rr[k], c: rr[k + 1], lado: rr[k + 2], i: rr[k] * W + rr[k + 1] });   // the data's rails [row, col, lado] (373), in file order
     return { d, W, H, N, CL: cl.CL, HT: cl.HT, BASE: cl.BASE, ter: cl.ter, pillars: MQ.pillars(d), rails, railH: d.baranda_alto, rooms: rooms.filter((r) => r.n > 0), byId, lab };
   };
@@ -136,8 +137,9 @@
           for (const sp of spans(q.y0, q.y1, j, rr ? rr.ys : [], (rc, m) => topAt(rc, qx, m))) { const lo = Number.isNaN(sp.nb) ? (wall ? r.base : top - 2.0) : sp.nb; if (lo < top - 1e-6) bandL((z, e) => [px, sp.a + (sp.b - sp.a) * e, z], top, lo, LAT, pre + 'lateral'); } } } };
     const keys = [], kind = [], ref = [];   // the paint list: a key (row, lateral), what it is (0 cell, 1 pillar) and which
     let culled = 0;
+    // CULL: the probe reaches 14 cells below the top, and for a wall (class 4) down to its FOOT if that is lower (a wall taller than 14 cells lost its whole column when top and the point 14 below were both off screen although the foot was on screen)
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, hh = HT[i]; if (Number.isNaN(hh)) continue;
-      const a = P(x + 0.5, y + 0.5, hh), b = P(x + 0.5, y + 1.0, hh - 14), zd = Math.min(zOf(x, y + 1, hh + 12), zOf(x, y, hh + 12));
+      const a = P(x + 0.5, y + 0.5, hh), b = P(x + 0.5, y + 1.0, CL[i] === 4 && Number.isFinite(BASE[i]) ? Math.min(hh - 14, BASE[i]) : hh - 14), zd = Math.min(zOf(x, y + 1, hh + 12), zOf(x, y, hh + 12));
       if (!(zd > CULL_Z * D) || !(Math.max(a[0], b[0]) > -CULL_PX) || !(Math.min(a[0], b[0]) < w + CULL_PX) || !(Math.max(a[1], b[1]) > -CULL_PX) || !(Math.min(a[1], b[1]) < h + CULL_PX)) { culled++; continue; }
       keys.push(y * 1024 - (lateral ? Math.abs(x + 0.5 - xc) : 0)); kind.push(0); ref.push(i); }
     for (let q = 0; q < pillars.length; q++) { const p = pillars[q], hw = p.hw; if (zOf(p.cx, p.cy + hw, p.top) <= CULL_Z * D) continue;
