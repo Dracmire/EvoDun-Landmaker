@@ -394,7 +394,17 @@
       /* STAGE 3 · THE THRONE OF ALIAHAN IN HD-2D (go "sala nueva en HD-2D, copia de la sala del trono de Aliahan", [R] 2026-12-31): a COPY of `throne_aliahan` (own definition: every list is a deep clone, nothing is shared with the original, which is not modified) with the checkbox "HD-2D (DQ3 camera)", ON by default.
          OFF = it draws as throne_aliahan; ON = the room converted to a maqueta (data/stage3_sala_trono.json), camera v2 (dq3), HD-2D texture 16 and sprite. The controls of the throne (volumes, objects, heights) are inactive while it is ON; the maqueta ones offered are the camera v2 and the texture ones (`maqShow`). */
       { const orig = stg.examples.find((e) => e.id === 'throne_aliahan'), cp = JSON.parse(JSON.stringify(orig));
-        stg.examples.push(Object.assign(cp, { id: 'throne_aliahan_hd2d', label: 'Trono de Aliahan (copia HD-2D)', tronoHd2d: true, maqPack: 'EVO_SALA_TRONO', maqShow: ['hd2dTrono', 'maqTex', 'maqTexP', 'maqTexFace', 'maqTexFile', 'maqTexReset', 'maqV2', 'maqV2Rise', 'maqV2K', 'maqV2Game', 'maqV2Grid'] })); }
+        stg.examples.push(Object.assign(cp, { id: 'throne_aliahan_hd2d', label: 'Trono de Aliahan (copia HD-2D)', tronoHd2d: true, maqPack: 'EVO_SALA_TRONO', maqShow: ['hd2dTrono', 'maqTex', 'maqTexP', 'maqTexFace', 'maqTexFile', 'maqTexReset', 'maqV2', 'maqV2Rise', 'maqV2K', 'maqV2Game', 'maqV2Grid'] }));
+        /* STAGE 3 · THE SHADED ROOMS ([U] 2027-01-02; docs/crystallizers/03-stage/hd2d_sombreado): NEW examples cloned from the copy above, which is not modified.
+           EVO_SALA_TRONO_LARGA = the room three times as deep with its props (data/stage3_sala_trono_larga.json); the shaded one is the same pack with `sombra`;
+           EVO_MODOS = the technique variants (box / A / B / C) of four scenes (data/packs_modos.js). */
+        if (typeof window !== 'undefined' && window.EVO_SALA_TRONO_LARGA) {
+          const copy = stg.examples[stg.examples.length - 1], add = (o) => stg.examples.push(Object.assign(JSON.parse(JSON.stringify(copy)), o));
+          window.EVO_SALA_TRONO_SOMBRA = Object.assign({}, window.EVO_SALA_TRONO_LARGA, { sombra: true });
+          add({ id: 'throne_aliahan_larga', label: 'Trono de Aliahan \u00d73 (sin luz)', maqPack: 'EVO_SALA_TRONO_LARGA' });
+          add({ id: 'throne_aliahan_sombra', label: 'Trono de Aliahan (sombreada)', maqPack: 'EVO_SALA_TRONO_SOMBRA' });
+          for (const m of window.EVO_MODOS || []) add({ id: m.id, label: m.label, maqPack: m.maqPack, roomSet: [window[m.maqPack].etiquetas.groups[0].id], window: undefined, stageZones: undefined });
+        } }
       stg.examples.push({ id: 'nivel_5f_alturas', label: 'Nivel 5F \u00b7 alturas por pieza', src: 'shrine_pier', maqLam: true, maqPack: 'EVO_MAQUETA_NIVEL_ALTURAS', only: ['stageLam', 'stageLamOffset', 'stageXf', 'stageXfP', 'stageXfTiltAuto', 'stageXfTilt', 'stageBend', 'stageBendC', 'stageBendD0', 'maqLamRoom', 'maqLamClamp', 'maqTypeTint', 'maqRails', 'maqLowWalls', 'maqLowWallH', 'maqLowWallW', 'stagePrev', 'stageNext'], cam: 'stage', tech: 'box', roomSet: X.concat(Y, Hh), tilesPerH: 4, heroFrac: 0.097, lambdaByRoom: lam, xfByRoom: EFF_5F, xfBase: 'cavalier', stake: null, objectives: [] }); }
   }
   E.modes = { PROTOS, MODES, IDS, STAGE_IDS, isStage, COMMON, SOURCES, CAMS, OVERLAYS, DIAGNOSTICS, TERRAIN_MAIN, byId, plan, refresh, resetFolds, docs };
